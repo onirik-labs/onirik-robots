@@ -8,7 +8,7 @@ import StatusPill from '../components/StatusPill.astro';
 import configs from '../data/configs.json';
 import parts from '../data/parts.json';
 import robot from '../data/robot.json';
-import { cost, mass, quantity, statusLabel } from '../scripts/format.ts';
+import { cost, count, mass, quantity, statusLabel } from '../scripts/format.ts';
 import { at } from '../scripts/paths.ts';
 const title = `${robot.name} ${robot.version.toUpperCase()}`;
 const key = ['length', 'width', 'height', 'mass', 'chassis_mass', 'drive_type', 'battery', 'battery_energy', 'computer', 'lidar', 'camera'].map((id) => {
@@ -41,8 +41,11 @@ const printed = parts.parts.filter((p) => 'stl' in p.files) as { id: string; nam
   <div class="below">
     <section aria-labelledby="specs">
       <h2 id="specs">Key facts</h2>
-      <p>{title} without modules. The word under each value says where it comes from:</p>
-      <ul class="sources">{sources.map(([id, text]) => <li><strong>{statusLabel(id)}</strong>: {text}</li>)}</ul>
+      <p>{title} without modules. The word with each value says where it comes from.</p>
+      <details class="meaning">
+        <summary>What the words mean</summary>
+        <ul class="sources">{sources.map(([id, text]) => <li><strong>{statusLabel(id)}</strong>: {text}</li>)}</ul>
+      </details>
       <dl class="facts">
         {key.map((s) => <div><dt>{s.label}</dt><dd><strong>{quantity(s)}</strong><StatusPill status={s.status} />{s.datasheets.map((d) => <a class="sheet" href={d.url} rel="noopener">{d.label}</a>)}</dd></div>)}
       </dl>
@@ -54,7 +57,9 @@ const printed = parts.parts.filter((p) => 'stl' in p.files) as { id: string; nam
       <p>Open a part for its size, its price and its CAD file.</p>
       {systems.map((system) => (
         <section class="system" aria-labelledby={`system-${system.id}`}>
-          <h3 id={`system-${system.id}`}>{system.name}</h3>
+          {/* Open here, so that every part is there without JavaScript. explorer.ts closes the groups on a phone, where the list is five screens long */}
+          <details data-group open>
+          <summary><h3 id={`system-${system.id}`}>{system.name}</h3><small data-count>{count(system.parts.length)}</small></summary>
           <div class="parts">
             {system.parts.map((p) => (
               <details id={`part-${p.id}`} data-part={p.id}>
@@ -67,6 +72,7 @@ const printed = parts.parts.filter((p) => 'stl' in p.files) as { id: string; nam
               </details>
             ))}
           </div>
+          </details>
         </section>
       ))}
     </section>
@@ -95,7 +101,6 @@ const printed = parts.parts.filter((p) => 'stl' in p.files) as { id: string; nam
         </li>
         <li class="card">
           <h3>Simulate it</h3>
-          <p><StatusPill tone="soon">a first version</StatusPill></p>
           <p>Drive the robot in a warehouse in your browser, or let it map the place on its own.</p>
           <p><a href={at('simulate/')} data-carry="config">Open the simulation</a></p>
         </li>
@@ -132,8 +137,11 @@ const printed = parts.parts.filter((p) => 'stl' in p.files) as { id: string; nam
 
   .sheet { display: block; width: fit-content; margin-top: 0.25rem; font-size: 0.8125rem; line-height: 1.5rem; overflow-wrap: anywhere; } /* high enough for a finger */
 
-  .system { margin-bottom: 2rem; }
-  .system h3 { font-size: 1.125rem; letter-spacing: -0.01em; }
+  .meaning { border: 0; }
+  .meaning .sources { margin-bottom: 0.75rem; }
+  .system { margin-bottom: 1rem; }
+  .system h3 { margin: 0; font-size: 1.125rem; letter-spacing: -0.01em; }
+  .system .parts { margin-bottom: 1rem; }
   .parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); align-items: start; column-gap: 2rem; }
   details { border-top: 1px solid var(--oni-line); }
   summary { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; color: var(--oni-ink); cursor: pointer; list-style: none; }
@@ -151,6 +159,16 @@ const printed = parts.parts.filter((p) => 'stl' in p.files) as { id: string; nam
   @media (max-width: 59.99rem) {
     .stage { display: contents; } /* see RobotExplorer.astro */
     .rail :global(:is(a, input)) { scroll-margin-top: calc(54svh + 2rem); }
+  }
+  /* A phone: one short line for each fact, and the groups of parts one under the other */
+  @media (max-width: 40rem) {
+    .below { margin-top: 2rem; }
+    .facts { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0.5rem 0 1rem; }
+    .facts > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.75rem; align-items: baseline; padding: 0.5rem 0; border-top: 1px solid var(--oni-line); }
+    .facts dd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 0.5rem; margin: 0; }
+    .facts dd strong { margin: 0; font-size: 1.0625rem; }
+    .facts .sheet { display: none; } /* they are on the page with all hardware specs, one line below */
+    .system { margin-bottom: 0; }
   }
   /* Here the panel of a part stands where the modules are (RobotExplorer.astro) */
   @media (min-width: 60rem) and (max-width: 83.99rem) {

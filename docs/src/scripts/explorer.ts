@@ -4,6 +4,7 @@ import parts from '../data/parts.json';
 import robot from '../data/robot.json';
 import { langQuery } from './carry.ts';
 import { configById, format } from './config-state.ts';
+import { count } from './format.ts';
 import { at } from './paths.ts';
 import { store } from './site.ts';
 import type { Look, View } from './robot-view.ts';
@@ -15,6 +16,7 @@ const controls = find<HTMLFieldSetElement>('[data-controls]'), slider = find<HTM
 const which = all('[data-dimension-group]'), dimensionsOf = (group: string) => robot.dimensions.filter((d) => find(`[data-dimension=${d.id}]`).dataset.of === group);
 const panel = find('[data-part-panel]'), chips = all('[data-system]'), items = [...document.querySelectorAll<HTMLDetailsElement>('details[data-part]')];
 const groups = new Set(items.map((item) => item.closest('section')!));
+if (matchMedia('(max-width: 40rem)').matches) for (const group of groups) group.querySelector<HTMLDetailsElement>('[data-group]')!.open = false;
 const partById = new Map(parts.parts.map((p) => [p.id, p]));
 const systemName = (id: string) => robot.systems.find((s) => s.id === id)!.name;
 
@@ -65,7 +67,13 @@ store.subscribe(({ config, part }) => {
     item.hidden = !here.includes(item.dataset.part!);
     item.open = item.dataset.part === part;
   }
-  for (const group of groups) group.hidden = [...group.querySelectorAll('details')].every((item) => item.hidden);
+  for (const group of groups) {
+    const present = [...group.querySelectorAll<HTMLElement>('details[data-part]')].filter((item) => !item.hidden);
+    group.hidden = !present.length;
+    group.querySelector('[data-count]')!.textContent = count(present.length);
+    // A chosen part is in sight in the list too, on a phone where the groups start closed
+    if (present.some((item) => item.dataset.part === part)) group.querySelector<HTMLDetailsElement>('[data-group]')!.open = true;
+  }
   // What is isolated has to keep something to show, and a chosen part has to be visible
   shown.systems = shown.systems.filter((system) => here.some((id) => partById.get(id)!.system === system));
   if (part && part !== before.part && shown.systems.length && !shown.systems.includes(partById.get(part)!.system)) shown.systems = [];

@@ -5,7 +5,7 @@ import { createInterface } from 'node:readline';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import configs from '../src/data/configs.json' with { type: 'json' };
-import { expect, test } from './site.ts';
+import { expect, openGroups, test } from './site.ts';
 
 const docs = join(import.meta.dirname, '..');
 const pages = globSync('dist/**/*.html', { cwd: docs }).map((file) => file.slice('dist/'.length).replace(/index\.html$/, '')).sort();
@@ -135,6 +135,7 @@ test('the second line takes the part and the language from the 3D view to the dr
   const asked = () => Object.fromEntries(new URL(page.url()).searchParams);
   expect(asked()).toEqual({ config: 'v0', part: 'wheel_right', lang: 'es' });
   // Another part, and the language of the drawings is still there
+  await openGroups(page);
   await page.locator('details[data-part=battery] summary').click();
   await robotNav(page).getByRole('link', { name: 'Drawings' }).click();
   await expect(page).toHaveURL(/\/robot\/drawings\/\?/);
