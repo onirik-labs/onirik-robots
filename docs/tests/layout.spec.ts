@@ -31,7 +31,7 @@ test('every link to our own pages and files works', async ({ page, request }) =>
     }
   }
   const outside = [...links].filter((path) => !path.startsWith('/robot/')).sort();
-  expect(outside).toEqual(['/']); // the other repository serves it
+  expect(outside).toEqual(['/', '/blog/']); // the other repository serves them
   for (const path of links) if (!outside.includes(path)) expect((await request.get(path)).status(), path).toBe(200);
 });
 
