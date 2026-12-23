@@ -100,8 +100,9 @@ docs/dist/_headers:
 	cd .example-site/docs && npm run build
 
 # Open the built site in Chromium; run make docs first. PORT=<free port> is optional. Chromium comes from: cd docs && npx playwright install chromium
+# SHARD=1/10 runs only the first of ten parts: the CI runs the ten at the same time
 docs-test: docs/node_modules/.package-lock.json .example-site/docs/dist/_headers
-	cd docs && npx playwright test
+	cd docs && npx playwright test $(if $(SHARD),--fully-parallel --shard=$(SHARD))
 
 # While iterating: only the specs for what changed (docs/scripts/quick.mjs), on desktop. SPECS=build,motor-test names them. Run make docs first.
 docs-test-quick: docs/node_modules/.package-lock.json
