@@ -1,5 +1,5 @@
 // What the specs share. The `test` of every one: it also fails when a page logs an error, breaks its Content-Security-Policy or asks another host for something.
-import { expect, type Locator, test as base } from '@playwright/test';
+import { expect, type Locator, type Page, test as base } from '@playwright/test';
 
 export { expect };
 export const test = base.extend<{ faults: string[] }>({
@@ -20,6 +20,9 @@ export const test = base.extend<{ faults: string[] }>({
     expect(faults).toEqual([]);
   }, { auto: true }],
 });
+
+/** Opens the groups of the parts list: on a phone they start closed. */
+export const openGroups = (page: Page) => page.locator('details[data-group]').evaluateAll((groups) => { for (const group of groups as HTMLDetailsElement[]) group.open = true; });
 
 /** Words on drawings that lie on each other or cross the border: one line for each fault. */
 export const crowded = (drawings: Locator) => drawings.evaluateAll((all) => all.flatMap((figure) => {

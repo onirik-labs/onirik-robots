@@ -6,7 +6,7 @@ import type configsJson from '../src/data/configs.json';
 import type partsJson from '../src/data/parts.json';
 import { mass, price } from '../src/scripts/format.ts';
 import { clickPart, open, still, view } from './robot-view.ts';
-import { expect, test } from './site.ts';
+import { expect, openGroups, test } from './site.ts';
 
 const read = (name: string) => JSON.parse(readFileSync(new URL(`../../.example-site/docs/src/data/${name}.json`, import.meta.url), 'utf8'));
 const configs: typeof configsJson = read('configs'), parts: typeof partsJson = read('parts');
@@ -41,6 +41,7 @@ test('switching a module on changes the model, the numbers, the file and the add
 
 test('a system without a part in this configuration has no heading, and only its parts are in the list', async ({ page }) => {
   await page.goto('?config=v0');
+  await openGroups(page);
   const covers = page.getByRole('heading', { name: 'Covers', exact: true }), names = page.locator('details[data-part]:visible summary');
   await expect(page.getByRole('heading', { name: 'Frame', exact: true })).toBeVisible();
   await expect(covers).toBeHidden();

@@ -13,6 +13,9 @@ export function cost({ eur, unpriced }: { eur: number; unpriced: number }, curre
   return unpriced ? `${price(eur, currency)}, and ${left}` : price(eur, currency);
 }
 
+/** 39 parts */
+export const count = (parts: number): string => `${parts} ${parts === 1 ? 'part' : 'parts'}`;
+
 /** 34.5 kg: three digits, because no mass is measured yet. */
 export function mass(kg: number | null): string {
   return kg === null ? UNKNOWN : `${kg.toLocaleString('en', { maximumSignificantDigits: 3 })} kg`;

@@ -10,7 +10,7 @@ import parts from '../src/data/parts.json' with { type: 'json' };
 import robot from '../src/data/robot.json' with { type: 'json' };
 import { cost, mass, price, quantity, statusLabel } from '../src/scripts/format.ts';
 import { type Explorer, clickPart, open, pointOf, still, view } from './robot-view.ts';
-import { expect, test } from './site.ts';
+import { expect, openGroups, test } from './site.ts';
 
 const part = (id: string) => parts.parts.find((p) => p.id === id)!;
 const config = (id: string) => configs.configs.find((c) => c.id === id)!;
@@ -65,7 +65,7 @@ test('the key facts link to the datasheets of the parts that we buy', async ({ p
   for (const id of ['drive_type', 'battery', 'computer', 'lidar', 'camera']) {
     const spec = robot.specs.find((s) => s.id === id)!, fact = page.locator('.facts > div').filter({ hasText: spec.label }).filter({ hasText: quantity(spec) });
     expect(spec.datasheets.length).toBeGreaterThan(0);
-    for (const d of spec.datasheets) await expect(fact.getByRole('link', { name: d.label })).toHaveAttribute('href', d.url);
+    for (const d of spec.datasheets) await expect(fact.getByRole('link', { name: d.label, includeHidden: true })).toHaveAttribute('href', d.url); // a phone does not show them: the page of the specs has them
   }
 });
 
@@ -111,7 +111,8 @@ test('a click picks the part that one sees under the pointer', async ({ page }) 
 
 test('Enter on the parts list does the same', async ({ page }) => {
   await open(page);
-  const { name, spec, files } = part('wheel_left'), item = page.locator('details', { hasText: name }).first();
+  await openGroups(page);
+  const { name, spec, files } = part('wheel_left'), item = page.locator('details[data-part]', { hasText: name }).first();
   await item.locator('summary').focus();
   await page.keyboard.press('Enter');
   expect(await view(page, 'selected')).toBe('wheel_left');
@@ -129,8 +130,18 @@ test('Enter on the parts list does the same', async ({ page }) => {
   expect(await view(page, 'selected')).toBeNull();
 });
 
+test('on a phone the parts list starts as one line for each group, and a chosen part opens its group', async ({ page }, { project }) => {
+  await open(page);
+  const groups = page.locator('details[data-group]:visible'), closed = project.name === 'phone';
+  for (const group of await groups.all()) expect(await group.evaluate((g) => (g as HTMLDetailsElement).open)).toBe(!closed);
+  await expect(page.locator('details[data-group]', { has: page.locator('details[data-part=battery]') }).locator('[data-count]')).toHaveText(/^\d+ parts$/);
+  await open(page, '?part=battery');
+  await expect(page.locator('details[data-part=battery] summary')).toBeVisible();
+});
+
 test('Escape in the parts list lets go of the part', async ({ page }) => {
   await open(page);
+  await openGroups(page);
   const item = page.locator('details[data-part=wheel_left]'), summary = item.locator('summary');
   await summary.focus();
   await page.keyboard.press('Enter');
@@ -148,6 +159,7 @@ test('Escape in the parts list lets go of the part', async ({ page }) => {
 
 test('every part of the robot is in the list, and only those', async ({ page }) => {
   await page.goto('?config=v0');
+  await openGroups(page);
   const names = page.locator('details[data-part]:visible summary');
   await expect(names).toHaveCount(config('v0').parts.length);
   expect(config('v0').parts.length).toBe(parts.parts.length);
@@ -457,6 +469,7 @@ test('without WebGL the drawing stays, with a message, and the rest works', asyn
   expect(message.y, 'the message is below the drawing').toBeGreaterThanOrEqual(picture.y + picture.height);
   await expect(page.getByText('Drag to turn it')).toBeHidden();
   await expect(page.locator('[data-total=price]')).toHaveText(price(config('v0').cost.eur, configs.currency));
+  await openGroups(page);
   await page.locator('details[data-part=battery] summary').click();
   await expect(page.locator('details[data-part=battery]').getByRole('link', { name: 'STEP file' })).toBeVisible();
 });

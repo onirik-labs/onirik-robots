@@ -32,10 +32,59 @@ test('the robot drives forward while W is held, and stays put on its own', async
   await page.keyboard.up('KeyW');
 });
 
-test('a phone gets arrows to drive with', async ({ page }, info) => {
+test('a phone gets a joystick to drive with, and its controls are below the picture', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'a touch screen');
   await page.goto(sim);
-  await expect(page.locator('.sim .pad')).toBeVisible();
+  await expect(page.locator('.sim .stick')).toBeVisible();
+  // the controls stand below the picture, not on it
+  const box = async (part: string) => (await page.locator(`.sim ${part}`).boundingBox())!;
+  const [picture, controls] = [await box('.scene'), await box('.info')];
+  expect(controls.y).toBeGreaterThanOrEqual(picture.y + picture.height - 1);
+  // and the button that starts it is on the first screen
+  await expect(page.getByRole('button', { name: 'Explore' })).toBeInViewport({ ratio: 1 });
+});
+
+test('the joystick drives while a finger is on it, and whatever ends the touch lets go', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'a touch screen');
+  type Sim = { __sim: { data: { qpos: Float64Array; ctrl: Float64Array }; hand: { id: number | null; x: number; y: number } } };
+  await page.goto(`${sim}?debug`);
+  await ready(page);
+  const cdp = await page.context().newCDPSession(page), box = (await page.locator('.sim .stick').boundingBox())!;
+  const middle = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd' | 'touchCancel', ...touchPoints: { x: number; y: number; id: number }[]) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+  const hand = () => page.evaluate(() => ({ ...(window as unknown as Sim).__sim.hand }));
+  const wheels = () => page.evaluate(() => Math.max(...[...(window as unknown as Sim).__sim.data.ctrl].map(Math.abs)));
+  const x = () => page.evaluate(() => (window as unknown as Sim).__sim.data.qpos[0]);
+  const free = { id: null, x: 0, y: 0 }, up = { x: middle.x, y: middle.y - 200, id: 1 }; // far outside the joystick: it still holds
+  const press = async () => { await touch('touchStart', { ...middle, id: 1 }); await touch('touchMove', up); await expect.poll(async () => (await hand()).y).toBe(1); };
+
+  await page.evaluate(() => { for (const name of ['touchstart', 'touchend']) addEventListener(name, (e) => { (window as unknown as { fingers: number }).fingers = (e as TouchEvent).touches.length; }, true); });
+  const x0 = await x(), scroll = await page.evaluate(() => scrollY);
+  await press();
+  await expect.poll(async () => (await x()) - x0).toBeGreaterThan(0.1);
+  expect((await hand()).x).toBe(0);
+  expect(await page.evaluate(() => scrollY)).toBe(scroll); // the page stays where it is
+  // a second finger elsewhere comes and goes: the first one still drives
+  const other = { x: middle.x + 180, y: box.y - 100, id: 2 };
+  await touch('touchStart', up, other);
+  expect(await page.evaluate(() => (window as unknown as { fingers: number }).fingers)).toBe(2);
+  await touch('touchEnd', other); // with a list, only that finger leaves
+  await expect.poll(() => page.evaluate(() => (window as unknown as { fingers: number }).fingers)).toBe(1);
+  expect((await hand()).y).toBe(1);
+  await touch('touchEnd');
+  expect(await hand()).toEqual(free);
+  await expect.poll(wheels).toBeLessThan(0.01);
+
+  await press();
+  await touch('touchCancel'); // the system takes the touch: a call, a gesture of the phone
+  expect(await hand()).toEqual(free);
+  for (const name of ['blur', 'pagehide']) {
+    await press();
+    await page.evaluate((event) => window.dispatchEvent(new Event(event)), name);
+    expect(await hand(), name).toEqual(free);
+    await touch('touchEnd');
+  }
+  await expect.poll(wheels).toBeLessThan(0.01);
 });
 
 test('on a phone a swipe up or down on the view scrolls the page, and the buttons are large enough for a finger', async ({ page }, info) => {

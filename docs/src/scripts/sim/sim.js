@@ -349,11 +349,39 @@ async function run(root, $, say) {
     if (e.detail > 0 && e.target instanceof Element && e.target.closest('button')) root.focus({ preventScroll: true });
   });
   root.addEventListener('focusout', () => keys.clear());
-  for (const b of root.querySelectorAll('[data-key]')) {
-    const k = b.dataset.key;
-    b.addEventListener('pointerdown', (e) => { keys.add(k); b.setPointerCapture(e.pointerId); e.preventDefault(); });
-    for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, () => keys.delete(k));
-  }
+  // The joystick of a touch screen: up and down is the speed, left and right the turn, each from -1 to 1. While a finger is on it, it drives,
+  // and in the middle it holds the robot still
+  const stick = $('stick'), knob = $('knob'), hand = { id: null, x: 0, y: 0 };
+  const DEAD = 0.15;   // near an axis the thumb means the axis: straight on, or a turn on the spot
+  const bend = (a) => Math.sign(a) * Math.max(0, Math.abs(a) - DEAD) / (1 - DEAD);
+  const pull = (e) => {
+    const box = stick.getBoundingClientRect(), reach = (box.width - knob.offsetWidth) / 2;
+    let x = (e.clientX - box.left - box.width / 2) / reach, y = (box.top + box.height / 2 - e.clientY) / reach;
+    const far = Math.max(1, Math.hypot(x, y));
+    x /= far; y /= far;
+    hand.x = bend(x); hand.y = bend(y);
+    knob.style.transform = `translate(${x * reach}px, ${-y * reach}px)`;
+  };
+  const letGo = () => { hand.id = null; hand.x = hand.y = 0; knob.style.transform = ''; };
+  stick.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    if (hand.id !== null || e.button) return;   // a second finger changes nothing
+    hand.id = e.pointerId;
+    stick.setPointerCapture(e.pointerId);
+    pull(e);
+  });
+  stick.addEventListener('pointermove', (e) => { if (e.pointerId !== hand.id) return; if (e.buttons) pull(e); else letGo(); });
+  // Whatever ends the touch lets go, so the robot never drives on without a hand: the finger leaves, wherever that is, the browser takes the
+  // touch for itself, no finger is left on the screen, or the page goes to the back
+  for (const ev of ['pointerup', 'pointercancel']) window.addEventListener(ev, (e) => { if (e.pointerId === hand.id) letGo(); }, true);
+  stick.addEventListener('lostpointercapture', (e) => { if (e.pointerId === hand.id) letGo(); });
+  for (const ev of ['touchend', 'touchcancel']) window.addEventListener(ev, (e) => { if (!e.touches.length) letGo(); }, { capture: true, passive: true });
+  for (const ev of ['touchstart', 'contextmenu']) stick.addEventListener(ev, (e) => e.preventDefault());   // a long press opens no menu and selects nothing
+  const leave = () => { keys.clear(); letGo(); };
+  window.addEventListener('blur', leave);
+  window.addEventListener('pagehide', leave);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); });
+  if (window.__sim) window.__sim.hand = hand;
   let v = 0, w = 0;
   const ramp = (cur, target, up, down, dt) => {
     const lim = (Math.abs(target) < Math.abs(cur) || Math.sign(target) !== Math.sign(cur) ? down : up) * dt;
@@ -362,9 +390,9 @@ async function run(root, $, say) {
   function drive(dt) {
     const fwd = keys.has('KeyW') || keys.has('ArrowUp'), back = keys.has('KeyS') || keys.has('ArrowDown');
     const left = keys.has('KeyA') || keys.has('ArrowLeft'), right = keys.has('KeyD') || keys.has('ArrowRight');
-    let vt = (fwd ? CFG.vMax : 0) - (back ? CFG.vBack : 0);
-    let wt = (left ? CFG.wMax : 0) - (right ? CFG.wMax : 0);
-    const manual = fwd || back || left || right || keys.has('Space');
+    let vt = (fwd ? CFG.vMax : 0) - (back ? CFG.vBack : 0) + hand.y * (hand.y > 0 ? CFG.vMax : CFG.vBack);
+    let wt = (left ? CFG.wMax : 0) - (right ? CFG.wMax : 0) - hand.x * CFG.wMax;
+    const manual = fwd || back || left || right || keys.has('Space') || hand.id !== null;
     if (manual && navOut.goal) stopNav('stopped: driving by hand');
     if (!manual && navOut.goal) { vt = navOut.v; wt = navOut.w; }
     if (keys.has('Space')) { vt = 0; wt = 0; }
@@ -385,7 +413,7 @@ async function run(root, $, say) {
   if (window.__sim) Object.defineProperty(window.__sim, 'navOut', { get: () => navOut });
   const G = meta.nav_grid;
   // nav-rs's controller only drives forward: in a corner with no room to turn, a hand backs the robot out
-  const BLOCKED = 'blocked: back it out by hand (S or ▼), then try again';
+  const BLOCKED = 'blocked: back it out by hand (S, or the joystick down), then try again';
   if (window.__sim) Object.assign(window.__sim, { nav, axlePose, grid: G });
   const navInit = () => {
     if (!nav) return;
@@ -554,7 +582,8 @@ async function run(root, $, say) {
   }
   const homeCamera = () => {
     const p = basePos(), yaw = yawOf(), c = Math.cos(yaw), s = Math.sin(yaw);
-    controls.target.set(p.x + 0.6 * c, p.y + 0.6 * s, 0.3);
+    const ahead = view.clientWidth < view.clientHeight ? 0.1 : 0.6; // a view that is higher than wide has no room beside the robot
+    controls.target.set(p.x + ahead * c, p.y + ahead * s, 0.3);
     cam.position.set(p.x - 1.9 * c + 1.3 * s, p.y - 1.9 * s - 1.3 * c, 1.25);
     wanted = null;
     controls.update();
