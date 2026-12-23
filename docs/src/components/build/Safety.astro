@@ -1,0 +1,11 @@
+---
+// The rules that keep people safe, the same on every page: <Safety of="before" /> or <Safety of="driving" />. They are in hardware/assembly/wiring.yaml.
+import wiring from '../../data/wiring.json';
+import { inline } from '../../scripts/inline.ts';
+const { of } = Astro.props as { of: keyof typeof wiring.safety };
+---
+<ul class="safety">{wiring.safety[of].map((text) => <li set:html={inline(text)} />)}</ul>
+<style>
+  :global(.sl-markdown-content p + .notice) { margin-top: 1rem; } /* a notice right after a sentence or a heading would touch it */
+  .safety { padding: 1rem 1rem 1rem 2rem; border: 2px solid var(--oni-wire-plus); border-radius: var(--oni-radius-card); }
+</style>

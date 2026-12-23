@@ -1,0 +1,12 @@
+---
+// Who does a step: the trade, and "Two people" where two have to check. The filter of the tutorial reads data-trade.
+import { TRADES } from './types.ts';
+const { who } = Astro.props as { who: string[] };
+---
+<p class="who"><span class="visually-hidden">Who does it: </span>{who.map((name) => <span class:list={['label', { trade: TRADES.includes(name) }]} data-trade={TRADES.includes(name) ? name : undefined}>{name}</span>)}</p>
+<style>
+  .who { display: flex; flex-wrap: wrap; gap: 0.375rem; margin: 0; }
+  .label { padding: 0.125rem 0.75rem; border: 1px solid var(--oni-line); border-radius: var(--oni-radius-chip); color: var(--oni-ink-2); font-size: 0.875rem; }
+  .trade { border-color: var(--oni-accent); color: var(--oni-ink); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>

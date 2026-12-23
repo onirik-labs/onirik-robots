@@ -1,0 +1,197 @@
+---
+// The robot in 3D. Until the model is there, and for good without JavaScript or WebGL, poster.svg stands in the same place.
+// The slot is the title. scripts/explorer.ts connects this markup to the 3D view.
+import configs from '../data/configs.json';
+import parts from '../data/parts.json';
+import robot from '../data/robot.json';
+import poster from '../../public/poster.svg?raw'; // in the page and not a picture of its own, so that its lines have the colour of the text
+import Notice from './Notice.astro';
+import { quantity, statusLabel } from '../scripts/format.ts';
+import { at } from '../scripts/paths.ts';
+const base = configs.configs.find((c) => c.id === configs.default)!;
+const measured = robot.dimensions.some((d) => d.status === 'measured');
+// All the dimensions at once would cover the robot, so one group of the specs is shown at a time. The names differ from those of the systems
+const groupOf = (id: string) => robot.specs.find((s) => s.id === id)!.group;
+const groupNames: Record<string, string> = { Size: 'Overall', Drive: 'Wheels', Sensors: 'Sensor heights' };
+const dimensionGroups = [...new Set(robot.dimensions.map((d) => groupOf(d.id)))];
+const looks = { corner: 'Corner', front: 'Front', side: 'Side', top: 'Top' };
+const here = (id: string, system: string) => parts.parts.some((p) => p.id === id && p.system === system && p.solid);
+const systems = robot.systems.filter((s) => parts.parts.some((p) => here(p.id, s.id)));
+---
+<section class="explorer" aria-label={`${base.name} in 3D`} data-explorer data-state="poster" data-model={at(configs.files.glb)}>
+  <div class="title"><slot /></div>
+  <div class="view" id="robot-view" data-view>
+    <div class="frame" data-frame><div role="img" aria-label={`Line drawing of ${base.name}, without modules`} data-poster set:html={poster} /></div>
+    <div class="labels" aria-hidden="true">
+      {robot.dimensions.map((d) => <span class="label dimension" data-dimension={d.id} data-of={groupOf(d.id)} hidden><span>{d.label} </span><strong>{quantity(d)}</strong><small> {statusLabel(d.status)}</small></span>)}
+      <span class="label" data-part-label hidden></span>
+    </div>
+    <noscript><p class="remark">This is a drawing. The 3D view needs JavaScript.</p></noscript>
+    <div class="zoom needs-js">
+      <button type="button" data-zoom="in" aria-label="Zoom in" disabled>+</button>
+      <button type="button" data-zoom="out" aria-label="Zoom out" disabled>−</button>
+      <button type="button" class="full" data-full aria-pressed="false" aria-label="Full screen">⤢</button>
+    </div>
+    <div class="message" role="status" data-message></div>
+    <template data-notice><Notice /></template>
+    <p class="visually-hidden" id="view-help">Arrow keys turn the robot. Plus and minus zoom. Home goes back to the first view. Escape lets go of a part. The list of parts below has every part, for the keyboard too.</p>
+  </div>
+  <section class="part" aria-labelledby="part-name" data-part-panel hidden>
+    <div class="head">
+      <div><p class="eyebrow" data-part-system></p><h2 id="part-name" data-part-name></h2></div>
+      <button type="button" class="close" data-close aria-label="Close the part">×</button>
+    </div>
+    <div data-part-body></div>
+  </section>
+  <fieldset class="controls needs-js" data-controls disabled>
+    <legend class="visually-hidden">What the 3D view shows</legend>
+    <div class="row">
+      <div class="group" role="group" aria-label="Look from">
+        {Object.entries(looks).map(([id, label]) => <button type="button" data-look={id}>{label}</button>)}
+      </div>
+      <label class="explode"><span>Take apart</span><input type="range" min="0" max="100" value="0" data-explode autocomplete="off" /></label>
+      <div class="group which" role="group" aria-label="Which dimensions" data-which hidden>
+        {dimensionGroups.map((g) => <button type="button" aria-pressed="false" data-dimension-group={g}>{groupNames[g] ?? g}</button>)}
+      </div>
+      <button type="button" aria-pressed="false" data-dimensions>Dimensions</button>
+    </div>
+    <div class="legend" data-legend hidden>
+      {!measured && <p>No dimension is measured on a real robot yet.</p>}
+      <dl>{robot.dimensions.map((d) => <div data-of={groupOf(d.id)}><dt>{d.label}</dt><dd><strong>{quantity(d)}</strong> <small>{statusLabel(d.status)}</small></dd></div>)}</dl>
+    </div>
+    <div class="group systems" role="group" aria-label="Show only">
+      <button type="button" aria-pressed="true" data-system="">All parts</button>
+      {systems.map((s) => <button type="button" aria-pressed="false" data-system={s.id} hidden={!base.parts.some((id) => here(id, s.id))}><i></i>{s.name}</button>)}
+    </div>
+  </fieldset>
+  <p class="visually-hidden" role="status" data-says></p>
+</section>
+<style>
+  .view { position: relative; height: clamp(20rem, 54svh, 32rem); overflow: hidden; border-radius: var(--oni-radius-card); border: 1px solid var(--oni-edge); background: radial-gradient(ellipse at 50% 45%, var(--oni-glow), var(--oni-surface) 70%); }
+  /* What the robot, its dimension lines and their labels may fill: the title, the buttons and the controls stay outside it */
+  .frame { position: absolute; inset: 3.75rem 0.75rem 1.5rem; }
+  .frame [data-poster] { height: 100%; color: var(--oni-model-line); transition: opacity 0.15s; }
+  .frame :global(svg) { display: block; width: 100%; height: 100%; }
+  .frame :global(path) { vector-effect: non-scaling-stroke; stroke-width: 1.25px; }
+  .view :global(canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.3s; cursor: grab; border-radius: inherit; outline-offset: -4px; }
+  .view :global(canvas[data-dragging]) { cursor: grabbing !important; }
+  [data-state='ready'] .frame [data-poster] { opacity: 0; }
+  [data-state='ready'] .view :global(canvas) { opacity: 1; }
+
+  .labels { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+  .label { position: absolute; left: 0; top: 0; padding: 0.2em 0.8em; border-radius: var(--oni-radius-chip); background: var(--oni-ink); color: var(--oni-bg); font: 400 0.75rem/1.5 var(--oni-font-body); white-space: nowrap; }
+  .dimension { border: 1px solid var(--oni-line); background: var(--oni-surface); color: var(--oni-ink-2); }
+  .remark { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; max-width: none; margin: 0; font-size: 0.8125rem; text-align: center; }
+  .dimension strong { color: var(--oni-ink); }
+  .dimension small { color: var(--oni-muted); font-size: 0.6875rem; }
+  .legend { display: none; }
+  .which { flex: 1 1 auto; }
+  :is(.which, .explode)[hidden] { display: none; }
+
+  button { min-height: 2.25rem; padding: 0.35rem 0.9rem; border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-small); background: var(--oni-surface); color: var(--oni-ink); font: 600 0.875rem/1.4 var(--oni-font-body); white-space: nowrap; cursor: pointer; }
+  button:hover { color: var(--oni-accent); }
+  button[aria-pressed='true'] { border-color: var(--oni-ink); background: var(--oni-ink); color: var(--oni-bg); }
+  button:disabled, .controls:disabled button { border-color: var(--oni-line); background: var(--oni-surface); color: var(--oni-muted); cursor: default; } /* also the pressed one */
+  button[hidden], [data-state='failed'] :is(.zoom, .controls) { display: none; }
+  .zoom { position: absolute; right: 1rem; top: 1rem; z-index: 1; display: flex; gap: 0.25rem; }
+  .zoom button, .close { width: 2.25rem; padding: 0; font-size: 1.125rem; line-height: 1; }
+  .message { position: absolute; z-index: 1; left: 1rem; right: 1rem; bottom: 1rem; max-width: 30rem; margin: 0 auto; }
+  .message:empty { display: none; }
+  /* Without the 3D view, the message stands below the drawing and not on it */
+  [data-state='failed'] .view { display: flex; flex-direction: column; gap: 1rem; padding: 1rem; }
+  [data-state='failed'] .frame { position: static; flex: 1; min-height: 0; }
+  [data-state='failed'] .message { position: static; width: 100%; }
+
+  .controls { display: grid; gap: 0.5rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+  .row, .group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; }
+  .row { gap: 0.5rem 0.75rem; }
+  .explode { display: flex; flex: 1 1 11rem; align-items: center; gap: 0.75rem; color: var(--oni-ink); font-size: 0.875rem; font-weight: 500; white-space: nowrap; }
+  .explode input { flex: 1; width: 3.5rem; height: 2.25rem; margin: 0; appearance: none; background: none; cursor: pointer; }
+  .explode input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--oni-muted); }
+  .explode input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--oni-muted); }
+  .explode input::-webkit-slider-thumb { appearance: none; width: 1.375rem; height: 1.375rem; margin-top: calc(2px - 0.6875rem); border: 4px solid var(--oni-surface); border-radius: 50%; background: var(--oni-ink); box-shadow: 0 0 0 1px var(--oni-ink); }
+  .explode input::-moz-range-thumb { width: 1.25rem; height: 1.25rem; border: 4px solid var(--oni-surface); border-radius: 50%; background: var(--oni-ink); box-shadow: 0 0 0 1px var(--oni-ink); }
+  i { display: inline-block; width: 0.625rem; height: 0.625rem; margin-right: 0.5em; border-radius: 50%; }
+  [aria-pressed='true'] i { outline: 1px solid var(--oni-bg); }
+
+  .part { padding: 1rem; border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-card); background: var(--oni-surface); }
+  .part .head { display: flex; align-items: start; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+  .part h2 { margin: 0; font-size: 1.375rem; }
+  .part .eyebrow { margin: 0 0 0.25rem; }
+  .close { flex: none; }
+
+  /* On a narrow window the pieces are rows of the page (pages/index.astro), and the robot stays in sight above the modules and the facts of a part */
+  @media (max-width: 59.99rem) {
+    .explorer { display: contents; }
+    .systems { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); }
+    .systems button { padding-inline: 0.5rem; }
+  }
+  /* On a phone there is room for the numbers only. A list under the view says what each one is */
+  @media (max-width: 47.99rem) {
+    .dimension :is(span, small) { display: none; }
+    .legend:not([hidden]) { display: block; padding: 0.75rem 1rem; border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-card); background: var(--oni-surface); font-size: 0.875rem; }
+    .legend :is(p, dl, dd) { margin: 0; }
+    .legend dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.35rem 0; border-top: 1px solid var(--oni-line); }
+    .legend p { margin-bottom: 0.5rem; }
+    .legend dl div[hidden] { display: none; } /* after the rule above, which is as specific */
+    .legend strong { color: var(--oni-ink); }
+    .legend small { color: var(--oni-muted); font: 400 0.75rem/1.4 var(--oni-font-body); }
+  }
+  /* Phones: on the page a finger up or down scrolls past the robot. Full screen gives the finger to the robot alone: turn any way, pinch to zoom */
+  .full { display: none; }
+  @media (max-width: 59.99rem) {
+    [data-state='ready'] .full { display: block; }
+    .explorer[data-full] .view { position: fixed; inset: 0; z-index: 100; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
+    .explorer[data-full] .frame { inset: 4rem 0.75rem 1.5rem; }
+    :global(html:has(.explorer[data-full])) { overflow: hidden; }
+  }
+  @media (max-width: 59.99rem) and (min-height: 40rem) {
+    [data-state='ready'] .view { position: sticky; top: 0.5rem; z-index: 2; }
+    .part, .controls button, .controls input { scroll-margin-top: calc(54svh + 2rem); }
+  }
+  /* Wide enough for the robot, its title, the controls and a part on one picture */
+  @media (min-width: 60rem) {
+    .explorer { position: relative; height: 100%; }
+    .view { position: absolute; inset: 0; height: auto; }
+    .frame { inset: 10rem 2rem 8rem; transition: none; }
+    [data-state='failed'] .view { padding: 10rem 2rem 2rem; }
+    .zoom { display: grid; }
+    .title { position: absolute; left: 2rem; top: 1.75rem; z-index: 1; pointer-events: none; }
+    .controls { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; z-index: 1; justify-items: center; }
+    .row { width: 100%; max-width: 44rem; }
+    .which { justify-content: center; }
+    .group { justify-content: center; }
+    .part { position: absolute; z-index: 2; width: 21rem; overflow-y: auto; }
+  }
+  @media (min-width: 60rem) and (max-width: 83.99rem) {
+    .controls button { padding: 0.35rem 0.7rem; font-size: 0.8125rem; }
+    /* Two short lines fit where one long one does not */
+    .dimension { text-align: center; }
+    .dimension span { display: block; }
+    .row { flex-wrap: nowrap; gap: 0.5rem; }
+    .row .group { flex: none; flex-wrap: nowrap; }
+    /* The views and the button stay where they are. The groups of dimensions get a line of their own above them, and the robot makes room */
+    .row:has(.which:not([hidden])) { flex-wrap: wrap; justify-content: space-between; }
+    .row .which { order: -1; flex-basis: 100%; }
+    .explorer:has(.which:not([hidden])) .frame { bottom: 10.75rem; }
+    /* No room for a part beside the robot: it takes the place of the modules until it is closed (pages/index.astro) */
+    .part { left: calc(100% + 1.5rem); top: 0; max-height: 100%; }
+  }
+  @media (min-width: 60rem) and (max-width: 71.99rem) {
+    .frame { bottom: 10.5rem; } /* the systems can take two lines */
+    .explorer:has(.which:not([hidden])) .frame { bottom: 13.25rem; }
+  }
+  @media (min-width: 84rem) {
+    .part { right: 1rem; top: 1rem; max-height: calc(100% - 8rem); }
+    .explorer:has(.part:not([hidden])) .frame { right: 24rem; }
+    .explorer:has(.part:not([hidden])) .zoom { right: 23rem; }
+  }
+  /* Here the robot is larger beside the title than below it. A part still needs that room */
+  @media (min-width: 90rem) {
+    .explorer:not(:has(.part:not([hidden]))) .frame { inset: 4rem 4rem 8rem 15rem; }
+    [data-state='failed']:not(:has(.part:not([hidden]))) .view { padding: 4rem 4rem 2rem 15rem; }
+  }
+</style>
+<script>
+  import '../scripts/explorer.ts';
+</script>

@@ -1,0 +1,7 @@
+# make check compares these files byte by byte or by hash, so git must not change their line endings
+hardware/generated/** -text linguist-generated
+simulation/generated/** -text linguist-generated
+docs/src/data/** -text linguist-generated
+docs/public/files/** -text linguist-generated
+docs/public/site.json -text linguist-generated
+docs/public/poster.svg -text linguist-generated

@@ -1,0 +1,85 @@
+/* Maps the Onirik tokens onto Starlight, for both themes: tokens.css gives the tokens other values in the light one. No raw colours here. */
+@import './site-bar.css';
+
+:root, :root[data-theme='light'], :root[data-theme='dark'] {
+  --sl-color-bg: var(--oni-bg);
+  --sl-color-black: var(--oni-bg);
+  --sl-color-bg-nav: var(--oni-bg);
+  --sl-color-bg-sidebar: transparent;
+  --sl-color-bg-inline-code: var(--oni-surface-2);
+  --sl-color-text: var(--oni-ink-2);
+  --sl-color-white: var(--oni-ink);
+  --sl-color-gray-1: var(--oni-ink);
+  --sl-color-gray-2: var(--oni-ink-2);
+  --sl-color-gray-3: var(--oni-muted);
+  --sl-color-gray-4: var(--oni-muted);
+  --sl-color-gray-5: var(--oni-line);
+  --sl-color-gray-6: var(--oni-surface-2);
+  --sl-color-gray-7: var(--oni-surface);
+  --sl-color-hairline: var(--oni-line);
+  --sl-color-hairline-light: var(--oni-line);
+  --sl-color-hairline-shade: var(--oni-line);
+  --sl-color-accent: var(--oni-accent);
+  --sl-color-accent-high: var(--oni-accent);
+  --sl-color-accent-low: var(--oni-accent-wash);
+  --sl-color-text-accent: var(--oni-accent);
+  --sl-color-text-invert: var(--oni-bg);
+  --sl-font: var(--oni-font-body);
+  --sl-font-mono: var(--oni-font-mono);
+  --sl-content-width: 50rem;
+  --sl-nav-height: var(--bar-h);
+  --sl-nav-pad-x: var(--side);
+  --sl-text-h1: clamp(2.5rem, 4.6vw, 4rem);
+  --sl-text-h2: 2rem;
+  --sl-text-h3: 1.5rem;
+  --sl-text-h4: 1.1875rem;
+}
+.sidebar-content a[aria-current='page'] { background: var(--oni-chosen); color: var(--oni-ink); font-weight: 600; }
+.docs-tools a { color: var(--oni-ink-2); }
+.content-panel h1, .sl-markdown-content :is(h1, h2, h3, h4) { font: 700 var(--size)/1.1 var(--oni-font-display); letter-spacing: -0.01em; text-wrap: balance; }
+.content-panel h1, .sl-markdown-content h1 { --size: var(--sl-text-h1); line-height: 1; letter-spacing: -0.02em; }
+.sl-markdown-content h2 { --size: var(--sl-text-h2); }
+.sl-markdown-content h3 { --size: var(--sl-text-h3); }
+.sl-markdown-content h4 { --size: var(--sl-text-h4); }
+.sl-markdown-content :is(img, video, figure) { border-radius: var(--oni-radius-card); }
+.sl-markdown-content a:not(.sl-link-button, [class*='card'], .top a, .flow a) { color: var(--oni-ink); font-weight: 600; text-decoration: underline 1.5px var(--oni-logo); text-underline-offset: 0.2em; }
+.sl-markdown-content a:not(.sl-link-button):hover { color: var(--oni-accent); }
+.sl-link-button { border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-small); background: var(--oni-surface); font-weight: 600; }
+.sl-link-button.primary { border-color: var(--oni-ink); background: var(--oni-ink); color: var(--oni-bg); }
+/* The top of a page as on the landing page: the name of the robot in orange above a large title, and no line between the title and the text */
+@media screen {
+  .sidebar .sidebar-pane { background: var(--oni-side); }
+  .right-sidebar { border: 0 !important; }
+  main > .content-panel + .content-panel { border: 0; padding-top: 0; }
+  main > .content-panel:first-child { padding-block: clamp(1.75rem, 5vh, 3rem) 1.5rem; }
+  main > .content-panel:first-child .sl-container::before { content: 'Onirik V0'; display: block; margin-bottom: 0.4rem; color: var(--oni-brand); font: 700 1.375rem/1.2 var(--oni-font-display); }
+  main > .content-panel:first-child h1 { margin-top: 0; }
+}
+.pagination-links a { border: 1px solid var(--oni-edge) !important; border-radius: var(--oni-radius-card) !important; box-shadow: none !important; }
+.pagination-links .link-title { font: 700 1.5rem/1.15 var(--oni-font-display); }
+
+/* Starlight puts its header in a fixed box. The bar of the site fills it, at the place it has on every other page */
+.page > .header { height: var(--bar-h); padding: 0; border: 0; }
+.page > .header > .site-bar { background: var(--oni-bg); }
+.sidebar .sl-menu-button { border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-small); background: var(--oni-surface); box-shadow: none; color: var(--oni-ink); }
+mobile-starlight-toc .toggle { border: 1px solid var(--oni-edge) !important; border-radius: var(--oni-radius-small) !important; background: var(--oni-surface) !important; }
+.docs-tools { display: flex; flex: 1; align-items: center; gap: 1rem; min-width: 0; }
+
+/* On a phone the menu of the documentation, the list of headings and the search share one line below the bar */
+@media (max-width: 49.99rem) {
+  :root { --sl-content-pad-x: var(--side); --sl-mobile-toc-height: 3rem !important; } /* also on a page without headings */
+  .page > .header::after { content: ''; position: absolute; z-index: -1; inset: 100% 0 auto; height: var(--sl-mobile-toc-height); border-bottom: 1px solid var(--oni-line); background: var(--oni-bg); }
+  :root[data-has-toc] .page > .header::after { display: none; }
+  .docs-tools { position: absolute; top: calc(100% + 1px); right: var(--side); height: calc(var(--sl-mobile-toc-height) - 1px); }
+  .docs-tools button[data-open-modal] { justify-content: center; width: 2.5rem; margin-right: -0.6rem; }
+  .sidebar .sl-menu-button { top: calc(var(--bar-h) + (var(--sl-mobile-toc-height) - var(--sl-menu-button-size)) / 2); inset-inline: var(--side) auto; }
+  .sidebar .sidebar-pane { inset-block-start: calc(var(--bar-h) + var(--sl-mobile-toc-height)); }
+  mobile-starlight-toc summary { padding-inline: calc(var(--side) + 2.75rem) calc(var(--side) + 2.75rem); }
+}
+/* The list of pages starts below the wordmark, and the search where the text of the page starts */
+@media (min-width: 50rem) {
+  :root { --sl-sidebar-width: 19.5rem !important; }
+  .sidebar .sidebar-content { padding-inline-start: var(--side); }
+}
+@media (min-width: 72rem) { [data-has-sidebar] .site-home { width: calc(var(--sl-sidebar-width) + 1.5rem - var(--side) - 0.75rem); } }
+@media (min-width: 50rem) { .docs-tools button[data-open-modal] { flex: 0 1 18rem; border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-small); background: var(--oni-surface); } }

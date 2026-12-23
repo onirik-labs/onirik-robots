@@ -1,0 +1,120 @@
+%PDF-1.4
+% Generated from hardware/robot.yaml by make generate. Do not edit.
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Lang (es) /ViewerPreferences << /PrintScaling /None /DisplayDocTitle true >> >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title <FEFF0050006C006500740069006E006100200064006500200061007000720069006500740065> >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.276 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 3290 >>
+stream
+2.834646 0 0 -2.834646 0 625.039 cm
+1 j 0 G
+0.93 g
+28 57 m 98 57 l 98 27 l 28 27 l h f
+0.5 w [] 0 d
+28 57 m 98 57 l 98 27 l 28 27 l h S
+6 115.2 m 204 115.2 l S
+6 6 m 204 6 l 204 137.2 l 6 137.2 l h S
+66.25 42 m 66.25 43.795 64.795 45.25 63 45.25 c 61.205 45.25 59.75 43.795 59.75 42 c 59.75 40.205 61.205 38.75 63 38.75 c 64.795 38.75 66.25 40.205 66.25 42 c h S
+0.18 w [] 0 d
+28 26 m 28 19 l S
+98 26 m 98 19 l S
+28 20 m 98 20 l S
+99 57 m 106 57 l S
+99 27 m 106 27 l S
+105 57 m 105 27 l S
+28 58 m 28 65 l S
+63 58 m 63 65 l S
+28 64 m 63 64 l S
+27 57 m 20 57 l S
+27 42 m 20 42 l S
+21 57 m 21 42 l S
+63 42 m 115 23 l 116 23 l S
+6 126.2 m 204 126.2 l S
+28.86 126.2 m 28.86 137.2 l S
+50.04 126.2 m 50.04 137.2 l S
+72.9 126.2 m 72.9 137.2 l S
+100.464 126.2 m 100.464 137.2 l S
+123.324 126.2 m 123.324 137.2 l S
+148.872 126.2 m 148.872 137.2 l S
+184.5 126.2 m 184.5 137.2 l S
+0.18 w [4 0.8 0.8 0.8] 0 d
+58.15 42 m 67.85 42 l S
+63 37.15 m 63 46.85 l S
+0 g
+28 20 m 30.4 20.4 l 30.4 19.6 l h f
+98 20 m 95.6 19.6 l 95.6 20.4 l h f
+105 57 m 105.4 54.6 l 104.6 54.6 l h f
+105 27 m 104.6 29.4 l 105.4 29.4 l h f
+28 64 m 30.4 64.4 l 30.4 63.6 l h f
+63 64 m 60.6 63.6 l 60.6 64.4 l h f
+21 57 m 21.4 54.6 l 20.6 54.6 l h f
+21 42 m 20.6 44.4 l 21.4 44.4 l h f
+63 42 m 65.394 41.567 l 65.124 40.814 l h f
+0 g
+BT
+/F2 3.6 Tf 1 0 0 -1 11 14.6 Tm (Vista desde dentro del robot, tal como va montada) Tj
+/F1 3.6 Tf 1 0 0 -1 60.998 19 Tm (70) Tj
+/F1 3.6 Tf 0 -1 -1 0 104 44.002 Tm (30) Tj
+/F1 3.6 Tf 1 0 0 -1 43.498 63 Tm (35) Tj
+/F1 3.6 Tf 0 -1 -1 0 20 51.502 Tm (15) Tj
+/F1 3.6 Tf 1 0 0 -1 117 24.26 Tm (6,5) Tj
+/F1 3.6 Tf 1 0 0 -1 11 72.6 Tm (Dos por rueda, por dentro del alma del soporte de rueda, en el lado opuesto a la rueda. Van) Tj
+/F1 3.6 Tf 1 0 0 -1 11 77.6 Tm (atravesadas sobre la ranura, una justo encima del eje y otra justo debajo, a 12 una de otra:) Tj
+/F1 3.6 Tf 1 0 0 -1 11 82.6 Tm (el cable del motor sale entre ellas.) Tj
+/F1 3.6 Tf 1 0 0 -1 11 88.4 Tm (Un tornillo Allen M6 x 16 por el taladro del centro, \3306,5 de paso, y por la ranura, roscado) Tj
+/F1 3.6 Tf 1 0 0 -1 11 93.4 Tm (en el extremo del eje del motor. Sin soldar.) Tj
+/F1 3.6 Tf 1 0 0 -1 11 99.2 Tm (Tolerancia de las medidas: \2611.) Tj
+/F2 3.6 Tf 1 0 0 -1 11 105 Tm (Sin definir todav\355a) Tj
+/F1 3.6 Tf 1 0 0 -1 11 111 Tm (\225) Tj
+/F1 3.6 Tf 1 0 0 -1 14.5 111 Tm (El espesor de las pletinas y el hueco entre ellas: le\355dos de una foto.) Tj
+/F2 6 Tf 1 0 0 -1 11 122.8 Tm (Pletina de apriete) Tj
+/F1 3.6 Tf 1 0 0 -1 151.185 122.4 Tm (Todas las cotas en mil\355metros) Tj
+/F1 3 Tf 1 0 0 -1 8.5 130.4 Tm (Material) Tj
+/F2 3.6 Tf 1 0 0 -1 8.5 135.2 Tm (Acero) Tj
+/F1 3 Tf 1 0 0 -1 31.36 130.4 Tm (Espesor) Tj
+/F2 3.6 Tf 1 0 0 -1 31.36 135.2 Tm (5) Tj
+/F1 3 Tf 1 0 0 -1 52.54 130.4 Tm (Cantidad) Tj
+/F2 3.6 Tf 1 0 0 -1 52.54 135.2 Tm (4) Tj
+/F1 3 Tf 1 0 0 -1 75.4 130.4 Tm (Robot) Tj
+/F2 3.6 Tf 1 0 0 -1 75.4 135.2 Tm (Onirik V0) Tj
+/F1 3 Tf 1 0 0 -1 102.964 130.4 Tm (Revisi\363n) Tj
+/F2 3.6 Tf 1 0 0 -1 102.964 135.2 Tm (K6.1) Tj
+/F1 3 Tf 1 0 0 -1 125.824 130.4 Tm (Estado) Tj
+/F2 3.6 Tf 1 0 0 -1 125.824 135.2 Tm (borrador) Tj
+/F1 3 Tf 1 0 0 -1 151.372 130.4 Tm (Proyecci\363n) Tj
+/F2 3.6 Tf 1 0 0 -1 151.372 135.2 Tm (tercer diedro) Tj
+/F1 3 Tf 1 0 0 -1 187 130.4 Tm (Escala) Tj
+/F2 3.6 Tf 1 0 0 -1 187 135.2 Tm (1:1) Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000077 00000 n 
+0000000204 00000 n 
+0000000261 00000 n 
+0000000358 00000 n 
+0000000460 00000 n 
+0000000567 00000 n 
+0000000710 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 5 0 R >>
+startxref
+4052
+%%EOF

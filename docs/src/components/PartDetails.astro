@@ -1,0 +1,70 @@
+---
+// What we know about one part: spec, cost lines, files. The parts list holds it for every part, and the 3D view shows a copy of it,
+// so a page without JavaScript has the same facts.
+import bom from '../data/bom.json';
+import parts from '../data/parts.json';
+import robot from '../data/robot.json';
+import StatusPill from './StatusPill.astro';
+import { price, quantity, statusLabel } from '../scripts/format.ts';
+import { card } from '../scripts/drawing-data.ts';
+import { at } from '../scripts/paths.ts';
+interface Props { id: string }
+const part = parts.parts.find((p) => p.id === Astro.props.id)!;
+const rows = part.bom.map((id) => bom.rows.find((r) => r.id === id)!);
+const why = (status: string) => (robot.statuses as Record<string, string>)[status];
+const files = Object.entries(part.files);
+---
+<div class="part-details">
+  <p><StatusPill status={part.status} /></p>
+  {part.external && <p>Someone else designed this part. The 3D model shows an estimate of its shape, not its exact shape.</p>}
+  {!part.solid && <p>The 3D model does not show this part.</p>}
+  {part.note && <p>{part.note}</p>}
+  {part.spec.length > 0 && (
+    <table>
+      <caption>Specification</caption>
+      <tbody>
+        {part.spec.map((s) => <tr><th scope="row">{s.label}</th><td>{quantity(s)}</td><td class="source" title={why(s.status)}>{statusLabel(s.status)}</td></tr>)}
+      </tbody>
+    </table>
+  )}
+  <p class="heading">In the bill of materials</p>
+  {rows.length === 0 && <p>It has no line of its own.</p>}
+  <ul>
+    {rows.map((r) => (
+      <li>
+        <p>{r.part}</p>
+        <p class="price"><strong>{r.unit_price_eur === null ? 'Price not known yet' : price(r.unit_price_eur, bom.currency)}</strong>{r.qty > 1 && ` each, ${r.qty} needed`}{' '}
+          <span class="source" title={why(r.price_status)}>{r.price_status !== 'TBD' && `${statusLabel(r.price_status)} price`}</span></p>
+        {r.parts.length > 1 && <p class="note">One line for {r.parts.length} parts of the robot.</p>}
+        {r.link && <p><a href={r.link} rel="noopener">{r.supplier ?? 'Shop'}</a></p>}
+        {r.datasheets.map((d) => <p><a href={d.url} rel="noopener">{d.label}</a></p>)}
+        {r.notes && <p class="note">{r.notes}.</p>}
+      </li>
+    ))}
+  </ul>
+  <p class="links">
+    {files.map(([kind, file]) => <a class="button" href={at(file)} download>{kind.toUpperCase()} file<span class="visually-hidden"> of {part.name}</span></a>)}
+    {card(part.id).sheet && <a class="button" href={`${at('drawings/')}?part=${part.id}`} data-drawing-part={part.id}>See its drawing<span class="visually-hidden">: {part.name}</span></a>}
+  </p>
+  {files.length === 0 && <p class="note">There is no CAD file of this part.</p>}
+</div>
+<style>
+  .part-details { font-size: 0.875rem; line-height: 1.5; }
+  p { margin: 0 0 0.5rem; }
+  table { margin: 0.75rem 0 1rem; }
+  caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  th, td { padding: 0.35rem 0.5rem 0.35rem 0; }
+  th { color: var(--oni-ink-2); font: inherit; }
+  td { color: var(--oni-ink); }
+  .source { color: var(--oni-muted); font: 400 0.75rem/1.75 var(--oni-font-body); white-space: nowrap; }
+  td.source { padding-right: 0; text-align: right; }
+  .heading { color: var(--oni-ink); font-weight: 500; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { margin-bottom: 0.75rem; padding: 0.75rem; border-radius: var(--oni-radius-small); background: var(--oni-surface-2); }
+  li p { margin-bottom: 0.25rem; }
+  li p:last-child { margin-bottom: 0; }
+  .price strong { color: var(--oni-ink); font-size: 1rem; }
+  .note { color: var(--oni-muted); font-size: 0.8125rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .button { min-height: 2.5rem; padding: 0.3rem 1rem; font-size: 0.875rem; }
+</style>

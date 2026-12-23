@@ -1,0 +1,85 @@
+---
+title: Build notes
+description: What the build guide of Onirik V0 uses, as an index of the steps, with the cut list, the drawings, the places on the floor plate and the checks of the finished robot.
+---
+
+import build from '../../../data/build.json';
+import Notice from '../../../components/Notice.astro';
+import Checks from '../../../components/build/Checks.astro';
+import CutList from '../../../components/build/CutList.astro';
+import FinalChecks from '../../../components/build/FinalChecks.astro';
+import Missing from '../../../components/build/Missing.astro';
+import Notes from '../../../components/build/Notes.astro';
+import Us from '../../../components/build/Us.astro';
+
+Revision {build.revision}. Where a size is missing, the notes say so. Do not guess it.
+
+The steps themselves, one at a time and with a picture each, are in [1. Build the chassis](../../start-here/build-v0/), [3.2 Fit the parts](../../start-here/fit-parts/) and [3.4 Fit the battery](../../start-here/fit-battery/). This page has what they use: parts, drawings, places and fasteners. All lengths are in millimetres.
+
+The first robot is built in the EU. You can build it in the US too, with the same steps. Where something is different there, a note starts with "In the US".
+
+The wiring has a page of its own, [3.3 Wire Onirik V0](../../start-here/wire-v0/), and so do the tests before the robot drives, [3.5 First power](../../start-here/first-power/).
+
+## What is still missing
+
+<Missing />
+
+## What you can do now
+
+Do now:
+
+- Buy or find the parts and check them.
+- Cut the tubes, the floor plate, the shelves, the wheel brackets and the clamp plates.
+- Weld the frame, the inner cross tubes and the wheel brackets, then paint the frame.
+- Mount the wheels and the casters, then everything else.
+- Print the camera bracket.
+
+Wait for the first drive: the side panels, and whatever goes on the open top.
+
+You need these tools:
+
+- A metal saw, a file, a grinder and a welding machine, or a workshop that does this for you. The DXF files are for a laser or plasma cutter.
+- A drill with metric bits for steel and a countersink.
+- A 3D printer, for the camera bracket and the lidar plate.
+- A soldering iron, if the motor drivers have bare pads.
+- Hex keys and spanners for M2.5 to M6, pliers and a press for cable lugs.
+- A tape measure, a caliper, a square, and a spirit level or a phone.
+- A scale that can weigh the robot.
+
+All screws are metric, in the US too, because the threads in the bought parts are metric. Never force an inch screw into them.
+
+<Us>You need metric screws and nuts, and metric drills and taps.</Us>
+
+## Parts arrive
+
+The [bill of materials](../bom/) has every part. Check these before you use them.
+
+<Checks id="arrival" items={build.arrival} />
+
+## The cut list
+
+<CutList />
+
+## Index of the steps
+
+What each step uses. The first column links to the step itself, with its fasteners.
+
+<Notes of="steps" />
+
+## Places on the floor plate
+
+<Notes of="places" />
+
+## The drawings
+
+Each drawing once, with the steps that use it.
+
+<Notes of="drawings" />
+
+## Compare it with the model
+
+Measure and weigh the finished robot. If a number is far from the model, find out why before you drive. These values are for the robot without anything on top.
+
+<FinalChecks />
+
+Something is wrong or missing here? Tell us in the [repository](https://github.com/onirik-labs/onirik-robots), so that the next person does not have the same problem.

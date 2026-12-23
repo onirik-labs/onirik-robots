@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hardware/assembly/connections.yaml, with its copies made and its numbers filled in",
+  "description": "The lengths keep the words inside the pictures of tools/oniri_gen/connections.py, which are read on a phone.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "ends",
+    "parts",
+    "free",
+    "wires",
+    "table",
+    "robot",
+    "cuts",
+    "checklists",
+    "checks"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "cuts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["step", "one_driver", "all", "say"],
+      "properties": {
+        "step": { "type": "string" },
+        "one_driver": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "all": { "type": "string", "maxLength": 14 },
+        "say": { "type": "array", "minItems": 1, "maxItems": 2, "items": { "type": "string", "maxLength": 52 } }
+      }
+    },
+    "ends": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 14
+      }
+    },
+    "parts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "thing",
+          "name",
+          "terminals"
+        ],
+        "properties": {
+          "thing": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 16
+          },
+          "terminals": {
+            "anyOf": [
+              {
+                "const": "driver"
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "maxLength": 14
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "free": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "table": {
+          "$ref": "#/$defs/free"
+        },
+        "robot": {
+          "$ref": "#/$defs/free"
+        }
+      }
+    },
+    "table": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/connection"
+      }
+    },
+    "wires": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "robot": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/connection"
+      }
+    },
+    "checklists": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "first",
+          "last"
+        ],
+        "properties": {
+          "first": {
+            "type": "string"
+          },
+          "last": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "before",
+        "after",
+        "checks"
+      ],
+      "properties": {
+        "before": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "after": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "end": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "part",
+        "at",
+        "with"
+      ],
+      "properties": {
+        "part": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 3,
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "fit": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "with": {
+          "type": "string"
+        }
+      }
+    },
+    "free": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "part",
+          "terminals",
+          "why"
+        ],
+        "properties": {
+          "part": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "terminals": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "why": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "connection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "from",
+        "to"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]+(-[A-Za-z0-9]+)*$"
+        },
+        "cable": {
+          "type": "string"
+        },
+        "core": {
+          "type": "string"
+        },
+        "colour": {
+          "type": "string",
+          "maxLength": 26
+        },
+        "size": {
+          "type": "string",
+          "maxLength": 22
+        },
+        "length_cm": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 200
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "who": {
+          "const": "electrician"
+        },
+        "from": {
+          "$ref": "#/$defs/end"
+        },
+        "to": {
+          "$ref": "#/$defs/end"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 46
+        },
+        "check": {
+          "type": "string",
+          "maxLength": 34
+        },
+        "later": {
+          "type": "string",
+          "maxLength": 46
+        }
+      },
+      "not": {
+        "required": [
+          "check",
+          "later"
+        ]
+      }
+    }
+  }
+}

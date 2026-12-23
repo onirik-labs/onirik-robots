@@ -1,0 +1,131 @@
+---
+// The sheets in a window that zooms: the list of sheets, the drawing, and the card of the part that somebody tapped. Without JavaScript the list
+// has links to the files, and the first sheet is here as a picture. scripts/drawings.ts does the rest.
+import { at } from '../../scripts/paths.ts';
+import { card, cards, sheets } from '../../scripts/drawing-data.ts';
+import Card from './Card.astro';
+import Files from './Files.astro';
+import T from './T.astro';
+import Wait from './Wait.astro';
+const first = sheets[0];
+const texts = import.meta.glob<string>('../../../../hardware/generated/drawings/*.svg', { query: '?raw', import: 'default', eager: true });
+const svg = Object.entries(texts).find(([path]) => path.endsWith(`/${first.id}.svg`))![1].replace(/ width="[^"]+" height="[^"]+"/, '');
+---
+<section class="viewer" id="viewer" aria-label="Viewer">
+  <nav class="sheets" aria-label="Sheets">
+    <ul>
+      {sheets.map((s) => (
+        <li><a href={at(s.files.svg)} data-sheet={s.id} data-es={at(s.files.svg_es)} aria-current={s === first ? 'true' : undefined}><span data-title><T en={s.title} /></span>{s.wait && <Wait small />}</a></li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="desk">
+    <div class="tools" hidden>
+      <button class="button" type="button" data-zoom="0.6667"><span aria-hidden="true">−</span><span class="visually-hidden"><T en="Smaller" /></span></button>
+      <button class="button" type="button" data-zoom="1.5"><span aria-hidden="true">+</span><span class="visually-hidden"><T en="Larger" /></span></button>
+      <button class="button" type="button" data-fit><T en="Whole sheet" /></button>
+      <button class="button" type="button" data-full><span data-when="page"><T en="Full screen" /></span><span data-when="full"><T en="Close" /></span></button>
+    </div>
+    {sheets.map((s) => <div class="about" data-about={s.id} hidden={s !== first}><Files id={s.id} short /></div>)}
+    {sheets.filter((s) => s.wait).map((s) => <div class="warning" data-about={s.id} hidden><Wait /></div>)}
+    <div class="stage" id="stage" aria-describedby="stage-keys" set:html={svg} />
+    <p class="visually-hidden" id="stage-keys"><T en="Plus and minus zoom, zero shows the whole sheet, and the arrow keys move a sheet that is zoomed in." /></p>
+    <p class="failed" role="status" hidden><T en="This sheet did not load. Its files are in the downloads below." /></p>
+  </div>
+
+  <aside class="panel" aria-label="Part" hidden>
+    <div class="help">
+      <p><strong><T en="Tap a part of the drawing" /></strong> <T en="to see its size, material and files." /></p>
+      <p class="heading"><T en="On this sheet" /></p>
+      {sheets.map((s) => (
+        <ul data-about={s.id} hidden={s !== first}>
+          {s.shows.map((id) => <li><button type="button" data-choose={id}><T en={card(id).name} /></button></li>)}
+        </ul>
+      ))}
+    </div>
+    <div aria-live="polite">{cards.map((c) => <Card id={c.id} />)}</div>
+  </aside>
+</section>
+<dialog class="full" id="full" aria-label="Drawing"></dialog>
+
+<style is:global>
+  .viewer { display: grid; grid-template-columns: 15rem minmax(0, 1fr) 20rem; gap: 1rem; align-items: start; }
+  .viewer [hidden], .viewer:not([data-alone]) [data-when='full'], .viewer[data-alone] [data-when='page'] { display: none; }
+
+  .sheets ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .viewer .sheets a { display: block; padding: 0.55rem 0.875rem; border-radius: var(--oni-radius-small); color: var(--oni-ink-2); font-weight: 500; line-height: 1.35; text-decoration: none; }
+  .sheets a:hover { color: var(--oni-accent); }
+  .viewer .sheets a[aria-current] { background: var(--oni-chosen); color: var(--oni-ink); }
+  .sheets .wait { display: block; }
+
+  .desk { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.75rem; min-width: 0; }
+  .desk > :is(.warning, .stage, .failed) { grid-column: 1 / -1; min-width: 0; }
+  .tools { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tools .button { min-width: 2.75rem; min-height: 2.75rem; padding: 0.3rem 1rem; font-size: 0.875rem; }
+  .tools [data-zoom] { padding: 0; font-size: 1.25rem; }
+  .tools [aria-disabled='true'], .tools [aria-disabled='true']:hover { border-color: var(--oni-line); color: var(--oni-muted); cursor: default; }
+  .stage { overflow: hidden; border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-card); background: var(--oni-surface); color: var(--oni-ink); }
+  .stage svg { display: block; width: 100%; height: auto; user-select: none; }
+  /* Where scripts run, the layout of drawings.ts from the first paint: the tools, the panel, and a window of fixed height */
+  @media (scripting: enabled) {
+    .viewer .tools[hidden] { display: flex; }
+    .viewer .panel[hidden] { display: block; }
+    .stage { height: clamp(28rem, 100svh - 19rem, 62rem); }
+    .desk:has(.warning:not([hidden])) .stage { height: clamp(28rem, 100svh - 23rem, 62rem); }
+    .stage svg { height: 100%; }
+  }
+  .stage[data-zoomed] { cursor: grab; }
+  .stage[data-dragging] { cursor: grabbing; }
+  .failed { margin: 0; color: var(--oni-ink); }
+
+  /* Words never take a tap. A part takes it on its whole area, also where it is only an outline */
+  .stage svg * { pointer-events: none; }
+  .stage [data-part] * { pointer-events: all; cursor: pointer; }
+  .stage [data-part] { outline: none; }
+  .stage [data-part]:focus-visible { color: var(--oni-accent); }
+  @media (hover: hover) { .stage [data-part]:hover { color: var(--oni-accent); } }
+  .stage [data-part][aria-pressed='true'] { color: var(--oni-accent); }
+  .stage [data-part][aria-pressed='true'] [fill-opacity] { fill-opacity: 0.3; }
+
+  .panel { padding: 1.25rem; border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-card); background: var(--oni-surface); }
+  .viewer[data-chosen] .help { display: none; }
+  .panel .heading { margin: 1rem 0 0.25rem; color: var(--oni-muted); font: 400 0.8125rem/1.5 var(--oni-font-body); }
+  .panel ul { margin: 0 -0.5rem; padding: 0; list-style: none; }
+  .panel li button { width: 100%; min-height: 2rem; padding: 0.25rem 0.5rem; border: 0; border-radius: var(--oni-radius-small); background: none; color: var(--oni-ink-2); font: inherit; font-size: 0.9375rem; text-align: left; cursor: pointer; }
+  .panel li button:hover { background: var(--oni-surface-2); color: var(--oni-accent); }
+
+  @media (max-width: 75rem) {
+    .viewer { grid-template-columns: minmax(0, 1fr) 19rem; }
+    .sheets { grid-column: 1 / -1; }
+    /* One line that scrolls sideways, to the edge of the window */
+    .sheets ul { display: flex; gap: 0.25rem; margin: 0 calc(-1 * var(--side)); padding: 2px var(--side); overflow-x: auto; scrollbar-width: none; }
+    .sheets li { flex: none; }
+    .viewer .sheets a { display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: 2.75rem; padding: 0.35rem 0.875rem; border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-small); background: var(--oni-surface); font-size: 0.875rem; white-space: nowrap; }
+  }
+  @media (max-width: 50rem) {
+    .viewer { grid-template-columns: minmax(0, 1fr); }
+    .desk { grid-template-columns: minmax(0, 1fr); }
+    .about { order: 1; }
+    .tools { gap: 0.35rem; }
+    .tools .button { flex: 1 1 auto; padding: 0.3rem 0.6rem; }
+    .tools [data-zoom] { flex: 0 0 2.75rem; }
+  }
+  /* Shorter than the window, so there is always some page beside it to scroll with */
+  @media (max-width: 50rem) and (scripting: enabled) { .viewer .desk .stage { height: min(66svh, 34rem); } }
+
+  .full { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: var(--oni-bg); color: var(--oni-ink-2); }
+  .full .viewer { height: 100%; padding: 0.75rem; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+  .full .desk { align-content: start; grid-template-rows: auto minmax(0, 1fr); min-height: 0; height: 100%; }
+  .full .desk:has(.warning:not([hidden])) { grid-template-rows: auto auto minmax(0, 1fr); }
+  .full .viewer .desk .stage { height: 100%; min-height: 0; }
+  .full :is(.sheets, .panel) { overflow-y: auto; overscroll-behavior: contain; }
+  @media (max-width: 75rem) {
+    .full :is(.sheets, .about, .help) { display: none; }
+    .full .viewer { grid-template-columns: minmax(0, 1fr); }
+    .full .panel { display: none; }
+    .full .viewer[data-chosen] { grid-template-rows: minmax(0, 1fr) auto; }
+    .full .viewer[data-chosen] .panel { display: block; max-height: 45svh; }
+  }
+  @media print { .tools, .panel, .sheets { display: none; } .stage { color: black; background: none; } }
+</style>

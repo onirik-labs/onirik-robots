@@ -1,0 +1,126 @@
+%PDF-1.4
+% Generated from hardware/robot.yaml by make generate. Do not edit.
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Lang (es) /ViewerPreferences << /PrintScaling /None /DisplayDocTitle true >> >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title <FEFF004300610062006C006500610064006F003A0020006400610074006F0073> >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.276 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 4269 >>
+stream
+2.834646 0 0 -2.834646 0 639.213 cm
+1 j 0 G
+0.93 g
+11 27 m 45 27 l 45 107 l 11 107 l h f
+62 27 m 98 27 l 98 47 l 62 47 l h f
+116 27 m 150 27 l 150 47 l 116 47 l h f
+165 27 m 199 27 l 199 47 l 165 47 l h f
+62 64 m 98 64 l 98 78 l 62 78 l h f
+116 64 m 150 64 l 150 78 l 116 78 l h f
+62 90 m 98 90 l 98 104 l 62 104 l h f
+116 90 m 150 90 l 150 104 l 116 104 l h f
+0.5 w [] 0 d
+11 27 m 45 27 l 45 107 l 11 107 l h S
+62 27 m 98 27 l 98 47 l 62 47 l h S
+116 27 m 150 27 l 150 47 l 116 47 l h S
+165 27 m 199 27 l 199 47 l 165 47 l h S
+89.5 52 m 94.5 52 l S
+62 64 m 98 64 l 98 78 l 62 78 l h S
+116 64 m 150 64 l 150 78 l 116 78 l h S
+62 90 m 98 90 l 98 104 l 62 104 l h S
+116 90 m 150 90 l 150 104 l 116 104 l h S
+6 125.8 m 204 125.8 l S
+6 6 m 204 6 l 204 147.8 l 6 147.8 l h S
+45.8 37 m 45.8 37.442 45.442 37.8 45 37.8 c 44.558 37.8 44.2 37.442 44.2 37 c 44.2 36.558 44.558 36.2 45 36.2 c 45.442 36.2 45.8 36.558 45.8 37 c h S
+45.8 71 m 45.8 71.442 45.442 71.8 45 71.8 c 44.558 71.8 44.2 71.442 44.2 71 c 44.2 70.558 44.558 70.2 45 70.2 c 45.442 70.2 45.8 70.558 45.8 71 c h S
+45.8 97 m 45.8 97.442 45.442 97.8 45 97.8 c 44.558 97.8 44.2 97.442 44.2 97 c 44.2 96.558 44.558 96.2 45 96.2 c 45.442 96.2 45.8 96.558 45.8 97 c h S
+98.8 37 m 98.8 37.442 98.442 37.8 98 37.8 c 97.558 37.8 97.2 37.442 97.2 37 c 97.2 36.558 97.558 36.2 98 36.2 c 98.442 36.2 98.8 36.558 98.8 37 c h S
+92.8 47 m 92.8 47.442 92.442 47.8 92 47.8 c 91.558 47.8 91.2 47.442 91.2 47 c 91.2 46.558 91.558 46.2 92 46.2 c 92.442 46.2 92.8 46.558 92.8 47 c h S
+116.8 37 m 116.8 37.442 116.442 37.8 116 37.8 c 115.558 37.8 115.2 37.442 115.2 37 c 115.2 36.558 115.558 36.2 116 36.2 c 116.442 36.2 116.8 36.558 116.8 37 c h S
+150.8 37 m 150.8 37.442 150.442 37.8 150 37.8 c 149.558 37.8 149.2 37.442 149.2 37 c 149.2 36.558 149.558 36.2 150 36.2 c 150.442 36.2 150.8 36.558 150.8 37 c h S
+165.8 37 m 165.8 37.442 165.442 37.8 165 37.8 c 164.558 37.8 164.2 37.442 164.2 37 c 164.2 36.558 164.558 36.2 165 36.2 c 165.442 36.2 165.8 36.558 165.8 37 c h S
+0.18 w [] 0 d
+92 47 m 92 52 l S
+6 136.8 m 204 136.8 l S
+74.24 136.8 m 74.24 147.8 l S
+137.776 136.8 m 137.776 147.8 l S
+0.27 w [2 1.2] 0 d
+45 37 m 62 37 l S
+98 37 m 116 37 l S
+150 37 m 165 37 l S
+45 71 m 62 71 l S
+98 71 m 116 71 l S
+45 97 m 62 97 l S
+98 97 m 116 97 l S
+0 g
+BT
+/F2 3.6 Tf 1 0 0 -1 11 14.6 Tm (Datos) Tj
+/F2 3.6 Tf 1 0 0 -1 13.798 68.296 Tm (Ordenador) Tj
+/F1 3 Tf 1 0 0 -1 36.832 38.08 Tm (USB) Tj
+/F1 3 Tf 1 0 0 -1 36.832 72.08 Tm (USB) Tj
+/F1 3 Tf 1 0 0 -1 31.66 98.08 Tm (Ethernet) Tj
+/F2 3.6 Tf 1 0 0 -1 71 35.796 Tm (Adaptador) Tj
+/F2 3.6 Tf 1 0 0 -1 71.702 40.796 Tm (USB-CAN) Tj
+/F1 3 Tf 1 0 0 -1 88.667 45.2 Tm (GND) Tj
+/F2 3.6 Tf 1 0 0 -1 122.7 35.796 Tm (Controlador) Tj
+/F2 3.6 Tf 1 0 0 -1 124.999 40.796 Tm (izquierdo) Tj
+/F2 3.6 Tf 1 0 0 -1 171.7 35.796 Tm (Controlador) Tj
+/F2 3.6 Tf 1 0 0 -1 174.998 40.796 Tm (derecho) Tj
+/F2 3.6 Tf 1 0 0 -1 51.2 36 Tm (C1) Tj
+/F2 3.6 Tf 1 0 0 -1 104.7 36 Tm (C1) Tj
+/F2 3.6 Tf 1 0 0 -1 155.2 36 Tm (C1) Tj
+/F2 3.6 Tf 1 0 0 -1 95.7 52 Tm (C2) Tj
+/F1 3 Tf 1 0 0 -1 87.082 56 Tm (Borne -) Tj
+/F1 3 Tf 1 0 0 -1 65.329 51.5 Tm (con 120 ohm) Tj
+/F1 3 Tf 1 0 0 -1 124.829 51.5 Tm (sin 120 ohm) Tj
+/F1 3 Tf 1 0 0 -1 173.328 51.5 Tm (con 120 ohm) Tj
+/F2 3.6 Tf 1 0 0 -1 70.996 69.796 Tm (Placa USB) Tj
+/F2 3.6 Tf 1 0 0 -1 73.097 74.796 Tm (del lidar) Tj
+/F2 3.6 Tf 1 0 0 -1 128.599 72.296 Tm (Lidar) Tj
+/F2 3.6 Tf 1 0 0 -1 51.399 70 Tm (L1) Tj
+/F2 3.6 Tf 1 0 0 -1 74.199 95.796 Tm (Switch) Tj
+/F2 3.6 Tf 1 0 0 -1 74.598 100.796 Tm (de red) Tj
+/F2 3.6 Tf 1 0 0 -1 126.398 98.296 Tm (C\341mara) Tj
+/F2 3.6 Tf 1 0 0 -1 51.299 96 Tm (E2) Tj
+/F2 3.6 Tf 1 0 0 -1 104.799 96 Tm (E1) Tj
+/F1 3.6 Tf 1 0 0 -1 11 116.6 Tm (Las l\355neas gruesas llevan potencia, las finas una se\361al y las de trazos, datos. Los nombres) Tj
+/F1 3.6 Tf 1 0 0 -1 11 121.6 Tm (son los de la tabla de cables. Un punto une los cables.) Tj
+/F2 6 Tf 1 0 0 -1 11 133.4 Tm (Cableado: datos) Tj
+/F1 3.6 Tf 1 0 0 -1 161.384 133 Tm (Tal como est\341 montado) Tj
+/F1 3 Tf 1 0 0 -1 8.5 141 Tm (Robot) Tj
+/F2 3.6 Tf 1 0 0 -1 8.5 145.8 Tm (Onirik V0) Tj
+/F1 3 Tf 1 0 0 -1 76.74 141 Tm (Revisi\363n) Tj
+/F2 3.6 Tf 1 0 0 -1 76.74 145.8 Tm (K6.1) Tj
+/F1 3 Tf 1 0 0 -1 140.276 141 Tm (Estado) Tj
+/F2 3.6 Tf 1 0 0 -1 140.276 145.8 Tm (borrador) Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000077 00000 n 
+0000000204 00000 n 
+0000000261 00000 n 
+0000000358 00000 n 
+0000000460 00000 n 
+0000000555 00000 n 
+0000000698 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 5 0 R >>
+startxref
+5019
+%%EOF

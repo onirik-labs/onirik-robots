@@ -1,0 +1,56 @@
+---
+title: Build Onirik V0
+description: The parts of the build, what each one needs, and when it ends, up to the first drive.
+tableOfContents: false
+---
+
+import Start from '../../../components/build/Start.astro';
+
+The build has three parts, and then the robot drives. Each part has one guide, and you follow it from top to bottom. Parts 1 and 2 do not wait for each other: start with the one that you can do now. Part 3 needs both. Where something is not known or not decided, the guide says so. Do not guess it.
+
+**Before you buy parts:** driving needs the robot software, and it is not public yet. See [What is open](../../explanation/open-and-closed/).
+
+<Start />
+
+## 1. Chassis
+
+Cut, weld, paint, then fit the wheels and the casters. No electronics.
+
+- **You need:** tubes and plates, a welder, paint, both drive wheels and both casters.
+- **Ends when:** the frame passes its check.
+- **Guide:** [1. Build the chassis](../build-v0/)
+
+## 2. Wheels on the table
+
+The first wheel turns on a table, then the second. There is 230 V on that table, and an electrician does that side.
+
+- **You need:** both drive wheels, both motor drivers, the 24 V supply, the Anker, a laptop and two people. Step 0 has the whole list.
+- **Ends when:** both wheels have turned, one at a time.
+- **Guide:** [2. Wheels on the table](../motor-test/)
+- **Checklist to print:** [wheels on the table](../first-wheel/)
+
+## 3. Electrics in the robot
+
+The last tests on the table, then the parts go into the frame, get their wires and their battery, get power for the first time, and drive.
+
+- **You need:** parts 1 and 2, all the other parts, an electrician and two people.
+- **Ends when:** the robot drives on the floor for the first time. Each motor driver hangs on the 24 V supply over its own fuse, and the AC button of the Anker is the stop.
+- **Guides, in this order:** [3.1 Last tests on the table](../table-tests/), [3.2 Fit the parts](../fit-parts/), [3.3 Wire Onirik V0](../wire-v0/), [3.4 Fit the battery](../fit-battery/), [3.5 First power](../first-power/)
+- **Checklists to print:** [last tests on the table](../table-tests-checklist/) for 3.1, [every connection of the robot](../connections/#the-robot) for 3.3
+
+## 4. Drive the robot
+
+How to switch on, arm, drive and stop, and the rules for every drive on the floor: [4. Drive the robot](../drive-robot/).
+
+From the end of 3.5 on, the computer of the robot needs the robot software.
+
+## The wheels are in both parts
+
+There are only two drive wheels, and a wheel is either on the table or on the frame. So, if you can choose, test them first:
+
+1. Do part 2 and page 3.1 with the wheels on the table.
+2. Then fit them on the frame, in [step 11](../build-v0/#step-11) of part 1, and check the frame in step 14.
+
+The frame does not have to wait: steps 1 to 10, 12 and 13 of part 1 need no drive wheels.
+
+Are the wheels on the frame already? Take them off for the table. Put them back as in step 11, and do the check of step 14 again.

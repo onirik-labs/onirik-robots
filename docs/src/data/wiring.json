@@ -1,0 +1,686 @@
+{
+  "schema": 1,
+  "revision": "K6.1",
+  "drawings": [
+    {
+      "id": "wiring-power",
+      "title": "Wiring: mains and motor power",
+      "title_es": "Cableado: red y alimentación de los motores",
+      "shows": [
+        "battery",
+        "computer_adapter",
+        "computer",
+        "double_adapter",
+        "switch_adapter",
+        "network_switch",
+        "power_supply",
+        "fuse",
+        "stud_plus",
+        "stud_minus",
+        "motor_driver_left",
+        "motor_driver_right",
+        "fuse_left",
+        "fuse_right",
+        "earth_stud"
+      ],
+      "files": {
+        "svg": "files/drawings/wiring-power.svg",
+        "svg_es": "files/drawings/wiring-power.es.svg",
+        "pdf": "files/drawings/wiring-power.pdf",
+        "pdf_es": "files/drawings/wiring-power.es.pdf"
+      }
+    },
+    {
+      "id": "wiring-signals",
+      "title": "Wiring: data",
+      "title_es": "Cableado: datos",
+      "shows": [
+        "computer",
+        "usb_can",
+        "motor_driver_left",
+        "motor_driver_right",
+        "lidar_base",
+        "network_switch",
+        "camera"
+      ],
+      "files": {
+        "svg": "files/drawings/wiring-signals.svg",
+        "svg_es": "files/drawings/wiring-signals.es.svg",
+        "pdf": "files/drawings/wiring-signals.pdf",
+        "pdf_es": "files/drawings/wiring-signals.es.pdf"
+      }
+    }
+  ],
+  "cables": [
+    {
+      "id": "PE1",
+      "group": "earth",
+      "from": "24 V supply, FG",
+      "to": "Earth stud on the frame",
+      "connector": "M6 ring lug, serrated washer under it, nut",
+      "colour": "green and yellow (US: green)",
+      "length_m": "0.4",
+      "do": "Connect FG of the supply to the earth stud. The serrated washer goes under the lug, on bare steel.",
+      "size": "2.5 mm², or 12 AWG",
+      "who": "electrician"
+    },
+    {
+      "id": "PE2",
+      "group": "earth",
+      "from": "24 V supply, -V",
+      "to": "Earth stud on the frame",
+      "connector": "M6 ring lug, on the same stud",
+      "colour": null,
+      "length_m": null,
+      "do": "Connect -V to the frame at this stud, and nowhere else. A second connection lets current flow through the frame.",
+      "size": null,
+      "who": "electrician"
+    },
+    {
+      "id": "AC3",
+      "group": "mains",
+      "from": "Double adapter, socket B",
+      "to": "24 V supply, L N PE",
+      "connector": "Insulated rings, red for 0.5-1.5 mm²: the electrician decides. A clip that takes the pull",
+      "colour": "see the table above",
+      "length_m": "1.5",
+      "do": "Wire the mains cord to L, N and PE of the supply, and PE on to FG. Fix the cord so that a pull cannot reach the terminals. Put the terminal cover on. Leave the plug out.",
+      "size": "3 x 1 mm², or 3 x 16 AWG",
+      "who": "electrician"
+    },
+    {
+      "id": "P1",
+      "group": "power",
+      "from": "24 V supply, +V",
+      "to": "Fuse 30 A; stud +",
+      "connector": "Ring lugs M4 or M5, M6 on the stud",
+      "colour": "red",
+      "length_m": "0.4",
+      "do": "From +V to the fuse, and from the fuse to the + stud. This fuse protects the whole motor power. Each driver gets its own fuse after the stud: cable P3.",
+      "size": "3.3 mm², or 12 AWG",
+      "who": null
+    },
+    {
+      "id": "P3",
+      "group": "power",
+      "from": "Stud +",
+      "to": "Fuse 30 A of each motor driver; DC+ of that driver",
+      "connector": "M6 ring lug on the stud, ring lugs on the fuse; ferrule in the driver",
+      "colour": "red",
+      "length_m": "2 x 0.5",
+      "do": "From the + stud one wire to the fuse of each motor driver, and from that fuse one wire to DC+ of its driver. Measure each wire before it goes in.",
+      "size": "3.3 mm², or 12 AWG",
+      "who": null
+    },
+    {
+      "id": "P2",
+      "group": "power",
+      "from": "24 V supply, -V",
+      "to": "Stud -; stud -, DC- of both motor drivers",
+      "connector": "Ring lugs M4 or M5, M6 on the stud; ferrule in the driver",
+      "colour": "black",
+      "length_m": "0.4 + 2 x 0.5",
+      "do": "From -V to the - stud. From the stud one wire to DC- of each motor driver. The terminals of a driver are R-, R+, A, DC-, B, DC+, C, from left to right with the capacitors above. B is between DC- and DC+. The marks on the board decide.",
+      "size": "3.3 mm², or 12 AWG",
+      "who": null
+    },
+    {
+      "id": "P4",
+      "group": "power",
+      "from": "Motor driver, R+ and R-",
+      "to": "Its own brake resistor",
+      "connector": "Screw terminals on the driver; on the resistor, a wire soldered to the tab at each end, under heat-shrink",
+      "colour": null,
+      "length_m": "2 x 0.3",
+      "do": "Connect one resistor to R+ and R- of each motor driver. Two drivers never share a resistor. The resistor has no wires. Take the foam off, solder one wire to the tab at each end, and cover the whole tab with heat-shrink. Measure about 2 ohm from wire to wire, and no connection from each wire to the black body. Its black ears with a hole are for mounting screws, not for wires.",
+      "size": "2.5 mm², or 12 AWG",
+      "who": null
+    },
+    {
+      "id": "M1",
+      "group": "motor",
+      "from": "Drive wheel, motor wires",
+      "to": "Motor driver A, B, C",
+      "connector": "As supplied",
+      "colour": "As supplied",
+      "length_m": null,
+      "do": "Each wheel to the driver on its own side. The order of A, B and C does not matter.",
+      "size": "As supplied",
+      "who": null
+    },
+    {
+      "id": "M2",
+      "group": "motor",
+      "from": "Drive wheel, sensor plug",
+      "to": "Motor driver, feedback plug",
+      "connector": "As supplied",
+      "colour": "As supplied",
+      "length_m": null,
+      "do": "Plug it in. It also carries the temperature of the motor.",
+      "size": "As supplied",
+      "who": null
+    },
+    {
+      "id": "C1",
+      "group": "data",
+      "from": "Computer, USB",
+      "to": "USB-CAN adapter; CANH CANL GND, left motor driver; right motor driver",
+      "connector": "Screw terminals, JST-GH 4-pin",
+      "colour": null,
+      "length_m": "2 x 0.5",
+      "do": "Cut one CAN cable in half and connect CANH, CANL and GND to the adapter. Leave the wire of pin 1 open and insulated: it is a 12 V input of the driver. Plug the cable into the left motor driver. A whole cable goes on to the right one.",
+      "size": "CAN cable",
+      "who": null
+    },
+    {
+      "id": "C2",
+      "group": "data",
+      "from": "USB-CAN adapter, GND",
+      "to": "Stud -",
+      "connector": "M6 ring lug",
+      "colour": "black",
+      "length_m": null,
+      "do": "Connect GND of the adapter to the - stud.",
+      "size": "0.5 mm², or 20 AWG",
+      "who": null
+    },
+    {
+      "id": "E2",
+      "group": "data",
+      "from": "Computer, Ethernet",
+      "to": "Network switch",
+      "connector": "RJ45",
+      "colour": null,
+      "length_m": "0.3",
+      "do": "Plug it in.",
+      "size": "Cat6",
+      "who": null
+    },
+    {
+      "id": "E1",
+      "group": "data",
+      "from": "Network switch, a port with PoE+",
+      "to": "Camera",
+      "connector": "Camera cable, RJ45",
+      "colour": null,
+      "length_m": "1.5 m or more",
+      "do": "The switch also gives the camera its power, so use a PoE+ port.",
+      "size": "As supplied",
+      "who": null
+    },
+    {
+      "id": "L1",
+      "group": "data",
+      "from": "Lidar",
+      "to": "Its USB board; computer, USB",
+      "connector": "As supplied, USB",
+      "colour": null,
+      "length_m": "1",
+      "do": "Plug it in.",
+      "size": "As supplied",
+      "who": null
+    },
+    {
+      "id": "AC1",
+      "group": "mains",
+      "from": "Battery, outlet 1",
+      "to": "AC adapter of the computer; computer",
+      "connector": "Mains plug, adapter plug",
+      "colour": null,
+      "length_m": null,
+      "do": "Connect the adapter to the computer. Leave the mains plug out.",
+      "size": "As supplied",
+      "who": null
+    },
+    {
+      "id": "AC2",
+      "group": "mains",
+      "from": "Battery, outlet 2",
+      "to": "Double adapter, socket A; AC adapter of the switch; network switch",
+      "connector": "Mains plug, adapter plug",
+      "colour": null,
+      "length_m": null,
+      "do": "Connect the adapter to the switch. Leave the mains plugs out.",
+      "size": "As supplied",
+      "who": null
+    }
+  ],
+  "safety": {
+    "before": [
+      "**Mains can kill** (230 V in the EU, 120 V in the US). 120 V is dangerous too. The mains side of the 24 V supply is wired and checked by a qualified electrician, to the local rules. Nobody else opens its terminal cover, and the cover stays on.",
+      "Before anybody works inside the robot: press the AC button of the Anker, switch the battery off, unplug it, and wait 30 s.",
+      "**The AC button of the Anker is the stop.** It cuts the 24 V supply, and with it both motor drivers. Know where it is before anything has power.",
+      "**DC+ and DC- are not next to each other** on a motor driver: the terminal B is between them. The driver does not tolerate reversed polarity. Measure the two wires before you connect them, and compare them with the marks on the board.",
+      "**No USB cable goes into a motor driver while it has 24 V.** Its USB plug is not isolated. In the robot the computer talks to the drivers over CAN only.",
+      "There is no brake when the power is off. The wheels also roll on in IDLE, after an error, and after the watchdog of a driver. On a ramp the robot rolls away.",
+      "The 24 V supply cannot take energy back. A wheel that somebody turns by hand, or a robot that somebody pushes, makes electricity. This can switch the supply off."
+    ],
+    "driving": [
+      "Two people: one drives the robot and watches it all the time. The other stays beside the robot with a hand at the AC button of the Anker, clear of the wheels.",
+      "Keep 3 m clear around the robot: no other people, no pets, nothing in the way.",
+      "Never faster than the speed limit: 0.3 m/s today. The software accepts more: the person has to stop there. 0.5 m/s is the most that Onirik V0 is designed for, and it is not allowed yet.",
+      "A new robot drives with its wheels in the air first. It goes on the floor only when every check of the first power test has passed.",
+      "The robot does not drive backwards on its own. Backwards, the person who drives it watches behind it.",
+      "The floor is clear of empty pallets and low objects. The lidar sees nothing that is lower than 215.8 mm: empty pallets, forks of a pallet truck, feet.",
+      "**The open top is not a load surface.** Nothing goes on it until a plate is designed and bolted on.",
+      "A load stands so that at least 0.55 of the weight is on the drive wheels.",
+      "Steps of up to 10 mm at any speed. Steps of 15 to 20 mm only at 0.2 m/s and with a run-up. With a load, never a step at 0.5 m/s.",
+      "8 N m is more than the motors can give for a long time. If a wheel is blocked, let go after 2 s.",
+      "Never drive while the battery charges."
+    ]
+  },
+  "questions": [
+    "Ask ODrive: which values for the voltage feedback of the brake resistor fit 26.5 V and a supply that switches off at 27.6 V? Does the resistor work when somebody turns a wheel in IDLE?",
+    "Ask ODrive: the API page wants `current_hard_max` below 12 A, which is 24 V through 2 ohm. The rule of the GUI gives 16.5 A for the first test and 21.7 A later. Which one counts? Until ODrive answers, the first test uses 12 A.",
+    "Ask ODrive: the thickest wire, the ferrule and the torque for the screw terminals of the S1, and the fuse for each driver.",
+    "Ask ODrive: how is the brake resistor of 2 ohm fixed, and how hot may it get?",
+    "Ask ODrive: is the calibration needed again after each start? The GUI and the guide for odrivetool end it in different ways: which one is current?",
+    "Ask ODrive: can an S1 be set up and updated with USB only? May the plugs of the motor and of the sensors go in or out while it has power?"
+  ],
+  "regions": [
+    {
+      "what": "Mains",
+      "eu": "230 V",
+      "us": "120 V"
+    },
+    {
+      "what": "The battery gives",
+      "eu": "230 V, at most 300 W",
+      "us": "120 V, 60 Hz, at most 2.5 A and 300 W"
+    },
+    {
+      "what": "The 24 V supply takes, at full load",
+      "eu": "1.5 A at 230 V",
+      "us": "2.7 A at 115 V"
+    },
+    {
+      "what": "Live, L",
+      "eu": "Brown",
+      "us": "Black"
+    },
+    {
+      "what": "Neutral, N",
+      "eu": "Blue",
+      "us": "White"
+    },
+    {
+      "what": "Earth, PE",
+      "eu": "Green and yellow",
+      "us": "Green"
+    },
+    {
+      "what": "Plug of the cord, double adapter",
+      "eu": "Schuko",
+      "us": "Another plug: take the one of your battery"
+    }
+  ],
+  "groups": {
+    "earth": "Earth",
+    "mains": "Mains",
+    "power": "24 V motor power",
+    "motor": "Wheels",
+    "data": "Data"
+  },
+  "termination": [
+    {
+      "at": "USB-CAN adapter",
+      "resistor": true
+    },
+    {
+      "at": "Motor driver, left",
+      "resistor": false
+    },
+    {
+      "at": "Motor driver, right",
+      "resistor": true
+    }
+  ],
+  "stop_chain": [
+    "Press the AC button of the Anker. Its sockets go off.",
+    "The 24 V supply goes off, and with it both motor drivers. The wheels roll on until they stand: there is no brake.",
+    "The computer and the network switch go off too. They hang on the same Anker.",
+    "Press the button again, and the power comes back. The software of the robot starts disarmed. The wheels stay still until a person arms it again."
+  ],
+  "driver_terminals": [
+    "R-",
+    "R+",
+    "A",
+    "DC-",
+    "B",
+    "DC+",
+    "C"
+  ],
+  "later": "The 8 N m and the 9 A of later are more than this motor can give all the time. Do not use them in the first test.",
+  "settings": [
+    {
+      "name": "config.dc_bus_overvoltage_trip_level",
+      "first": "26.5",
+      "later": "26.5",
+      "unit": "V",
+      "verified": true,
+      "why": "Above it the motor switches off. It is below the 27.6 V where the supply switches off and stays off. The 30 V in the example of ODrive are too much for this supply"
+    },
+    {
+      "name": "config.dc_bus_undervoltage_trip_level",
+      "first": "22",
+      "later": "22",
+      "unit": "V",
+      "verified": true,
+      "why": "Below it the motor switches off"
+    },
+    {
+      "name": "config.dc_max_positive_current",
+      "first": "4",
+      "later": "4",
+      "unit": "A",
+      "verified": true,
+      "why": "It does not limit the current: above it the motor switches off with an error. For each driver: 8 A of the 13.4 A of the supply, about 270 W of the 300 W of the battery"
+    },
+    {
+      "name": "config.dc_max_negative_current",
+      "first": "-0.01",
+      "later": "-0.01",
+      "unit": "A",
+      "verified": true,
+      "why": "More current than this back to the supply switches the motor off. Not 0: then the smallest current back, or a measuring error, switches it off"
+    },
+    {
+      "name": "config.max_regen_current",
+      "first": "0",
+      "later": "0",
+      "unit": "A",
+      "verified": true,
+      "why": "The brake resistor takes all the braking energy, and the supply none. Only with the resistor connected"
+    },
+    {
+      "name": "axis0.config.motor.current_soft_max",
+      "first": "5",
+      "later": "9",
+      "unit": "A",
+      "verified": true,
+      "why": "Current limit of the motor. It can take 5 A all the time. More only with its temperature sensor on"
+    },
+    {
+      "name": "axis0.config.motor.current_hard_max",
+      "first": "12",
+      "later": "21.7",
+      "unit": "A",
+      "verified": true,
+      "why": "Above it the motor switches off. First test: 12 A, below 24 V through the brake resistor, as the API page of ODrive asks. Later: the limit of the line above, plus 30 %, plus 10 A, as the GUI of ODrive does, until ODrive answers which one counts"
+    },
+    {
+      "name": "axis0.config.torque_soft_min",
+      "first": "-4.75",
+      "later": "-8",
+      "unit": "N m",
+      "verified": true,
+      "why": "Torque limit backwards"
+    },
+    {
+      "name": "axis0.config.torque_soft_max",
+      "first": "4.75",
+      "later": "8",
+      "unit": "N m",
+      "verified": true,
+      "why": "4.75 N m is what the motor can give all the time. 8 N m takes about 8.4 A"
+    },
+    {
+      "name": "axis0.motor.motor_thermistor.config.r_ref",
+      "first": "20000",
+      "later": "20000",
+      "unit": "ohm",
+      "verified": true,
+      "why": "The temperature sensor in the motor"
+    },
+    {
+      "name": "axis0.motor.motor_thermistor.config.beta",
+      "first": "3950",
+      "later": "3950",
+      "unit": "K",
+      "verified": true,
+      "why": "The same sensor"
+    },
+    {
+      "name": "axis0.motor.motor_thermistor.config.t_ref",
+      "first": "25",
+      "later": "25",
+      "unit": "°C",
+      "verified": true,
+      "why": "The same sensor"
+    },
+    {
+      "name": "axis0.motor.motor_thermistor.config.temp_limit_lower",
+      "first": "110",
+      "later": "110",
+      "unit": "°C",
+      "verified": true,
+      "why": "From here the driver lowers the current. The value of ODrive's GUI"
+    },
+    {
+      "name": "axis0.motor.motor_thermistor.config.temp_limit_upper",
+      "first": "130",
+      "later": "130",
+      "unit": "°C",
+      "verified": true,
+      "why": "Here the motor switches off. The value of ODrive's GUI"
+    },
+    {
+      "name": "axis0.motor.motor_thermistor.config.enabled",
+      "first": "True",
+      "later": "True",
+      "verified": true,
+      "why": "Limits the current when the motor is hot"
+    },
+    {
+      "name": "axis0.controller.config.control_mode",
+      "first": "VELOCITY_CONTROL",
+      "later": "VELOCITY_CONTROL",
+      "enum": "ControlMode",
+      "verified": true,
+      "why": "The driver holds a speed. ODrive starts with a position instead"
+    },
+    {
+      "name": "axis0.controller.config.input_mode",
+      "first": "VEL_RAMP",
+      "later": "VEL_RAMP",
+      "enum": "InputMode",
+      "verified": true,
+      "why": "The speed follows a ramp"
+    },
+    {
+      "name": "axis0.controller.config.vel_ramp_rate",
+      "first": "0.5",
+      "later": "1.77",
+      "unit": "turns/s²",
+      "verified": true,
+      "why": "Slow for the first test: less braking energy. Later 1 m/s² with this wheel"
+    },
+    {
+      "name": "axis0.controller.config.vel_limit",
+      "first": "2",
+      "later": null,
+      "unit": "turns/s",
+      "verified": true,
+      "why": "ODrive starts from 10. The rated speed of this wheel is 1.83 turns/s at 24 V, and in the air it can turn faster"
+    },
+    {
+      "name": "axis0.controller.config.vel_gain",
+      "first": "3",
+      "later": null,
+      "unit": "N m/(turn/s)",
+      "verified": true,
+      "why": "How hard the driver corrects the speed. The value of ODrive's GUI for the BotWheel. With the 0.167 that a driver starts with, the wheel stood still and then jumped. On the robot, the software sets 9 while it is armed"
+    },
+    {
+      "name": "axis0.controller.config.vel_integrator_gain",
+      "first": "25",
+      "later": null,
+      "unit": "N m/turn",
+      "verified": true,
+      "why": "The same, for an error that stays. The value of ODrive's GUI for the BotWheel. A driver starts with 0.333"
+    },
+    {
+      "name": "axis0.config.startup_closed_loop_control",
+      "first": "False",
+      "later": "False",
+      "verified": true,
+      "why": "The motor never starts by itself when it gets power"
+    },
+    {
+      "name": "axis0.config.enable_watchdog",
+      "first": "False",
+      "later": "True",
+      "verified": true,
+      "why": "The motor lets go when the computer is silent. Off for a test by hand, because nobody feeds it"
+    },
+    {
+      "name": "axis0.config.watchdog_timeout",
+      "first": null,
+      "later": "0.2",
+      "unit": "s",
+      "verified": true,
+      "why": "For how long the computer may be silent. After that the wheel rolls on: it does not brake"
+    },
+    {
+      "name": "axis0.config.can.node_id",
+      "first": "0 left, 1 right",
+      "code": "0",
+      "later": "0 left, 1 right",
+      "verified": true,
+      "why": "Its address on the CAN bus. Without one, the driver sends nothing"
+    },
+    {
+      "name": "can.config.baud_rate",
+      "first": "250000",
+      "later": null,
+      "unit": "bit/s",
+      "verified": true,
+      "why": "The same on both drivers and on the computer. The value of the test is the example of ODrive"
+    },
+    {
+      "name": "config.brake_resistor0.resistance",
+      "first": "2",
+      "later": "2",
+      "unit": "ohm",
+      "verified": true,
+      "why": "The resistor of this parts list, one for each driver"
+    },
+    {
+      "name": "config.brake_resistor0.enable",
+      "first": "True",
+      "later": "True",
+      "verified": true,
+      "why": "Only with the resistor connected: without it, this can break the supply. It counts after saving and a restart"
+    }
+  ],
+  "first_power": [
+    {
+      "id": "bench",
+      "title": "On the table, before it goes into the robot",
+      "where": "Battery, 24 V supply, a load of 8 A, and the computer running. The electrician has wired the mains side.",
+      "checks": [
+        {
+          "do": "Measure between +V and -V.",
+          "expect": "24.0 V"
+        },
+        {
+          "do": "Leave the load on.",
+          "expect": "The battery does not switch off"
+        }
+      ]
+    },
+    {
+      "id": "dead",
+      "title": "Everything off and unplugged",
+      "where": "The battery is off and the supply is unplugged. Use a meter that measures resistance.",
+      "checks": [
+        {
+          "do": "Between PE of the supply and the frame.",
+          "expect": "Less than 0.5 ohm"
+        },
+        {
+          "do": "Between L and PE, and between N and PE. The electrician does this.",
+          "expect": "Open: no connection"
+        },
+        {
+          "do": "Between CANH and CANL.",
+          "expect": "60 ohm"
+        },
+        {
+          "do": "Between GND of the USB-CAN adapter and the - stud.",
+          "expect": "Less than 1 ohm"
+        },
+        {
+          "do": "Between the + stud and the - stud.",
+          "expect": "No short circuit: the meter does not beep"
+        },
+        {
+          "do": "Push every wire in a terminal, pull every lug.",
+          "expect": "Nothing moves"
+        }
+      ]
+    },
+    {
+      "id": "supports",
+      "title": "Wheels in the air",
+      "where": "The robot stands on supports, and both drive wheels turn free in the air. A person has a hand at the AC button of the Anker. No USB cable is in a motor driver.",
+      "checks": [
+        {
+          "do": "Switch the battery on, then its AC output. Measure between the + stud and the - stud.",
+          "expect": "24.0 V"
+        },
+        {
+          "do": "Measure at DC+ and DC- of each motor driver, from the back of the terminal.",
+          "expect": "24 V, and plus is at DC+"
+        },
+        {
+          "do": "Wait for the computer. Read the status of the robot in Foxglove.",
+          "expect": "Both drivers are seen, without errors, and the robot is disarmed"
+        },
+        {
+          "do": "Arm the robot. Drive slowly forwards, backwards, left and right.",
+          "expect": "Both wheels turn the right way"
+        },
+        {
+          "do": "Let go of the controls while the wheels turn.",
+          "expect": "The wheels slow down and stop"
+        },
+        {
+          "do": "Let the wheels turn, and press the AC button.",
+          "expect": "The drivers lose power, and the wheels roll on until they stand"
+        },
+        {
+          "do": "Press the AC button again.",
+          "expect": "The robot starts disarmed. The wheels stay still"
+        }
+      ]
+    },
+    {
+      "id": "floor",
+      "title": "The first drive on the floor",
+      "where": "Only after every check above has passed. All rules for driving count: two people, 3 m clear of everybody else, a hand at the AC button, never faster than 0.3 m/s.",
+      "checks": [
+        {
+          "do": "Arm the robot. Drive 1 m forwards at a slow speed, and let go.",
+          "expect": "It slows down and stops"
+        },
+        {
+          "do": "Turn on the spot, both ways.",
+          "expect": "It turns round the point between its drive wheels, 160 mm in front of the middle of the frame. The rear swings out: keep clear"
+        },
+        {
+          "do": "Raise the speed limit in steps while the robot stands: 0.05, 0.1, 0.2, then 0.3 m/s. Drive and let go at each step.",
+          "expect": "It stops within 0.25 m"
+        },
+        {
+          "do": "Drive slowly, and press the AC button.",
+          "expect": "It rolls on and stands. Write down how far"
+        },
+        {
+          "do": "Weigh the robot.",
+          "expect": "About 35.2 kg"
+        }
+      ]
+    }
+  ]
+}

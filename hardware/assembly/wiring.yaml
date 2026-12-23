@@ -1,0 +1,387 @@
+# The wiring of Onirik V0, its settings, and the first power test. make generate writes docs/src/data/wiring.json and two diagrams from it.
+#
+# As built on the first robot (owner, 2026-12-21): the motor drivers hang on the 24 V supply, each over its own fuse, and there is no relay.
+# The AC button of the Anker is the stop: it cuts the supply, and with it both drivers.
+# length_m is an estimate: measure on the robot before you cut. null: as supplied, or not known.
+# mm2 is the size of the design. The pages add the AWG size, worked out in tools/oniri_gen/wiring.py.
+# A text can name a limit, as {name}. All texts about safety are in safety, in full on the pages wire-v0 and first-power (the others link there); never remove one because it is long.
+
+schema: 1
+revision: K6.1                # must be the revision of robot.yaml: go through this file when that changes
+
+limits:
+  speed_m_s: 0.5              # the fastest that v0 may drive
+  first_speed_m_s: 0.3        # until the roll after a computer failure is measured
+  spin_rad_s: 0.5
+  ramp_m_s2: 1
+  torque_nm: 8                # must be torque_limit_nm of robot.yaml
+  watchdog_s: 0.2
+  trip_v: 26.5
+  supply_trip_v: 27.6         # where the 24 V supply switches itself off
+  stop_m: 0.25                # from speed_m_s
+  coast_m: 0.93               # simulated: how far the robot rolls from speed_m_s without power
+  wait_s: 30                  # after the battery is off, before anybody works inside
+  drive_share: 0.55           # of the weight, on the drive wheels
+  stall_s: 2
+  low_v: 22                   # 2 V under the supply: ODrive calls a margin of 2 V a good start
+  rated_turns_s: 1.83         # 110 rpm at 24 V with its rated torque, on the shop page of the BotWheel. In the air it can turn faster
+  # The first test of a motor driver, on the table. The motor may take 5 A all the time, which is 4.75 N m
+  first_current_a: 5
+  first_torque_nm: 4.75
+  first_hard_a: 12            # below 24 V through the 2 ohm brake resistor, as ODrive's API page asks. The rule of the GUI would give 16.5
+  first_ramp: 0.5
+  first_vel_limit: 2          # the value of ODrive's guide
+  first_turns_s: 0.2
+  second_turns_s: 0.5
+  bitrate: 250000             # the example of ODrive's guide
+  brake_ohm: 2
+
+# The power terminals of the ODrive S1, from left to right, with the four round capacitors above and the terminals at the bottom.
+# From the drawing in its datasheet. DC- and DC+ are not next to each other. The diagrams and the pages take the order from here.
+driver_terminals: [R-, R+, A, DC-, B, DC+, C]
+
+safety:
+  before:
+    - "**Mains can kill** (230 V in the EU, 120 V in the US). 120 V is dangerous too. The mains side of the 24 V supply is wired and checked by a qualified electrician, to the local rules. Nobody else opens its terminal cover, and the cover stays on."
+    - "Before anybody works inside the robot: press the AC button of the Anker, switch the battery off, unplug it, and wait {wait_s} s."
+    - "**The AC button of the Anker is the stop.** It cuts the 24 V supply, and with it both motor drivers. Know where it is before anything has power."
+    - "**DC+ and DC- are not next to each other** on a motor driver: the terminal B is between them. The driver does not tolerate reversed polarity. Measure the two wires before you connect them, and compare them with the marks on the board."
+    - "**No USB cable goes into a motor driver while it has 24 V.** Its USB plug is not isolated. In the robot the computer talks to the drivers over CAN only."
+    - "There is no brake when the power is off. The wheels also roll on in IDLE, after an error, and after the watchdog of a driver. On a ramp the robot rolls away."
+    - "The 24 V supply cannot take energy back. A wheel that somebody turns by hand, or a robot that somebody pushes, makes electricity. This can switch the supply off."
+  driving:
+    - "Two people: one drives the robot and watches it all the time. The other stays beside the robot with a hand at the AC button of the Anker, clear of the wheels."
+    - "Keep 3 m clear around the robot: no other people, no pets, nothing in the way."
+    - "Never faster than the speed limit: {first_speed_m_s} m/s today. The software accepts more: the person has to stop there. {speed_m_s} m/s is the most that Onirik V0 is designed for, and it is not allowed yet."
+    - "A new robot drives with its wheels in the air first. It goes on the floor only when every check of the first power test has passed."
+    - "The robot does not drive backwards on its own. Backwards, the person who drives it watches behind it."
+    - "The floor is clear of empty pallets and low objects. The lidar sees nothing that is lower than {lidar_height} mm: empty pallets, forks of a pallet truck, feet."
+    - "**The open top is not a load surface.** Nothing goes on it until a plate is designed and bolted on."
+    - "A load stands so that at least {drive_share} of the weight is on the drive wheels."
+    - "Steps of up to 10 mm at any speed. Steps of 15 to 20 mm only at 0.2 m/s and with a run-up. With a load, never a step at {speed_m_s} m/s."
+    - "{torque_nm} N m is more than the motors can give for a long time. If a wheel is blocked, let go after {stall_s} s."
+    - "Never drive while the battery charges."
+
+# What we still want to ask ODrive. None of it stops the build
+questions:
+  - "Ask ODrive: which values for the voltage feedback of the brake resistor fit {trip_v} V and a supply that switches off at {supply_trip_v} V? Does the resistor work when somebody turns a wheel in IDLE?"
+  - "Ask ODrive: the API page wants `current_hard_max` below 12 A, which is 24 V through {brake_ohm} ohm. The rule of the GUI gives 16.5 A for the first test and 21.7 A later. Which one counts? Until ODrive answers, the first test uses {first_hard_a} A."
+  - "Ask ODrive: the thickest wire, the ferrule and the torque for the screw terminals of the S1, and the fuse for each driver."
+  - "Ask ODrive: how is the brake resistor of {brake_ohm} ohm fixed, and how hot may it get?"
+  - "Ask ODrive: is the calibration needed again after each start? The GUI and the guide for odrivetool end it in different ways: which one is current?"
+  - "Ask ODrive: can an S1 be set up and updated with USB only? May the plugs of the motor and of the sensors go in or out while it has power?"
+
+# The first robot is built in the EU. These are the differences; everything else is the same.
+# eu and us of the supply: from the datasheet of the RSP-320, which takes 88 to 264 V AC
+regions:
+  - { what: Mains, eu: 230 V, us: 120 V }
+  - { what: The battery gives, eu: "{battery_v} V, at most {battery_w} W", us: "120 V, 60 Hz, at most 2.5 A and 300 W" }
+  - { what: "The 24 V supply takes, at full load", eu: 1.5 A at 230 V, us: 2.7 A at 115 V }
+  - { what: "Live, L", eu: Brown, us: Black }
+  - { what: "Neutral, N", eu: Blue, us: White }
+  - { what: "Earth, PE", eu: Green and yellow, us: Green }
+  - { what: "Plug of the cord, double adapter", eu: Schuko, us: "Another plug: take the one of your battery" }
+
+# In the order in which they go in. who: electrician for work that nobody else may do
+cables:
+  - { id: PE1, group: earth, from: "24 V supply, FG", to: "Earth stud on the frame", connector: "M6 ring lug, serrated washer under it, nut", mm2: 2.5, colour: "green and yellow (US: green)", length_m: "0.4", who: electrician,
+      do: "Connect FG of the supply to the earth stud. The serrated washer goes under the lug, on bare steel." }
+  - { id: PE2, group: earth, from: "24 V supply, -V", to: "Earth stud on the frame", connector: "M6 ring lug, on the same stud", mm2: null, colour: null, length_m: null, who: electrician,
+      do: "Connect -V to the frame at this stud, and nowhere else. A second connection lets current flow through the frame." }
+  - { id: AC3, group: mains, from: "Double adapter, socket B", to: "24 V supply, L N PE", connector: "Insulated rings, red for 0.5-1.5 mm²: the electrician decides. A clip that takes the pull", mm2: 1, cores: 3, colour: "see the table above", length_m: "1.5", who: electrician,
+      do: "Wire the mains cord to L, N and PE of the supply, and PE on to FG. Fix the cord so that a pull cannot reach the terminals. Put the terminal cover on. Leave the plug out." }
+  - { id: P1, group: power, from: "24 V supply, +V", to: "Fuse 30 A; stud +", connector: "Ring lugs M4 or M5, M6 on the stud", mm2: 3.3, colour: red, length_m: "0.4",
+      do: "From +V to the fuse, and from the fuse to the + stud. This fuse protects the whole motor power. Each driver gets its own fuse after the stud: cable P3." }
+  - { id: P3, group: power, from: "Stud +", to: "Fuse 30 A of each motor driver; DC+ of that driver", connector: "M6 ring lug on the stud, ring lugs on the fuse; ferrule in the driver", mm2: 3.3, colour: red, length_m: "2 x 0.5",
+      do: "From the + stud one wire to the fuse of each motor driver, and from that fuse one wire to DC+ of its driver. Measure each wire before it goes in." }
+  - { id: P2, group: power, from: "24 V supply, -V", to: "Stud -; stud -, DC- of both motor drivers", connector: "Ring lugs M4 or M5, M6 on the stud; ferrule in the driver", mm2: 3.3, colour: black, length_m: "0.4 + 2 x 0.5",
+      do: "From -V to the - stud. From the stud one wire to DC- of each motor driver. The terminals of a driver are {terminals}, from left to right with the capacitors above. B is between DC- and DC+. The marks on the board decide." }
+  - { id: P4, group: power, from: "Motor driver, R+ and R-", to: "Its own brake resistor", connector: "Screw terminals on the driver; on the resistor, a wire soldered to the tab at each end, under heat-shrink", mm2: 2.5, colour: null, length_m: "2 x 0.3",
+      do: "Connect one resistor to R+ and R- of each motor driver. Two drivers never share a resistor. The resistor has no wires. Take the foam off, solder one wire to the tab at each end, and cover the whole tab with heat-shrink. Measure about {brake_ohm} ohm from wire to wire, and no connection from each wire to the black body. Its black ears with a hole are for mounting screws, not for wires." }
+  - { id: M1, group: motor, from: "Drive wheel, motor wires", to: "Motor driver A, B, C", connector: As supplied, mm2: As supplied, colour: As supplied, length_m: null,
+      do: "Each wheel to the driver on its own side. The order of A, B and C does not matter." }
+  - { id: M2, group: motor, from: "Drive wheel, sensor plug", to: "Motor driver, feedback plug", connector: As supplied, mm2: As supplied, colour: As supplied, length_m: null,
+      do: "Plug it in. It also carries the temperature of the motor." }
+  - { id: C1, group: data, from: "Computer, USB", to: "USB-CAN adapter; CANH CANL GND, left motor driver; right motor driver", connector: "Screw terminals, JST-GH 4-pin", mm2: "CAN cable", colour: null, length_m: "2 x 0.5",
+      do: "Cut one CAN cable in half and connect CANH, CANL and GND to the adapter. Leave the wire of pin 1 open and insulated: it is a 12 V input of the driver. Plug the cable into the left motor driver. A whole cable goes on to the right one." }
+  - { id: C2, group: data, from: "USB-CAN adapter, GND", to: "Stud -", connector: "M6 ring lug", mm2: 0.5, colour: black, length_m: null,
+      do: "Connect GND of the adapter to the - stud." }
+  - { id: E2, group: data, from: "Computer, Ethernet", to: "Network switch", connector: RJ45, mm2: Cat6, colour: null, length_m: "0.3", do: "Plug it in." }
+  - { id: E1, group: data, from: "Network switch, a port with PoE+", to: Camera, connector: "Camera cable, RJ45", mm2: As supplied, colour: null, length_m: "1.5 m or more", do: "The switch also gives the camera its power, so use a PoE+ port." }
+  - { id: L1, group: data, from: Lidar, to: "Its USB board; computer, USB", connector: "As supplied, USB", mm2: As supplied, colour: null, length_m: "1", do: "Plug it in." }
+  - { id: AC1, group: mains, from: "Battery, outlet 1", to: "AC adapter of the computer; computer", connector: "Mains plug, adapter plug", mm2: As supplied, colour: null, length_m: null, do: "Connect the adapter to the computer. Leave the mains plug out." }
+  - { id: AC2, group: mains, from: "Battery, outlet 2", to: "Double adapter, socket A; AC adapter of the switch; network switch", connector: "Mains plug, adapter plug", mm2: As supplied, colour: null, length_m: null, do: "Connect the adapter to the switch. Leave the mains plugs out." }
+
+groups:
+  earth: Earth
+  mains: Mains
+  power: 24 V motor power
+  motor: Wheels
+  data: Data
+
+termination:
+  - { at: USB-CAN adapter, resistor: true }
+  - { at: "Motor driver, left", resistor: false }
+  - { at: "Motor driver, right", resistor: true }
+
+# What happens when somebody presses the AC button of the Anker, in order
+stop_chain:
+  - "Press the AC button of the Anker. Its sockets go off."
+  - "The 24 V supply goes off, and with it both motor drivers. The wheels roll on until they stand: there is no brake."
+  - "The computer and the network switch go off too. They hang on the same Anker."
+  - "Press the button again, and the power comes back. The software of the robot starts disarmed. The wheels stay still until a person arms it again."
+
+# verified: the name is in the ODrive API reference, firmware 0.6.12, read on 2026-12-11. The values are from this design.
+# The values of first ran one wheel in the air on 2026-12-16, with the brake resistor switched off: its numbers are in start-here/motor-test.mdx. Nobody has tested the values of later.
+# first: for the test on the table, with the wheel in the air. later: for the robot. null: not used, or not decided yet.
+# The order is the one in which they are set: the brake resistor comes last. The page "Try the motor drivers" makes its commands from this list.
+# enum: where odrivetool has the name. code: what one types, when it is not the value that the table shows.
+later: "The {torque_nm} N m and the 9 A of later are more than this motor can give all the time. Do not use them in the first test."
+settings:
+  - { name: config.dc_bus_overvoltage_trip_level, first: "{trip_v}", later: "{trip_v}", unit: V, verified: true, why: "Above it the motor switches off. It is below the {supply_trip_v} V where the supply switches off and stays off. The 30 V in the example of ODrive are too much for this supply" }
+  - { name: config.dc_bus_undervoltage_trip_level, first: "{low_v}", later: "{low_v}", unit: V, verified: true, why: "Below it the motor switches off" }
+  - { name: config.dc_max_positive_current, first: "4", later: "4", unit: A, verified: true, why: "It does not limit the current: above it the motor switches off with an error. For each driver: 8 A of the 13.4 A of the supply, about 270 W of the 300 W of the battery" }
+  - { name: config.dc_max_negative_current, first: "-0.01", later: "-0.01", unit: A, verified: true, why: "More current than this back to the supply switches the motor off. Not 0: then the smallest current back, or a measuring error, switches it off" }
+  - { name: config.max_regen_current, first: "0", later: "0", unit: A, verified: true, why: "The brake resistor takes all the braking energy, and the supply none. Only with the resistor connected" }
+  - { name: axis0.config.motor.current_soft_max, first: "{first_current_a}", later: "9", unit: A, verified: true, why: "Current limit of the motor. It can take 5 A all the time. More only with its temperature sensor on" }
+  - { name: axis0.config.motor.current_hard_max, first: "{first_hard_a}", later: "21.7", unit: A, verified: true, why: "Above it the motor switches off. First test: {first_hard_a} A, below 24 V through the brake resistor, as the API page of ODrive asks. Later: the limit of the line above, plus 30 %, plus 10 A, as the GUI of ODrive does, until ODrive answers which one counts" }
+  - { name: axis0.config.torque_soft_min, first: "-{first_torque_nm}", later: "-{torque_nm}", unit: N m, verified: true, why: Torque limit backwards }
+  - { name: axis0.config.torque_soft_max, first: "{first_torque_nm}", later: "{torque_nm}", unit: N m, verified: true, why: "{first_torque_nm} N m is what the motor can give all the time. {torque_nm} N m takes about 8.4 A" }
+  - { name: axis0.motor.motor_thermistor.config.r_ref, first: "20000", later: "20000", unit: ohm, verified: true, why: "The temperature sensor in the motor" }
+  - { name: axis0.motor.motor_thermistor.config.beta, first: "3950", later: "3950", unit: K, verified: true, why: The same sensor }
+  - { name: axis0.motor.motor_thermistor.config.t_ref, first: "25", later: "25", unit: °C, verified: true, why: The same sensor }
+  - { name: axis0.motor.motor_thermistor.config.temp_limit_lower, first: "110", later: "110", unit: °C, verified: true, why: "From here the driver lowers the current. The value of ODrive's GUI" }
+  - { name: axis0.motor.motor_thermistor.config.temp_limit_upper, first: "130", later: "130", unit: °C, verified: true, why: "Here the motor switches off. The value of ODrive's GUI" }
+  - { name: axis0.motor.motor_thermistor.config.enabled, first: "True", later: "True", verified: true, why: "Limits the current when the motor is hot" }
+  - { name: axis0.controller.config.control_mode, first: VELOCITY_CONTROL, later: VELOCITY_CONTROL, enum: ControlMode, verified: true, why: "The driver holds a speed. ODrive starts with a position instead" }
+  - { name: axis0.controller.config.input_mode, first: VEL_RAMP, later: VEL_RAMP, enum: InputMode, verified: true, why: "The speed follows a ramp" }
+  - { name: axis0.controller.config.vel_ramp_rate, first: "{first_ramp}", later: "{turn_rate}", unit: turns/s², verified: true, why: "Slow for the first test: less braking energy. Later {ramp_m_s2} m/s² with this wheel" }
+  - { name: axis0.controller.config.vel_limit, first: "{first_vel_limit}", later: null, unit: turns/s, verified: true, why: "ODrive starts from 10. The rated speed of this wheel is {rated_turns_s} turns/s at 24 V, and in the air it can turn faster" }
+  - { name: axis0.controller.config.vel_gain, first: "3", later: null, unit: N m/(turn/s), verified: true, why: "How hard the driver corrects the speed. The value of ODrive's GUI for the BotWheel. With the 0.167 that a driver starts with, the wheel stood still and then jumped. On the robot, the software sets 9 while it is armed" }
+  - { name: axis0.controller.config.vel_integrator_gain, first: "25", later: null, unit: N m/turn, verified: true, why: "The same, for an error that stays. The value of ODrive's GUI for the BotWheel. A driver starts with 0.333" }
+  - { name: axis0.config.startup_closed_loop_control, first: "False", later: "False", verified: true, why: "The motor never starts by itself when it gets power" }
+  - { name: axis0.config.enable_watchdog, first: "False", later: "True", verified: true, why: "The motor lets go when the computer is silent. Off for a test by hand, because nobody feeds it" }
+  - { name: axis0.config.watchdog_timeout, first: null, later: "{watchdog_s}", unit: s, verified: true, why: "For how long the computer may be silent. After that the wheel rolls on: it does not brake" }
+  - { name: axis0.config.can.node_id, first: "0 left, 1 right", code: "0", later: "0 left, 1 right", verified: true, why: "Its address on the CAN bus. Without one, the driver sends nothing" }
+  - { name: can.config.baud_rate, first: "{bitrate}", later: null, unit: bit/s, verified: true, why: "The same on both drivers and on the computer. The value of the test is the example of ODrive" }
+  - { name: config.brake_resistor0.resistance, first: "{brake_ohm}", later: "{brake_ohm}", unit: ohm, verified: true, why: "The resistor of this parts list, one for each driver" }
+  - { name: config.brake_resistor0.enable, first: "True", later: "True", verified: true, why: "Only with the resistor connected: without it, this can break the supply. It counts after saving and a restart" }
+
+# The first power test. Each group is passed as a whole before the next one starts. It ends with the first drive
+first_power:
+  - id: bench
+    title: On the table, before it goes into the robot
+    where: "Battery, 24 V supply, a load of 8 A, and the computer running. The electrician has wired the mains side."
+    checks:
+      - { do: "Measure between +V and -V.", expect: "24.0 V" }
+      - { do: "Leave the load on.", expect: The battery does not switch off }
+  - id: dead
+    title: Everything off and unplugged
+    where: "The battery is off and the supply is unplugged. Use a meter that measures resistance."
+    checks:
+      - { do: "Between PE of the supply and the frame.", expect: "Less than 0.5 ohm" }
+      - { do: "Between L and PE, and between N and PE. The electrician does this.", expect: "Open: no connection" }
+      - { do: "Between CANH and CANL.", expect: "60 ohm" }
+      - { do: "Between GND of the USB-CAN adapter and the - stud.", expect: "Less than 1 ohm" }
+      - { do: "Between the + stud and the - stud.", expect: "No short circuit: the meter does not beep" }
+      - { do: "Push every wire in a terminal, pull every lug.", expect: Nothing moves }
+  - id: supports
+    title: Wheels in the air
+    where: "The robot stands on supports, and both drive wheels turn free in the air. A person has a hand at the AC button of the Anker. No USB cable is in a motor driver."
+    checks:
+      - { do: "Switch the battery on, then its AC output. Measure between the + stud and the - stud.", expect: "24.0 V" }
+      - { do: "Measure at DC+ and DC- of each motor driver, from the back of the terminal.", expect: "24 V, and plus is at DC+" }
+      - { do: "Wait for the computer. Read the status of the robot in Foxglove.", expect: "Both drivers are seen, without errors, and the robot is disarmed" }
+      - { do: "Arm the robot. Drive slowly forwards, backwards, left and right.", expect: "Both wheels turn the right way" }
+      - { do: "Let go of the controls while the wheels turn.", expect: "The wheels slow down and stop" }
+      - { do: "Let the wheels turn, and press the AC button.", expect: "The drivers lose power, and the wheels roll on until they stand" }
+      - { do: "Press the AC button again.", expect: "The robot starts disarmed. The wheels stay still" }
+  - id: floor
+    title: The first drive on the floor
+    where: "Only after every check above has passed. All rules for driving count: two people, 3 m clear of everybody else, a hand at the AC button, never faster than {first_speed_m_s} m/s."
+    checks:
+      - { do: "Arm the robot. Drive 1 m forwards at a slow speed, and let go.", expect: "It slows down and stops" }
+      - { do: "Turn on the spot, both ways.", expect: "It turns round the point between its drive wheels, {axle_mm} mm in front of the middle of the frame. The rear swings out: keep clear" }
+      - { do: "Raise the speed limit in steps while the robot stands: 0.05, 0.1, 0.2, then {first_speed_m_s} m/s. Drive and let go at each step.", expect: "It stops within {stop_m} m" }
+      - { do: "Drive slowly, and press the AC button.", expect: "It rolls on and stands. Write down how far" }
+      - { do: "Weigh the robot.", expect: "About {mass} kg" }
+
+
+# The page "Wire Onirik V0" as a tutorial: one cable for each step, lit in its place on the floor plate, with a close-up of both ends.
+# The form is the one of docs/dev/TUTORIALS.md and hardware/assembly/tutorial.schema.json. A text can name the wire of its cable:
+# {colour}, {size} (mm² and AWG), {length}, {connector}, and the limits above. Its pictures: tools/oniri_gen/tutorial_pictures.py.
+# legs: the runs of the cable on the floor plan, between places of build.yaml, or front and rear (an edge of the frame).
+# frames: instead of legs, for a cable with more than one action: the legs of each frame, one frame for each line of do (at most 3).
+# ends: the two ends of the close-ups, each with its place, the name of its terminal and what goes on the wire.
+# at: W0 to W17, so that a wiring step never shares a number with the build steps (owner, 2026-12-17). W7 and W8 were the stop circuit,
+# which the robot does not have (owner, 2026-12-21): their numbers stay free, so that an old link never opens another cable.
+tutorial:
+  - id: before
+    at: "W0"
+    title: Before you start
+    who: [Electrician, Two people]
+    need:
+      - { thing: battery, name: "Battery off and unplugged; {wait_s} s waited" }
+      - { thing: meter, name: "Meter for volts and ohms" }
+      - { thing: crimper, name: "Crimper for lugs and ferrules" }
+      - { thing: lug, name: "Ring lugs M4, M5, M6, ferrules, labels" }
+      - { thing: person, count: 2, name: "People: one wires, one checks each cable" }
+    do:
+      - "Read the safety rules above. Check each line."
+    done: "Every line is true."
+    warn:
+      - "Measure each red and black pair before it goes in."
+    details:
+      - { text: "First do the tests on the table, parts 2 and 3.1. There, each driver has its own +V screw, its own fuse and its own -V screw. In the robot, the wires meet on two covered studs, + and -, and each driver keeps its own fuse.", from: [design] }
+      - { text: "The battery is off and unplugged all the time. Cut a cable only after you have laid it in the robot: the lengths are estimates.", from: [design] }
+      - { text: "The cables are in the order in which they go in. Tick each one when it is done and somebody has pulled at both ends. Put a label on both ends of every cable.", from: [design] }
+      - { text: "Two wires can be black: -V here, and the live wire of a mains cord in the US.", from: [design] }
+      - { text: "Wire sizes are in mm², with the next AWG size that is not thinner.", from: [design] }
+      - { text: "The diagrams and the settings of the motor drivers are on the page of wiring notes.", from: [design], link: wiring_notes }
+
+  - { id: pe1, at: "W1", cable: PE1, title: "Earth: FG to frame", who: [Electrician],
+      legs: [[power_supply, earth_stud]], ends: [{ at: power_supply, terminal: FG, fit: "M6 ring lug" }, { at: earth_stud, terminal: Earth stud, fit: "M6 ring lug, serrated washer" }],
+      need: [{ thing: ground_wire, count: 1, name: "Earth wire, {length}" }, { thing: lug, count: 2, name: "M6 ring lug" }],
+      do: ["FG of the supply to the earth stud.", "Serrated washer under the lug, on bare steel."],
+      done: "The lug sits on bare steel and does not turn." }
+
+  - { id: pe2, at: "W2", cable: PE2, title: "Earth: -V to frame", who: [Electrician],
+      legs: [[power_supply, earth_stud]], ends: [{ at: power_supply, terminal: "-V", fit: "Ring lug" }, { at: earth_stud, terminal: Earth stud, fit: "M6 ring lug, same stud" }],
+      need: [{ thing: ground_wire, count: 1, name: "Earth wire" }, { thing: lug, count: 2, name: Ring lug }],
+      do: ["-V to the earth stud, and nowhere else."],
+      done: "One connection from -V to the frame, at this stud." }
+
+  - { id: ac3, at: "W3", cable: AC3, title: Mains to supply, who: [Electrician, Two people], power: true,
+      danger: { right: "Cover on, plug out", wrong: "Cover off with mains" },
+      legs: [[double_adapter, power_supply]], ends: [{ at: double_adapter, terminal: Socket B, fit: Mains plug }, { at: power_supply, terminal: "L, N, PE", fit: "Insulated rings, strain relief" }],
+      need: [{ thing: adapter, count: 1, name: "Mains cord, 3 cores, {length}" }, { thing: crimper, count: 1, name: "Insulated rings, red, and a strain relief clip" }],
+      do: ["Cord to L, N, PE; PE on to FG.", "Strain relief, cover on. Plug stays out."],
+      done: "Cover on, plug out: two people saw it.",
+      warn: ["Mains can kill: electrician only."],
+      details: [
+        { text: "The colours of the cores differ in the EU and the US: the table is on the page of wiring notes. Cords are not all the same: check the cord itself before you trust the colour of a wire.", from: [design], link: wiring_notes },
+        { text: "The end of each core is an insulated ring, red for 0.5-1.5 mm², because the screws are open and a ring cannot slip out. The yellow rings are too large for a core of 1 mm². The electrician decides: a ferrule is possible too, if the screw has a clamping plate that holds it. The hole has to fit the screw, which nobody has measured.", from: [design] },
+        { text: "Go by the letters printed on the supply, not by the number: Mean Well counts the screws from the other end.", from: [mean_well_lrs] },
+        { text: "An LRS-350-24 has a switch for the mains voltage. In the EU it must show 230V before the plug goes in.", from: [mean_well_lrs] },
+        { text: "Measure the earth of the double adapter with the meter, unplugged, before anything goes into it: from the plug to both sockets.", from: [design] },
+        { text: "Between L and PE, and between N and PE there is no connection. The electrician measures this in the first power test.", from: [design], link: first_power }] }
+
+  - { id: p1, at: "W4", cable: P1, title: "Plus: supply to stud", who: [Electrician, Two people],
+      legs: [[power_supply, fuse], [fuse, stud_plus]],
+      ends: [{ at: power_supply, terminal: "+V", fit: "Ring lug M4 or M5" }, { at: stud_plus, terminal: "+ stud", fit: "M6 ring lug" }],
+      need: [{ thing: red_wire, count: 1, name: "Red wire, {length}" }, { thing: lug, name: "Ring lugs, as the cable card says" }],
+      do: ["+V to the fuse; the fuse to the + stud."],
+      done: "The fuse comes first after +V; the stud is covered.",
+      details: [
+        { text: "There is no relay. The AC button of the Anker is the stop: it cuts the supply, and with it the studs.", from: [design] },
+        { text: "The wire is {size}, with silicone insulation. Try it in the terminal of the motor driver before you cut it.", from: [design] }] }
+
+  # Owner, 2026-12-17: each driver has its own fuse, also in the robot. The fuse of P1 stays: it protects the wires to the studs
+  - { id: p3, at: "W4b", cable: P3, title: "Plus: fuse per driver", who: [Electrician, Two people],
+      danger: { right: "Own fuse, then DC+", wrong: "DC+ without its fuse" },
+      legs: [[stud_plus, fuse_left], [fuse_left, motor_driver_left], [stud_plus, fuse_right], [fuse_right, motor_driver_right]],
+      ends: [{ at: stud_plus, terminal: "+ stud", fit: "M6 ring lug" }, { at: motor_driver_left, terminal: "DC+", fit: "Ferrule" }],
+      need: [{ thing: red_wire, count: 1, name: "Red wire, {length}" }, { thing: fuse, count: 2, name: "Fuse 30 A in its holder, one for each driver" }, { thing: lug, name: "Ring lugs, as the cable card says" }],
+      do: ["+ stud to each driver's own fuse.", "From that fuse one wire to its DC+."],
+      done: "Each DC+ is behind its own fuse.",
+      warn: ["Measure the wire before it goes in."],
+      details: [
+        { text: "Each driver has its own fuse of 30 A, as on the table. Two people check that no DC+ is on the stud without its fuse.", from: [design] },
+        { text: "The wire is {size}, with silicone insulation.", from: [design] }] }
+
+  - { id: p2, at: "W5", cable: P2, title: "Minus: supply to studs", who: [Electrician, Two people],
+      danger: { right: "Black at DC-, red at DC+", wrong: "Red at DC-: swapped" },
+      legs: [[power_supply, stud_minus], [stud_minus, motor_driver_left], [stud_minus, motor_driver_right]],
+      ends: [{ at: power_supply, terminal: "-V", fit: "Ring lug M4 or M5" }, { at: motor_driver_left, terminal: "DC-", fit: "Ferrule" }],
+      need: [{ thing: black_wire, count: 1, name: "Black wire, {length}" }, { thing: lug, name: "Ring lugs, as the cable card says" }],
+      do: ["-V to the - stud.", "One wire from the stud to each DC-."],
+      done: "Two people read both boards: DC- black, DC+ red.",
+      warn: ["B is between DC- and DC+."],
+      details: [
+        { text: "The driver does not tolerate reversed polarity. Measure the two wires before you connect them, and compare them with the marks on the board.", from: [datasheet] }] }
+
+  - { id: p4, at: "W6", cable: P4, title: Brake resistors, who: [Electrician],
+      legs: [[motor_driver_left, brake_left], [motor_driver_right, brake_right]],
+      ends: [{ at: motor_driver_left, terminal: "R+ and R-", fit: "Screw terminal" }, { at: brake_left, terminal: The tab at each end, fit: "Soldered, under heat-shrink" }],
+      need: [{ thing: resistor, count: 2, name: "Brake resistor, {brake_ohm} ohm" }, { thing: red_wire, count: 2, name: "Wire, {length}" }, { thing: soldering_iron, count: 1, name: "Soldering iron, with solder" }, { thing: heat_shrink, name: "Heat-shrink, for each tab" }],
+      do: ["Each driver: R+ and R- to its own resistor."],
+      done: "Each resistor reads about {brake_ohm} ohm alone, then connects to one driver.",
+      details: [
+        { text: "The resistor gets hot. No cable touches it.", from: [ours] }] }
+
+  - { id: m1, at: "W9", cable: M1, title: Motor wires, who: [Mechanic],
+      legs: [[cable_hole_left, motor_driver_left], [cable_hole_right, motor_driver_right]],
+      ends: [{ at: cable_hole_left, terminal: Wheel cable, fit: As supplied }, { at: motor_driver_left, terminal: "A, B, C", fit: Screw terminal }],
+      need: [{ thing: wheel, count: 2, name: "Wheel cable, three motor wires" }, { thing: screwdriver, count: 1, name: Screwdriver }],
+      do: ["Each wheel to the driver on its own side: A, B, C."],
+      done: "No wire moves when pulled.",
+      details: [
+        { text: "The calibration of the motor test finds the order of A, B and C.", from: [datasheet] },
+        { text: "The large white plug of the wheel, with the green seal and three wires (blue, green, yellow), looks like the motor. Do not cut it: the harness of the kit, BW-CBL-001, goes between this plug and the driver. Not known: whether they fit. That is not tried yet.", from: [ours] }] }
+
+  - { id: m2, at: "W10", cable: M2, title: Wheel sensors, who: [Mechanic],
+      legs: [[cable_hole_left, motor_driver_left], [cable_hole_right, motor_driver_right]],
+      ends: [{ at: cable_hole_left, terminal: Sensor plug, fit: As supplied }, { at: motor_driver_left, terminal: Feedback plug, fit: As supplied }],
+      need: [{ thing: wheel, count: 2, name: "Wheel cable, sensor plug" }],
+      do: ["Sensor plug into the feedback plug, all the way."],
+      done: "Both plugs are in as far as they go.",
+      details: [
+        { text: "The small white plug of the wheel, with more and thinner wires, looks like the sensors. Do not cut it: the harness of the kit, BW-CBL-001, goes between this plug and the driver.", from: [ours] }] }
+
+  - { id: c1, at: "W11", cable: C1, title: CAN data cable, who: [Electrician, Software],
+      legs: [[computer, usb_can], [usb_can, motor_driver_left], [motor_driver_left, motor_driver_right]],
+      ends: [{ at: usb_can, terminal: "CANH, CANL, GND", fit: Screw terminals }, { at: motor_driver_left, terminal: CAN plug, fit: "JST-GH, 4 pins" }],
+      need: [{ thing: can_cable, count: 2, name: "CAN cable: one cut in half" }, { thing: can_adapter, count: 1, name: USB-CAN adapter }],
+      do: ["Half cable: CANH, CANL, GND into the adapter.", "Left driver, then a whole cable on."],
+      done: "Termination switches as the wiring notes say.",
+      warn: ["The pin 1 wire stays free and taped."],
+      details: [
+        { text: "The resistor at the end of the bus is on at the adapter and at the right driver, and off at the left one. On the motor driver its mark is CAN 120R. The table is in the wiring notes.", from: [can_guide], link: wiring_notes },
+        { text: "Compare the order of the pins with the marks on the motor driver before you cut a cable in half.", from: [design] },
+        { text: "No USB cable goes into a motor driver while it has 24 V: its USB plug is not isolated. The computer talks to the drivers over this cable only.", from: [gui] }] }
+
+  - { id: c2, at: "W12", cable: C2, title: Adapter ground, who: [Electrician],
+      legs: [[usb_can, stud_minus]],
+      ends: [{ at: usb_can, terminal: GND, fit: Ferrule }, { at: stud_minus, terminal: "- stud", fit: "M6 ring lug" }],
+      need: [{ thing: black_wire, count: 1, name: "Black wire, {length}" }, { thing: lug, count: 1, name: "M6 ring lug" }],
+      do: ["GND of the adapter to the - stud. Only one."],
+      done: "One GND wire, from the adapter to the - stud.",
+      details: [{ text: "GND is not connected inside the motor driver, so this one wire is the reference of the bus.", from: [staff_can] }] }
+
+  - { id: e2, at: "W13", cable: E2, title: Computer network, who: [Software],
+      legs: [[computer, network_switch]],
+      ends: [{ at: computer, terminal: Ethernet, fit: RJ45 }, { at: network_switch, terminal: Any port, fit: RJ45 }],
+      need: [{ thing: can_cable, count: 1, name: "Patch cable, {size}, {length}" }],
+      do: ["Computer Ethernet to the switch."],
+      done: "Both plugs click in." }
+
+  - { id: e1, at: "W14", cable: E1, title: Camera cable, who: [Software],
+      legs: [[network_switch, front]],
+      ends: [{ at: network_switch, terminal: PoE+ port, fit: RJ45 }, { at: front, terminal: Camera, fit: Camera cable }],
+      need: [{ thing: camera, count: 1, name: "Camera cable, {length}" }],
+      do: ["Camera cable into a PoE+ port of the switch."],
+      done: "The port with PoE+ is the one used." }
+
+  - { id: l1, at: "W15", cable: L1, title: Lidar cable, who: [Software],
+      legs: [[front, computer]],
+      ends: [{ at: front, terminal: Lidar USB board, fit: As supplied }, { at: computer, terminal: USB, fit: USB }],
+      need: [{ thing: lidar, count: 1, name: "Lidar cable and USB board" }],
+      do: ["Lidar board USB into the computer."],
+      done: "Both plugs are in." }
+
+  - { id: ac1, at: "W16", cable: AC1, title: Computer adapter, who: [Mechanic],
+      legs: [[battery, computer_adapter], [computer_adapter, computer]],
+      ends: [{ at: battery, terminal: Outlet 1, fit: "Mains plug: stays out" }, { at: computer, terminal: Power in, fit: Adapter plug }],
+      need: [{ thing: adapter, count: 1, name: AC adapter of the computer }],
+      do: ["Adapter plug into the computer. Mains plug out."],
+      done: "The mains plug hangs free, not in the battery." }
+
+  - { id: ac2, at: "W17", cable: AC2, title: Switch adapter, who: [Mechanic],
+      legs: [[battery, double_adapter], [switch_adapter, network_switch]],
+      ends: [{ at: double_adapter, terminal: Socket A, fit: "Mains plug: stays out" }, { at: network_switch, terminal: Power in, fit: Adapter plug }],
+      need: [{ thing: adapter, count: 1, name: AC adapter of the switch }],
+      do: ["Adapter plug into the switch. Mains plugs out."],
+      done: "Every mains plug is out. The battery stays off.",
+      details: [
+        { text: "One battery feeds everything: outlet 1 the computer, outlet 2 the double adapter. In the double adapter, socket A feeds the switch and socket B the 24 V supply.", from: [design] },
+        { text: "When all cables are in, check every wire on the list of connections, with a second person. Then fit the battery, and go on with the first power test. Do not skip a check.", from: [design], link: first_power }] }

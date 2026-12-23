@@ -1,0 +1,69 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.10"
+      - run: make validate
+      - run: make test-py
+      - run: make check
+      - run: make check-model
+      - run: make test-accept
+  simulation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.10"
+      - run: sudo apt-get update && sudo apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri # pictures without a graphics card
+      - run: make test-sim
+        timeout-minutes: 15
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: make test-rust
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2, for the example modules of docs-test
+        with:
+          version: "0.13.10"
+      - run: make test-docs
+      # The photos of the build guide are in a private repository. With its read-only key the site is built with them, and a missing one
+      # stops the job. A fork has no key: then the site is built without photos, and the test of the gallery says that it left them out
+      - name: Get the build photos
+        env:
+          PHOTOS_DEPLOY_KEY: ${{ secrets.PHOTOS_DEPLOY_KEY }}
+        run: |
+          if [ -z "$PHOTOS_DEPLOY_KEY" ]; then echo "::notice::No key for the photos repository: this build has no photos"; exit 0; fi
+          key="$RUNNER_TEMP/photos_key" hosts="$RUNNER_TEMP/photos_hosts"
+          (umask 077 && printf '%s\n' "$PHOTOS_DEPLOY_KEY" > "$key")
+          echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" > "$hosts"
+          GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o UserKnownHostsFile=$hosts -o StrictHostKeyChecking=yes" make photos
+          rm -f "$key"
+          uv run --frozen python tools/build_site.py --photos
+      - run: make docs
+      - run: npx playwright install --with-deps chromium
+        working-directory: docs
+      - run: make docs-test
+      - run: make journey-test # there is no main site checkout here: only its steps are skipped

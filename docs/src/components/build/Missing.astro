@@ -1,0 +1,15 @@
+---
+// What nobody knows yet, in one list: sizes to measure, then decisions, then what the drawings leave open.
+import build from '../../data/build.json';
+const open = build.drawings.filter((d) => d.open.length);
+---
+<h3 id="measure-first">Measure first</h3>
+<p>These sizes come from a shop page, or are not known. Measure the real part, put the number in <code>hardware/robot.yaml</code> if it has a place there, and run <code>make generate</code>. The drawings follow.</p>
+<table>
+  <thead><tr><th>Measure</th><th>We expect</th><th>It decides</th></tr></thead>
+  <tbody>{build.measure.map((m) => <tr><td>{m.label}</td><td>{m.expect}</td><td>{m.affects}</td></tr>)}</tbody>
+</table>
+<h3 id="not-decided">Not decided yet</h3>
+<ul>{build.undecided.map((text) => <li>{text}</li>)}</ul>
+<h3 id="open-drawings">Open on the drawings</h3>
+<ul>{open.map((d) => <li><a href={`#drawing-${d.id}`}>{d.title}</a>: {d.open.join(' ')}</li>)}</ul>

@@ -1,0 +1,86 @@
+---
+// The shell of the pages that are not documentation: head, skip link, header, footer. docs/README.md explains how to use it.
+import '../styles/experience.css';
+import text from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
+import title700 from '@fontsource/barlow-semi-condensed/files/barlow-semi-condensed-latin-700-normal.woff2?url';
+import robot from '../data/robot.json';
+import Notice from '../components/Notice.astro';
+import RobotNav from '../components/RobotNav.astro';
+import SiteBar from '../components/SiteBar.astro';
+import { at } from '../scripts/paths.ts';
+import { SHARE, structured } from '../scripts/structured.ts';
+interface Props {
+  title: string;
+  description: string;
+  current: 'robot' | 'drawings' | 'simulate';
+  /** Use the full width of the window, for a page with a large viewer. */
+  wide?: boolean;
+}
+const { title, description, current, wide = false } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const more = [
+  { label: 'Hardware specs', href: at('reference/specs/') },
+  { label: 'Bill of materials', href: at('reference/bom/') },
+  { label: 'What is open and what is not', href: at('explanation/open-and-closed/') },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light" />
+    {/* Asked for at once, so that the first screen does not move when it arrives */}
+    {[text, title700].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <link rel="canonical" href={url} />
+    <link rel="sitemap" href={at('sitemap-index.xml')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Onirik V0" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={SHARE.url} />
+    <meta property="og:image:width" content={SHARE.width} />
+    <meta property="og:image:height" content={SHARE.height} />
+    <meta property="og:image:alt" content={SHARE.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={structured({ title, description, url })} />
+    <link rel="icon" href={at('favicon.svg')} type="image/svg+xml" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <SiteBar current={current === 'drawings' ? 'robot' : current} />
+      {current !== 'simulate' && <RobotNav current={current} />}
+    </header>
+    <main id="main" tabindex="-1" class:list={{ wide }}>
+      <div id="config-notices" role="status"></div>
+      <template id="config-notice"><Notice /></template>
+      <slot />
+    </main>
+    <footer>
+      <p>{robot.name} {robot.version.toUpperCase()} is an open robot by <a href="/">Onirik Labs</a>.</p>
+      <nav aria-label="More">
+        <ul>{more.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </nav>
+    </footer>
+  </body>
+</html>
+<script>
+  import { carry } from '../scripts/carry.ts';
+  import { store } from '../scripts/site.ts';
+
+  const region = document.getElementById('config-notices')!;
+  const template = document.getElementById('config-notice') as HTMLTemplateElement;
+  store.subscribe(({ notices }) => {
+    carry();
+    region.replaceChildren(...notices.map(({ text }) => {
+      const notice = template.content.firstElementChild!.cloneNode(true) as Element;
+      notice.textContent = text;
+      return notice;
+    }));
+  });
+</script>

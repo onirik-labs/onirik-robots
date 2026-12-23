@@ -1,0 +1,48 @@
+---
+// The parts box of a step: each thing with its small picture and its count. A bolt with a length has its picture at 1:1 below its line.
+// The inventory step (step 0 of the build) has groups: a grid of tiles, as the parts page of a flat-pack manual, with a heading for each group.
+import Both from './Both.astro';
+import Picture from './Picture.astro';
+import type { Thing } from './types.ts';
+interface Props {
+  things: Thing[];
+}
+const { things } = Astro.props;
+const inventory = things.some((t) => t.group);
+const SPANISH: Record<string, string> = { 'Parts': 'Piezas', 'Bolts, at their real size': 'Tornillos, a su tamaño real', 'Tools': 'Herramientas' };
+---
+<ul class:list={['parts', { inventory }]} aria-label="Parts and tools">
+  {things.map(({ thing, count, name, gauge, group }, i) => (
+    <>
+    {group && group !== things[i - 1]?.group && <li class="group"><Both en={group} es={SPANISH[group]} /></li>}
+    <li class:list={{ bolt: !!gauge }}>
+      <span class="picture thing"><Picture set="motor-test" id={`thing-${thing}`} /></span><span class="words">{count && <strong class="count">{count}×</strong>} {name}</span>
+      {gauge && <span class="gauge" title="Real size when printed at 100 %"><Picture set="build" id={gauge} /></span>}
+    </li>
+    </>
+  ))}
+</ul>
+<style>
+  .parts { display: grid; gap: 0.375rem; margin: 0; padding: 0.625rem 0.75rem; border: 1px solid var(--oni-line); border-radius: var(--oni-radius-card); list-style: none; }
+  .parts li { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: center; margin: 0; line-height: 1.35; }
+  .words { flex: 1 1 0; min-width: 0; }
+  /* A bolt at 1:1 under its line: its own width in millimetres, so that paper has it at its real size */
+  .gauge { flex-basis: 100%; padding-left: 3.5rem; line-height: 0; }
+  .thing { flex: none; width: 2.75rem; }
+  .count { color: var(--oni-ink); font-family: var(--oni-font-body); }
+  .group { margin-top: 0.5rem; color: var(--oni-muted); font: 600 0.8125rem/1.5 var(--oni-font-body); }
+  .group:first-child { margin-top: 0; }
+  /* The inventory: tiles, picture on top, a group heading and a bolt across the whole width */
+  .inventory { grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 0.75rem 0.625rem; }
+  .inventory li { flex-direction: column; align-items: flex-start; gap: 0.25rem; font-size: 0.8125rem; }
+  .inventory .group, .inventory .bolt { grid-column: 1 / -1; }
+  .inventory .bolt { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .inventory .words { flex: none; }
+  .inventory .bolt .words { flex: 1 1 0; }
+  @media print {
+    .parts { gap: 0.125rem; padding: 0.25rem 0.5rem; font-size: 9pt; }
+    .thing { width: 1.75rem; }
+    .gauge { padding-left: 2.5rem; }
+    .inventory { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>

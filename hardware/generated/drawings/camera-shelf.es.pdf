@@ -1,0 +1,132 @@
+%PDF-1.4
+% Generated from hardware/robot.yaml by make generate. Do not edit.
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Lang (es) /ViewerPreferences << /PrintScaling /None /DisplayDocTitle true >> >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title <FEFF0052006500700069007300610020006400650020006C00610020006300E1006D006100720061> >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.276 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 3966 >>
+stream
+2.834646 0 0 -2.834646 0 814.961 cm
+1 j 0 G
+0.93 g
+28.5 147 m 33.5 147 l 33.5 27 l 28.5 27 l h f
+33.5 147 m 78.5 147 l 78.5 27 l 33.5 27 l h f
+28.5 203 m 33.5 203 l 33.5 168 l 28.5 168 l h f
+28.5 208 m 78.5 208 l 78.5 203 l 28.5 203 l h f
+0.5 w [] 0 d
+28.5 147 m 78.5 147 l 78.5 27 l 28.5 27 l h S
+33.5 147 m 33.5 27 l S
+28.5 208 m 78.5 208 l 78.5 203 l 33.5 203 l 33.5 168 l 28.5 168 l h S
+6 249.6 m 204 249.6 l S
+6 6 m 204 6 l 204 271.6 l 6 271.6 l h S
+0.18 w [] 0 d
+79.5 147 m 86.5 147 l S
+79.5 27 m 86.5 27 l S
+85.5 147 m 85.5 27 l S
+28.5 209 m 28.5 216 l S
+78.5 209 m 78.5 216 l S
+28.5 215 m 78.5 215 l S
+27.5 208 m 20.5 208 l S
+27.5 168 m 20.5 168 l S
+21.5 208 m 21.5 168 l S
+28.5 167 m 28.5 160 l S
+33.5 167 m 33.5 160 l S
+23.7 161 m 38.3 161 l S
+79.5 208 m 86.5 208 l S
+79.5 203 m 86.5 203 l S
+85.5 212.8 m 85.5 198.2 l S
+6 260.6 m 204 260.6 l S
+28.86 260.6 m 28.86 271.6 l S
+50.04 260.6 m 50.04 271.6 l S
+72.9 260.6 m 72.9 271.6 l S
+100.464 260.6 m 100.464 271.6 l S
+123.324 260.6 m 123.324 271.6 l S
+148.872 260.6 m 148.872 271.6 l S
+184.5 260.6 m 184.5 271.6 l S
+0 g
+85.5 147 m 85.9 144.6 l 85.1 144.6 l h f
+85.5 27 m 85.1 29.4 l 85.9 29.4 l h f
+28.5 215 m 30.9 215.4 l 30.9 214.6 l h f
+78.5 215 m 76.1 214.6 l 76.1 215.4 l h f
+21.5 208 m 21.9 205.6 l 21.1 205.6 l h f
+21.5 168 m 21.1 170.4 l 21.9 170.4 l h f
+28.5 161 m 26.1 160.6 l 26.1 161.4 l h f
+33.5 161 m 35.9 161.4 l 35.9 160.6 l h f
+85.5 208 m 85.1 210.4 l 85.9 210.4 l h f
+85.5 203 m 85.9 200.6 l 85.1 200.6 l h f
+0 g
+BT
+/F2 3.6 Tf 1 0 0 -1 11 14.6 Tm (Vista desde arriba, la parte delantera queda a la derecha) Tj
+/F1 3.6 Tf 0 -1 -1 0 84.5 90.002 Tm (120) Tj
+/F1 3.6 Tf 1 0 0 -1 99.5 35.6 Tm (Chapa de acero de 5, 120 de ancho, doblada: 40) Tj
+/F1 3.6 Tf 1 0 0 -1 99.5 40.6 Tm (hacia abajo desde arriba del bastidor y luego 50) Tj
+/F1 3.6 Tf 1 0 0 -1 99.5 45.6 Tm (hacia delante.) Tj
+/F1 3.6 Tf 1 0 0 -1 99.5 51.4 Tm (El ala vertical va en una muesca del travesa\361o) Tj
+/F1 3.6 Tf 1 0 0 -1 99.5 56.4 Tm (delantero de arriba, en el centro del robot y) Tj
+/F1 3.6 Tf 1 0 0 -1 99.5 61.4 Tm (enrasada con su cara superior.) Tj
+/F1 3.6 Tf 1 0 0 -1 99.5 67.2 Tm (As\355, la cara superior del ala horizontal queda a) Tj
+/F1 3.6 Tf 1 0 0 -1 99.5 72.2 Tm (445 del suelo.) Tj
+/F1 3.6 Tf 1 0 0 -1 99.5 78 Tm (Sin taladros.) Tj
+/F2 3.6 Tf 1 0 0 -1 11 155.6 Tm (Vista desde el lado derecho, la parte delantera queda a la derecha) Tj
+/F1 3.6 Tf 1 0 0 -1 51.498 214 Tm (50) Tj
+/F1 3.6 Tf 0 -1 -1 0 20.5 190.002 Tm (40) Tj
+/F1 3.6 Tf 1 0 0 -1 29.999 160 Tm (5) Tj
+/F1 3.6 Tf 0 -1 -1 0 84.5 206.501 Tm (5) Tj
+/F2 3.6 Tf 1 0 0 -1 11 223.6 Tm (Sin definir todav\355a) Tj
+/F1 3.6 Tf 1 0 0 -1 11 229.6 Tm (\225) Tj
+/F1 3.6 Tf 1 0 0 -1 14.5 229.6 Tm (La profundidad de la muesca del travesa\361o delantero de arriba, y el ala de la repisa que) Tj
+/F1 3.6 Tf 1 0 0 -1 14.5 234.6 Tm (entra en ella.) Tj
+/F1 3.6 Tf 1 0 0 -1 11 240.4 Tm (\225) Tj
+/F1 3.6 Tf 1 0 0 -1 14.5 240.4 Tm (Taladros de los tornillos de la c\341mara: a\372n por decidir, seg\372n el soporte impreso de la) Tj
+/F1 3.6 Tf 1 0 0 -1 14.5 245.4 Tm (c\341mara.) Tj
+/F2 6 Tf 1 0 0 -1 11 257.2 Tm (Repisa de la c\341mara) Tj
+/F1 3.6 Tf 1 0 0 -1 151.185 256.8 Tm (Todas las cotas en mil\355metros) Tj
+/F1 3 Tf 1 0 0 -1 8.5 264.8 Tm (Material) Tj
+/F2 3.6 Tf 1 0 0 -1 8.5 269.6 Tm (Acero) Tj
+/F1 3 Tf 1 0 0 -1 31.36 264.8 Tm (Espesor) Tj
+/F2 3.6 Tf 1 0 0 -1 31.36 269.6 Tm (5) Tj
+/F1 3 Tf 1 0 0 -1 52.54 264.8 Tm (Cantidad) Tj
+/F2 3.6 Tf 1 0 0 -1 52.54 269.6 Tm (1) Tj
+/F1 3 Tf 1 0 0 -1 75.4 264.8 Tm (Robot) Tj
+/F2 3.6 Tf 1 0 0 -1 75.4 269.6 Tm (Onirik V0) Tj
+/F1 3 Tf 1 0 0 -1 102.964 264.8 Tm (Revisi\363n) Tj
+/F2 3.6 Tf 1 0 0 -1 102.964 269.6 Tm (K6.1) Tj
+/F1 3 Tf 1 0 0 -1 125.824 264.8 Tm (Estado) Tj
+/F2 3.6 Tf 1 0 0 -1 125.824 269.6 Tm (borrador) Tj
+/F1 3 Tf 1 0 0 -1 151.372 264.8 Tm (Proyecci\363n) Tj
+/F2 3.6 Tf 1 0 0 -1 151.372 269.6 Tm (tercer diedro) Tj
+/F1 3 Tf 1 0 0 -1 187 264.8 Tm (Escala) Tj
+/F2 3.6 Tf 1 0 0 -1 187 269.6 Tm (1:1) Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000077 00000 n 
+0000000204 00000 n 
+0000000261 00000 n 
+0000000358 00000 n 
+0000000460 00000 n 
+0000000571 00000 n 
+0000000714 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 5 0 R >>
+startxref
+4732
+%%EOF

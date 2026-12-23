@@ -1,0 +1,88 @@
+---
+title: First run
+description: From an empty laptop to driving the robot, one action per step.
+---
+
+This page takes you from an empty laptop to your first drive. Do one step at a time, from top to bottom. If a check fails, stop there and look in [Troubleshooting](../troubleshooting/).
+
+The robot is built. Before its first drive it must pass [3.5 First power](../../start-here/first-power/), which sends you here to set up the laptop. You need two people: one who drives, and one who stays beside the robot with a hand at the AC button of the Anker.
+
+## The laptop
+
+1. Use a laptop with Linux. The game controller works only on Linux.
+2. Install an SSH client, git and Python 3. On Debian or Ubuntu: `sudo apt install openssh-client git python3`.
+3. Install the [Foxglove](https://foxglove.dev/download) app.
+
+## The robot software
+
+{/* The one block to swap when the robot software opens: replace the text below with the clone command.
+    These pages also say "not public yet", or that the software is not open: start-here/drive-robot, start-here/first-power,
+    start-here/build-robot, explanation/open-and-closed. */}
+
+4. **Get the robot software.** It is not public yet. Write to [hello@oniriklabs.ai](mailto:hello@oniriklabs.ai) to get it. Put one copy on the laptop and one on the robot, at the same version. On the robot, use the folder that the install steps name: the tools look for it there. You need the connection of the next section for the copy on the robot.
+
+The commands, files and settings of the robot software still use the old name of the robot, `oniri`.
+
+## Connect to the robot
+
+5. Ask the person who runs the robot for your robot's address and the robot user.
+6. Add the robot to the file `~/.ssh/config` on the laptop:
+
+   ```
+   Host oniri
+     HostName <your robot's address>
+     User <the robot user>
+   ```
+
+7. Make an SSH key, if you have none: `ssh-keygen -t ed25519`.
+8. Copy the key to the robot: `ssh-copy-id oniri`. If the robot takes no password, give the file `~/.ssh/id_ed25519.pub` to the person who runs the robot.
+9. Check the connection: `ssh oniri` opens a shell on the robot.
+
+## Install on the robot
+
+10. Install the robot software on the robot. Follow the install steps that come with it.
+11. On the robot, in the folder of the robot software, run `scripts/mode.sh status`. Its last line must start with `disarmed`.
+12. On the robot, in the same folder, build the drive program once: `cargo build --release -j4 --features twin --bin oniri-tui`. Do not use more than 4 jobs: the robot runs out of memory beside the robot app.
+
+## See the robot in Foxglove
+
+13. On the laptop, open the tunnel to the robot: `ssh -N -L 8765:127.0.0.1:8765 oniri`. Leave it open only while you work with the robot. While it is open, close every web browser on this laptop and connect only the Foxglove app. Read these docs on another device, or print the page.
+14. In Foxglove, open a connection: Foxglove WebSocket, `ws://localhost:8765`.
+15. Import the layout: Layouts, Import from file, then `deploy/foxglove/oniri.json` from your copy of the robot software.
+16. Check the panels. The status says **disarmed**. The camera picture moves. The lidar shows in the 3D panel.
+
+## The controller
+
+17. Connect the controller to the laptop: [Controller on a laptop](../controller/).
+18. On the laptop, in your copy of the robot software, start the drive program: `scripts/pad.py oniri`. It opens the drive screen of the robot in your terminal.
+19. Check the screen. The state is **DISARMED**, and the controller line says `controller connected, LB up`.
+
+Is this a new robot? Then go back to [3.5 First power](../../start-here/first-power/#3-wheels-in-the-air) now, and go on from there to [Drive the robot](../../start-here/drive-robot/). It has its own check with the wheels in the air. The two sections below are for a robot that has already passed First power.
+
+## Check the new build with the wheels in the air
+
+You have just installed the robot software, so this is a new build. Nobody touches the wheels during this check.
+
+20. Read the [floor rule](../floor-rule/). Every rule counts from here on.
+21. Put the robot on a stand, so that both drive wheels turn free. The floor rule says [what the stand must do](../floor-rule/#a-new-build-keeps-its-wheels-up).
+22. Ask the second person to put a hand at the AC button of the Anker.
+23. Arm the robot: hold Menu and LB for 1 s, with both sticks in the middle. Wait for **ARMED**, about 11 s.
+24. Hold LB, and drive forwards and backwards. Both wheels turn the right way.
+25. Let go of LB. The wheels slow down and stop.
+26. Press B. The screen shows **DISARMED**. If one step failed, stop here.
+
+## The first drive
+
+27. With the robot disarmed, put it on the floor.
+28. Clear 3 m around the robot. Only the driver and the second person stay.
+29. Read the speed limit on the drive screen. It is 0.028 m/s after each start. Never set it above 0.3 m/s.
+30. Check that the second person has a hand at the AC button of the Anker, clear of the wheels.
+31. Arm the robot: hold Menu and LB for 1 s, with both sticks in the middle.
+32. Wait until the screen shows **ARMED**. The checks take about 11 s.
+33. Hold LB, and push the left stick forwards a little. The robot drives.
+34. Let go of LB. The robot slows down and stops.
+35. Press B. The robot disarms.
+
+**The robot drives.** [Drive the robot](../../start-here/drive-robot/) has every control. The [daily card](../daily/) is the short list for every other day.
+
+When you stop: press `q` in the drive screen, close Foxglove, and close the tunnel with Ctrl-C.

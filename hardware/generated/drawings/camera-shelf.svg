@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="en" width="210mm" height="268mm" viewBox="0 0 210 268" role="img" fill="none" stroke="currentColor" stroke-linejoin="round" font-family="sans-serif">
+<!-- Generated from hardware/robot.yaml by make generate. Do not edit. -->
+<title>Camera shelf</title>
+<g data-part="camera_shelf_upright">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M28.5 147L33.5 147L33.5 27L28.5 27ZM28.5 203L33.5 203L33.5 168L28.5 168Z"/>
+</g>
+<g data-part="camera_shelf">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M33.5 147L78.5 147L78.5 27L33.5 27ZM28.5 208L78.5 208L78.5 203L28.5 203Z"/>
+</g>
+<path stroke-width="0.5" d="M28.5 147L78.5 147L78.5 27L28.5 27ZM33.5 147L33.5 27M28.5 208L78.5 208L78.5 203L33.5 203L33.5 168L28.5 168ZM6 239.6L204 239.6M6 6L204 6L204 261.6L6 261.6Z"/>
+<path stroke-width="0.18" d="M79.5 147L86.5 147M79.5 27L86.5 27M85.5 147L85.5 27M28.5 209L28.5 216M78.5 209L78.5 216M28.5 215L78.5 215M27.5 208L20.5 208M27.5 168L20.5 168M21.5 208L21.5 168M28.5 167L28.5 160M33.5 167L33.5 160M23.7 161L38.3 161M79.5 208L86.5 208M79.5 203L86.5 203M85.5 212.8L85.5 198.2M6 250.6L204 250.6M29.91 250.6L29.91 261.6M55.5 250.6L55.5 261.6M79.41 250.6L79.41 261.6M108.02 250.6L108.02 261.6M131.93 250.6L131.93 261.6M152.48 250.6L152.48 261.6M185.13 250.6L185.13 261.6"/>
+<path fill="currentColor" stroke="none" d="M85.5 147L85.9 144.6L85.1 144.6ZM85.5 27L85.1 29.4L85.9 29.4ZM28.5 215L30.9 215.4L30.9 214.6ZM78.5 215L76.1 214.6L76.1 215.4ZM21.5 208L21.9 205.6L21.1 205.6ZM21.5 168L21.1 170.4L21.9 170.4ZM28.5 161L26.1 160.6L26.1 161.4ZM33.5 161L35.9 161.4L35.9 160.6ZM85.5 208L85.1 210.4L85.9 210.4ZM85.5 203L85.9 200.6L85.1 200.6Z"/>
+<g fill="currentColor" stroke="none" font-size="3.6">
+<text x="11" y="14.6" font-weight="700">Seen from above, the front is on the right</text>
+<text x="84.5" y="87" text-anchor="middle" transform="rotate(-90 84.5 87)">120</text>
+<text x="99.5" y="35.6">Steel plate 5, 120 wide, bent: 40 down from the</text>
+<text x="99.5" y="40.6">top of the frame, then 50 forward.</text>
+<text x="99.5" y="46.4">The upright stands in a notch of the top front</text>
+<text x="99.5" y="51.4">tube, in the middle of the robot, flush with its</text>
+<text x="99.5" y="56.4">top.</text>
+<text x="99.5" y="62.2">Then the top of the shelf is 445 above the ground.</text>
+<text x="99.5" y="68">No holes.</text>
+<text x="11" y="155.6" font-weight="700">Seen from the right side, the front is on the right</text>
+<text x="53.5" y="214" text-anchor="middle">50</text>
+<text x="20.5" y="188" text-anchor="middle" transform="rotate(-90 20.5 188)">40</text>
+<text x="31" y="160" text-anchor="middle">5</text>
+<text x="84.5" y="205.5" text-anchor="middle" transform="rotate(-90 84.5 205.5)">5</text>
+<text x="11" y="223.6" font-weight="700">Not set yet</text>
+<text x="11" y="229.6">•</text>
+<text x="14.5" y="229.6">How deep the notch in the top front tube is, and the flange of the shelf in it.</text>
+<text x="11" y="235.4">•</text>
+<text x="14.5" y="235.4">Camera screw holes: not decided yet, from the printed camera bracket.</text>
+<text x="11" y="247.2" font-size="6" font-weight="700">Camera shelf</text>
+<text x="199" y="246.8" text-anchor="end">All dimensions in millimetres</text>
+<text x="8.5" y="254.8" font-size="3">Material</text>
+<text x="8.5" y="259.6" font-weight="700">Steel</text>
+<text x="32.41" y="254.8" font-size="3">Thickness</text>
+<text x="32.41" y="259.6" font-weight="700">5</text>
+<text x="58" y="254.8" font-size="3">Quantity</text>
+<text x="58" y="259.6" font-weight="700">1</text>
+<text x="81.91" y="254.8" font-size="3">Robot</text>
+<text x="81.91" y="259.6" font-weight="700">Onirik V0</text>
+<text x="110.52" y="254.8" font-size="3">Revision</text>
+<text x="110.52" y="259.6" font-weight="700">K6.1</text>
+<text x="134.43" y="254.8" font-size="3">Status</text>
+<text x="134.43" y="259.6" font-weight="700">draft</text>
+<text x="154.98" y="254.8" font-size="3">Projection</text>
+<text x="154.98" y="259.6" font-weight="700">third angle</text>
+<text x="187.63" y="254.8" font-size="3">Scale</text>
+<text x="187.63" y="259.6" font-weight="700">1:1</text>
+</g>
+</svg>

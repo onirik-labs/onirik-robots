@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="en" width="210mm" height="278mm" viewBox="0 0 210 278" role="img" fill="none" stroke="currentColor" stroke-linejoin="round" font-family="sans-serif">
+<!-- Generated from hardware/robot.yaml by make generate. Do not edit. -->
+<title>Frame: tubes and cut list</title>
+<g data-part="rail_top_left">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M28.5 35L148.5 35L148.5 27L28.5 27Z"/>
+<path stroke-width="0.5" d="M28.5 35L148.5 35L148.5 27L28.5 27Z"/>
+</g>
+<g data-part="rail_top_right">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M28.5 117L148.5 117L148.5 109L28.5 109ZM28.5 139L148.5 139L148.5 131L28.5 131Z"/>
+<path stroke-width="0.5" d="M28.5 117L148.5 117L148.5 109L28.5 109ZM28.5 139L148.5 139L148.5 131L28.5 131Z"/>
+</g>
+<g data-part="cross_top_front">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M140.5 109L148.5 109L148.5 35L140.5 35Z"/>
+<path stroke-width="0.5" d="M140.5 109L148.5 109L148.5 35L140.5 35Z"/>
+</g>
+<g data-part="cross_top_rear">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M28.5 109L36.5 109L36.5 35L28.5 35Z"/>
+<path stroke-width="0.5" d="M28.5 109L36.5 109L36.5 35L28.5 35Z"/>
+</g>
+<g data-part="rail_bottom_right">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M28.5 199L148.5 199L148.5 191L28.5 191Z"/>
+<path stroke-width="0.5" d="M28.5 199L148.5 199L148.5 191L28.5 191Z"/>
+</g>
+<g data-part="post_front_right">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M140.5 191L148.5 191L148.5 139L140.5 139Z"/>
+<path stroke-width="0.5" d="M140.5 191L148.5 191L148.5 139L140.5 139Z"/>
+</g>
+<g data-part="post_rear_right">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M28.5 191L36.5 191L36.5 139L28.5 139Z"/>
+<path stroke-width="0.5" d="M28.5 191L36.5 191L36.5 139L28.5 139Z"/>
+</g>
+<path stroke-width="0.5" d="M6 249.2L204 249.2M6 6L204 6L204 271.2L6 271.2Z"/>
+<path stroke-width="0.18" d="M28.5 26L28.5 19M148.5 26L148.5 19M28.5 20L148.5 20M149.5 117L156.5 117M149.5 27L156.5 27M155.5 117L155.5 27M27.5 35L20.5 35M27.5 27L20.5 27M21.5 35L21.5 27M149.5 199L156.5 199M149.5 131L156.5 131M155.5 199L155.5 131M27.5 199L20.5 199M27.5 191L20.5 191M21.5 199L21.5 191M27.5 191L20.5 191M27.5 139L20.5 139M21.5 191L21.5 139M148.5 135L165.5 135L166.5 135M11 206.4L187 206.4M11 211.4L187 211.4M11 216.4L187 216.4M11 221.4L187 221.4M6 260.2L204 260.2M39.33 260.2L39.33 271.2M65.93 260.2L65.93 271.2M97.24 260.2L97.24 271.2M123.85 260.2L123.85 271.2M147.09 260.2L147.09 271.2M182.43 260.2L182.43 271.2"/>
+<circle stroke-width="0.18" cx="88.5" cy="31" r="2.9"/>
+<circle stroke-width="0.18" cx="88.5" cy="113" r="2.9"/>
+<circle stroke-width="0.18" cx="144.5" cy="72" r="2.9"/>
+<circle stroke-width="0.18" cx="32.5" cy="72" r="2.9"/>
+<circle stroke-width="0.18" cx="88.5" cy="195" r="2.9"/>
+<circle stroke-width="0.18" cx="88.5" cy="135" r="2.9"/>
+<circle stroke-width="0.18" cx="144.5" cy="165" r="2.9"/>
+<circle stroke-width="0.18" cx="32.5" cy="165" r="2.9"/>
+<path fill="currentColor" stroke="none" d="M28.5 20L30.9 20.4L30.9 19.6ZM148.5 20L146.1 19.6L146.1 20.4ZM155.5 117L155.9 114.6L155.1 114.6ZM155.5 27L155.1 29.4L155.9 29.4ZM21.5 35L21.9 32.6L21.1 32.6ZM21.5 27L21.1 29.4L21.9 29.4ZM155.5 199L155.9 196.6L155.1 196.6ZM155.5 131L155.1 133.4L155.9 133.4ZM21.5 199L21.9 196.6L21.1 196.6ZM21.5 191L21.1 193.4L21.9 193.4ZM21.5 191L21.9 188.6L21.1 188.6ZM21.5 139L21.1 141.4L21.9 141.4ZM148.5 135L150.9 135.4L150.9 134.6Z"/>
+<g fill="currentColor" stroke="none" font-size="3.6">
+<text x="11" y="14.6" font-weight="700">Seen from above, the front is on the right</text>
+<text x="88.5" y="32.3" text-anchor="middle" font-weight="700">A</text>
+<text x="88.5" y="114.3" text-anchor="middle" font-weight="700">A</text>
+<text x="144.5" y="73.3" text-anchor="middle" font-weight="700">B</text>
+<text x="32.5" y="73.3" text-anchor="middle" font-weight="700">B</text>
+<text x="88.5" y="19" text-anchor="middle">600</text>
+<text x="154.5" y="72" text-anchor="middle" transform="rotate(-90 154.5 72)">450</text>
+<text x="20.5" y="31" text-anchor="middle" transform="rotate(-90 20.5 31)">40</text>
+<text x="11" y="125.6" font-weight="700">Seen from the right side, the front is on the right</text>
+<text x="88.5" y="196.3" text-anchor="middle" font-weight="700">A</text>
+<text x="88.5" y="136.3" text-anchor="middle" font-weight="700">A</text>
+<text x="144.5" y="166.3" text-anchor="middle" font-weight="700">D</text>
+<text x="32.5" y="166.3" text-anchor="middle" font-weight="700">D</text>
+<text x="154.5" y="165" text-anchor="middle" transform="rotate(-90 154.5 165)">340</text>
+<text x="20.5" y="195" text-anchor="middle" transform="rotate(-90 20.5 195)">40</text>
+<text x="20.5" y="165" text-anchor="middle" transform="rotate(-90 20.5 165)">260</text>
+<text x="167.5" y="136.26">End cap, black PE</text>
+<text x="167.5" y="141.26">8 in all, after paint</text>
+<text x="19" y="205.4" font-weight="700">Tubes to cut</text>
+<text x="133" y="205.4" text-anchor="end" font-weight="700">Length</text>
+<text x="159" y="205.4" text-anchor="end" font-weight="700">(inches)</text>
+<text x="185" y="205.4" text-anchor="end" font-weight="700">Quantity</text>
+<text x="11" y="210.4">A</text>
+<text x="19" y="210.4">Long tubes, front to back</text>
+<text x="133" y="210.4" text-anchor="end">600</text>
+<text x="159" y="210.4" text-anchor="end">(23.62)</text>
+<text x="185" y="210.4" text-anchor="end">4</text>
+<text x="11" y="215.4">B</text>
+<text x="19" y="215.4">Cross tubes, between the long ones</text>
+<text x="133" y="215.4" text-anchor="end">370</text>
+<text x="159" y="215.4" text-anchor="end">(14.57)</text>
+<text x="185" y="215.4" text-anchor="end">4</text>
+<text x="11" y="220.4">D</text>
+<text x="19" y="220.4">Corner posts, between bottom and top</text>
+<text x="133" y="220.4" text-anchor="end">260</text>
+<text x="159" y="220.4" text-anchor="end">(10.24)</text>
+<text x="185" y="220.4" text-anchor="end">4</text>
+<text x="11" y="227.6">Square tube 40 x 40 x 1.5, 4,920 in all without what the saw takes. Lengths within 1.</text>
+<text x="11" y="233.4">Both diagonals, bottom and top: 750 at the outer corners, within 2. Flat within 1.5.</text>
+<text x="11" y="239.2">Corners: tack, measure, then weld all along the joint. Not set yet: how thick the welds are.</text>
+<text x="11" y="245">Galvanised tube gives toxic fumes. Grind the zinc off at every joint before you weld.</text>
+<text x="11" y="256.8" font-size="6" font-weight="700">Frame: tubes and cut list</text>
+<text x="199" y="256.4" text-anchor="end">All dimensions in millimetres</text>
+<text x="8.5" y="264.4" font-size="3">Material</text>
+<text x="8.5" y="269.2" font-weight="700">S235 steel</text>
+<text x="41.83" y="264.4" font-size="3">Quantity</text>
+<text x="41.83" y="269.2" font-weight="700">1</text>
+<text x="68.43" y="264.4" font-size="3">Robot</text>
+<text x="68.43" y="269.2" font-weight="700">Onirik V0</text>
+<text x="99.74" y="264.4" font-size="3">Revision</text>
+<text x="99.74" y="269.2" font-weight="700">K6.1</text>
+<text x="126.35" y="264.4" font-size="3">Status</text>
+<text x="126.35" y="269.2" font-weight="700">draft</text>
+<text x="149.59" y="264.4" font-size="3">Projection</text>
+<text x="149.59" y="269.2" font-weight="700">third angle</text>
+<text x="184.93" y="264.4" font-size="3">Scale</text>
+<text x="184.93" y="269.2" font-weight="700">1:5</text>
+</g>
+</svg>

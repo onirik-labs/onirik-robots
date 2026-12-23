@@ -1,0 +1,25 @@
+---
+// An SVG of hardware/generated/drawings inside the page, with its caption in the slot. So it has the colours of the theme.
+// On a phone it keeps a size that one can read, and scrolls sideways.
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+const texts = import.meta.glob<string>('../../../../hardware/generated/drawings/*.svg', { query: '?raw', import: 'default', eager: true });
+const svg = Object.entries(texts).find(([path]) => path.endsWith(`/${id}.svg`))![1].replace(/ width="[^"]+" height="[^"]+"/, '');
+---
+<figure class="drawing" id={`drawing-${id}`}>
+  <div class="sheet" tabindex="0" role="region" aria-label={`Drawing: ${title}`} set:html={svg} />
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .drawing { margin: 1.5rem 0; break-inside: avoid; }
+  .sheet { overflow-x: auto; color: var(--sl-color-white); }
+  .sheet :global(svg) { display: block; width: 100%; min-width: 42rem; height: auto; max-width: none; }
+  figcaption { margin-top: 0.5rem; font-size: 0.875rem; }
+  @media print {
+    .sheet { overflow: visible; color: black; }
+    .sheet :global(svg) { min-width: 0; max-height: 23cm; }
+  }
+</style>

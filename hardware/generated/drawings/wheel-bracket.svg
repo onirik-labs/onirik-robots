@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="en" width="210mm" height="233mm" viewBox="0 0 210 233" role="img" fill="none" stroke="currentColor" stroke-linejoin="round" font-family="sans-serif">
+<!-- Generated from hardware/robot.yaml by make generate. Do not edit. -->
+<title>Wheel bracket</title>
+<g data-part="wheel_bracket_right">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M35 127L125 127L125 27L35 27Z"/>
+<path stroke-width="0.5" d="M35 127L125 127L125 27L35 27ZM72.5 107L87.5 107L87.5 47L72.5 47Z"/>
+</g>
+<path stroke-width="0.5" d="M6 204.6L204 204.6M6 6L204 6L204 226.6L6 226.6Z"/>
+<path stroke-width="0.18" d="M35 26L35 19M125 26L125 19M35 20L125 20M126 127L133 127M126 27L133 27M132 127L132 27M72.5 128L72.5 135M87.5 128L87.5 135M72.5 134L87.5 134M34 107L27 107M34 47L27 47M28 107L28 47M35 128L35 142M72.5 128L72.5 142M35 141L72.5 141M34 127L20 127M34 107L20 107M21 127L21 107M80 77L142 77L143 77M6 215.6L204 215.6M29.91 215.6L29.91 226.6M55.5 215.6L55.5 226.6M79.41 215.6L79.41 226.6M108.02 215.6L108.02 226.6M131.93 215.6L131.93 226.6M152.48 215.6L152.48 226.6M185.13 215.6L185.13 226.6"/>
+<path stroke-width="0.27" stroke-dasharray="2 1.2" d="M45 71L115 71L115 41L45 41ZM45 113L115 113L115 83L45 83Z"/>
+<path stroke-width="0.18" stroke-dasharray="4 0.8 0.8 0.8" d="M75 77L85 77M80 72L80 82"/>
+<path fill="currentColor" stroke="none" d="M35 20L37.4 20.4L37.4 19.6ZM125 20L122.6 19.6L122.6 20.4ZM132 127L132.4 124.6L131.6 124.6ZM132 27L131.6 29.4L132.4 29.4ZM72.5 134L74.9 134.4L74.9 133.6ZM87.5 134L85.1 133.6L85.1 134.4ZM28 107L28.4 104.6L27.6 104.6ZM28 47L27.6 49.4L28.4 49.4ZM35 141L37.4 141.4L37.4 140.6ZM72.5 141L70.1 140.6L70.1 141.4ZM21 127L21.4 124.6L20.6 124.6ZM21 107L20.6 109.4L21.4 109.4ZM80 77L82.4 77.4L82.4 76.6Z"/>
+<g fill="currentColor" stroke="none" font-size="3.6">
+<text x="11" y="14.6" font-weight="700">Right bracket, seen from outside, the front is on the right</text>
+<text x="80" y="19" text-anchor="middle">90</text>
+<text x="131" y="77" text-anchor="middle" transform="rotate(-90 131 77)">100</text>
+<text x="80" y="133" text-anchor="middle">15</text>
+<text x="27" y="77" text-anchor="middle" transform="rotate(-90 27 77)">60</text>
+<text x="53.75" y="140" text-anchor="middle">37.5</text>
+<text x="20" y="117" text-anchor="middle" transform="rotate(-90 20 117)">20</text>
+<text x="144" y="78.26">Axle, 90 above</text>
+<text x="144" y="83.26">the ground</text>
+<text x="11" y="149.6">Steel plate 5, bent into a channel: the web 90 x 100, and two sides of 40 bent the same way.</text>
+<text x="11" y="155.4">The slot, 15 x 60, is in the middle of the web. The axle and the motor cable pass it.</text>
+<text x="11" y="161.2">Dashed: the two clamp plates, inside the web, one above the axle and one below it.</text>
+<text x="11" y="167">Weld the top edges under the bottom side tube of the box, centred on the axle, the web flush</text>
+<text x="11" y="172">with the outer side. The left and the right bracket are mirror images.</text>
+<text x="11" y="177.8">No DXF file: the bend allowance is not known.</text>
+<text x="11" y="183.6">Sizes within 1.</text>
+<text x="11" y="189.4" font-weight="700">Not set yet</text>
+<text x="11" y="195.4">•</text>
+<text x="14.5" y="195.4">Level the robot: move the axle up the slot to 50 below the frame. As built it is 80 below,</text>
+<text x="14.5" y="200.4">at the bottom end of the slot; the box is 170 off the floor here and 140 at the rear.</text>
+<text x="11" y="212.2" font-size="6" font-weight="700">Wheel bracket</text>
+<text x="199" y="211.8" text-anchor="end">All dimensions in millimetres</text>
+<text x="8.5" y="219.8" font-size="3">Material</text>
+<text x="8.5" y="224.6" font-weight="700">Steel</text>
+<text x="32.41" y="219.8" font-size="3">Thickness</text>
+<text x="32.41" y="224.6" font-weight="700">5</text>
+<text x="58" y="219.8" font-size="3">Quantity</text>
+<text x="58" y="224.6" font-weight="700">2</text>
+<text x="81.91" y="219.8" font-size="3">Robot</text>
+<text x="81.91" y="224.6" font-weight="700">Onirik V0</text>
+<text x="110.52" y="219.8" font-size="3">Revision</text>
+<text x="110.52" y="224.6" font-weight="700">K6.1</text>
+<text x="134.43" y="219.8" font-size="3">Status</text>
+<text x="134.43" y="224.6" font-weight="700">draft</text>
+<text x="154.98" y="219.8" font-size="3">Projection</text>
+<text x="154.98" y="224.6" font-weight="700">third angle</text>
+<text x="187.63" y="219.8" font-size="3">Scale</text>
+<text x="187.63" y="224.6" font-weight="700">1:1</text>
+</g>
+</svg>

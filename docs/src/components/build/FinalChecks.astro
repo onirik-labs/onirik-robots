@@ -1,0 +1,20 @@
+---
+// What the model says about the whole robot without modules, to compare with the real one.
+import configs from '../../data/configs.json';
+import robot from '../../data/robot.json';
+import { quantity } from '../../scripts/format.ts';
+import StatusPill from '../StatusPill.astro';
+const base = configs.configs.find((c) => c.modules.length === 0)!, [x, y, z] = base.centre_of_mass_mm;
+const wanted = ['mass', 'length', 'width', 'height', 'frame_top', 'track_width', 'drive_share', 'lidar_height', 'camera_height'];
+const rows = wanted.map((id) => robot.specs.find((s) => s.id === id)!);
+---
+<table>
+  <thead><tr><th>Measure</th><th>The model says</th><th>Source</th></tr></thead>
+  <tbody>
+    {rows.map((s) => <tr><td>{s.label}</td><td>{quantity(s)}</td><td><StatusPill status={s.status} /></td></tr>)}
+    <tr><td>Centre of mass, from the middle of the frame and from the ground</td><td>{x} mm to the front, {y} mm to the left, {z} mm high</td><td><StatusPill status={base.mass_status} /></td></tr>
+  </tbody>
+</table>
+<style>
+  td:last-child { white-space: nowrap; }
+</style>

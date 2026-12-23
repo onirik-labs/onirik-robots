@@ -1,0 +1,191 @@
+%PDF-1.4
+% Generated from hardware/robot.yaml by make generate. Do not edit.
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Lang (es) /ViewerPreferences << /PrintScaling /None /DisplayDocTitle true >> >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title <FEFF004200610073007400690064006F0072003A0020006400F3006E00640065002000760061006E00200073006F006C006400610064006100730020006C0061007300200070006C0061006300610073> >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.276 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 6258 >>
+stream
+2.834646 0 0 -2.834646 0 690.236 cm
+1 j 0 G
+0.93 g
+28.5 54 m 88.5 54 l 88.5 50 l 28.5 50 l h f
+28.5 24 m 88.5 24 l 88.5 20 l 28.5 20 l h f
+84.5 50 m 88.5 50 l 88.5 24 l 84.5 24 l h f
+28.5 50 m 32.5 50 l 32.5 24 l 28.5 24 l h f
+62.7 134 m 66.7 134 l 66.7 130 l 62.7 130 l h f
+21.7 134 m 25.7 134 l 25.7 130 l 21.7 130 l h f
+62.7 104 m 66.7 104 l 66.7 100 l 62.7 100 l h f
+21.7 104 m 25.7 104 l 25.7 100 l 21.7 100 l h f
+25.7 134 m 62.7 134 l 62.7 130 l 25.7 130 l h f
+25.7 104 m 62.7 104 l 62.7 100 l 25.7 100 l h f
+62.7 130 m 66.7 130 l 66.7 104 l 62.7 104 l h f
+21.7 130 m 25.7 130 l 25.7 104 l 21.7 104 l h f
+0.5 w [] 0 d
+70 64 m 79 64 l 79 54 l 70 54 l h S
+29 55.5 m 39 55.5 l 39 54 l 29 54 l h S
+88.5 53.9 m 89 53.9 l 89 50.4 l 88.5 50.4 l h S
+88.5 50.4 m 95.5 50.4 l 95.5 49.9 l 88.5 49.9 l h S
+88.5 23.5 m 89 23.5 l 89 20 l 88.5 20 l h S
+88.5 24 m 93.5 24 l 93.5 23.5 l 88.5 23.5 l h S
+62.7 144 m 66.7 144 l 66.7 134 l 62.7 134 l h S
+21.7 144 m 25.7 144 l 25.7 134 l 21.7 134 l h S
+40.45 133.9 m 47.95 133.9 l 47.95 130.4 l 40.45 130.4 l h S
+40.45 130.4 m 47.95 130.4 l 47.95 129.9 l 40.45 129.9 l h S
+38.2 103.5 m 50.2 103.5 l 50.2 100 l 38.2 100 l h S
+38.2 104 m 50.2 104 l 50.2 103.5 l 38.2 103.5 l h S
+6 162 m 204 162 l S
+6 6 m 204 6 l 204 184 l 6 184 l h S
+0.18 w [] 0 d
+28.5 54 m 88.5 54 l 88.5 50 l 28.5 50 l h S
+28.5 24 m 88.5 24 l 88.5 20 l 28.5 20 l h S
+84.5 50 m 88.5 50 l 88.5 24 l 84.5 24 l h S
+28.5 50 m 32.5 50 l 32.5 24 l 28.5 24 l h S
+24.5 68 m 99.5 68 l S
+27.5 68 m 20.5 68 l S
+27.5 59 m 20.5 59 l S
+21.5 68 m 21.5 59 l S
+28.5 69 m 28.5 76 l S
+34 69 m 34 76 l S
+23.7 75 m 38.8 75 l S
+28.5 69 m 28.5 83 l S
+74.5 69 m 74.5 83 l S
+28.5 82 m 74.5 82 l S
+96.5 68 m 103.5 68 l S
+96.5 54 m 103.5 54 l S
+102.5 68 m 102.5 54 l S
+96.5 68 m 110.5 68 l S
+96.5 23.5 m 110.5 23.5 l S
+109.5 68 m 109.5 23.5 l S
+96.5 68 m 117.5 68 l S
+96.5 20 m 117.5 20 l S
+116.5 68 m 116.5 20 l S
+34 54.3 m 43 63 l 44 63 l S
+62.7 134 m 66.7 134 l 66.7 130 l 62.7 130 l h S
+21.7 134 m 25.7 134 l 25.7 130 l 21.7 130 l h S
+62.7 104 m 66.7 104 l 66.7 100 l 62.7 100 l h S
+21.7 104 m 25.7 104 l 25.7 100 l 21.7 100 l h S
+25.7 134 m 62.7 134 l 62.7 130 l 25.7 130 l h S
+25.7 104 m 62.7 104 l 62.7 100 l 25.7 100 l h S
+62.7 130 m 66.7 130 l 66.7 104 l 62.7 104 l h S
+21.7 130 m 25.7 130 l 25.7 104 l 21.7 104 l h S
+17.7 148 m 70.7 148 l S
+21.7 99 m 21.7 92 l S
+38.2 99 m 38.2 92 l S
+21.7 93 m 38.2 93 l S
+38.2 99 m 38.2 92 l S
+50.2 99 m 50.2 92 l S
+38.2 93 m 50.2 93 l S
+21.7 149 m 21.7 156 l S
+40.45 149 m 40.45 156 l S
+21.7 155 m 40.45 155 l S
+40.45 149 m 40.45 156 l S
+47.95 149 m 47.95 156 l S
+40.45 155 m 47.95 155 l S
+6 173 m 204 173 l S
+46.944 173 m 46.944 184 l S
+83.184 173 m 83.184 184 l S
+122.112 173 m 122.112 184 l S
+171.12 173 m 171.12 184 l S
+0.27 w [2 1.2] 0 d
+67.9 148 m 73.4 148 l 73.4 130 l 67.9 130 l h S
+15 148 m 20.5 148 l 20.5 130 l 15 130 l h S
+83.5 59 m 83.5 63.971 79.471 68 74.5 68 c 69.529 68 65.5 63.971 65.5 59 c 65.5 54.029 69.529 50 74.5 50 c 79.471 50 83.5 54.029 83.5 59 c h S
+0.18 w [4 0.8 0.8 0.8] 0 d
+69.5 59 m 79.5 59 l S
+74.5 54 m 74.5 64 l S
+34 68 m 34 52.5 l S
+0 g
+21.5 68 m 21.9 65.6 l 21.1 65.6 l h f
+21.5 59 m 21.1 61.4 l 21.9 61.4 l h f
+28.5 75 m 26.1 74.6 l 26.1 75.4 l h f
+34 75 m 36.4 75.4 l 36.4 74.6 l h f
+28.5 82 m 30.9 82.4 l 30.9 81.6 l h f
+74.5 82 m 72.1 81.6 l 72.1 82.4 l h f
+102.5 68 m 102.9 65.6 l 102.1 65.6 l h f
+102.5 54 m 102.1 56.4 l 102.9 56.4 l h f
+109.5 68 m 109.9 65.6 l 109.1 65.6 l h f
+109.5 23.5 m 109.1 25.9 l 109.9 25.9 l h f
+116.5 68 m 116.9 65.6 l 116.1 65.6 l h f
+116.5 20 m 116.1 22.4 l 116.9 22.4 l h f
+34 54.3 m 35.548 56.177 l 36.073 55.573 l h f
+21.7 93 m 24.1 93.4 l 24.1 92.6 l h f
+38.2 93 m 35.8 92.6 l 35.8 93.4 l h f
+38.2 93 m 40.6 93.4 l 40.6 92.6 l h f
+50.2 93 m 47.8 92.6 l 47.8 93.4 l h f
+21.7 155 m 24.1 155.4 l 24.1 154.6 l h f
+40.45 155 m 38.05 154.6 l 38.05 155.4 l h f
+40.45 155 m 42.85 155.4 l 42.85 154.6 l h f
+47.95 155 m 45.55 154.6 l 45.55 155.4 l h f
+0 g
+BT
+/F2 3.6 Tf 1 0 0 -1 11 14.6 Tm (Vista desde el lado derecho, la parte delantera queda a la derecha) Tj
+/F1 3.6 Tf 0 -1 -1 0 20.5 65.502 Tm (90) Tj
+/F1 3.6 Tf 1 0 0 -1 29.248 74 Tm (55) Tj
+/F1 3.6 Tf 1 0 0 -1 48.498 81 Tm (460) Tj
+/F1 3.6 Tf 0 -1 -1 0 101.5 64.002 Tm (140) Tj
+/F1 3.6 Tf 0 -1 -1 0 108.5 48.752 Tm (445) Tj
+/F1 3.6 Tf 0 -1 -1 0 115.5 47.002 Tm (480) Tj
+/F1 3.6 Tf 1 0 0 -1 45 64.26 Tm (Eje de giro) Tj
+/F2 3.6 Tf 1 0 0 -1 11 87.6 Tm (Vista desde delante. Esta vista va a la derecha de la anterior) Tj
+/F1 3.6 Tf 1 0 0 -1 26.948 92 Tm (165) Tj
+/F1 3.6 Tf 1 0 0 -1 41.198 92 Tm (120) Tj
+/F1 3.6 Tf 1 0 0 -1 26.571 154 Tm (187,5) Tj
+/F1 3.6 Tf 1 0 0 -1 42.198 154 Tm (75) Tj
+/F1 3.6 Tf 1 0 0 -1 81.4 94.6 Tm (Repisa del lidar: doblada, su ala vertical plana contra el) Tj
+/F1 3.6 Tf 1 0 0 -1 81.4 99.6 Tm (tubo delantero de abajo, su cara superior a nivel con la) Tj
+/F1 3.6 Tf 1 0 0 -1 81.4 104.6 Tm (chapa de suelo; sobresale 70 por delante.) Tj
+/F1 3.6 Tf 1 0 0 -1 81.4 110.4 Tm (Repisa de la c\341mara: en una muesca del tubo delantero de) Tj
+/F1 3.6 Tf 1 0 0 -1 81.4 115.4 Tm (arriba.) Tj
+/F1 3.6 Tf 1 0 0 -1 81.4 121.2 Tm (Esp\341rrago de tierra M6: en el montante trasero derecho, por) Tj
+/F1 3.6 Tf 1 0 0 -1 81.4 126.2 Tm (dentro, 60 sobre la chapa. Sin pintar.) Tj
+/F1 3.6 Tf 1 0 0 -1 81.4 132 Tm (Soportes de rueda: 90 de ancho, bajo los tubos laterales de) Tj
+/F1 3.6 Tf 1 0 0 -1 81.4 137 Tm (abajo, alma enrasada fuera.) Tj
+/F1 3.6 Tf 1 0 0 -1 81.4 142.8 Tm (Tacos de goma, sin soldar: centro a 55 de atr\341s y a 70 del) Tj
+/F1 3.6 Tf 1 0 0 -1 81.4 147.8 Tm (lado.) Tj
+/F1 3.6 Tf 1 0 0 -1 81.4 153.6 Tm (Sin definir: cordones, tornillos de ruedas locas.) Tj
+/F2 6 Tf 1 0 0 -1 11 169.6 Tm (Bastidor: d\363nde van soldadas las placas) Tj
+/F1 3.6 Tf 1 0 0 -1 151.185 169.2 Tm (Todas las cotas en mil\355metros) Tj
+/F1 3 Tf 1 0 0 -1 8.5 177.2 Tm (Robot) Tj
+/F2 3.6 Tf 1 0 0 -1 8.5 182 Tm (Onirik V0) Tj
+/F1 3 Tf 1 0 0 -1 49.444 177.2 Tm (Revisi\363n) Tj
+/F2 3.6 Tf 1 0 0 -1 49.444 182 Tm (K6.1) Tj
+/F1 3 Tf 1 0 0 -1 85.684 177.2 Tm (Estado) Tj
+/F2 3.6 Tf 1 0 0 -1 85.684 182 Tm (borrador) Tj
+/F1 3 Tf 1 0 0 -1 124.612 177.2 Tm (Proyecci\363n) Tj
+/F2 3.6 Tf 1 0 0 -1 124.612 182 Tm (tercer diedro) Tj
+/F1 3 Tf 1 0 0 -1 173.62 177.2 Tm (Escala) Tj
+/F2 3.6 Tf 1 0 0 -1 173.62 182 Tm (1:10) Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000077 00000 n 
+0000000204 00000 n 
+0000000261 00000 n 
+0000000358 00000 n 
+0000000460 00000 n 
+0000000651 00000 n 
+0000000794 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 5 0 R >>
+startxref
+7104
+%%EOF

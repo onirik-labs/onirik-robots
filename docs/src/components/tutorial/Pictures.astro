@@ -1,0 +1,94 @@
+---
+// The picture row of a step: one frame for each action, numbered like the lines of "Do this". Then both ends of its cable, if it has one,
+// and right and wrong, if a mistake is dangerous.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Both from './Both.astro';
+import Ends from './Ends.astro';
+import Picture from './Picture.astro';
+import RightWrong from './RightWrong.astro';
+import type { Step } from './types.ts';
+import photoMap from '../../build-photos.json';
+// Photos of the build and, under "motor-test" and "wiring", of the parts on the bench: the files are in docs/src/photos/build, which git ignores; a file that is not there is left out.
+// The page shows them as WebP, 480 or 960 pixels wide and in their own shape; a tap opens the photo as it was taken
+const files = import.meta.glob<ImageMetadata>('../../photos/build/*.jpg', { eager: true, import: 'default' });
+const byName = Object.fromEntries(Object.entries(files).map(([path, image]) => [path.split('/').pop()!, image]));
+/** wide: it has words on it that must be readable on a phone. */
+/** credit: somebody else took it, see credits of build-photos.json. */
+/** short: the words under the photo. Without it, the whole alt text. */
+type Photo = { file: string; alt: string; short?: string; wide?: boolean; credit?: string };
+interface Props {
+  set: string;
+  step: Step;
+}
+const { set, step } = Astro.props;
+const frames = step.frames ?? [step.id], key = step.id;
+const bench = set !== 'build'; // the motor test and the wiring show the parts on the bench
+const photos = (((set === 'motor-test' ? photoMap['motor-test'] : set === 'wiring' ? photoMap.wiring : photoMap.steps) as Record<string, Photo[]>)[step.id] ?? []).filter((p) => byName[p.file]);
+const credits = [...new Set(photos.flatMap((p) => p.credit ?? []))].map((name) => (photoMap.credits as Record<string, { by: string; source: string; licence: string; terms: string; changed: string }>)[name]!);
+---
+<div class="pictures">
+  <div class:list={['row', { many: frames.length > 1, table: set === 'motor-test' && frames.length > 1 }]}>
+    {frames.map((frame, i) => (
+      <figure class:list={['picture frame', { bench: step.bench?.includes(frame) }]} id={`picture-${key}${frames.length > 1 ? `-${i + 1}` : ''}`}>
+        {frames.length > 1 && <span class="number" aria-hidden="true">{i + 1}</span>}
+        {step.bench?.includes(frame) && <span class="where"><Both en="On the bench" es="En el banco" /></span>}
+        <Picture set={set} id={frame} />
+      </figure>
+    ))}
+  </div>
+  {photos.length > 0 && (
+    <div class:list={['photos', { last: bench }]} aria-label={bench ? 'Photos of the parts' : 'Photos of the first chassis'}>
+      {photos.map((p) => (
+        <figure class:list={['photo', { wide: p.wide }]}>
+          <a href={byName[p.file]!.src}><Image src={byName[p.file]!} widths={[480, 960]} sizes={p.wide ? '(min-width: 34rem) 30rem, 100vw' : '(min-width: 34rem) 11rem, 50vw'} format="webp" alt={p.alt} loading="lazy" decoding="async" /></a>
+          <figcaption>{p.short ?? p.alt}</figcaption>
+        </figure>
+      ))}
+      {credits.length > 0 && <details class="credit"><summary>Photo credits</summary><p>{credits.map((c) => <span><a href={c.source}>{c.by}</a>, <a href={c.terms}>{c.licence}</a>. {c.changed} </span>)}</p></details>}
+    </div>
+  )}
+  {step.cable && step.ends && <Ends set={set} cable={step.cable} ends={step.ends} />}
+  {step.danger && <RightWrong set={set} id={step.pair ?? step.id} right={step.danger.right} wrong={step.danger.wrong} es={step.es?.danger} />}
+</div>
+<style>
+  .pictures { display: grid; gap: 0.75rem; align-content: start; }
+  .pictures > .photos, .pictures > .row { margin: 0; } /* the gap is enough: the text style of the site adds a margin */
+  .row { display: grid; gap: 0.75rem; }
+  .row.many { grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); } /* side by side only where the words stay readable */
+  figure { position: relative; margin: 0; border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-card); background: var(--oni-surface); overflow: hidden; }
+  /* A sub-assembly on the bench, as the call-out box of a building-toy manual: its own frame, dashed, and its label */
+  .bench { border: 2px dashed var(--oni-mark); }
+  .where { position: absolute; top: 0.55rem; right: 0.75rem; color: var(--oni-mark); font: 600 0.8125rem/1.5 var(--oni-font-body); }
+  .number { position: absolute; top: 0.5rem; left: 0.5rem; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: var(--oni-radius-round); background: var(--oni-ink); color: var(--oni-bg); font: 600 1rem var(--oni-font-display); }
+  .table .frame { padding-top: 2rem; } /* these pictures have no free corner for the number */
+  /* Two side by side on a phone, so that it loads the small file; a tap opens the photo */
+  .photos { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr)); }
+  .credit { grid-column: 1 / -1; margin: 0; font-size: 0.8125rem; color: var(--oni-muted); } /* folded: on the step it was 40 words before the work (audit B19) */
+  .credit summary { cursor: pointer; }
+  .credit p { margin: 0.25rem 0 0; }
+  .photo.wide { grid-column: 1 / -1; }
+  .photos.last { order: 1; } /* on the bench, right and wrong come before the photos */
+  .photo img { display: block; width: 100%; height: auto; }
+  .photo figcaption { padding: 0.4rem 0.6rem; font-size: 0.8125rem; color: var(--oni-muted); }
+  @media print {
+    .row.many { grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+    .row.table { grid-template-columns: repeat(3, 1fr); }
+    .table .frame { padding-top: 1.25rem; }
+    .number { top: 0.1rem; }
+    .pictures:has(> .table) { display: contents; } /* three pictures side by side need the whole page; the photo stands beside the parts */
+    .row.table { grid-column: 1 / -1; }
+    .row.table ~ .photos { grid-template-columns: 1fr; align-content: start; }
+    .photos { grid-template-columns: 1fr 1fr; gap: 0.4rem; } /* a step stays on one page */
+    .row.table ~ .photos:has(> .photo:nth-of-type(2)) { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(2.2cm, 1fr)); } /* more than one photo: one row under the drawings */
+    .row.table ~ .photos:has(> .photo:nth-of-type(2)) > .photo { grid-column: auto; }
+    .row.table ~ .photos:has(> .photo:nth-of-type(2)) :global(img) { width: 100%; height: auto; max-height: 4.5cm; object-fit: contain; }
+    .photos:has(> .photo:nth-of-type(2)) { grid-template-columns: repeat(auto-fit, minmax(3cm, 1fr)); } /* two or more: small, in rows; the notes have the words */
+    .photos:has(> .photo:nth-of-type(2)) > .photo { grid-column: auto; }
+    .photos:has(> .photo:nth-of-type(2)) :global(img) { max-height: 3cm; object-fit: contain; }
+    .photos > .credit { grid-column: 1 / -1; }
+    .credit summary { list-style: none; }
+    .credit::details-content { display: block; content-visibility: visible; } /* on paper the licences stay printed */
+    .photo figcaption { padding: 0.2rem 0.4rem; font-size: 7.5pt; line-height: 1.25; }
+  }
+</style>

@@ -1,0 +1,20 @@
+---
+// The site is light, so the documentation starts light too, also where the computer prefers dark. The switch in the bar offers dark, and "auto" to follow
+// the computer. The first version of these pages was dark and stored "dark" without a choice of the reader, so what is stored counts only from this look on.
+// Starlight keeps the choice as "dark", "light" or an empty text for "auto", and its switch reads it; this script runs before the first paint.
+import text from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
+import title from '@fontsource/barlow-semi-condensed/files/barlow-semi-condensed-latin-700-normal.woff2?url';
+---
+{/* Asked for at once, so that the first screen does not move when it arrives */}
+{[text, title].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+<script is:inline>
+  (() => {
+    let theme = 'light';
+    try {
+      theme = localStorage.getItem('starlight-theme');
+      if (theme === null || !localStorage.getItem('oni-look')) localStorage.setItem('starlight-theme', (theme = 'light'));
+      localStorage.setItem('oni-look', 'proof');
+    } catch {}
+    document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  })();
+</script>

@@ -1,0 +1,238 @@
+---
+// One step of a tutorial, in the order of docs/dev/TUTORIALS.md: number and title, who, the picture row, the warning, the parts box, what to do,
+// and the fold-outs (no "Done when" box: owner, 2026-12-14; the plain-text copy keeps it). On the table (short) no box repeats the picture: after the warning
+// come at most two plain lines and the limit "Go on only if". The parts, the wires, the checks and the ways of the GUI and of odrivetool are one tap away (audit B8), and why and the sources are only in the Markdown twin (owner, 2026-12-16: too much text). What a person writes down is in the checklist (owner, 2026-12-15). A step with power shows how to cut it; the tutorial's bar does that once it runs.
+import { inline } from '../../scripts/inline.ts';
+import { at } from '../../scripts/paths.ts';
+import Both from './Both.astro';
+import Code from './Code.astro';
+import MeterHelp from './MeterHelp.astro';
+import Parts from './Parts.astro';
+import Pictures from './Pictures.astro';
+import Source from './Source.astro';
+import Trade from './Trade.astro';
+import Wires from './Wires.astro';
+import { wiresOf } from '../../scripts/connections.ts';
+import { LINKS, type Source as Read, type Step } from './types.ts';
+interface Props {
+  step: Step;
+  steps: Step[];
+  set: string;
+  sources: Record<string, Read>;
+  code?: Record<string, string>;
+  /** What a label above the commands says, by the name of the commands. */
+  labels?: Record<string, string>;
+  /** The table of the GUI, for the step whose commands are settings. */
+  gui?: { page: string; field: string; value: string }[];
+  cut?: string;
+  safety: boolean;
+  /** The first step: it shows before the script comes. */
+  lead: boolean;
+}
+const { step, steps, set, sources, code = {}, labels = {}, gui = [], cut, safety, lead } = Astro.props;
+const id = `step-${step.at}`, title = `title-${step.at}`;
+const again = step.again ? steps.slice(steps.findIndex((s) => s.at === step.again![0]), steps.findIndex((s) => s.at === step.again![1]) + 1) : [];
+const wires = wiresOf(set, step);
+const pages = [...new Set(gui.map((row) => row.page))];
+const WHOLE = ['settings', 'readback'];
+const short = set === 'motor-test';
+const CHECKLIST: Record<string, string> = { motor_test: 'first-wheel', table_tests: 'table-tests-checklist' };
+---
+<section class="step" id={id} data-step={step.at} data-lead={lead ? '' : undefined} data-power={step.power ? '' : undefined} data-safety={safety ? '' : undefined}
+  data-trades={step.who.join('|')} aria-labelledby={title}>
+  <slot />
+  <header>
+    <h2 id={title} tabindex="-1"><span class="number">{step.at}</span> <Both en={step.title} es={step.es?.title} /></h2>
+    <Trade who={step.who} />
+  </header>
+  <div class="body">
+    <Pictures set={set} step={step} />
+    <div class="text">
+      {step.warn && <ul class="warn">{step.warn.map((text, i) => <li><Both en={text} es={step.es?.warn?.[i]} /></li>)}</ul>}
+      {step.open && (
+        <dl class="unknown" aria-label="Not measured or not decided yet">
+          {step.open.map(({ name, value }) => <><dt>{name}</dt><dd>{value}</dd></>)}
+        </dl>
+      )}
+      {!short && <h3><Both en="You need" es={step.es && 'Necesitas'} /></h3>}
+      {!short && <Parts things={step.need} />}
+      {step.careful && <p class="careful"><Both en={step.careful} es={step.es?.careful} /></p>}
+      {short && step.do.map((text, i) => <p class="line"><Both en={text} es={step.es?.do[i]} /></p>)}
+      {!short && step.do.length > 0 && <h3><Both en="Do this" es={step.es && 'Haz esto'} /></h3>}
+      {!short && step.do.length > 0 && <ol class="do">{step.do.map((text, i) => <li><Both en={text} es={step.es?.do[i]} /></li>)}</ol>}
+      {step.again && (
+        <ul class="again" aria-label="The steps to do again">
+          {again.map((s) => <li>Step {s.at}: <a href={`#step-${s.at}`}>{s.title}</a></li>)}
+        </ul>
+      )}
+    </div>
+  </div>
+  {!short && wires.length > 0 && <Wires wires={wires} />}
+  {!step.ways && step.code && <Code code={code[step.code]!} label={labels[step.code]!} whole={WHOLE.includes(step.code)} />}
+  {short && <p class="limit"><strong><Both en="Go on only if:" es={step.es && 'Sigue solo si:'} /></strong> <Both en={step.done} es={step.es?.done} /></p>}
+  {!short && step.measure && (
+    <fieldset class="measure">
+      <legend>Write down</legend>
+      {step.measure.map(({ id, name, unit }) => <label><span>{name}</span><input type="text" autocomplete="off" data-number={id} /><span class="unit">{unit}</span></label>)}
+    </fieldset>
+  )}
+  <div class:list={{ folds: short }}>
+  {short && (
+    <details class="more fold">
+      <summary><Both en="You need" es={step.es && 'Necesitas'} /> ({step.need.length})</summary>
+      <Parts things={step.need} />
+      {step.buy && (
+        <div class="buy">
+          <h3>Rings to buy</h3>
+          <ul>{step.buy.map(({ name, use, url }) => <li><a href={url}>{name}</a>. {use}</li>)}</ul>
+        </div>
+      )}
+    </details>
+  )}
+  {short && wires.length > 0 && (
+    <details class="more fold">
+      <summary>Each wire, both ends ({wires.length})</summary>
+      <Wires wires={wires} list={CHECKLIST[step.page ?? '']} />
+    </details>
+  )}
+  {short && step.notes && (
+    <details class="more fold">
+      <summary><Both en="Check these too" es={step.es && 'Comprueba también'} /></summary>
+      <ul>{step.notes.map((text, i) => <li><Both en={text} es={step.es?.notes?.[i]} /></li>)}</ul>
+    </details>
+  )}
+  {step.ways && (['gui', 'odrivetool'] as const).map((way) => (
+    <details class="more fold way" data-of={way}>
+      <summary>{way === 'gui' ? 'With the GUI' : 'With odrivetool'}</summary>
+      <ol>{step.ways![way].map((text) => <li set:html={inline(text)} />)}</ol>
+      {way === 'gui' && step.code === 'settings' && (
+        <table>
+          <thead><tr><th>Field in the GUI</th><th>Value</th></tr></thead>
+          {pages.map((page) => <tbody><tr><th colspan="2">{page}</th></tr>{gui.filter((row) => row.page === page).map((row) => <tr><td>{row.field}</td><td>{row.value}</td></tr>)}</tbody>)}
+        </table>
+      )}
+      {way === 'odrivetool' && step.code && <Code code={code[step.code]!} label={labels[step.code]!} whole={WHOLE.includes(step.code)} />}
+      {way === 'odrivetool' && step.check && <Code code={code[step.check]!} label={labels[step.check]!} whole={WHOLE.includes(step.check)} />}
+    </details>
+  ))}
+  {step.need.some((thing) => thing.thing === 'meter') && <MeterHelp />}
+  {step.wrong && (
+    <details class="more">
+      <summary>If something goes wrong</summary>
+      <slot name="wrong" />
+      <dl>{step.wrong.map((w) => <><dt>{w.see}</dt><dd><span set:html={inline(w.do)} /> <Source of={w.from} sources={sources} /></dd></>)}</dl>
+    </details>
+  )}
+  {short && step.details.some((d) => d.code) && (
+    <details class="more">
+      <summary>Commands</summary>
+      {step.details.filter((d) => d.code).map((d) => <div><p set:html={inline(d.text)} /><Code code={code[d.code!]!} label={labels[d.code!]!} whole={WHOLE.includes(d.code!)} /></div>)}
+    </details>
+  )}
+  {!short && (
+    <details class="more">
+      <summary>Why and sources</summary>
+      <ul>
+        {step.details.map((d) => (
+          <li>
+            <span set:html={inline(d.text)} />{d.link && <> <a href={at(LINKS[d.link]!.path)}>{LINKS[d.link]!.name}</a>.</>}
+            {' '}<Source of={d.from} sources={sources} />
+            {d.code && <Code code={code[d.code]!} label={labels[d.code]!} whole={WHOLE.includes(d.code)} />}
+          </li>
+        ))}
+      </ul>
+    </details>
+  )}
+  </div>
+  {step.power && cut && <p class="cut"><strong>Cut the power:</strong> {cut}</p>}
+  <slot name="end" />
+</section>
+<style>
+  .step :is(p, ul, ol, li, label, input, button, span, h2, h3, header, fieldset, legend, details, summary, dl, dt, dd, table, div) { margin: 0; }
+  .step > * + * { margin-top: var(--gap); }
+  header { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; }
+  h2 { outline: 0; line-height: 1.2; }
+  .number { display: inline-block; min-width: 2.6rem; color: var(--oni-accent); font-family: var(--oni-font-display); }
+  h3 { font-size: 1rem; }
+  .body { display: grid; gap: var(--gap); }
+  .text { display: grid; gap: 0.75rem; align-content: start; }
+  .warn, .again { display: grid; gap: 0.5rem; padding: 0; list-style: none; }
+  .warn li { padding: 0.625rem 0.875rem; border: 1px solid var(--oni-edge); border-left: 4px solid var(--oni-soon); border-radius: var(--oni-radius-small); background: var(--oni-surface); color: var(--oni-ink); font-weight: 500; line-height: 1.4; }
+  .unknown { display: grid; gap: 0.125rem; padding: 0.625rem 0.875rem; border: 1px dashed var(--oni-soon); border-radius: var(--oni-radius-small); line-height: 1.35; }
+  .unknown dd { margin-bottom: 0.375rem; color: var(--oni-soon); font-weight: 600; }
+  .unknown dd:last-child { margin-bottom: 0; }
+  .do { display: grid; gap: 0.5rem; padding-left: 1.75rem; color: var(--oni-ink); font-size: 1.125rem; line-height: 1.4; }
+  .do li::marker { color: var(--oni-accent); font-family: var(--oni-font-display); }
+  .step > :global(:is(.wires, .meter)) + *, .step > :global(.meter) { margin-top: var(--gap); } /* components of their own, which the rule above does not reach */
+  .buy ul { display: grid; gap: 0.375rem; margin-top: 0.375rem; padding-left: 1.125rem; }
+  .lines { display: grid; gap: 0.375rem; color: var(--oni-ink); font-size: 1.125rem; line-height: 1.4; }
+  .limit { color: var(--oni-ink); font-size: 1.125rem; line-height: 1.4; }
+  .again li { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: center; }
+  .way ol { padding-left: 1.5rem; }
+  .way li + li { margin-top: 0.375rem; }
+  table { display: table; width: 100%; font-size: 0.9375rem; }
+  tbody th { padding-top: 0.875rem; color: var(--oni-accent); text-align: left; }
+  td { vertical-align: top; }
+  td:last-child { color: var(--oni-ink); font-weight: 500; overflow-wrap: anywhere; }
+  .measure { display: grid; gap: 0.625rem; min-width: 0; padding: 0.75rem 1rem 1rem; border: 1px solid var(--oni-line); border-radius: var(--oni-radius-card); }
+  .measure legend { padding: 0 0.375rem; color: var(--oni-ink); font-weight: 500; }
+  .measure label { display: grid; grid-template-columns: minmax(0, 1fr) 7rem 4.5rem; gap: 0.75rem; align-items: center; line-height: 1.3; }
+  .measure input { width: 100%; min-width: 0; min-height: 2.5rem; padding: 0 0.625rem; border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-small); background: var(--oni-bg); color: var(--oni-ink); font: inherit; }
+  .unit { color: var(--oni-muted); font-size: 0.875rem; line-height: 1.2; }
+  .step > div:has(> .more) { display: grid; gap: 1rem; }
+  .step > .folds.folds { gap: 0; border-top: 1px solid var(--oni-line); }
+  .careful { color: var(--oni-ink); font-weight: 600; }
+  .more { padding: 0.75rem 1rem; border: 1px solid var(--oni-line); border-radius: var(--oni-radius-card); }
+  .folds.folds > .more, .folds.folds > :global(.meter) { padding: 0.625rem 0.25rem; border: 0; border-bottom: 1px solid var(--oni-line); border-radius: 0; }
+  .more summary { color: var(--oni-ink); font-weight: 500; cursor: pointer; }
+  .more > :global(* + *) { margin-top: 0.75rem; }
+  .more ul { display: grid; gap: 0.75rem; padding-left: 1.125rem; }
+  .more dt { color: var(--oni-ink); font-weight: 600; overflow-wrap: anywhere; }
+  .more dd { margin: 0.125rem 0 0.75rem; }
+  .cut { padding: 0.5rem 1rem; border-radius: var(--oni-radius-small); background: var(--oni-wire-plus); color: var(--oni-bg); line-height: 1.3; text-align: center; }
+  /* Where scripts run, the bar of tutorial.ts shows how to cut the power, from the first paint */
+  @media (scripting: enabled) {
+    .step > .cut { display: none; }
+  }
+  /* On a phone the picture of the first step comes first, and the words before the steps go below it. Not on paper, which keeps its two columns */
+  @media screen and (max-width: 50rem) {
+    .step:has(> :global(.intro)) { display: flex; flex-direction: column; gap: var(--gap); }
+    .step:has(> :global(.intro)) > :global(*) { order: 3; margin: 0; }
+    .step:has(> :global(.intro)) > :is(header, .body) { order: 0; }
+    .step:has(> :global(.intro)) > .body { display: contents; }
+    .step:has(> :global(.intro)) > :global(.intro) { order: 1; }
+    .step:has(> :global(.intro)) .text { order: 2; }
+  }
+  @media (max-width: 30rem) { .measure label { grid-template-columns: minmax(0, 1fr) 5.5rem 3.25rem; gap: 0.5rem; } }
+  @media (min-width: 64rem) { .body { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+  @media print {
+    .body { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } /* a smaller picture leaves the text room on one page */
+    .body:has(:global(.row.table)) .text { order: 2; }
+    .body:has(:global(.row.table ~ .photos > .photo:nth-of-type(2))) .text { grid-column: 1 / -1; }
+    .step .buy :is(h3, li) { margin: 0; font-size: 9pt; line-height: 1.3; }
+    .step .buy ul { gap: 0.125rem; margin: 0; }
+    .more:not(.fold) { display: none; }
+    .step > .folds.folds { display: grid; gap: 0.25rem; border: 0; }
+    .folds.folds > .more { padding: 0; border: 0; }
+    .fold summary { font-size: 9pt; list-style: none; }
+    .fold > :global(* + *) { margin-top: 0.125rem; }
+    .fold > :global(.parts) { grid-template-columns: repeat(3, 1fr); gap: 0.125rem 0.5rem; padding: 0.25rem; font-size: 8.5pt; }
+    .fold > :global(.parts .thing) { width: 1.75rem; }
+    .fold > :global(.wires h3) { display: none; }
+    .step:has(> .folds) { gap: 0.375rem; }
+    .folds.folds { gap: 0; }
+    .fold > :global(.wires .all) { grid-template-columns: repeat(4, 1fr); gap: 0.2rem; }
+    .fold > ul { gap: 0.125rem; font-size: 9pt; line-height: 1.25; }
+    .fold::details-content { display: block; content-visibility: visible; } /* on paper nothing is folded: the parts, the wires and the checks are there */
+    .fold[data-of='odrivetool']:not([open])::details-content { display: none; } /* except the commands of odrivetool, unless opened: in 5b they need a second page. The GUI is on paper, as before */
+    .step > .cut { display: block; }
+    .again { grid-template-columns: 1fr 1fr; gap: 0.125rem; }
+    .measure { gap: 0.25rem; }
+    .measure input { min-height: 1.75rem; } /* a pen needs less room than a finger */
+    .do { font-size: 11pt; }
+    .lines, .limit { font-size: 10pt; line-height: 1.3; }
+    .lines { gap: 0.125rem; }
+    table { font-size: 8pt; line-height: 1.25; }
+    table :is(th, td) { padding: 0.05rem 0.3rem; }
+  }
+</style>

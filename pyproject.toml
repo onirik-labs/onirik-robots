@@ -1,0 +1,24 @@
+[project]
+name = "oniri-tools"
+version = "0.0.0"
+description = "Generators and checks that turn hardware/ into models, CAD and docs data"
+requires-python = "==3.12.*"
+dependencies = [
+  "build123d==0.14.0",
+  "jsonschema==4.26.0",
+  "mujoco==4.1.0",
+  "ocp-tessellate==3.7.0",
+  "pillow==13.0.0",
+  "pyyaml==6.0.4",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+# Scripts run from the repo; nothing here is installed or published
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tools/tests"]
+pythonpath = ["tools", "simulation", "simulation/tests"]

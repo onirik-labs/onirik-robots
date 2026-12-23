@@ -1,0 +1,1528 @@
+{
+  "schema": 1,
+  "revision": "K6.1",
+  "status": "draft",
+  "folder": "hardware/generated/drawings",
+  "drawings": [
+    {
+      "id": "frame",
+      "title": "Frame: tubes and cut list",
+      "parts": [
+        "rail_bottom_left",
+        "rail_bottom_right",
+        "rail_top_left",
+        "rail_top_right",
+        "cross_bottom_front",
+        "cross_bottom_rear",
+        "cross_top_front",
+        "cross_top_rear",
+        "post_front_left",
+        "post_front_right",
+        "post_rear_left",
+        "post_rear_right"
+      ],
+      "material": "S235 steel",
+      "size_mm": null,
+      "thickness_mm": null,
+      "quantity": 1,
+      "wait": false,
+      "shows": [
+        "rail_top_left",
+        "rail_top_right",
+        "cross_top_front",
+        "cross_top_rear",
+        "rail_bottom_right",
+        "post_front_right",
+        "post_rear_right"
+      ],
+      "files": {
+        "svg": "files/drawings/frame.svg",
+        "svg_es": "files/drawings/frame.es.svg",
+        "pdf": "files/drawings/frame.pdf",
+        "pdf_es": "files/drawings/frame.es.pdf"
+      },
+      "open": [
+        "The thickness of the welds."
+      ]
+    },
+    {
+      "id": "under-frame",
+      "title": "Inner cross tubes",
+      "parts": [
+        "under_cross_front",
+        "under_cross_rear",
+        "under_cross_middle",
+        "under_spacer_front_left",
+        "under_spacer_front_right",
+        "under_spacer_rear_left",
+        "under_spacer_rear_right"
+      ],
+      "material": "S235 steel",
+      "size_mm": null,
+      "thickness_mm": null,
+      "quantity": 1,
+      "wait": false,
+      "shows": [
+        "rail_bottom_left",
+        "rail_bottom_right",
+        "cross_bottom_front",
+        "cross_bottom_rear",
+        "under_cross_front",
+        "under_cross_rear",
+        "under_cross_middle",
+        "under_spacer_front_left",
+        "under_spacer_front_right",
+        "under_spacer_rear_left",
+        "under_spacer_rear_right"
+      ],
+      "files": {
+        "svg": "files/drawings/under-frame.svg",
+        "svg_es": "files/drawings/under-frame.es.svg",
+        "pdf": "files/drawings/under-frame.pdf",
+        "pdf_es": "files/drawings/under-frame.es.pdf"
+      },
+      "open": [
+        "The section of the spacers: read from photos.",
+        "The place of the middle tube: read from a photo.",
+        "The thickness of the welds."
+      ]
+    },
+    {
+      "id": "welded-plates",
+      "title": "Frame: where the plates are welded",
+      "parts": [
+        "wheel_bracket_left",
+        "wheel_bracket_right",
+        "caster_pad_left",
+        "caster_pad_right",
+        "lidar_shelf_upright",
+        "lidar_shelf",
+        "camera_shelf_upright",
+        "camera_shelf"
+      ],
+      "material": null,
+      "size_mm": null,
+      "thickness_mm": null,
+      "quantity": null,
+      "wait": false,
+      "shows": [
+        "rail_bottom_right",
+        "rail_top_right",
+        "post_front_right",
+        "post_rear_right",
+        "wheel_bracket_right",
+        "caster_pad_right",
+        "lidar_shelf_upright",
+        "lidar_shelf",
+        "camera_shelf_upright",
+        "camera_shelf",
+        "rail_bottom_left",
+        "rail_top_left",
+        "cross_bottom_front",
+        "cross_top_front",
+        "post_front_left",
+        "wheel_bracket_left",
+        "wheel_left",
+        "wheel_right"
+      ],
+      "files": {
+        "svg": "files/drawings/welded-plates.svg",
+        "svg_es": "files/drawings/welded-plates.es.svg",
+        "pdf": "files/drawings/welded-plates.pdf",
+        "pdf_es": "files/drawings/welded-plates.es.pdf"
+      },
+      "open": [
+        "The thickness of the welds.",
+        "The bolts through the casters, the pads and the frame: their size.",
+        "Rear: the floor plate was measured 200 off the floor; on the tubes, 140 up, it would be 180."
+      ]
+    },
+    {
+      "id": "floor-plate",
+      "title": "Floor plate",
+      "parts": [
+        "floor_plate"
+      ],
+      "material": "Steel",
+      "size_mm": [
+        600,
+        450,
+        1
+      ],
+      "thickness_mm": 1.0,
+      "quantity": 1,
+      "wait": false,
+      "shows": [
+        "floor_plate"
+      ],
+      "files": {
+        "svg": "files/drawings/floor-plate.svg",
+        "svg_es": "files/drawings/floor-plate.es.svg",
+        "pdf": "files/drawings/floor-plate.pdf",
+        "pdf_es": "files/drawings/floor-plate.es.pdf",
+        "dxf": "files/drawings/floor-plate.dxf"
+      },
+      "open": [
+        "Holes for fixing the electronics and the loops of the battery strap: drill them when the real parts are in place."
+      ]
+    },
+    {
+      "id": "lidar-shelf",
+      "title": "Lidar shelf",
+      "parts": [
+        "lidar_shelf_upright",
+        "lidar_shelf"
+      ],
+      "material": "S235 steel",
+      "size_mm": null,
+      "thickness_mm": 5.0,
+      "quantity": 1,
+      "wait": false,
+      "shows": [
+        "lidar_shelf_upright",
+        "lidar_shelf"
+      ],
+      "files": {
+        "svg": "files/drawings/lidar-shelf.svg",
+        "svg_es": "files/drawings/lidar-shelf.es.svg",
+        "pdf": "files/drawings/lidar-shelf.pdf",
+        "pdf_es": "files/drawings/lidar-shelf.es.pdf"
+      },
+      "open": [
+        "Its place across, in the middle: read from a photo.",
+        "Which side of the bend is on the tube: read from a photo."
+      ]
+    },
+    {
+      "id": "camera-shelf",
+      "title": "Camera shelf",
+      "parts": [
+        "camera_shelf_upright",
+        "camera_shelf"
+      ],
+      "material": "Steel",
+      "size_mm": null,
+      "thickness_mm": 5.0,
+      "quantity": 1,
+      "wait": false,
+      "shows": [
+        "camera_shelf_upright",
+        "camera_shelf"
+      ],
+      "files": {
+        "svg": "files/drawings/camera-shelf.svg",
+        "svg_es": "files/drawings/camera-shelf.es.svg",
+        "pdf": "files/drawings/camera-shelf.pdf",
+        "pdf_es": "files/drawings/camera-shelf.es.pdf"
+      },
+      "open": [
+        "How deep the notch in the top front tube is, and the flange of the shelf in it.",
+        "Camera screw holes: not decided yet, from the printed camera bracket."
+      ]
+    },
+    {
+      "id": "wheel-bracket",
+      "title": "Wheel bracket",
+      "parts": [
+        "wheel_bracket_left",
+        "wheel_bracket_right"
+      ],
+      "material": "Steel",
+      "size_mm": [
+        90,
+        100,
+        5
+      ],
+      "thickness_mm": 5.0,
+      "quantity": 2,
+      "wait": false,
+      "shows": [
+        "wheel_bracket_right"
+      ],
+      "files": {
+        "svg": "files/drawings/wheel-bracket.svg",
+        "svg_es": "files/drawings/wheel-bracket.es.svg",
+        "pdf": "files/drawings/wheel-bracket.pdf",
+        "pdf_es": "files/drawings/wheel-bracket.es.pdf"
+      },
+      "open": [
+        "Level the robot: move the axle up the slot to 50 below the frame. As built it is 80 below, at the bottom end of the slot; the box is 170 off the floor here and 140 at the rear."
+      ]
+    },
+    {
+      "id": "clamp-plate",
+      "title": "Clamp plate",
+      "parts": [
+        "wheel_clamp_left_upper",
+        "wheel_clamp_left_lower",
+        "wheel_clamp_right_upper",
+        "wheel_clamp_right_lower"
+      ],
+      "material": "Steel",
+      "size_mm": [
+        70,
+        30,
+        5
+      ],
+      "thickness_mm": 5.0,
+      "quantity": 4,
+      "wait": false,
+      "shows": [
+        "wheel_clamp_left_upper"
+      ],
+      "files": {
+        "svg": "files/drawings/clamp-plate.svg",
+        "svg_es": "files/drawings/clamp-plate.es.svg",
+        "pdf": "files/drawings/clamp-plate.pdf",
+        "pdf_es": "files/drawings/clamp-plate.es.pdf",
+        "dxf": "files/drawings/clamp-plate.dxf"
+      },
+      "open": [
+        "The thickness of the plates, and the gap between them: read from a photo."
+      ]
+    },
+    {
+      "id": "floor-layout",
+      "title": "Floor plate: where things go",
+      "parts": [
+        "battery",
+        "motor_driver_left",
+        "motor_driver_right",
+        "computer",
+        "power_supply",
+        "network_switch",
+        "controls",
+        "ac_adapters"
+      ],
+      "material": null,
+      "size_mm": null,
+      "thickness_mm": null,
+      "quantity": null,
+      "wait": false,
+      "shows": [
+        "floor_plate",
+        "post_front_left",
+        "post_front_right",
+        "post_rear_left",
+        "post_rear_right",
+        "battery",
+        "fuse_left",
+        "fuse_right",
+        "stud_minus",
+        "stud_plus",
+        "brake_left",
+        "motor_driver_left",
+        "motor_driver_right",
+        "brake_right",
+        "fuse",
+        "switch_adapter",
+        "computer_adapter",
+        "computer",
+        "usb_can",
+        "power_supply",
+        "network_switch",
+        "terminals",
+        "double_adapter",
+        "earth_stud",
+        "cable_hole_left",
+        "cable_hole_right"
+      ],
+      "files": {
+        "svg": "files/drawings/floor-layout.svg",
+        "svg_es": "files/drawings/floor-layout.es.svg",
+        "pdf": "files/drawings/floor-layout.pdf",
+        "pdf_es": "files/drawings/floor-layout.es.pdf"
+      },
+      "open": []
+    }
+  ],
+  "welder": {
+    "drawings": [
+      "frame",
+      "under-frame",
+      "welded-plates",
+      "floor-plate",
+      "lidar-shelf",
+      "camera-shelf",
+      "wheel-bracket",
+      "clamp-plate"
+    ],
+    "files": {
+      "en": "files/drawings/welder-pack.pdf",
+      "es": "files/drawings/welder-pack.es.pdf"
+    }
+  },
+  "cut_list": {
+    "material": "S235 steel",
+    "section_mm": "40 x 40 x 1.5",
+    "rows": [
+      {
+        "mark": "A",
+        "name": "Long tubes, front to back",
+        "length_mm": 600,
+        "length_in": "23.62",
+        "quantity": 4,
+        "parts": [
+          "rail_bottom_left",
+          "rail_bottom_right",
+          "rail_top_left",
+          "rail_top_right"
+        ]
+      },
+      {
+        "mark": "B",
+        "name": "Cross tubes, between the long ones",
+        "length_mm": 370,
+        "length_in": "14.57",
+        "quantity": 4,
+        "parts": [
+          "cross_bottom_front",
+          "cross_bottom_rear",
+          "cross_top_front",
+          "cross_top_rear"
+        ]
+      },
+      {
+        "mark": "C",
+        "name": "Inner cross tubes",
+        "length_mm": 370,
+        "length_in": "14.57",
+        "quantity": 3,
+        "parts": [
+          "under_cross_front",
+          "under_cross_rear",
+          "under_cross_middle"
+        ]
+      },
+      {
+        "mark": "D",
+        "name": "Corner posts, between bottom and top",
+        "length_mm": 260,
+        "length_in": "10.24",
+        "quantity": 4,
+        "parts": [
+          "post_front_left",
+          "post_front_right",
+          "post_rear_left",
+          "post_rear_right"
+        ]
+      }
+    ],
+    "total_mm": 6030
+  },
+  "frame": {
+    "length_mm": 600,
+    "width_mm": 450,
+    "height_mm": 340
+  },
+  "measure": [
+    {
+      "label": "Diameter of the drive wheel",
+      "expect": "180 mm",
+      "affects": "Where the axle sits in the slot of the wheel brackets"
+    },
+    {
+      "label": "Drive wheel: from the face that is bolted on to the side of the tyre",
+      "expect": "12 mm",
+      "affects": "The space between the tyre and the wheel bracket"
+    },
+    {
+      "label": "Height of the caster, from the ground to the top of its plate",
+      "expect": "125 mm",
+      "affects": "The height of the frame, and where the axle sits in the slot"
+    },
+    {
+      "label": "Spacing of the four bolt holes of the caster",
+      "expect": "About 45 x 75 mm, for M6",
+      "affects": "The holes in the caster pads and the frame"
+    },
+    {
+      "label": "Lidar: its screw holes",
+      "expect": "4 holes, M2.5, on a square of 43 mm: from the datasheet, not measured yet",
+      "affects": "The printed lidar plate"
+    },
+    {
+      "label": "Drive wheel: depth of the threads, where the cable comes out, length of the cable",
+      "expect": "4 threads M6 on a circle of 36 mm; the cable needs 50 mm to spare on a route that is not measured yet",
+      "affects": "Length of the clamp screws, and whether the cable needs an extension"
+    },
+    {
+      "label": "Printed camera bracket: its size and holes, from the designer's STEP file",
+      "expect": "Estimated from pictures: 53 x 110 x 87 mm",
+      "affects": "The screw holes in the camera shelf, the height of the camera"
+    },
+    {
+      "label": "Battery: the mains sockets of your version",
+      "expect": "Two sockets: one for the computer, one for the double adapter. The US version can have another number",
+      "affects": "How the adapters and the 24 V supply get their power"
+    },
+    {
+      "label": "Battery: length, width and height",
+      "expect": "164 x 161 x 240 mm",
+      "affects": "Its place over the drive axle"
+    },
+    {
+      "label": "24 V supply: the holes in its underside",
+      "expect": "4 holes, M4, 3 mm deep",
+      "affects": "The holes in the floor plate"
+    },
+    {
+      "label": "USB-CAN adapter, lidar board, network switch and AC adapters: their sizes",
+      "expect": "The sizes in the floor plan",
+      "affects": "Their places on the floor plate"
+    }
+  ],
+  "undecided": [
+    "What holds the casters: the bolts through the pads and the frame, their size and their nuts.",
+    "How these are fixed to the floor plate: the three 30 A fuses, the two studs, motor drivers, network switch, AC adapters and double adapter.",
+    "Where the two loops of the battery strap go.",
+    "Which screws hold the brake resistors and the DIN rail.",
+    "Tightening torques. None is given for any bolt.",
+    "The side, front and rear panels, and with them the mesh, the rivet nuts and the thumb screws.",
+    "A plate for the open top, a cover for the electronics, and how they are fixed to the frame.",
+    "Where to get the printed camera bracket. It is a third-party design and is not in these files.",
+    "The printed lidar plate is designed and not printed yet: nobody has tried it on the lidar or on the shelf.",
+    "Which screws hold the camera in the printed bracket: they are part of the bracket's design.",
+    "What the 1.5 mm floor plate carries on one point. Nobody has checked it."
+  ],
+  "arrival": [
+    "Weigh one drive wheel, the battery and the camera.",
+    "Battery: check its sockets, see the list above. Turn off the function that switches it off by itself.",
+    "Camera: read the label. These files are for the version with the wide lens.",
+    "24 V supply: the label says RSP-320-24, and the terminal cover is in the box.",
+    "Casters: the set has two with a brake and two without. The two with a brake pedal go at the rear corners."
+  ],
+  "places": [
+    {
+      "number": 1,
+      "id": "cable_hole_left",
+      "name": "Motor cable hole, left",
+      "part": null,
+      "from_rear_mm": 460,
+      "from_right_mm": 365,
+      "size_mm": [
+        20,
+        20,
+        0
+      ]
+    },
+    {
+      "number": 2,
+      "id": "cable_hole_right",
+      "name": "Motor cable hole, right",
+      "part": null,
+      "from_rear_mm": 460,
+      "from_right_mm": 85,
+      "size_mm": [
+        20,
+        20,
+        0
+      ]
+    },
+    {
+      "number": 3,
+      "id": "battery",
+      "name": "Battery power station",
+      "part": "battery",
+      "from_rear_mm": 450,
+      "from_right_mm": 225,
+      "size_mm": [
+        164,
+        161,
+        240
+      ]
+    },
+    {
+      "number": 4,
+      "id": "fuse_left",
+      "name": "Fuse 30 A, left driver",
+      "part": null,
+      "from_rear_mm": 380,
+      "from_right_mm": 350,
+      "size_mm": [
+        50,
+        25,
+        30
+      ]
+    },
+    {
+      "number": 5,
+      "id": "fuse_right",
+      "name": "Fuse 30 A, right driver",
+      "part": null,
+      "from_rear_mm": 380,
+      "from_right_mm": 100,
+      "size_mm": [
+        50,
+        25,
+        30
+      ]
+    },
+    {
+      "number": 6,
+      "id": "stud_minus",
+      "name": "Stud -V",
+      "part": null,
+      "from_rear_mm": 340,
+      "from_right_mm": 165,
+      "size_mm": [
+        20,
+        20,
+        30
+      ]
+    },
+    {
+      "number": 7,
+      "id": "stud_plus",
+      "name": "Stud +24 V",
+      "part": null,
+      "from_rear_mm": 340,
+      "from_right_mm": 125,
+      "size_mm": [
+        20,
+        20,
+        30
+      ]
+    },
+    {
+      "number": 8,
+      "id": "brake_left",
+      "name": "Brake resistor, left",
+      "part": null,
+      "from_rear_mm": 315,
+      "from_right_mm": 430,
+      "size_mm": [
+        50,
+        20,
+        16
+      ]
+    },
+    {
+      "number": 9,
+      "id": "motor_driver_left",
+      "name": "Motor driver, left",
+      "part": "motor_driver_left",
+      "from_rear_mm": 315,
+      "from_right_mm": 375,
+      "size_mm": [
+        70,
+        56,
+        38
+      ]
+    },
+    {
+      "number": 10,
+      "id": "motor_driver_right",
+      "name": "Motor driver, right",
+      "part": "motor_driver_right",
+      "from_rear_mm": 315,
+      "from_right_mm": 75,
+      "size_mm": [
+        70,
+        56,
+        38
+      ]
+    },
+    {
+      "number": 11,
+      "id": "brake_right",
+      "name": "Brake resistor, right",
+      "part": null,
+      "from_rear_mm": 315,
+      "from_right_mm": 20,
+      "size_mm": [
+        50,
+        20,
+        16
+      ]
+    },
+    {
+      "number": 12,
+      "id": "fuse",
+      "name": "30 A fuse",
+      "part": null,
+      "from_rear_mm": 300,
+      "from_right_mm": 165,
+      "size_mm": [
+        50,
+        25,
+        30
+      ]
+    },
+    {
+      "number": 13,
+      "id": "switch_adapter",
+      "name": "AC adapter of the switch",
+      "part": null,
+      "from_rear_mm": 220,
+      "from_right_mm": 420,
+      "size_mm": [
+        110,
+        50,
+        32
+      ]
+    },
+    {
+      "number": 14,
+      "id": "computer_adapter",
+      "name": "AC adapter of the computer",
+      "part": null,
+      "from_rear_mm": 220,
+      "from_right_mm": 365,
+      "size_mm": [
+        110,
+        50,
+        32
+      ]
+    },
+    {
+      "number": 15,
+      "id": "computer",
+      "name": "Computer",
+      "part": "computer",
+      "from_rear_mm": 215,
+      "from_right_mm": 285,
+      "size_mm": [
+        103,
+        90.5,
+        34.77
+      ]
+    },
+    {
+      "number": 16,
+      "id": "usb_can",
+      "name": "USB-CAN adapter",
+      "part": null,
+      "from_rear_mm": 170,
+      "from_right_mm": 60,
+      "size_mm": [
+        60,
+        25,
+        18
+      ]
+    },
+    {
+      "number": 17,
+      "id": "power_supply",
+      "name": "24 V power supply",
+      "part": "power_supply",
+      "from_rear_mm": 150,
+      "from_right_mm": 155,
+      "size_mm": [
+        215,
+        115,
+        30
+      ]
+    },
+    {
+      "number": 18,
+      "id": "network_switch",
+      "name": "Network switch",
+      "part": "network_switch",
+      "from_rear_mm": 105,
+      "from_right_mm": 285,
+      "size_mm": [
+        99.8,
+        98,
+        25
+      ]
+    },
+    {
+      "number": 19,
+      "id": "terminals",
+      "name": "Terminal blocks",
+      "part": null,
+      "from_rear_mm": 105,
+      "from_right_mm": 60,
+      "size_mm": [
+        32,
+        50,
+        40
+      ]
+    },
+    {
+      "number": 20,
+      "id": "double_adapter",
+      "name": "Double socket adapter",
+      "part": null,
+      "from_rear_mm": 100,
+      "from_right_mm": 375,
+      "size_mm": [
+        120,
+        55,
+        40
+      ]
+    },
+    {
+      "number": 21,
+      "id": "earth_stud",
+      "name": "Earth stud, on the rear right post",
+      "part": null,
+      "from_rear_mm": 20,
+      "from_right_mm": 50,
+      "size_mm": [
+        6,
+        20,
+        6
+      ]
+    }
+  ],
+  "steps": {
+    "parts": {
+      "at": "0",
+      "title": "Check the parts",
+      "parts": [],
+      "bom": [],
+      "drawings": [],
+      "places": [],
+      "fasteners": [],
+      "us": []
+    },
+    "cut_tubes": {
+      "at": "1",
+      "title": "Cut the tubes",
+      "parts": [
+        "rail_bottom_left",
+        "rail_bottom_right",
+        "rail_top_left",
+        "rail_top_right",
+        "cross_bottom_front",
+        "cross_bottom_rear",
+        "cross_top_front",
+        "cross_top_rear",
+        "post_front_left",
+        "post_front_right",
+        "post_rear_left",
+        "post_rear_right",
+        "under_cross_front",
+        "under_cross_rear",
+        "under_cross_middle"
+      ],
+      "bom": [
+        "frame"
+      ],
+      "drawings": [
+        "frame",
+        "under-frame"
+      ],
+      "places": [],
+      "fasteners": [],
+      "us": [
+        "Use 40 mm tube. An inch version is not designed yet. A tube of 1.5 inch is 38.1 mm: it changes the height, the plates and the models."
+      ]
+    },
+    "cut_plates": {
+      "at": "2",
+      "title": "Cut the plates",
+      "parts": [
+        "floor_plate",
+        "lidar_shelf_upright",
+        "lidar_shelf",
+        "camera_shelf_upright",
+        "camera_shelf",
+        "wheel_bracket_left",
+        "wheel_bracket_right",
+        "wheel_clamp_left_upper",
+        "wheel_clamp_left_lower",
+        "wheel_clamp_right_upper",
+        "wheel_clamp_right_lower"
+      ],
+      "bom": [
+        "frame"
+      ],
+      "drawings": [
+        "floor-plate",
+        "lidar-shelf",
+        "camera-shelf",
+        "wheel-bracket",
+        "clamp-plate"
+      ],
+      "places": [],
+      "fasteners": [],
+      "us": []
+    },
+    "weld_bottom": {
+      "at": "3",
+      "title": "Weld the bottom",
+      "parts": [
+        "rail_bottom_left",
+        "rail_bottom_right",
+        "cross_bottom_front",
+        "cross_bottom_rear",
+        "floor_plate"
+      ],
+      "bom": [
+        "frame"
+      ],
+      "drawings": [
+        "frame",
+        "welded-plates"
+      ],
+      "places": [],
+      "fasteners": [],
+      "us": []
+    },
+    "under_frame": {
+      "at": "3a",
+      "title": "Inner cross tubes",
+      "parts": [
+        "under_cross_front",
+        "under_cross_rear",
+        "under_cross_middle",
+        "under_spacer_front_left",
+        "under_spacer_front_right",
+        "under_spacer_rear_left",
+        "under_spacer_rear_right"
+      ],
+      "bom": [
+        "frame"
+      ],
+      "drawings": [
+        "under-frame"
+      ],
+      "places": [],
+      "fasteners": [],
+      "us": []
+    },
+    "weld_top": {
+      "at": "4",
+      "title": "Posts and top",
+      "parts": [
+        "post_front_left",
+        "post_front_right",
+        "post_rear_left",
+        "post_rear_right",
+        "rail_top_left",
+        "rail_top_right",
+        "cross_top_front",
+        "cross_top_rear"
+      ],
+      "bom": [
+        "frame"
+      ],
+      "drawings": [
+        "frame"
+      ],
+      "places": [],
+      "fasteners": [],
+      "us": []
+    },
+    "weld_shelves": {
+      "at": "5",
+      "title": "Lidar and camera shelves",
+      "parts": [
+        "lidar_shelf_upright",
+        "lidar_shelf",
+        "camera_shelf_upright",
+        "camera_shelf"
+      ],
+      "bom": [
+        "frame"
+      ],
+      "drawings": [
+        "welded-plates",
+        "lidar-shelf",
+        "camera-shelf"
+      ],
+      "places": [],
+      "fasteners": [],
+      "us": []
+    },
+    "earth_stud": {
+      "at": "6",
+      "title": "The earth stud",
+      "parts": [
+        "post_rear_right"
+      ],
+      "bom": [
+        "wire"
+      ],
+      "drawings": [],
+      "places": [
+        "earth_stud"
+      ],
+      "fasteners": [],
+      "us": []
+    },
+    "caster_measure": {
+      "at": "7",
+      "title": "Measure the caster",
+      "parts": [
+        "caster_fork_left",
+        "caster_fork_right",
+        "caster_wheel_left",
+        "caster_wheel_right"
+      ],
+      "bom": [
+        "caster"
+      ],
+      "drawings": [],
+      "places": [],
+      "fasteners": [],
+      "us": []
+    },
+    "caster_plates": {
+      "at": "8",
+      "title": "Caster pads",
+      "parts": [
+        "caster_pad_left",
+        "caster_pad_right"
+      ],
+      "bom": [
+        "pads"
+      ],
+      "drawings": [
+        "welded-plates"
+      ],
+      "places": [],
+      "fasteners": [],
+      "us": []
+    },
+    "motor_plates": {
+      "at": "9",
+      "title": "Weld wheel brackets",
+      "parts": [
+        "wheel_bracket_left",
+        "wheel_bracket_right"
+      ],
+      "bom": [
+        "frame"
+      ],
+      "drawings": [
+        "wheel-bracket",
+        "welded-plates"
+      ],
+      "places": [],
+      "fasteners": [],
+      "us": []
+    },
+    "paint": {
+      "at": "10",
+      "title": "Holes, then paint",
+      "parts": [
+        "floor_plate"
+      ],
+      "bom": [
+        "frame"
+      ],
+      "drawings": [],
+      "places": [
+        "cable_hole_left",
+        "cable_hole_right"
+      ],
+      "fasteners": [],
+      "us": []
+    },
+    "wheels": {
+      "at": "11",
+      "title": "Fit the wheels",
+      "parts": [
+        "wheel_left",
+        "wheel_right",
+        "wheel_clamp_left_upper",
+        "wheel_clamp_left_lower",
+        "wheel_clamp_right_upper",
+        "wheel_clamp_right_lower"
+      ],
+      "bom": [
+        "drive",
+        "bolts"
+      ],
+      "drawings": [
+        "wheel-bracket",
+        "clamp-plate"
+      ],
+      "places": [],
+      "fasteners": [
+        {
+          "use": "Each clamp plate into the axle end",
+          "size": "M6 x 16 socket head",
+          "count": 4
+        }
+      ],
+      "us": []
+    },
+    "casters": {
+      "at": "12",
+      "title": "Fit the casters",
+      "parts": [
+        "caster_fork_left",
+        "caster_fork_right",
+        "caster_wheel_left",
+        "caster_wheel_right",
+        "caster_pad_left",
+        "caster_pad_right"
+      ],
+      "bom": [
+        "caster",
+        "bolts"
+      ],
+      "drawings": [
+        "welded-plates"
+      ],
+      "places": [],
+      "fasteners": [],
+      "us": []
+    },
+    "caps": {
+      "at": "13",
+      "title": "End caps",
+      "parts": [
+        "cap_bottom_left_front",
+        "cap_bottom_left_rear",
+        "cap_bottom_right_front",
+        "cap_bottom_right_rear",
+        "cap_top_left_front",
+        "cap_top_left_rear",
+        "cap_top_right_front",
+        "cap_top_right_rear"
+      ],
+      "bom": [
+        "caps"
+      ],
+      "drawings": [],
+      "places": [],
+      "fasteners": [],
+      "us": []
+    },
+    "frame_check": {
+      "at": "14",
+      "title": "Check the frame",
+      "parts": [],
+      "bom": [],
+      "drawings": [
+        "welded-plates"
+      ],
+      "places": [],
+      "fasteners": [],
+      "us": []
+    },
+    "camera_bracket": {
+      "at": "15",
+      "title": "Camera bracket",
+      "parts": [
+        "camera_bracket_printed",
+        "camera_shelf"
+      ],
+      "bom": [
+        "camera_bracket_printed",
+        "bolts"
+      ],
+      "drawings": [
+        "camera-shelf"
+      ],
+      "places": [],
+      "fasteners": [
+        {
+          "use": "Printed bracket to the camera shelf",
+          "size": "M4 x 16, washer, nyloc nut",
+          "count": 4
+        }
+      ],
+      "us": []
+    },
+    "camera": {
+      "at": "16",
+      "title": "Fit the camera",
+      "parts": [
+        "camera"
+      ],
+      "bom": [
+        "camera"
+      ],
+      "drawings": [],
+      "places": [],
+      "fasteners": [],
+      "us": []
+    },
+    "lidar_plate": {
+      "at": "17",
+      "title": "Drill the shelf",
+      "parts": [
+        "lidar_plate_printed"
+      ],
+      "bom": [
+        "lidar_plate"
+      ],
+      "drawings": [
+        "lidar-shelf"
+      ],
+      "places": [],
+      "fasteners": [],
+      "us": []
+    },
+    "lidar": {
+      "at": "18",
+      "title": "Fit the lidar",
+      "parts": [
+        "lidar_base",
+        "lidar_head"
+      ],
+      "bom": [
+        "lidar",
+        "fix",
+        "bolts"
+      ],
+      "drawings": [],
+      "places": [],
+      "fasteners": [
+        {
+          "use": "Lidar to its plate",
+          "size": "M2.5 x 8 countersunk",
+          "count": 4
+        },
+        {
+          "use": "Plate to the lidar shelf",
+          "size": "M4 x 10, washer, nut",
+          "count": 2
+        }
+      ],
+      "us": []
+    },
+    "supply": {
+      "at": "19",
+      "title": "The 24 V supply",
+      "parts": [
+        "power_supply"
+      ],
+      "bom": [
+        "psu",
+        "bolts"
+      ],
+      "drawings": [
+        "floor-layout"
+      ],
+      "places": [
+        "power_supply"
+      ],
+      "fasteners": [
+        {
+          "use": "Supply to the floor plate",
+          "size": "M4 x 5 with 2 washers, from below",
+          "count": 4
+        }
+      ],
+      "us": []
+    },
+    "rail": {
+      "at": "20",
+      "title": "The control rail",
+      "parts": [
+        "controls"
+      ],
+      "bom": [
+        "din",
+        "canusb"
+      ],
+      "drawings": [
+        "floor-layout"
+      ],
+      "places": [
+        "terminals",
+        "usb_can"
+      ],
+      "fasteners": [],
+      "us": []
+    },
+    "power_parts": {
+      "at": "21",
+      "title": "Fuses and studs",
+      "parts": [
+        "controls"
+      ],
+      "bom": [
+        "fuse",
+        "wire"
+      ],
+      "drawings": [
+        "floor-layout"
+      ],
+      "places": [
+        "fuse",
+        "stud_plus",
+        "stud_minus",
+        "fuse_left",
+        "fuse_right"
+      ],
+      "fasteners": [],
+      "us": []
+    },
+    "drivers": {
+      "at": "22",
+      "title": "Motor drivers",
+      "parts": [
+        "motor_driver_left",
+        "motor_driver_right"
+      ],
+      "bom": [
+        "drive",
+        "brake",
+        "usb_isolator",
+        "bolts"
+      ],
+      "drawings": [
+        "floor-layout"
+      ],
+      "places": [
+        "motor_driver_left",
+        "motor_driver_right",
+        "brake_left",
+        "brake_right"
+      ],
+      "fasteners": [],
+      "us": []
+    },
+    "computer": {
+      "at": "23",
+      "title": "The computer",
+      "parts": [
+        "computer"
+      ],
+      "bom": [
+        "jetson",
+        "fix"
+      ],
+      "drawings": [
+        "floor-layout"
+      ],
+      "places": [
+        "computer"
+      ],
+      "fasteners": [],
+      "us": []
+    },
+    "network": {
+      "at": "24",
+      "title": "Network switch",
+      "parts": [
+        "network_switch"
+      ],
+      "bom": [
+        "network_switch",
+        "patch"
+      ],
+      "drawings": [
+        "floor-layout"
+      ],
+      "places": [
+        "network_switch"
+      ],
+      "fasteners": [],
+      "us": []
+    },
+    "adapters": {
+      "at": "25",
+      "title": "AC adapters",
+      "parts": [
+        "ac_adapters"
+      ],
+      "bom": [
+        "ac_adapters",
+        "mains"
+      ],
+      "drawings": [
+        "floor-layout"
+      ],
+      "places": [
+        "double_adapter",
+        "computer_adapter",
+        "switch_adapter"
+      ],
+      "fasteners": [],
+      "us": [
+        "The double adapter and the mains cord have another plug. Take the ones that fit the sockets of your battery."
+      ]
+    },
+    "cables": {
+      "at": "27",
+      "title": "Cable routes",
+      "parts": [
+        "wiring"
+      ],
+      "bom": [
+        "fix",
+        "bolts",
+        "wire",
+        "canjst"
+      ],
+      "drawings": [
+        "floor-layout"
+      ],
+      "places": [],
+      "fasteners": [],
+      "us": []
+    },
+    "battery": {
+      "at": "28",
+      "title": "The battery",
+      "parts": [
+        "battery"
+      ],
+      "bom": [
+        "battery",
+        "strap",
+        "bolts"
+      ],
+      "drawings": [
+        "floor-layout"
+      ],
+      "places": [
+        "battery"
+      ],
+      "fasteners": [
+        {
+          "use": "Strap loops to the floor plate",
+          "size": "M5",
+          "count": 2
+        }
+      ],
+      "us": [
+        "The battery is another version. It gives 120 V, 60 Hz and at most 2.5 A, which is 300 W. Measure its size too."
+      ]
+    },
+    "open_top": {
+      "at": "29",
+      "title": "Leave the top open",
+      "parts": [],
+      "bom": [
+        "service",
+        "mesh"
+      ],
+      "drawings": [],
+      "places": [],
+      "fasteners": [],
+      "us": []
+    }
+  },
+  "es": {
+    "estimate": "estimado",
+    "listing": "de una tienda",
+    "design": "diseño",
+    "datasheet": "hoja de datos",
+    "measured": "medido",
+    "Do not cut yet": "No cortar todavía",
+    "Wait until the real wheels and casters are measured.": "Esperar hasta que se midan las ruedas motrices y las ruedas locas reales.",
+    "Frame: tubes and cut list": "Bastidor: tubos y lista de corte",
+    "Inner cross tubes": "Travesaños interiores",
+    "Frame: where the plates are welded": "Bastidor: dónde van soldadas las placas",
+    "Floor plate": "Chapa de suelo",
+    "Lidar shelf": "Repisa del lidar",
+    "Camera shelf": "Repisa de la cámara",
+    "Wheel bracket": "Soporte de rueda",
+    "Clamp plate": "Pletina de apriete",
+    "Floor plate: where things go": "Chapa de suelo: dónde va cada cosa",
+    "S235 steel": "Acero S235",
+    "Steel": "Acero",
+    "Bottom rail, left": "Larguero de abajo, izquierdo",
+    "Bottom rail, right": "Larguero de abajo, derecho",
+    "Bottom cross tube, front": "Travesaño de abajo, delantero",
+    "Bottom cross tube, rear": "Travesaño de abajo, trasero",
+    "Top rail, left": "Larguero de arriba, izquierdo",
+    "Top rail, right": "Larguero de arriba, derecho",
+    "Top cross tube, front": "Travesaño de arriba, delantero",
+    "Top cross tube, rear": "Travesaño de arriba, trasero",
+    "Corner post, front left": "Montante delantero izquierdo",
+    "Corner post, front right": "Montante delantero derecho",
+    "Corner post, rear left": "Montante trasero izquierdo",
+    "Corner post, rear right": "Montante trasero derecho",
+    "End cap, bottom left front": "Tapón, larguero de abajo izquierdo, extremo delantero",
+    "End cap, bottom left rear": "Tapón, larguero de abajo izquierdo, extremo trasero",
+    "End cap, bottom right front": "Tapón, larguero de abajo derecho, extremo delantero",
+    "End cap, bottom right rear": "Tapón, larguero de abajo derecho, extremo trasero",
+    "End cap, top left front": "Tapón, larguero de arriba izquierdo, extremo delantero",
+    "End cap, top left rear": "Tapón, larguero de arriba izquierdo, extremo trasero",
+    "End cap, top right front": "Tapón, larguero de arriba derecho, extremo delantero",
+    "End cap, top right rear": "Tapón, larguero de arriba derecho, extremo trasero",
+    "Inner cross tube, front": "Travesaño interior, delantero",
+    "Inner cross tube, rear": "Travesaño interior, trasero",
+    "Inner cross tube, middle": "Travesaño interior, central",
+    "Spacer, front left": "Separador, delantero izquierdo",
+    "Spacer, front right": "Separador, delantero derecho",
+    "Spacer, rear left": "Separador, trasero izquierdo",
+    "Spacer, rear right": "Separador, trasero derecho",
+    "Wheel bracket, left": "Soporte de rueda, izquierdo",
+    "Clamp plate, left upper": "Pletina de apriete, izquierda superior",
+    "Clamp plate, left lower": "Pletina de apriete, izquierda inferior",
+    "Drive wheel, left": "Rueda motriz, izquierda",
+    "Wheel bracket, right": "Soporte de rueda, derecho",
+    "Clamp plate, right upper": "Pletina de apriete, derecha superior",
+    "Clamp plate, right lower": "Pletina de apriete, derecha inferior",
+    "Drive wheel, right": "Rueda motriz, derecha",
+    "Caster pad, left": "Taco de goma de la rueda loca, izquierdo",
+    "Caster fork, left": "Horquilla de la rueda loca, izquierda",
+    "Caster wheel, left": "Rueda loca, izquierda",
+    "Caster pad, right": "Taco de goma de la rueda loca, derecho",
+    "Caster fork, right": "Horquilla de la rueda loca, derecha",
+    "Caster wheel, right": "Rueda loca, derecha",
+    "Lidar shelf, upright": "Repisa del lidar, ala vertical",
+    "Camera shelf, upright": "Repisa de la cámara, ala vertical",
+    "Printed camera bracket": "Soporte impreso de la cámara",
+    "Printed lidar plate": "Placa impresa del lidar",
+    "Battery power station": "Batería (estación de energía)",
+    "24 V power supply": "Fuente de alimentación de 24 V",
+    "AC adapters": "Adaptadores de corriente",
+    "Control rail and fuses": "Carril de control y fusibles",
+    "Computer": "Ordenador",
+    "Network switch": "Switch de red",
+    "Motor driver, left": "Controlador del motor izquierdo",
+    "Motor driver, right": "Controlador del motor derecho",
+    "Wiring": "Cableado",
+    "Welds and bolts": "Soldaduras y tornillos",
+    "Lidar base": "Base del lidar",
+    "Lidar head": "Cabezal del lidar",
+    "RGB-D camera": "Cámara RGB-D",
+    "Motor cable hole, left": "Agujero del cable del motor, izquierdo",
+    "Motor cable hole, right": "Agujero del cable del motor, derecho",
+    "Fuse 30 A, left driver": "Fusible de 30 A, controlador izquierdo",
+    "Fuse 30 A, right driver": "Fusible de 30 A, controlador derecho",
+    "Stud -V": "Borne de tornillo -V",
+    "Stud +24 V": "Borne de tornillo +24 V",
+    "Brake resistor, left": "Resistencia de frenado, izquierda",
+    "Brake resistor, right": "Resistencia de frenado, derecha",
+    "30 A fuse": "Fusible de 30 A",
+    "AC adapter of the switch": "Adaptador de corriente del switch",
+    "AC adapter of the computer": "Adaptador de corriente del ordenador",
+    "USB-CAN adapter": "Adaptador USB-CAN",
+    "Terminal blocks": "Bornas de conexión",
+    "Double socket adapter": "Ladrón de dos tomas",
+    "Earth stud, on the rear right post": "Espárrago de tierra (montante trasero)",
+    "3D view": "Vista 3D",
+    "All sheets for the welder": "Todos los planos para el soldador",
+    "All sizes are in millimetres. The sheets are a draft, so ask us before you cut.": "Todas las medidas están en milímetros. Los planos son un borrador: pregúntanos antes de cortar.",
+    "Close": "Cerrar",
+    "Downloads": "Descargas",
+    "Drawing": "Plano",
+    "Drawings": "Planos",
+    "Each part": "Cada pieza",
+    "Files": "Archivos",
+    "Full screen": "Pantalla completa",
+    "It is not in the 3D model, so there is no file.": "No está en el modelo 3D, así que no hay archivo.",
+    "Its drawing": "Su plano",
+    "Larger": "Más grande",
+    "Licences of the software on this site": "Licencias del software de este sitio",
+    "Material": "Material",
+    "Nobody has checked the Spanish text yet. If something sounds odd, the English sheet counts.": "Nadie ha revisado todavía el texto en español. Si algo suena raro, vale el plano en inglés.",
+    "On this sheet": "En este plano",
+    "One PDF. First what can be made now, then the plates that have to wait.": "Un solo PDF. Primero lo que se puede hacer ya y después las placas que tienen que esperar.",
+    "One by one": "Uno por uno",
+    "Open in 3D": "Abrir en 3D",
+    "Part": "Pieza",
+    "Plus and minus zoom, zero shows the whole sheet, and the arrow keys move a sheet that is zoomed in.": "Más y menos cambian el tamaño, cero muestra la hoja entera y las flechas mueven una hoja ampliada.",
+    "Print at 100 % on A4, and the sheet has the scale that it names. DXF files are for cutting.": "Impreso al 100 % en A4, el plano tiene la escala que indica. Los archivos DXF son para cortar.",
+    "Quantity": "Cantidad",
+    "Size": "Medidas",
+    "Smaller": "Más pequeño",
+    "Someone else designed this part, so there is no file.": "Esta pieza la diseñó otra persona, así que no hay archivo.",
+    "Tap a part of the drawing": "Toca una pieza del plano",
+    "The design files are open hardware, without any warranty. Licence:": "Los archivos de diseño son hardware abierto, sin ninguna garantía. Licencia:",
+    "There is no file yet.": "Todavía no hay archivo.",
+    "This sheet did not load. Its files are in the downloads below.": "Este plano no se ha cargado. Sus archivos están más abajo, en las descargas.",
+    "This sheet shows an equal part, so that one is marked.": "Este plano muestra otra pieza igual, que es la marcada.",
+    "Tube": "Tubo",
+    "Whole robot in 3D": "Robot completo en 3D",
+    "Whole sheet": "Hoja entera",
+    "planned module": "módulo previsto",
+    "revision": "revisión",
+    "to see its size, material and files.": "para ver sus medidas, su material y sus archivos."
+  }
+}

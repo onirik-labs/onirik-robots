@@ -1,0 +1,10 @@
+---
+// A short message in the page. To show one from a script, clone it from a <template> into an element with role="status".
+---
+<p class="notice"><slot /></p>
+<style>
+  .notice {
+    margin: 0 0 1rem; padding: 0.75rem 1rem; border: 1px solid var(--oni-line); border-left: 4px solid var(--oni-soon);
+    border-radius: var(--oni-radius-card); background: var(--oni-surface); color: var(--oni-ink);
+  }
+</style>

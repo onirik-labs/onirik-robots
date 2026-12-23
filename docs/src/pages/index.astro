@@ -1,0 +1,167 @@
+---
+// The robot page. All the facts are in the HTML, so it also works without JavaScript or WebGL: the drawing, the modules, the parts and the files.
+import Experience from '../layouts/Experience.astro';
+import Configurator from '../components/Configurator.astro';
+import PartDetails from '../components/PartDetails.astro';
+import RobotExplorer from '../components/RobotExplorer.astro';
+import StatusPill from '../components/StatusPill.astro';
+import configs from '../data/configs.json';
+import parts from '../data/parts.json';
+import robot from '../data/robot.json';
+import { cost, mass, quantity, statusLabel } from '../scripts/format.ts';
+import { at } from '../scripts/paths.ts';
+const title = `${robot.name} ${robot.version.toUpperCase()}`;
+const key = ['length', 'width', 'height', 'mass', 'chassis_mass', 'drive_type', 'battery', 'battery_energy', 'computer', 'lidar', 'camera'].map((id) => {
+  const spec = robot.specs.find((s) => s.id === id);
+  if (!spec) throw new Error(`robot.json has no spec ${id}`);
+  return spec;
+});
+const used = new Set([...key, ...parts.parts.flatMap((p) => p.spec)].map((s) => s.status));
+const sources = Object.entries(robot.statuses).filter(([id]) => used.has(id));
+const systems = robot.systems.map((s) => ({ ...s, parts: parts.parts.filter((p) => p.system === s.id) })).filter((s) => s.parts.length);
+const moduleName = (id: string | null) => configs.modules.find((m) => m.id === id)?.name;
+const printed = parts.parts.filter((p) => 'stl' in p.files) as { id: string; name: string; files: { stl: string } }[];
+---
+<Experience title={`${title}: the robot`} description={`${title}, an open indoor robot: turn it, take it apart, and see its parts and cost.`} current="robot" wide>
+  {/* The model starts to load with the page, beside three.js; explorer.ts asks for it in the same way (fetch, same origin) */}
+  <link slot="head" rel="preload" href={at(configs.files.glb)} as="fetch" crossorigin />
+  <noscript slot="head"><style is:inline>.needs-js{display:none!important}</style></noscript>
+  <div class="first">
+    <div class="stage">
+      <RobotExplorer>
+        <p class="badge"><StatusPill tone="soon">{title} · drives by hand</StatusPill></p>
+        <h1>{robot.name} <span>{robot.version.toUpperCase()}</span></h1>
+      </RobotExplorer>
+    </div>
+    <div class="rail">
+      <Configurator><p class="lead">An open indoor robot.<span class="needs-js needs-view"> Drag to turn it, and pick a part to see its facts.</span></p></Configurator>
+    </div>
+  </div>
+
+  <div class="below">
+    <section aria-labelledby="specs">
+      <h2 id="specs">Key facts</h2>
+      <p>{title} without modules. The word under each value says where it comes from:</p>
+      <ul class="sources">{sources.map(([id, text]) => <li><strong>{statusLabel(id)}</strong>: {text}</li>)}</ul>
+      <dl class="facts">
+        {key.map((s) => <div><dt>{s.label}</dt><dd><strong>{quantity(s)}</strong><StatusPill status={s.status} />{s.datasheets.map((d) => <a class="sheet" href={d.url} rel="noopener">{d.label}</a>)}</dd></div>)}
+      </dl>
+      <p><a href={at('reference/specs/')}>All hardware specs</a></p>
+    </section>
+
+    <section aria-labelledby="parts">
+      <h2 id="parts">Parts</h2>
+      <p>Open a part for its size, its price and its CAD file.</p>
+      {systems.map((system) => (
+        <section class="system" aria-labelledby={`system-${system.id}`}>
+          <h3 id={`system-${system.id}`}>{system.name}</h3>
+          <div class="parts">
+            {system.parts.map((p) => (
+              <details id={`part-${p.id}`} data-part={p.id}>
+                <summary>{p.name}{p.module && <small>planned module</small>}</summary>
+                <div class="body">
+                  {p.module && <p class="module">Comes with the module “{moduleName(p.module)}”.</p>}
+                  <PartDetails id={p.id} />
+                  {p.solid && <p class="needs-js needs-view"><a href="#robot-view">Show it on the robot</a></p>}
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))}
+    </section>
+
+    <section aria-labelledby="files">
+      <h2 id="files">Downloads</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Configuration</th><th>Mass</th><th>Cost of the parts</th><th>CAD file</th></tr></thead>
+        <tbody>{configs.configs.map((c) => <tr><td>{c.name}</td><td>{mass(c.mass_kg)}</td><td>{cost(c.cost, configs.currency)}</td><td><a href={at(c.files.step)} download>STEP<span class="visually-hidden"> of {c.name}</span></a></td></tr>)}</tbody>
+      </table></div>
+      <ul class="links">
+        <li><a href={at('drawings/')} data-carry="config part">Drawings to print, in English and Spanish, and a file for each part</a></li>
+        {printed.map((p) => <li><a href={at(p.files.stl)} download>{p.name}, STL file for a 3D printer</a></li>)}
+        <li><a href={at('reference/bom/')}>Bill of materials, with shops and prices</a></li>
+      </ul>
+      <p>The design files are open hardware under the <a href="https://ohwr.org/cern_ohl_w_v2.txt">CERN-OHL-W-2.0</a> licence, without any warranty.</p>
+    </section>
+
+    <section aria-labelledby="next">
+      <h2 id="next">Today and next</h2>
+      <ul class="cards">
+        <li class="card">
+          <h3>Drive it today</h3>
+          <p>A person drives it with a game controller. Its depth camera, its lidar and its wheels show live data.</p>
+          <p><a href={at('start-here/today/')}>What the robot is today</a></p>
+        </li>
+        <li class="card">
+          <h3>Simulate it</h3>
+          <p><StatusPill tone="soon">a first version</StatusPill></p>
+          <p>Drive the robot in a warehouse in your browser, or let it map the place on its own.</p>
+          <p><a href={at('simulate/')} data-carry="config">Open the simulation</a></p>
+        </li>
+        <li class="card">
+          <h3>Maps and rounds</h3>
+          <p><StatusPill tone="quiet">not built yet</StatusPill></p>
+          <p>Teach it a route, and let it report what changed.</p>
+          <p><a href={at('roadmap/')}>What comes next</a></p>
+        </li>
+      </ul>
+    </section>
+  </div>
+</Experience>
+<style>
+  .first { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; max-width: 120rem; margin: 0 auto; }
+  .rail { margin-top: 0.75rem; }
+  .badge { margin: 0 0 0.5rem; }
+  h1 { margin: 0; }
+  /* The robot stands beside the title here (RobotExplorer.astro): two short lines stay clear of it */
+  @media (min-width: 90rem) { h1 { font-size: 3rem; } h1 span { display: block; width: fit-content; } }
+  .lead { margin: 0 0 1rem; font-size: 1rem; line-height: 1.5; }
+  .below { max-width: 76rem; margin: 3rem auto 0; }
+  .below > section:first-child > h2 { margin-top: 0; }
+  /* RobotExplorer.astro says it when there is no 3D view */
+  :global(main:has([data-explorer][data-state='failed'])) .needs-view { display: none; }
+
+  .sources { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; font-size: 0.875rem; list-style: none; }
+  .sources strong { color: var(--oni-ink); font: 500 0.8125rem/1.4 var(--oni-font-body); }
+
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; margin: 1.5rem 0; }
+  dt { color: var(--oni-muted); font: 400 0.8125rem/1.4 var(--oni-font-body); }
+  dd { margin: 0.25rem 0 0; }
+  dd strong { display: block; margin-bottom: 0.4rem; color: var(--oni-ink); font: 600 1.375rem/1.2 var(--oni-font-display); letter-spacing: -0.02em; hyphens: auto; overflow-wrap: anywhere; } /* "Differential" is wider than a column on a 320 px phone */
+
+  .sheet { display: block; width: fit-content; margin-top: 0.25rem; font-size: 0.8125rem; line-height: 1.5rem; overflow-wrap: anywhere; } /* high enough for a finger */
+
+  .system { margin-bottom: 2rem; }
+  .system h3 { font-size: 1.125rem; letter-spacing: -0.01em; }
+  .parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); align-items: start; column-gap: 2rem; }
+  details { border-top: 1px solid var(--oni-line); }
+  summary { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; color: var(--oni-ink); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: '+'; flex: none; width: 1rem; color: var(--oni-muted); font: 600 1.125rem/1 var(--oni-font-body); text-align: center; }
+  [open] > summary::before { content: '−'; }
+  [open] > summary { font-weight: 500; }
+  summary:hover { color: var(--oni-accent); }
+  summary small { color: var(--oni-muted); font: 400 0.75rem/1.4 var(--oni-font-body); }
+  .body { margin: 0.25rem 0 1.25rem; padding: 1rem; border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-card); background: var(--oni-surface); }
+  .module { font-size: 0.875rem; }
+  .body > .needs-js { margin: 0.75rem 0 0; font-size: 0.875rem; }
+  .links { padding-left: 1.25rem; }
+
+  @media (max-width: 59.99rem) {
+    .stage { display: contents; } /* see RobotExplorer.astro */
+    .rail :global(:is(a, input)) { scroll-margin-top: calc(54svh + 2rem); }
+  }
+  /* Here the panel of a part stands where the modules are (RobotExplorer.astro) */
+  @media (min-width: 60rem) and (max-width: 83.99rem) {
+    .first:has(:global([data-part-panel]:not([hidden]))) .rail { visibility: hidden; }
+  }
+  @media (min-width: 60rem) {
+    .first { grid-template-columns: minmax(0, 1fr) 21rem; align-items: start; gap: 1.5rem; }
+    .rail { margin: 0; }
+    /* The robot stays in sight while a long list of modules scrolls past */
+    .stage { position: sticky; top: 1rem; z-index: 1; height: clamp(34rem, 100svh - 8.75rem, 62rem); }
+    :global(#config-notices:not(:empty)) ~ .first .stage { height: clamp(34rem, 100svh - 13.25rem, 62rem); } /* the controls stay on the first screen */
+    .facts { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem; }
+  }
+</style>

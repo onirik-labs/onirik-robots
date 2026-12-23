@@ -1,0 +1,837 @@
+# The tests of the motor drivers, on the table. make generate writes docs/src/data/motor-test.json and the pictures from it, for two pages:
+# "Wheels on the table" (docs/src/content/docs/start-here/motor-test.mdx), one wheel at a time, and "Last tests on the table" (table-tests.mdx).
+#
+# Both wheels have passed this test (2026-12-16 and 17). motor-test.schema.json and docs/dev/TUTORIALS.md have the limits: a title of 4 words,
+# lines of 12 words, and about 20 words for do, warn and done together, never more than 30. Everything else goes in details.
+# A text can name a number, as {name}: the ones below, the limits of wiring.yaml, and a few of robot.yaml (tools/oniri_gen/motor_test.py).
+# A number that is in wiring.yaml or robot.yaml is never typed here again.
+#
+# from: where a detail was read, an id of sources. "staff" and "user" in an id: an answer in ODrive's forum, and the page says which.
+# gui_program: read in the program of the GUI, because ODrive's documents do not say it. ours: our own advice, nobody else says it.
+
+schema: 1
+revision: K6.1                # must be the revision of robot.yaml: go through this file when that changes
+
+limits:
+  supply_v: 24.0
+  fuse: 30 A                  # the one of cable P1 in wiring.yaml
+  off_v: 1                    # under this, nothing is live any more
+  calibration_s: 30
+  vel_hard: 2.4               # the GUI asks for it. 1.2 x the soft limit, which is also what odrivetool starts with
+  firmware: 0.6.12-1          # the newest of ODrive's changelog, read on 2026-12-10
+  ring_mm2: 4-6               # yellow: the size of the wire
+  ring_hole: M4               # for the screws of the supply. Not tried yet
+  mains_ring_mm2: 0.5-1.5     # red: the size of the cores of the mains cord
+  fuse_hole: M5               # for the screws of the fuse holder: usual for this kind (MIDI), not measured. A ring of M4 would not go over them
+  ferrule_mm2: 4
+  rings: 4                    # for one driver: counted in connections.yaml by a test
+  wait_on_s: 10               # how long the battery must carry the supply alone
+  # The supply on hand, a Mean Well LRS-350-24. The design stays the RSP-320-24. From its datasheet of 2025-09-12; the power factor is on its label
+  lrs_a: 14.6
+  lrs_surge_a: 60
+  lrs_trip_v: 28.8            # its overvoltage protection starts between this and 33.6 V
+  lrs_efficiency: 0.88
+  lrs_power_factor: 0.45
+
+# ODrive's own lines for the BotWheel, for odrivetool. The GUI sets them when one chooses the BotWheel
+motor:
+  - axis0.config.motor.motor_type = MotorType.PMSM_CURRENT_CONTROL
+  - axis0.config.motor.pole_pairs = 15
+  - axis0.config.motor.torque_constant = 8.27 / 8.7
+  - axis0.config.motor.calibration_current = 4
+  - axis0.config.calibration_lockin.current = 4
+  - axis0.config.motor.resistance_calib_max_voltage = 10
+  - axis0.config.motor.current_control_bandwidth = 100
+  - axis0.config.encoder_bandwidth = 100
+  - hall_encoder0.config.enabled = True
+  - axis0.config.commutation_encoder = EncoderId.HALL_ENCODER0
+  - inc_encoder0.config.cpr = 3200
+  - inc_encoder0.config.enabled = True
+  - axis0.config.load_encoder = EncoderId.INC_ENCODER0
+
+# The pages of the GUI, in their order. setting: the value comes from settings of wiring.yaml. value: only the GUI asks for it
+gui:
+  - { page: Power Source, field: DC bus overvoltage trip level, setting: config.dc_bus_overvoltage_trip_level }
+  - { page: Power Source, field: DC bus undervoltage trip level, setting: config.dc_bus_undervoltage_trip_level }
+  - { page: Power Source, field: DC max positive current, setting: config.dc_max_positive_current }
+  - { page: Power Source, field: DC max negative current, setting: config.dc_max_negative_current }
+  - { page: Power Source, field: "Use brake resistor: tick it, only when it is connected", setting: config.brake_resistor0.resistance }
+  - { page: Motor, field: Motor, value: "BotWheel, with its built-in thermistor" }
+  - { page: Motor, field: "Current limit. The BotWheel fills in far more: change it", setting: axis0.config.motor.current_soft_max }
+  - { page: Control Mode, field: Control Mode, value: Ramped Velocity Control }
+  - { page: Control Mode, field: Ramp limit, setting: axis0.controller.config.vel_ramp_rate }
+  - { page: Control Mode, field: Soft velocity limit, setting: axis0.controller.config.vel_limit }
+  - { page: Control Mode, field: Hard velocity limit, value: "{vel_hard} turns/s" }
+  - { page: Control Mode, field: Torque limit, setting: axis0.config.torque_soft_max }
+  - { page: Interfaces, field: CAN Node ID, value: "0 for the first driver, 1 for the second" }
+  - { page: Interfaces, field: CAN Bitrate, setting: can.config.baud_rate }
+  - { page: Interfaces, field: Watchdog, value: "Off" }
+
+sources:
+  datasheet: { name: ODrive S1 datasheet, url: "https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html" }
+  getting_started: { name: "ODrive, Getting Started", url: "https://docs.odriverobotics.com/v/latest/guides/getting-started.html" }
+  gui: { name: "ODrive, Web GUI", url: "https://docs.odriverobotics.com/v/latest/interfaces/gui.html" }
+  gui_program: { name: "the program of ODrive's GUI, not its documents", url: "https://gui.odriverobotics.com" }
+  odrivetool: { name: "ODrive, odrivetool", url: "https://docs.odriverobotics.com/v/latest/interfaces/odrivetool.html" }
+  odrivetool_setup: { name: "ODrive, odrivetool Setup", url: "https://docs.odriverobotics.com/v/latest/guides/odrivetool-setup.html" }
+  hardware_config: { name: "ODrive, Hardware Configuration", url: "https://docs.odriverobotics.com/v/latest/manual/hardware-config.html" }
+  control: { name: "ODrive, Control", url: "https://docs.odriverobotics.com/v/latest/manual/control.html" }
+  api: { name: ODrive API reference, url: "https://docs.odriverobotics.com/v/latest/fibre_types/com_odriverobotics_ODrive.html" }
+  firmware: { name: "ODrive, Firmware Update", url: "https://docs.odriverobotics.com/v/latest/guides/firmware-update.html" }
+  changelog: { name: ODrive changelog, url: "https://docs.odriverobotics.com/v/latest/CHANGE-LOG.html" }
+  overview: { name: "ODrive Overview, status LED", url: "https://docs.odriverobotics.com/v/latest/manual/overview.html" }
+  components: { name: "ODrive, Component Selection", url: "https://docs.odriverobotics.com/v/latest/articles/component-selection.html" }
+  motors: { name: "ODrive, motors", url: "https://docs.odriverobotics.com/v/latest/hardware/odrive-motors.html" }
+  motor_parameters: { name: "ODrive, Motor Parameters", url: "https://docs.odriverobotics.com/v/latest/articles/motor-parameters.html" }
+  troubleshooting: { name: "ODrive, Troubleshooting", url: "https://docs.odriverobotics.com/v/latest/troubleshooting/troubleshooting.html" }
+  can_guide: { name: "ODrive, CAN Bus Guide", url: "https://docs.odriverobotics.com/v/latest/guides/can-guide.html" }
+  can_protocol: { name: "ODrive, CAN Protocol", url: "https://docs.odriverobotics.com/v/latest/manual/can-protocol.html" }
+  shop_wheel: { name: "ODrive shop, BotWheels", url: "https://shop.odriverobotics.com/products/botwheels" }
+  shop_s1: { name: "ODrive shop, S1", url: "https://shop.odriverobotics.com/products/odrive-s1" }
+  shop_kit: { name: "ODrive shop, BotWheel and S1 kit", url: "https://shop.odriverobotics.com/products/botwheel-and-odrive-s1-kit" }
+  build_guide: { name: "ODrive, build guide of its two-wheel robot", url: "https://odriverobotics.notion.site/Botwheel-Explorer-REV-B-Hardware-Build-0eb19815a7b847a2a037a4246647d13c" }
+  staff_resistor: { name: "ODrive staff in the forum, 2 July 2026", url: "https://discourse.odriverobotics.com/t/14318" }
+  staff_ac_side: { name: "ODrive staff in the forum, 25 August 2026", url: "https://discourse.odriverobotics.com/t/14479" }
+  staff_trip: { name: "ODrive staff in the forum, 17 September 2025", url: "https://discourse.odriverobotics.com/t/13493" }
+  staff_negative: { name: "ODrive staff in the forum, 21 August 2026", url: "https://discourse.odriverobotics.com/t/14467" }
+  staff_can: { name: "ODrive staff in the forum, December 2024", url: "https://discourse.odriverobotics.com/t/12114" }
+  user_push: { name: "a user in ODrive's forum, not ODrive", url: "https://discourse.odriverobotics.com/t/12661" }
+  user_hall: { name: "a user in ODrive's forum, not ODrive", url: "https://discourse.odriverobotics.com/t/10619" }
+  mean_well: { name: Mean Well RSP-320 datasheet, url: "https://www.meanwell.com/Upload/PDF/RSP-320/RSP-320-SPEC.PDF" }
+  mean_well_lrs: { name: Mean Well LRS-350 datasheet, url: "https://www.meanwell.com/Upload/PDF/LRS-350/LRS-350-SPEC.PDF" }
+  mean_well_manual: { name: "Mean Well, installation manual of the enclosed types", url: "https://www.meanwell.com/Upload/PDF/Enclosed_Type_EN.pdf" }
+
+# at: the number that people see. power: this step has power in it, or can have it; the page then shows how to cut it.
+# connects: how many wires the step connects. Each one is in connections.yaml, with both ends; connections.py counts them.
+# need: thing is a small picture of tools/oniri_gen/motor_pictures.py. done: what one must see before Next works.
+# The list of step 0 must have every thing that steps 1 to 9 need; motor_test.py compares them.
+# also: other things in the same row, because step 0 has to fit on one printed page.
+# measure: a number or a word to write down. ways: what differs between the GUI and odrivetool, each in a fold-out of the step. code: the name of the commands, see motor_test.py
+# danger: a mistake here breaks a part or hurts someone. The page shows a right and a wrong picture with these words, never folded, and two people check it.
+# A step page shows, in this order: title, picture, the one warning (warn), the parts (need), the wires, the lines to do, and "Go on only if" (done).
+# do is only what the picture and the title do not say: at most two lines, and none is fine. done is the limit that lets a person go on, as a value or
+# as something that one can see: never leave it out, and never make it softer. measure has the fields of the printable checklist, not of the page.
+# buy: where to get a small part, shown under the parts of the step.
+# notes: what the step cannot do without and the picture cannot say: a check, the right tool, who does it, two parts that can be mixed up.
+# Each step has one picture: the drawing of the whole step. Its right and wrong pair, if any, is drawn in motor_pictures.PAIRS.
+#
+# The page of each step, by its first step: motor_test is part 2, and ends when both wheels have turned, one at a time. table_tests opens part 3:
+# both drivers together on the supply, each with its own fuse, and the data cable. There is no relay: in the robot, too, the drivers hang on the
+# supply over their own fuses, and the AC button of the Anker is the stop (owner, 2026-12-21).
+pages: { motor_test: before, table_tests: both_power }
+
+# On the table each driver has its own way to the supply: its own +V screw, its own fuse of {fuse} and its own -V screw (owner, 2026-12-17). There is one
+# way for everybody, and no step of the table names a stud or a block: motor_test.py stops when one does. The robot's two studs come in with the
+# wiring of the robot. Where the meter clips while red and black are in the driver (steps 4 to 10c) is not known: step 4 says "No meter point? No AC on.", and only there.
+
+# How to use the meter: a fold-out of every step that needs one. The words are for a person who has never used a meter
+meter:
+  - "Meter: this is the Kaiweets HT118A. Another one looks different, so look for the same signs."
+  - "Leads: black in COM, bottom right. Red in VΩ, top right. The two holes on the left, 10A and mA, are never used here."
+  - "Beep: everything unplugged. Dial on the orange Ω with the sound waves. Press FUNC. until the screen shows the sound waves. Tips together: it beeps. Tips apart: OL, and no beep."
+  - "Ohm: everything unplugged. The same place of the dial. Press FUNC. until the screen shows Ω."
+  - "24 V: dial on V, the first place after OFF. Press FUNC. until the screen shows DC. Black tip on -, red tip on +. Never on the 230 V side."
+  - "Not known: what the screen shows first. Read it, and press FUNC. until it is right."
+
+steps:
+  - id: before
+    at: "0"
+    title: Before you start
+    connects: 0
+    who: [Two people]
+    need:
+      - { thing: supply, also: [adapter], name: "24 V supply, cover, mains cord: the electrician wires them" }
+      - { thing: battery, name: "Anker, charged. Its AC button cuts its sockets: tried" }
+      - { thing: fuse, count: 2, name: "Fuse {fuse} in its holder: one for each driver" }
+      - { thing: meter, count: 1, name: "Meter for volts and ohms, with clips" }
+      - { thing: wheel, count: 2, name: "Drive wheel, its cable and the harness BW-CBL-001" }
+      - { thing: plate, count: 1, also: [bolt, clamp, tape], name: "Stiff plate, 4 bolts M6, 2 clamps, tape" }
+      - { thing: red_wire, count: 1, name: "Red silicone wire, {power_wire}" }
+      - { thing: black_wire, count: 1, name: "Black silicone wire, {power_wire}" }
+      - { thing: lug, also: [crimper], name: "Yellow rings {ring_hole} and {fuse_hole}, ferrules, crimpers, wire stripper" }
+      - { thing: driver, count: 2, name: "Motor driver ODrive S1: screw terminals, not bare pads" }
+      - { thing: resistor, count: 2, also: [soldering_iron, heat_shrink], name: "Brake resistor {brake_ohm} ohm; metal, wire, heat-shrink, soldering iron" }
+      - { thing: screwdriver, count: 1, name: "Screwdriver: red and black wire tried in the terminal" }
+      - { thing: laptop, count: 1, name: "Laptop with the software, on the internet" }
+      - { thing: isolator, count: 1, name: "USB isolator and cable" }   # "None? Stop before step 4" is the careful line
+      - { thing: person, count: 2, name: "Two people: one hand at the AC button" }
+    careful: "No USB isolator? Stop before step 4."
+    notes:
+      - "Red and black have silicone insulation. Another kind? Ask the electrician first."
+      - "The S1 has bare pads and no screws? Do not do this test yet."
+      - "On the laptop: Chrome or Chromium. Not Firefox, not Safari."
+    done: "Every part is there. The AC press is rehearsed."
+    warn:
+      - "The AC button of the Anker is the stop: it cuts power."
+    details:
+      - { text: "One thing is missing? Do not go on.", from: [ours] }
+      - { text: "No USB isolator? Stop before step 4 at the latest. From that step on, USB and 24 V are connected to the driver at the same time, and that is never done without the isolator.", from: [gui, getting_started] }
+      - { text: "This list is for both wheels, one at a time: steps 0a to 9. The last tests on the table, steps 10a to 11b, list their own parts.", from: [ours] }
+      - { text: "Try it once before you start: who presses the AC button, and when?", from: [ours] }
+      - { text: "The AC button of the Anker is the stop, here and in the robot. It cuts the power of its sockets. The cut does not brake: the wheel rolls on until it stands.", from: [ours] }
+      - { text: "Each driver has its own way to the supply: its own +V screw, its own fuse of {fuse} in its holder, and its own -V screw. Ring lugs for the supply and the fuse, ferrules for the driver, and the crimper for them.", from: [ours] }
+      - { text: "Every other thing on the list: the 24 V supply, which an electrician has wired and checked, with its cover on: only the electrician opens it. The Anker, charged, and tried once: its AC button really cuts the power of its sockets. A red wire and a black wire that fit the driver, both tried in its terminal. Two wires of {brake_wire} for each brake resistor, heat-shrink, and a soldering iron: step 3b says why. Something that does not conduct, to lay the driver on.", from: [ours] }
+      - { text: "The supply on hand is a Mean Well LRS-350-24. The design has the RSP-320-24. Proposal, not decided yet: the LRS only for this test on the table, and the RSP for the robot.", from: [ours], link: wiring }
+      - { text: "The LRS-350-24 has a small switch in its side for the mains voltage. In the EU it must show 230V before anybody plugs the supply in. Its terminal screws are bare: it needs a cover or a closed box first. The electrician wires the mains side and checks both.", from: [mean_well_lrs, ours] }
+      - { text: "There is 230 V in the Anker, its cord and the supply. Only the electrician opens the cover of the supply.", from: [ours] }
+      - { text: "The S1 exists with screw terminals and with bare pads. The one that we took out of its box, from the kit, has screw terminals. The second one is not checked yet: open its box before step 9. With bare pads somebody has to solder: do not do this test before that is done.", from: [shop_s1, ours] }
+      - { text: "The page of the kit does not name a brake resistor, but the box that we opened has one. Its print is 50W 2RJ: {brake_ohm} ohm, 50 W. Look into the second box too. Each resistor needs a piece of metal to lie on.", from: [shop_kit, shop_s1, ours] }
+      - { text: "The USB socket of this S1 is USB-C. So the cable between the isolator and the driver needs a USB-C plug.", from: [ours] }
+      - { text: "Not known: how thick a wire the screw terminals of the S1 take, and how hard to tighten them. ODrive's own robot has 16 AWG wire (about 1.3 mm²) with ferrules. Our design has {power_wire}. Try it with a driver in your hand, before the day of the test.", from: [build_guide] }
+      - { text: "Red and black have silicone insulation. Another insulation needs a thicker wire or a smaller fuse. The electrician confirms the wire before anybody cuts it.", from: [ours], link: wiring }
+      - { text: "On the laptop, before the day of the test: Chrome or Chromium, because the GUI does not work in Firefox or Safari. On Ubuntu, the browser needs the permission \"Access USB hardware directly\".", from: [gui] }
+      - { text: "On Linux, the laptop also needs ODrive's USB rules. Run the commands below, and plug the driver in after that.", from: [gui, odrivetool], code: install }
+      - { text: "ODrive's GUI collects usage data. You can switch that off behind the \"?\" at its top right.", from: [gui] }
+
+  - id: wire_ends
+    at: "0a"
+    title: Cut and end wires
+    connects: 0
+    who: [Electrician]
+    need:
+      - { thing: crimper, name: "Ratchet crimper for rings, ferrule pliers, wire stripper" }
+      - { thing: lug, name: "Yellow rings, {ring_mm2} mm²: {ring_hole}, and {fuse_hole} for the fuse" }
+      - { thing: lug, name: "Ferrules, {ferrule_mm2} mm²" }
+      - { thing: red_wire, name: "{power_wire}, red and black: 1 m" }
+      - { thing: supply, count: 1, name: "24 V supply, unplugged: to try one ring" }
+      - { thing: fuse, count: 1, name: "Fuse holder, open: to try one ring" }
+      - { thing: driver, count: 1, name: "Motor driver, unplugged: to try one ferrule" }
+    buy:
+      - { name: "Yellow, {ring_mm2} mm², M3 to M12 (Hanibos, 38 pieces)", use: "For the red and black wires. You use {ring_hole} and {fuse_hole}.", url: "https://www.amazon.es/Hanibos-terminales-amarillos-conectores-aislados/dp/B0CKZ1FW7Z" }
+      - { name: "Red, {mains_ring_mm2} mm² (Heschen RV1.25-4S)", use: "For the mains cord, if the core size printed on it fits. Only the electrician fits them.", url: "https://www.amazon.es/Heschen-RV1-25-4S-Conectores-terminales-aislados/dp/B07BVTQNMV" }
+    do:
+      - "Cut the three wires: picture 1."
+    careful: "The electrician confirms the wire before anybody cuts it."
+    notes:
+      - "Lay the parts out on the table first. The lengths are our choice: longer is fine, but keep the 20 cm short."
+      - "For the resistor, two more pieces of 20 cm, marked R. Step 3b says what goes on them."
+      - "Rings: ratchet crimper, the slot with the yellow dot. Not pliers."
+      - "Ferrules: the ferrule pliers, not the ring crimper."
+      - "It does not go in? Stop and ask. Never cut strands off."
+    done: "Rings fit supply and fuse, ferrule fits the S1. Pulled hard, no crimp moves."
+    warn:
+      - "A ring's colour is its size, not + or -."
+    details:
+      - { text: "Everything is unplugged. First try one loose ring on a screw of the supply, and one loose ferrule in a green terminal of the driver. Not known yet: whether they fit. It does not go in? Stop and ask. Do not cut strands off.", from: [ours] }
+      - { text: "A ring goes under a screw or a nut. For the wire of {power_wire} it is the yellow one, {ring_mm2} mm². The tool is a ratchet crimper for insulated rings, and the slot is the one with the yellow dot, or with 4-6 mm². Normal pliers do not make a good crimp.", from: [ours] }
+      - { text: "Strip as much copper as the metal tube of the ring is long, and about 1 mm more. The yellow sleeve stays on the ring. Push the wire in with all its strands, until the insulation stops at the metal tube. Squeeze until the ratchet opens by itself. Then pull hard.", from: [ours] }
+      - { text: "A ferrule goes into a screw terminal. For red and black it is the one of {ferrule_mm2} mm². It needs its own pliers, from the ferrule set: not the ring crimper. Strip as long as the metal tube, push the wire in fully, squeeze until the pliers open.", from: [ours] }
+      - { text: "Make two test crimps of each kind on a short piece of the same wire, and pull hard. It moves? Cut it off and make a new one. Then do the same with every crimp that stays.", from: [ours] }
+      - { text: "The colour of a ring tells the size of the wire, and has nothing to do with + and -: the black wire gets a yellow ring too. Ferrules have another colour code, and not every maker has the same one: go by the mm² that is printed on the bag.", from: [ours] }
+      - { text: "How many for one driver: {rings} rings (3 on red wire, 1 on black) and 2 ferrules.", from: [ours] }
+      - { text: "The wires of the resistor get a ferrule of the size of that wire. Not known: what is on the ends of the three motor wires of the harness.", from: [ours] }
+
+  - id: mains_side
+    at: "0b"
+    title: "Mains side: electrician"
+    connects: 3
+    who: [Electrician, Two people]
+    need:
+      - { thing: battery, count: 1, name: "Anker: AC off, nothing plugged in" }
+      - { thing: supply, count: 1, name: "24 V supply, with a cover or a closed box" }
+      - { thing: adapter, count: 1, name: "Mains cord with 3 cores, and a strain relief" }
+      - { thing: lug, count: 3, name: "Insulated ring, red, {mains_ring_mm2} mm²: the electrician decides" }
+      - { thing: crimper, count: 1, name: "Ratchet crimper, wire stripper" }
+      - { thing: meter, count: 1, name: "Meter, on beep" }
+    do:
+      - "Cut the tinned part off. Red rings, red dot."
+      - "Strain relief, then cover."
+    careful: "Cord print over 1.5 mm²? No red ring: stop and ask."
+    notes:
+      - "A red sleeve alone is no ring. The metal ring must hold the copper, and no strand sticks out beside it."
+      - "Plug out: green to the metal strip, blue and brown to one pin each, no beep between the three. Wired: strip to the case beeps, pins do not."
+      - "Go by the letters printed on the supply, not by the number. Mean Well counts from the other end."
+      - "No yellow stripe on the green core? Check the cord before use."
+      - "Only the mains cord goes here."
+    done: "Switch 230V, cover on, plug out: two people saw it."
+    warn:
+      - "230 V can kill: only the electrician."
+    details:
+      - { text: "Only the electrician does this step. The cord is cable AC3 of the page about the wiring, and stays unplugged until step 1.", from: [ours], link: wiring }
+      - { text: "Hold the supply with the screws towards you, and count from the left: three screws of +V, three of -V, then earth, N and L. The label of the supply shows the same. Its datasheet gives numbers from the other side: there, 1 is L and 7 to 9 are +V.", from: [mean_well_lrs, ours] }
+      - { text: "230 V and 24 V are on the same row of bare screws. That is why the cover goes on before anybody plugs in, and why nobody else opens it.", from: [ours] }
+      - { text: "The switch for the mains voltage is in the side of the LRS-350-24. In the EU it must show 230V. The wrong position can damage the supply.", from: [mean_well_lrs] }
+      - { text: "Before wiring, with the meter on beep and the plug out: green beeps to the metal strip of the plug, blue and brown each to its own round pin, and there is no beep between the three.", from: [ours] }
+      - { text: "The cord on hand has a moulded Schuko plug and three cores: green, blue and brown. Their bare ends look tinned. Solder under a screw gets loose with time, so the electrician cuts the tinned part off, then fits the new end.", from: [ours] }
+      - { text: "The new end is an insulated ring for the size of the core: red is for {mains_ring_mm2} mm². The screws of the supply are open, and a ring cannot slip out when a screw gets loose. Not the yellow rings: they are for {ring_mm2} mm², and do not hold a core of {cord_mm2} mm². The electrician decides. A ferrule is possible too, if the screw has a clamping plate that holds it. Our photo does not show whether it has one.", from: [ours] }
+      - { text: "The hole of the ring has to fit the screw. Mean Well gives M3.5 for the terminal screws of the LRS-350, and 8 to 10 kgf·cm, which is about 0.8 to 1.0 N m. We have not measured the screw. The manual says nothing about rings or ferrules, only that all strands must be in the terminal.", from: [mean_well_manual] }
+      - { text: "Not known, check: the size of the cores, which is printed on the sheath. The plan asks for {cord_mm2} mm². And whether the green core has a yellow stripe: none can be seen on the photo.", from: [ours] }
+      - { text: "Cords are not all the same. The electrician checks the cord itself before trusting the colour of a core. In Europe, earth is green and yellow.", from: [ours] }
+      - { text: "In the US the cores have other colours: L is black, N is white, earth is green. Everywhere else on these pages black means minus.", from: [ours] }
+
+  - id: power_path
+    at: "0c"
+    title: "Supply, fuse, wires"
+    connects: 3
+    who: [Electrician, Two people]
+    need:
+      - { thing: supply, count: 1, name: "24 V supply, unplugged" }
+      - { thing: fuse, count: 1, name: "Fuse, {fuse}, and its holder: screws probably {fuse_hole}" }
+      - { thing: red_wire, count: 2, name: "Red wire, 20 and 70 cm: ends from step 0a" }
+      - { thing: black_wire, count: 1, name: "Black wire, 90 cm: ends from step 0a" }
+    do:
+      - "Rings on first, fuse next, supply last."
+    notes:
+      - "Go by the letters printed on the supply, not by the number. Mean Well counts from the other end."
+      - "The fuse is in the red wire, close to +V."
+      - "Lay the parts out first. A wire does not reach? Cut it longer."
+      - "The wire from +V to the fuse has no fuse of its own: keep it short, and let nothing rub on it."
+    done: "Plug out. No ring turns by hand. Fuse lid closed. No wire moves."
+    warn:
+      - "Supply ends, beside 230 V: only the electrician."
+    details:
+      - { text: "Everything is unplugged. Red goes from one of the three +V screws to the fuse, and a second red wire from the fuse on. Black goes from one of the three -V screws. The three screws of +V are joined inside the supply, and so are the three of -V: use one of each.", from: [ours] }
+      - { text: "The ferrule ends of the second red wire and of the black wire stay free until step 3c, where they go into DC+ and DC- of the driver. Keep them apart, and let nothing touch them.", from: [ours] }
+      - { text: "The electrician does the ends at the supply, because 230 V is on the same row of screws, and puts the cover on again.", from: [ours] }
+      - { text: "The order: everything unplugged. A ring on each wire that needs one. Then the fuse and its two rings go into the holder. Then the ends at the supply. Then the lid.", from: [ours] }
+      - { text: "Lift the lid of the fuse holder and take its two screws out. On each side, from the bottom to the top: the base, the metal tab of the fuse, the ring flat on the tab, the washers, the screw. The current goes from the ring straight into the tab, so no washer lies between them. Either end can be the one towards +V: a fuse has no direction.", from: [ours] }
+      - { text: "Tight means that the ring does not turn by hand. Nobody knows the torque for these screws, so there is no number here. Then close the lid, and pull at both wires.", from: [ours] }
+      - { text: "Not known: the size of the two screws. They are probably {fuse_hole}, as usual for this kind of holder (MIDI), and a ring with a hole of {ring_hole} does not go over them. Try a ring on the screw first. Nobody has looked under the washers yet. It looks different? Stop and ask.", from: [ours] }
+      - { text: "M is the size of the screw that the hole is for. Neither screw has been measured. Mean Well gives M3.5 for the terminal screws of the LRS-350: a ring with a hole {ring_hole} goes over such a screw.", from: [mean_well_manual, ours] }
+      - { text: "Black does not go through the fuse. Earth, N and L, the screws 7 to 9, are the mains side: they are covered, and nobody touches them.", from: [ours] }
+      - { text: "Where to cut, for the table only. Red: 20 cm from +V to the fuse, 70 cm from the fuse to DC+: 90 cm. Black: 90 cm from -V to DC-. The second driver gets the same three wires and its own fuse in step 9. These lengths are our choice, not measured. Keep at least 1.4 m of each colour for the robot, cables P1 and P2.", from: [ours] }
+      - { text: "The wire between +V and the fuse has no fuse of its own. So it is short, and nothing can rub on it.", from: [ours] }
+
+  - id: supply_alone
+    at: "1"
+    title: The supply alone
+    connects: 2
+    who: [Electrician, Two people]
+    power: true
+    danger: { right: "Cut at the AC button", wrong: "Never pull the 24 V side" }
+    need:
+      - { thing: battery, count: 1, name: Anker }
+      - { thing: supply, count: 1, name: "24 V supply, covered. LRS-350: its switch shows 230V" }
+      - { thing: fuse, count: 1, name: "Fuse, {fuse}" }
+      - { thing: meter, count: 1, name: "Meter, on V DC: clips on the two free ends" }
+    do:
+      - "AC on for {wait_on_s} s, then off."
+    careful: "The Anker switches off twice? Stop the test here."
+    notes:
+      - "Needs a cover: the 230 V screws are bare. Nobody touches the supply while the plug is in."
+      - "The two free ends carry 24 V: clipped to the meter, and apart."
+      - "0 V on the meter? AC off. Look at the fuse and at the range of the meter."
+    done: "{supply_v} V while on, then under {off_v} V."
+    warn:
+      - "Not {supply_v} V? Only the electrician adjusts it."
+    measure:
+      - { id: supply_v, name: The supply gives, unit: V }
+      - { id: discharge_s, name: "Time from AC off to under {off_v} V", unit: s }
+    details:
+      - { text: "Clip the meter to the two free ends: red on the ferrule of the red wire, black on the black one. Nothing else is on them, and they do not touch. Plug in, AC on, and wait {wait_on_s} s: the Anker must stay on. Read the meter. Then AC off, and wait until the meter shows under {off_v} V.", from: [ours] }
+      - { text: "The AC button of the Anker is the small one with the picture of a plug, above the right socket. The large round one beside the display is not it. Try it before you start.", from: [ours] }
+      - { text: "Not {supply_v} V? AC off. The electrician sets it, because the screw is beside the mains terminals.", from: [ours] }
+      - { text: "Before the plug goes in, the electrician looks at two things. The cover is on. And on an LRS-350-24, the switch for the mains voltage shows 230V (in the EU). It is a manual switch, and the maker warns on the label that the wrong position can damage the supply.", from: [mean_well_lrs, ours] }
+      - { text: "The RSP-320-24 can be set from 20 to 26.4 V, the LRS-350-24 from 21.6 to 28.8 V. Set to 26.4 V, the driver would switch the motor off at once, at {trip_v} V. Both datasheets allow 1 % around the value that you set.", from: [mean_well, mean_well_lrs] }
+      - { text: "When it starts, the supply takes a high current from a 230 V socket, for a moment: 40 A for the RSP-320-24, {lrs_surge_a} A for the LRS-350-24. Nobody knows yet whether the Anker accepts this. That is why this step comes first.", from: [mean_well, mean_well_lrs] }
+      - { text: "The LRS-350-24 has no power factor correction: its label says {lrs_power_factor}. So it takes more current than its power needs, and the Anker may switch off under load, also when this step is passed. Calculated, not measured: two drivers at {driver_a} A each need {lrs_w} W from the mains, and that is {lrs_mains_a} A at {battery_v} V. The {battery_w} W of the Anker are {battery_a} A. Not known: what the Anker does with such a current, and the power factor at part load.", from: [mean_well_lrs, ours] }
+      - { text: "Switch the AC side, never the 24 V side. The supply then raises its voltage slowly, and no high current flows into the empty capacitors of the driver.", from: [staff_ac_side, getting_started] }
+    wrong:
+      - { see: The Anker switches off at once, do: "Try one time more. If it does it again, the supply takes too much when it starts. Stop the test here: the drivers do not change that.", from: [ours] }
+      - { see: The Anker switches off after some minutes, do: "Look for an energy saving mode in its manual. Nobody has checked this yet.", from: [ours] }
+      - { see: 0 V on the meter, do: "AC off. Look at the fuse and at the range of the meter.", from: [ours] }
+
+  - id: clamp_wheel
+    at: "2"
+    title: Clamp the wheel
+    connects: 0
+    who: [Mechanic]
+    need:
+      - { thing: wheel, count: 1, name: Drive wheel }
+      - { thing: plate, count: 1, name: Stiff plate }
+      - { thing: bolt, count: 4, name: Bolt M6 }
+      - { thing: clamp, count: 2, name: Clamp }
+      - { thing: tape, count: 1, name: "Tape, for a mark" }
+    do:
+      - "Tape on the tyre, to count the turns."
+    careful: "Hair back, no gloves or scarves."
+    notes:
+      - "Bolts M6: measure the depth of the holes. A bolt must not reach the bottom."
+      - "Turn the wheel by hand only now, while it is not connected."
+    done: "Turned by hand, it touches nothing."
+    warn:
+      - "Loose, it jumps off the table."
+    details:
+      - { text: "Bolt the wheel to the plate, and clamp the plate to the table with two clamps. The tape on the tyre is there to count turns.", from: [ours] }
+      - { text: "Take everything away that the wheel or its cable could catch. The plate stays still while you turn the wheel.", from: [ours] }
+      - { text: "The axle pushes back when the wheel turns. A wheel that lies loose jumps off the table.", from: [ours] }
+      - { text: "The mounting side of the wheel has four holes for M6 on a circle of {bolt_circle} mm. Measure how deep the threads are, and choose the length of the bolts so that they do not reach the bottom.", from: [shop_wheel, ours] }
+      - { text: "Turn the wheel by hand only now, while it is not connected. A wheel that turns makes electricity.", from: [ours] }
+      - { text: "ODrive asks that the wheel is in the air and turns free during the calibration. It does not say how to hold it: the plate and the clamps are our own advice.", from: [hardware_config, odrivetool_setup] }
+      - { text: "Tie long hair back, and take off gloves and scarves.", from: [ours] }
+
+  - id: check_wires
+    at: "3a"
+    title: Check the power wires
+    connects: 2
+    who: [Two people]
+    power: true
+    danger: { right: "+{supply_v} V: go on", wrong: "A minus sign: swapped" }
+    need:
+      - { thing: red_wire, count: 1, name: "Red wire from the fuse: its ferrule end free" }
+      - { thing: black_wire, count: 1, name: "Black wire from -V: its ferrule end free" }
+      - { thing: meter, count: 1, name: "Meter, on V DC" }
+    do:
+      - "AC on, read. AC off, then unplug."
+    careful: "Nobody connects -V to earth."
+    done: "+{supply_v} V, no minus sign. After AC off: under {off_v} V."
+    warn:
+      - "Keep the open ends apart."
+    measure:
+      - { id: wires_v, name: Between red and black, unit: V }
+    details:
+      - { text: "AC off first. Clip the meter on the free ends: red on red, black on black. AC on and read the meter. Then AC off, wait for under {off_v} V, and unplug.", from: [ours] }
+      - { text: "The two open ends never touch each other. Fix them apart before AC on.", from: [ours] }
+      - { text: "The driver does not tolerate swapped wires. This is the last moment to find out.", from: [datasheet] }
+      - { text: "The way of the current is: +V of the supply, fuse of {fuse}, red wire. Back: black wire, -V.", from: [ours] }
+      - { text: "Not known: whether -V may or must be connected to earth. ODrive says nothing about it, so nobody connects it in this test.", from: [ours] }
+    wrong:
+      - { see: A minus sign, do: "AC off, wait for under {off_v} V, and unplug. Then look where red and black are swapped. Start this step again.", from: [ours] }
+
+  - id: connect_motor
+    at: "3b"
+    title: Resistor and motor
+    connects: 6
+    who: [Mechanic]
+    need:
+      - { thing: driver, count: 1, name: "Motor driver: off and unplugged, USB too" }
+      - { thing: resistor, count: 1, name: "Brake resistor {brake_ohm} ohm: on metal, hot, no touching" }
+      - { thing: soldering_iron, count: 1, name: "Soldering iron, with solder" }
+      - { thing: heat_shrink, name: "Heat-shrink, 2 wires of 20 cm marked R, 2 ferrules" }
+      - { thing: wheel, count: 1, name: "The wheel, its cable and the harness BW-CBL-001" }
+      - { thing: meter, count: 1, name: "Meter, on ohm" }
+      - { thing: screwdriver, count: 1, name: Screwdriver }
+    do:
+      - "Resistor alone first: solder, heat-shrink, measure."
+    careful: "The resistor lies on metal, and nobody touches it: it gets hot."
+    notes:
+      - "First put the driver on its plate: film off both sides of the green pad, pad on the back, terminals at the big slot, M3 screws."
+      - "Resistor wires: the 12AWG silicone wire fits, {brake_wire} or thicker. Solder to the silver tabs, never to the black ears."
+      - "Each driver has its own resistor."
+      - "Lay the driver on something that does not conduct, away from the metal of the resistor."
+      - "Do not cut the plugs of the wheel. The plugs do not fit? Stop and ask."
+    done: "Resistor about {brake_ohm} ohm, no connection to its body. No wire pulls out."
+    measure:
+      - { id: resistor_ohm, name: The brake resistor, unit: ohm }
+    details:
+      - { text: "Everything is off and unplugged, USB too. Solder a wire to the tab at each end of the resistor, and measure it alone. Then connect it to R- and R+. Connect the three motor wires to A, B and C. Push the sensor plug in as far as it goes. Pull at every wire.", from: [ours] }
+      - { text: "The resistor has no wires. Take the pink foam off. Solder one wire of {brake_wire} to the tab at each end, and cover the whole tab with heat-shrink, so that no bare metal is left. Then measure: about {brake_ohm} ohm from wire to wire, and no connection from each wire to the black body. Do this away from the driver, before anything is connected.", from: [ours] }
+      - { text: "Not seen yet: the ends of the resistor, because the foam covers them. We expect one metal tab at each end. Does it look different? Stop and ask. The two black ears with a hole are part of the body: they are for mounting screws, not for wires.", from: [ours] }
+      - { text: "Wires of the resistor: two pieces of 20 cm, both marked R, so that nobody takes them for the 24 V wires. Slide the heat-shrink on first. Strip about 8 mm, tin the wire and the tab, lay the wire flat on the tab and solder. The other end gets a ferrule, without solder. The lengths are our choice, not measured.", from: [ours] }
+      - { text: "The resistor gets hot. It lies on metal, not on the table top. Do not touch it.", from: [ours] }
+      - { text: "For the solder: solder for electronics, never the one for plumbing, and an iron of about 60 W, at about 370°C. Glasses on, fresh air. The heat-shrink is 3 to 4 cm long, over the wire and the whole tab, and the resistor stays hot for minutes after.", from: [ours] }
+      - { text: "The cable of each wheel ends in two white plugs. The large one, with a green seal, has three wires: blue, green and yellow. That looks like the motor. The small one has more and thinner wires. That looks like the sensors.", from: [ours] }
+      - { text: "Do not cut the plugs of the wheel. The harness of the kit, BW-CBL-001, goes between them and the driver. For one wheel it has two cables, and all the wires are black. The sensor cable has a small plug for the thin plug of the wheel, and a wide plug for the big white socket of the driver. The motor cable has a plug with a green seal for the thick plug of the wheel, and three open ends: strip them, crimp a ferrule on each, and put one in A, one in B and one in C. Not known: the size of these three wires. Read the print on them, and take the ferrule of that size. Not tried yet: whether the plugs fit.", from: [ours] }
+      - { text: "The order of the motor wires does not matter. The driver finds it in the calibration.", from: [datasheet, build_guide] }
+      - { text: "Each driver has its own resistor. Two drivers never share one.", from: [datasheet] }
+      - { text: "The resistor turns the braking energy into heat, because the supply cannot take it back. ODrive staff say to use it with a supply like this one.", from: [staff_resistor, components] }
+      - { text: "Not known: how hot the resistor gets, and how ODrive wants it fixed. So nobody knows either how much heat its wires and the heat-shrink must take. It must give off less than its 50 W on average.", from: [shop_s1] }
+      - { text: "Keep the driver itself away from that metal. Lay it on something that does not conduct.", from: [ours] }
+
+  - id: terminals
+    at: "3c"
+    title: Red and black in
+    connects: 2
+    who: [Two people]
+    danger: { right: "Black DC-, red DC+", wrong: "Swapped: it can break" }
+    need:
+      - { thing: driver, count: 1, name: Motor driver }
+      - { thing: meter, count: 1, name: "Meter, on V DC" }
+      - { thing: red_wire, count: 1, name: "Red wire from the fuse: DC+" }
+      - { thing: black_wire, count: 1, name: "Black wire from -V: DC-" }
+      - { thing: screwdriver, count: 1, name: Screwdriver }
+    do:
+      - "All unplugged, meter under {off_v} V."
+    careful: "Pull at each wire. No thin strand sticks out."
+    done: "Two people read it on the board: black DC-, red DC+."
+    warn:
+      - "Swapped can destroy the driver. Unsure? Stop and ask."
+    details:
+      - { text: "Done when two people have read the names on the board: black at DC-, red at DC+. Everything is off and unplugged, USB too. Black goes to DC-, red to DC+. The terminal B is between them.", from: [ours] }
+      - { text: "Compare with the names on the board, not only with the picture. Pull at each wire. No thin strand sticks out.", from: [ours] }
+      - { text: "The order on the S1 is {terminals}, from left to right, with the capacitors above and the terminals below. The print on the S1 of the kit says the same.", from: [datasheet, ours] }
+      - { text: "ODrive says: \"cannot tolerate reversed polarity, verify all power pad connections before energizing.\"", from: [datasheet] }
+
+  - id: isolator_test
+    at: "3d"
+    title: Test the isolator
+    connects: 0
+    who: [Software]
+    need:
+      - { thing: isolator, count: 1, name: "USB isolator, plugged into nothing" }
+      - { thing: meter, count: 1, name: "Meter, on ohm" }
+    done: "No connection: not shell to shell, not ground to ground."
+    warn:
+      - "A connection? Do not use this isolator."
+    details:
+      - { text: "The isolator is plugged into nothing: no laptop, no driver. Measure between the metal shells of its two ends, then between the ground pins of its two ends. The ground pin is number 4 of a USB plug, at one edge of the row.", from: [ours] }
+      - { text: "Why it is needed: the laptop and the 24 V supply can both be connected to earth. Without the isolator, a current can flow through the USB cable and break the driver or the laptop.", from: [gui, getting_started] }
+      - { text: "An isolator that joins the two shells or the two grounds isolates nothing. Measure the one that you have.", from: [ours] }
+      - { text: "The one that is being bought is a stick with the chip ADUM3160. Not known: whether it works with the S1. Nobody has tried it.", from: [ours] }
+
+  - id: laptop_on
+    at: "4"
+    title: Laptop, then power
+    connects: 2
+    who: [Software, Two people]
+    power: true
+    danger: { right: "USB through the isolator", wrong: "USB straight in: never" }
+    need:
+      - { thing: laptop, count: 1, name: Laptop with Chrome or Chromium }
+      - { thing: isolator, count: 1, name: USB isolator }
+      - { thing: driver, count: 1, name: "Motor driver, connected" }
+      - { thing: meter, count: 1, name: "Meter: its clips at the meter point" }
+    do:
+      - "No meter point? No AC on."
+      - "GUI: +, choose the ODrive, Connect."
+    careful: "The wheel moves? AC off. Plug nothing in or out now."
+    notes:
+      - "From here on, do not turn the wheel by hand."
+    done: "Light blue or teal. GUI: {supply_v} V."
+    warn:
+      - "Never USB and 24 V without the isolator."
+    measure:
+      - { id: driver_meter_point, name: "Meter point, with red and black in the driver", unit: "" }
+      - { id: gui_v, name: Voltage that the driver shows, unit: V }
+    details:
+      - { text: "Not known: where the clips of the meter hold while red and black are in the driver, steps 4 to 10c. Find a place where both clips hold, with everything unplugged, and write it on the checklist before AC goes on. Steps 8 to 10c read the meter there.", from: [ours] }
+      - { text: "Connect the laptop, the USB isolator and the driver in this order, as the numbers in the picture. Hands away from the wheel. AC on. In the GUI press +, choose the ODrive, and press Connect.", from: [ours] }
+      - { text: "The GUI shows the driver and about {supply_v} V. The wheel should not move now. If it does, AC off.", from: [ours] }
+      - { text: "The GUI is the page gui.odriverobotics.com, in Chrome or Chromium. The + is in the bar at the bottom. The driver then stands under DEVICES.", from: [gui] }
+      - { text: "Never USB and 24 V together without the isolator on this driver. Without the isolator, a current can flow through the earth of the laptop and break the driver or the laptop.", from: [gui, getting_started] }
+      - { text: "The colours of the light: blue is not ready, teal is ready, pulsing green is motor on, red is an error, pulsing purple is an update.", from: [overview] }
+      - { text: "Do not plug the motor, the sensors or the power in or out now. Nobody says that this is safe.", from: [ours] }
+      - { text: "From here on, do not turn the wheel by hand. A user had a 24 V supply that switched off from this.", from: [user_push] }
+    wrong:
+      - { see: The wheel moves, do: "AC off. It should not move now.", from: [ours] }
+      - { see: No light, do: "AC off. Measure as in step 1. If the supply is dead, leave it off for a while and then try again. The RSP-320-24 switches itself off from {supply_trip_v} V and needs AC off and on. The LRS-350-24 does it from {lrs_trip_v} V and comes back by itself: hands away from the wheel until AC is off.", from: [mean_well, mean_well_lrs] }
+      - { see: The GUI finds no ODrive, do: "Close odrivetool and every other window with the GUI. On Linux, look at the USB rules and the permission of step 0.", from: [gui] }
+      - { see: "The light is blue, and the GUI says INITIALIZING", do: "The driver sees too little voltage. AC off, then check the wires at DC- and DC+ as in step 3c.", from: [api] }
+      - { see: Smoke or a smell, do: "AC off. Do not switch it on again.", from: [ours] }
+
+  - id: firmware
+    at: "5a"
+    title: New firmware first
+    connects: 0
+    who: [Software]
+    power: true
+    need:
+      - { thing: laptop, count: 1, name: "Laptop, on the internet" }
+    do:
+      - "GUI: Firmware Update, Install Firmware."
+      - "Hands off cables until blue or teal."
+    done: "Firmware {firmware} or newer."
+    warn:
+      - "It erases all settings, so it comes first."
+    measure:
+      - { id: firmware, name: Firmware, unit: "" }
+    details:
+      - { text: "Done when the GUI shows firmware {firmware} or newer. In the GUI open Firmware Update and press Install Firmware. Leave all cables alone while the light pulses purple. Wait for blue or teal. Connect again if the GUI asks.", from: [ours] }
+      - { text: "The update erases all settings of the driver. So it comes before the settings.", from: [firmware] }
+      - { text: "Version 0.6.12-1 cures messages that got lost on the CAN bus in 0.6.12. The last tests on the table need them.", from: [changelog] }
+      - { text: "The GUI can update a driver that has firmware 0.6.7 or newer. For an older one, ODrive has another way.", from: [firmware] }
+      - { text: "Without the GUI: close it, and run this command. It takes the first driver that it finds, so only one is connected.", from: [firmware], code: firmware }
+    wrong:
+      - { see: The update stops half way, do: "ODrive says that a driver can be saved from this. Follow \"Recovering from a failed update\" on its page.", from: [firmware] }
+
+  - id: limits
+    at: "5b"
+    title: Settings for the test
+    connects: 0
+    who: [Software, Two people]
+    power: true
+    danger: { right: "{first_current_a} A, hard {first_hard_a} A", wrong: "The BotWheel value: far more" }
+    need:
+      - { thing: laptop, count: 1, name: Laptop }
+      - { thing: resistor, count: 1, name: "Brake resistor, connected in step 3b" }
+    do:
+      - "The GUI or odrivetool: the same one until step 8."
+    done: "Two people: every value read back matches. Resistor on."
+    warn:
+      - "Resistor on only when it is connected."
+    ways:
+      gui:
+        - "Open Configuration. Fill in the pages as in the table."
+        - "On the last page press Erase & Reboot, then apply the new configuration, then Save & Reboot. Do not start the calibration yet."
+        - "The GUI has no field for `config.max_regen_current` and `axis0.config.motor.current_hard_max`. Look them up in the Inspector: 0 and {first_hard_a}. Not so? Use odrivetool."
+      odrivetool:
+        - "Close the GUI. Open a terminal, type `odrivetool`, and wait until it has found `odrv0`."
+        - "Copy these lines. The brake resistor comes last."
+        - "The last line saves, and the driver restarts. Wait until odrivetool finds it again, then read the values back."
+    code: settings
+    check: readback
+    details:
+      - { text: "Choose one way, the GUI or odrivetool, and keep it until step 8. Set every value of the list. Save: the driver restarts. Read the values back, and compare them with the list.", from: [ours] }
+      - { text: "Switch the brake resistor on only when it is connected. Without it, this can break the supply.", from: [ours] }
+      - { text: "These are the values for the first test. The ones for the robot are in the table of the page about the wiring.", from: [ours], link: wiring }
+      - { text: "{trip_v} V is below the voltage from which the supply switches itself off: {supply_trip_v} V for the RSP-320-24, {lrs_trip_v} V for the LRS-350-24. The 30 V of ODrive's example are too much for both. ODrive staff say: 2 to 6 V over the supply, and below its own protection.", from: [mean_well, mean_well_lrs, odrivetool_setup, staff_trip] }
+      - { text: "The smallest value for current back to the supply is -0.01 A and not 0: with 0, the driver switches off at the first current back.", from: [staff_negative, api] }
+      - { text: "The motor can take 5 A all the time. The GUI fills in much more when you choose the BotWheel: change it. The GUI then makes the hard limit 16.5 A by itself. The first test uses {first_hard_a} A.", from: [motors, gui_program] }
+      - { text: "Why {first_hard_a} A: the API page of ODrive asks for a hard limit below 24 V through the brake resistor, 12 A. The GUI's rule gives more. Which one counts is a question for ODrive.", from: [api] }
+      - { text: "The rated speed of the BotWheel is {rated_turns_s} turns/s at 24 V. In the air it can turn faster, so it needs a limit. The {first_vel_limit} turns/s are the value of ODrive's guide.", from: [shop_wheel, control] }
+      - { text: "The names of the fields are from the program of the GUI. A newer GUI can have other names.", from: [gui_program] }
+    wrong:
+      - { see: BRAKE_RESISTOR_DISARMED, do: "It often follows another error. Cure that one first, then clear the errors.", from: [staff_negative] }
+      - { see: THERMISTOR_DISCONNECTED, do: "AC off and USB out. Push the sensor plug in again. Then compare the values of the thermistor.", from: [api] }
+
+  - id: calibration
+    at: "6"
+    title: Calibration
+    connects: 0
+    who: [Software, Two people]
+    power: true
+    danger: { right: "Hands off, said aloud", wrong: "A hand on the wheel" }
+    need:
+      - { thing: person, count: 2, name: "One at the laptop, one at the AC button" }
+    done: "Wheel still, light teal, no error."
+    warn:
+      - "It moves by itself. Nobody touches it."
+    ways:
+      gui:
+        - "In Configuration, on the last page, press Run Calibration Sequence."
+        - "When it is over without an error, press Save & Reboot."
+      odrivetool:
+        - "Copy one line at a time. Wait until the wheel stands before the next one."
+        - "After each line, look whether `odrv0.axis0.procedure_result` is 0. If not, stop and read the errors."
+        - "The last line saves, and the driver restarts."
+    code: calibration
+    details:
+      - { text: "Hands off the wheel. Say it aloud, then start the calibration. The motor beeps first. Then the wheel turns by itself, both ways. Wait about {calibration_s} s until it stands. Then save.", from: [ours] }
+      - { text: "Nobody touches the wheel before it stands and the calibration is over.", from: [ours] }
+      - { text: "ODrive says that this beeps the motor and spins it. One part turns it for 30 s, another part a few seconds in one direction and then back.", from: [gui, odrivetool_setup] }
+      - { text: "The GUI and odrivetool end the calibration in different ways. Do all of it in one of them, not half in each.", from: [gui_program, odrivetool_setup] }
+      - { text: "Not known: how many turns the wheel makes. After saving and a restart, the calibration was still there (2026-12-16).", from: [ours] }
+      - { text: "Keep a copy of the settings and the calibration, in a normal terminal. It belongs to this wheel and this driver. A firmware update erases both; the second command puts them back. Then save, and read the values back.", from: [odrivetool, firmware], code: backup }
+    wrong:
+      - { see: PHASE_RESISTANCE_OUT_OF_RANGE, do: "Compare the settings for the BotWheel: 4 A and 10 V for the calibration.", from: [troubleshooting] }
+      - { see: UNBALANCED_PHASES, do: "A motor wire has a bad contact. AC off, USB out, then do A, B and C again.", from: [motor_parameters] }
+      - { see: ILLEGAL_HALL_STATE, do: "AC off and USB out. Push the sensor plug in as far as it goes. A user had two wires of this plug swapped.", from: [user_hall] }
+      - { see: DC_BUS_OVER_REGEN_CURRENT, do: "It stopped the last part of our calibration, with the brake resistor switched off. Measure the resistor, connect it and switch it on, then repeat that part.", from: [ours, api] }
+      - { see: POLE_PAIR_CPR_MISMATCH, do: "The wheel must turn free. Compare the 15 pole pairs and the 3200 counts.", from: [api] }
+
+  - id: slow_turn
+    at: "7"
+    title: First slow turn
+    connects: 0
+    who: [Software, Two people]
+    power: true
+    danger: { right: "Speed 0, then small steps", wrong: "End buttons: full speed" }
+    need:
+      - { thing: laptop, count: 1, name: Laptop }
+      - { thing: tape, count: 1, name: "The tape on the tyre, and a clock" }
+      - { thing: person, count: 1, name: "One hand at the AC button" }
+    careful: "Something is wrong? AC off first, then think."
+    notes:   # "It does not brake" stays in the bar of the page; reading the button stays in the GUI fold-out and the wrong picture (audit B14)
+      - "Mark which way a positive speed turns the wheel."
+    done: "Turns took {first_turn_takes_s} s, then {second_turn_takes_s} s. {low_v} to {trip_v} V."
+    warn:
+      - "Hands off until speed 0 and motor off."
+    ways:
+      gui:
+        - "Open Dashboard. The box Velocity Setpoint must say 0. Press the power button above it."
+        - "Press the button {first_turns_s}0. For {second_turns_s}, type it into the box. Then press 0."
+        - "Do not press the buttons at the two ends, -{first_vel_limit}.00 and {first_vel_limit}.00: they are full speed."
+      odrivetool:
+        - "Copy one line at a time, and look at the wheel after each one."
+        - "`dump_errors(odrv0)` shows the errors."
+    code: turn
+    measure:
+      - { id: v_at_rest, name: Volts at speed 0, unit: V }
+      - { id: v_first, name: "Lowest and highest volts at {first_turns_s}", unit: V }
+      - { id: v_second, name: "Lowest and highest volts at {second_turns_s}", unit: V }
+      - { id: v_brake, name: Highest volts while it slows down, unit: V }
+      - { id: direction, name: "A positive speed turns the wheel, seen from its free side", unit: clockwise or not }
+    details:
+      - { text: "Set speed 0 and switch the motor on: the wheel stands still. Speed {first_turns_s}: one turn takes {first_turn_takes_s} s. Read volts and errors. Speed {second_turns_s}: one turn takes {second_turn_takes_s} s. Read again. Then speed 0.", from: [ours] }
+      - { text: "Done when the times are right, there was no error, and the volts stayed between {low_v} and {trip_v}. Read the errors after each speed.", from: [ours] }
+      - { text: "Something is wrong? AC off first, then think.", from: [ours] }
+      - { text: "At {second_turns_s} turns/s, the tyre moves at {second_m_s} m/s. Today the robot drives at up to {first_speed_m_s} m/s.", from: [ours] }
+      - { text: "The numbers on the buttons follow the soft velocity limit. With {first_vel_limit} turns/s they are -{first_vel_limit}.00, -{first_turns_s}0, 0.00, {first_turns_s}0 and {first_vel_limit}.00. This is from the program of the GUI. Read the number on the button before you press it.", from: [gui_program] }
+      - { text: "Our two wheels both turned clockwise at a positive speed, each seen from its own free side (2026-12-16). On the robot these are opposite ways: the right one forwards, the left one backwards. Check yours, write it down and mark the wheel.", from: [ours] }
+      - { text: "For an exact number of turns, use a position and not a time. These lines turn the wheel 2 turns and hold it there. Hands off until the motor is off. Do not save: the last lines go back to speed control.", from: [control, api], code: two_turns }
+      - { text: "With the motor off, the wheel rolls on. It does not brake.", from: [api] }
+    wrong:
+      - { see: DC_BUS_OVER_VOLTAGE, do: "Braking raised the voltage. Look at the brake resistor: is it connected and on? A slower ramp also helps.", from: [api] }
+      - { see: DC_BUS_OVER_REGEN_CURRENT, do: "Compare: `dc_max_negative_current` is -0.01, and `max_regen_current` is 0. ODrive says that one may raise the first a little. Write down what you change.", from: [api, staff_negative] }
+      - { see: CURRENT_LIMIT_VIOLATION, do: "The hard limit of the current must be above the soft one. Compare both with the list.", from: [api] }
+      - { see: NOT_CALIBRATED, do: "Do step 6 again, and save at its end.", from: [api] }
+      - { see: "The wheel stands, then jumps, then stands again", do: "Speed 0, IDLE. Compare `vel_gain` 3 and `vel_integrator_gain` 25 with the list of step 5b.", from: [ours, gui_program] }
+      - { see: "The wheel shakes, or speeds up by itself", do: "AC off. Then wait until it stands. Do not try again before you know why.", from: [ours] }
+      - { see: The supply is off and the driver is dead, do: "AC off. Wait until the meter shows under {off_v} V, then AC on. The RSP-320-24 protects itself from {supply_trip_v} V and stays off. The LRS-350-24 does it from {lrs_trip_v} V and comes back by itself: hands off until AC is off.", from: [mean_well, mean_well_lrs] }
+      - { see: The Anker switches off while the wheel turns, do: "AC off, and hands off until the wheel stands. Write down the speed. With the LRS-350-24 this can come from its missing power factor correction, see step 1. Do not go on with more load.", from: [mean_well_lrs, ours] }
+
+  - id: switch_off
+    at: "8"
+    title: Stop and switch off
+    connects: 0
+    who: [Two people]
+    power: true
+    need:
+      - { thing: meter, count: 1, name: "Meter, at the meter point of step 4" }
+    do:
+      - "Speed 0. The wheel stands. Then IDLE."
+    careful: "Trust the meter, not the light of the driver."
+    done: "AC off, meter under {off_v} V, then both plugs out."
+    warn:
+      - "The resistor can still be hot."
+    ways:
+      gui:
+        - "Press 0, wait until the wheel stands, then press the power button of the Dashboard."
+      odrivetool:
+        - "Copy these lines, one at a time."
+    code: stop
+    measure:
+      - { id: off_s, name: "Time from AC off to under {off_v} V, with the driver", unit: s }
+    details:
+      - { text: "Done when the wheel stands, the meter shows under {off_v} V, and both plugs are out. Speed 0. The wheel stands. Then the motor off: IDLE. AC off, and wait until the meter shows under {off_v} V. Only now pull the USB plug and the plug of the supply.", from: [ours] }
+      - { text: "First speed 0, then IDLE: in IDLE the motor does not brake, and the wheel rolls on.", from: [api] }
+      - { text: "The light of the driver can stay on although the 24 V are off, because USB or the CAN cable can feed it. Trust the meter, not the light.", from: [staff_can] }
+      - { text: "Not known: where the clips of the meter hold while red and black are in the driver. Use the meter point that you wrote down in step 4.", from: [ours] }
+
+  - id: second_driver
+    at: "9"
+    title: Second driver and wheel
+    connects: 10
+    who: [Two people]
+    again: ["2", "8"]         # the page links to each of these steps
+    need:
+      - { thing: driver, count: 1, name: "Motor driver, the second one" }
+      - { thing: wheel, count: 1, name: The second wheel }
+      - { thing: resistor, count: 1, name: Its own brake resistor }
+      - { thing: fuse, count: 1, name: "Its own fuse {fuse}, in its holder" }
+      - { thing: red_wire, count: 2, name: "Red wire, 20 and 70 cm: ends as in 0a" }
+      - { thing: black_wire, count: 1, name: "Black wire, 90 cm: ends as in 0a" }
+    do:
+      - "All off. Driver 0: red and black out, ends apart."
+    careful: "One isolator for one driver, never for two."
+    notes:
+      - "Write 0 and 1 on the drivers, left and right on the wheels. A driver stays with its wheel."
+    done: "Steps 2 to 8 are done again. CAN number 1."
+    warn:
+      - "One driver at a time has power."
+    measure:
+      - { id: second_resistor_ohm, name: The second brake resistor, unit: ohm }
+      - { id: second_v_first, name: "Lowest and highest volts at {first_turns_s}", unit: V }
+      - { id: second_v_second, name: "Lowest and highest volts at {second_turns_s}", unit: V }
+      - { id: second_v_brake, name: Highest volts while it slows down, unit: V }
+      - { id: second_direction, name: "A positive speed turns the wheel, seen from its free side", unit: clockwise or not }
+    code: second
+    details:
+      - { text: "Done when the second wheel has passed steps 2 to 8, and its driver has the number 1. Everything off. Take red and black off the first driver: their ends stay on its fuse and on -V, apart. Do steps 2 to 8 again with the second wheel and driver. Give it the CAN number 1. The first one has 0.", from: [ours] }
+      - { text: "The second driver has its own way to the supply, as in step 0c: a second +V screw, its own fuse of {fuse}, and a second -V screw. Measure its red and black first, as in step 3a.", from: [ours] }
+      - { text: "Only one driver has power at a time. The only USB isolator is on that one.", from: [ours] }
+      - { text: "Read the serial number after you move the USB cable. It must be a new one. If not, you would write over the settings of the first driver.", from: [ours] }
+      - { text: "In step 5b, everything is the same except the number on the CAN bus. In odrivetool, use the line below instead of the one with 0.", from: [can_guide] }
+      - { text: "Write 0 and 1 on the drivers, and left and right on the wheels. A driver belongs to the wheel with which it was calibrated.", from: [ours] }
+      - { text: "Two drivers on USB need one isolator each. One isolator before a USB hub is not enough. Here only one driver at a time is on USB.", from: [gui] }
+
+  - id: both_power
+    at: "10a"
+    title: Power for both drivers
+    connects: 4
+    who: [Two people]
+    power: true
+    danger: { right: "Own fuse each", wrong: "No fuse: never" }
+    need:
+      - { thing: driver, count: 2, name: "Motor drivers, both passed steps 2 to 8" }
+      - { thing: fuse, count: 2, name: "Fuse {fuse} for each driver: steps 0c and 9" }
+      - { thing: red_wire, count: 2, name: "Red wire, its fuse to DC+: checked as in 3a" }
+      - { thing: black_wire, count: 2, name: "Black wire, -V to DC-: checked as in 3a" }
+    do:
+      - "No USB cable is left."
+    done: "Two people read both boards: DC- black, DC+ red."
+    warn:
+      - "Wire only unplugged, under {off_v} V."
+    details:
+      - { text: "Everything off. Check each pair of wires that is not in its driver as in step 3a of part 2, then driver 0 gets its red and black back, as in step 3c. Driver 1 keeps the ones of step 9. Both resistors and both wheels stay connected. No USB cable is left.", from: [ours], link: motor_test }
+      - { text: "There is no relay. Each driver hangs on its own fuse, on the table and in the robot. Connect the wires only when everything is unplugged and the meter shows under {off_v} V.", from: [ours] }
+      - { text: "Each driver has its own way: from its own +V screw over its own fuse of {fuse} to DC+, and from DC- to its own -V screw. The supply has three +V screws and three -V screws. Never red from +V to a driver without a fuse between them.", from: [ours] }
+      - { text: "Not known: the fuse that ODrive wants for each driver. In this test each driver has its own of {fuse}. The supply itself gives 13.4 A (RSP-320-24) or {lrs_a} A (LRS-350-24), and it protects itself above that.", from: [mean_well, mean_well_lrs] }
+
+  - id: can_cable
+    at: "10b"
+    title: The data cable
+    connects: 7
+    who: [Software, Electrician]
+    need:
+      - { thing: can_adapter, count: 1, name: Isolated USB-CAN adapter }
+      - { thing: can_cable, count: 2, name: "CAN cable: one is cut for the adapter" }
+      - { thing: ground_wire, count: 1, name: "GND wire: adapter to a free -V screw" }
+      - { thing: meter, count: 1, name: "Meter, on ohm" }
+    notes:
+      - "GND: only one wire, from the adapter to a free -V screw."
+      - "120R: on at the adapter and at the last driver, off at the driver in the middle."
+    done: "All off: about 60 ohm, CANH to CANL."
+    warn:
+      - "Pin 1 stays free and taped."
+    measure:
+      - { id: can_ohm, name: Between CANH and CANL, unit: ohm }
+    details:
+      - { text: "The 120 ohm are on at the two ends of the cable, the adapter and driver 1, and off at driver 0. Connect the adapter, driver 0 and driver 1, one after another, and GND of the adapter to a free -V screw of the supply. The 120R switch is on at the adapter and at driver 1, off at driver 0. With everything off, measure between CANH and CANL.", from: [ours] }
+      - { text: "Do not connect the wire of pin 1. Put tape over its end: it can give the driver power.", from: [ours] }
+      - { text: "The plug on the driver has four pins: 1 is a 12 V input, 2 is CANH, 3 is CANL, 4 is GND. GND is not connected inside the S1. That is why one wire goes from the adapter to -V, and only one.", from: [datasheet, can_guide, staff_can] }
+      - { text: "The switch of the driver is under the cover of its enclosure, with the marks NO R and 120R. ODrive's guide for the bus calls it CAN 120R.", from: [build_guide, can_guide] }
+      - { text: "It has two small levers. With the green terminals at the bottom, the right one, next to the USB socket, is the 120 ohm: up is 120R, down is NO R. The left one is DFU and RUN: leave it down, on RUN.", from: [ours] }
+      - { text: "The last driver is the one with only one CAN cable. Count the cables before you move a lever.", from: [ours] }
+      - { text: "Our adapter is a DSD TECH SH-C31G. Its screws, from the left: CANL, CANH, GND, and one that stays empty. Its red switch has two levers, and ON is down. Lever 2 is the 120 ohm. Lever 1 is Boot: leave it up. Another adapter can differ: read its print, and try one lever at a time with the meter, USB out.", from: [ours] }
+      - { text: "On our cable the two middle wires are green, under CANL, and white, under CANH. Red and black, the outer ones, are cut short and taped. Another cable can have other colours: go by the pins of the plug.", from: [ours] }
+      - { text: "How we found the switches: all off gave 10 kohm, the adapter on gave 120 ohm, the last driver on gave 60 ohm.", from: [ours] }
+      - { text: "Measure with every CAN cable plugged in and every screw tight, fingers off the metal tips. Then the meter on beep, from GND of the adapter to a -V screw of the supply: it must beep. No beep: the GND wire is loose. Our cut cable is 25 cm long, the whole one 50 cm.", from: [ours] }
+    wrong:
+      - { see: About 120 ohm, do: "Only one of the two resistors is on, or a wire is open.", from: [ours] }
+      - { see: "About 10 kohm, or OL", do: "Look at the unit. No 120 ohm is on: switch on the one of the adapter, then the one of the last driver.", from: [ours] }
+      - { see: About 40 ohm, do: "Three resistors are on. Driver 0 must be on NO R.", from: [ours] }
+      - { see: Near 0 ohm, do: "CANH and CANL touch: look for a loose strand.", from: [ours] }
+
+  - id: heartbeats
+    at: "10c"
+    title: Two heartbeats
+    connects: 1
+    who: [Software, Two people]
+    power: true
+    need:
+      - { thing: laptop, count: 1, name: "Laptop with Linux, or the computer of the robot" }
+      - { thing: can_adapter, count: 1, name: "USB-CAN adapter, plugged into it" }
+    do:
+      - "Adapter in, hands off, AC on."
+      - "Commands: listen only."   # shorter, for the switch-off in done (audit B12)
+    notes:
+      - "Only listen. The wheels turn later, in the robot."
+      - "Broken answers? Set the bit timing with sjw 8: see the details."
+    done: "{heartbeat_0} and {heartbeat_1} repeat. Wheels stand. AC off, under {off_v} V before plugs."
+    warn:
+      - "Motors stay off: only listen here."
+    code: can
+    measure:
+      - { id: can_seen, name: "The numbers that you saw", unit: "" }
+    details:
+      - { text: "Plug in the adapter. Hands off both wheels. AC on. Switch can0 on and read it, with the commands below. Only listen. Send nothing. Then AC off, and wait for under {off_v} V before you pull the plugs, as in step 8 of part 2.", from: [ours], link: motor_test }
+      - { text: "The motors stay off. Do not send a speed here. The wheels turn later, in the robot, with the software of the robot.", from: [ours] }
+      - { text: "Our first adapter showed many broken answers on 2026-12-17: error frames when the computer sent. The cause was the bit timing. Linux 5.15 keeps a sync jump width (sjw) of 1 when you give only the bitrate. With the timing in tq form and sjw 8, the line has no errors, listening and sending. The robot sets it so at every start.", from: [ours] }
+      - { text: "{heartbeat_0} is the sign of life of driver 0, and {heartbeat_1} the one of driver 1. The number is 32 times the number of the driver, plus 1, written in hexadecimal.", from: [can_protocol] }
+      - { text: "A driver sends it every 100 ms, when it has its number.", from: [can_protocol, api] }
+      - { text: "The first command looks for the Linux driver of the adapter. If it finds no module, this adapter does not work on this computer.", from: [ours] }
+      - { text: "The last two commands end it: stop candump with Ctrl C, then switch can0 off.", from: [ours] }
+    wrong:
+      - { see: Nothing comes, do: "AC off. Then look at: the number of each driver, GND of the adapter at -V, 60 ohm, and the same {bitrate} on all three.", from: [staff_can, can_guide] }
+      - { see: "The numbers come, but can0 goes to BUS-OFF when the computer sends", do: "AC off. Measure between CANH and CANL: about 60 ohm? On our table both 120 ohm were off, and it showed 10 kohm.", from: [ours] }
+      - { see: Only one number comes, do: "The other driver has no number, the same number, or no power.", from: [api] }
+      - { see: "\"Device or resource busy\"", do: "can0 is already on. Go on with candump.", from: [can_guide] }
+
+  - id: stop_here
+    at: "11b"     # its number before 2026-12-21, when 10d and 11a (the timer and the relay) went: an old link still opens it
+    title: Ready for the robot
+    connects: 0
+    who: [Two people]
+    need:
+      - { thing: meter, count: 1, name: "Meter: under {off_v} V" }
+    do:
+      - "AC off, under {off_v} V, all unplugged."
+    done: "The checklist with your numbers is printed or saved."
+    warn:
+      - "The wheels stay off the floor until part 4."
+    details:
+      - { text: "AC off, under {off_v} V, everything unplugged. Print the two checklists of the table, or save them: your numbers are on them.", from: [ours] }
+      - { text: "Both drivers have passed the table: settings, calibration, a slow turn each, and both on the data cable. In the robot they get the same wires: each its own fuse, and no relay.", from: [ours] }
+      - { text: "The AC button of the Anker stays the stop in the robot. Keep a hand near it whenever the robot has power.", from: [ours] }
+      - { text: "Next, the parts go into the robot and get their wires.", from: [ours], link: fit_parts }

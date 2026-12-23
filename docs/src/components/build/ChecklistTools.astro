@@ -1,0 +1,18 @@
+---
+// How many boxes are ticked, and the buttons of the checklist of connections. Without JavaScript the boxes work, but do not stay.
+---
+<div class="list-tools" data-tools hidden>
+  <p data-count role="status"></p>
+  <button type="button" data-print-list>Print the checklist</button><button type="button" data-clear-list>Take all ticks off</button>
+  <small>The ticks stay in this browser only. Nothing is sent.</small>
+</div>
+<script>import '../../scripts/checklist.ts';</script>
+<style>
+  .list-tools { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: center; }
+  .list-tools[hidden] { display: none; }
+  .list-tools :is(p, button, small) { margin: 0; }
+  p { flex-basis: 100%; color: var(--oni-ink); font-weight: 500; }
+  button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-small); background: none; color: var(--oni-ink-2); font: inherit; font-size: 0.875rem; cursor: pointer; }
+  small { color: var(--oni-muted); }
+  @media print { .list-tools { display: none; } }
+</style>

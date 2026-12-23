@@ -1,0 +1,22 @@
+---
+// One part of the first power test: <FirstPower id="dead" />. Each check, and what lets one go on, as in the tutorials. A value only to write down has no such limit.
+import wiring from '../../data/wiring.json';
+import { inline } from '../../scripts/inline.ts';
+import Notice from '../Notice.astro';
+const { id } = Astro.props as { id: string };
+const test = wiring.first_power.find((t) => t.id === id)!;
+const wait = 'wait' in test && test.wait; // why nobody can do this part yet
+---
+{wait && <Notice><strong>{wait}</strong></Notice>}
+<p>{test.where}</p>
+<ol class="power">
+  {test.checks.map((c) => (
+    <li><span set:html={inline(c.do)} /><br />{!c.expect.startsWith('Write') && <strong>Go on only if: </strong>}{c.expect}</li>
+  ))}
+</ol>
+<p><strong>Something else? Stop.</strong> Press the AC button of the Anker, switch the battery off, and find out why before you go on.</p>
+<style>
+  .power { display: grid; gap: 0.75rem; }
+  .power :is(li, span, br) { margin: 0; }
+  @media print { .power li { break-inside: avoid; } }
+</style>

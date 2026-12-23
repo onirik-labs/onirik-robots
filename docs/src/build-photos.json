@@ -1,0 +1,410 @@
+{
+  "_note": "Photos of the first chassis (owner, 2026-12-14). The files are not in git: docs/src/photos/build/ is ignored; `make photos` gets them. A missing file is left out of the page. motor-test and wiring: photos of the parts on the bench (2026-12-15), some with drawn labels, cropped and without metadata.",
+  "credits": {
+    "sparkfun": {
+      "by": "SparkFun, \"Working with Wire\"",
+      "source": "https://learn.sparkfun.com/tutorials/working-with-wire",
+      "licence": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changed": "Changed: other size, on a white ground."
+    },
+    "ferrule_tool": {
+      "by": "Retired electrician",
+      "source": "https://commons.wikimedia.org/wiki/File:Wire_ferrule_crimper,_KBT_brand_(open).jpg",
+      "licence": "CC0",
+      "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changed": "Other size."
+    },
+    "ferrule_done": {
+      "by": "Simon A. Eugster",
+      "source": "https://commons.wikimedia.org/wiki/File:Wire_ferrule_crimped.jpg",
+      "licence": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changed": "Changed: other size."
+    }
+  },
+  "steps": {
+    "cut_tubes": [
+      {
+        "file": "s01_cutting.jpg",
+        "alt": "Cutting a 40 x 40 tube on the chop saw"
+      },
+      {
+        "file": "s01_tubes_cut.jpg",
+        "alt": "The tubes cut to length"
+      },
+      {
+        "file": "s01_tube_ends.jpg",
+        "alt": "Square, clean tube ends"
+      }
+    ],
+    "cut_plates": [
+      {
+        "file": "01_bent_plate_120x50x40.jpg",
+        "alt": "Camera shelf: bent plate 120 x 50 x 40, 5 mm"
+      },
+      {
+        "file": "02_tab_75x70x40.jpg",
+        "alt": "Lidar plate, 75 wide"
+      },
+      {
+        "file": "04_wheel_bracket_90x100.jpg",
+        "alt": "Wheel bracket: U, 90 wide, 100 down, 5 mm"
+      },
+      {
+        "file": "09_wheel_clamp_plates.jpg",
+        "alt": "Clamp plates 30 x 70, 5 mm"
+      }
+    ],
+    "weld_bottom": [
+      {
+        "file": "s03_bottom_clamped.jpg",
+        "alt": "The bottom rectangle clamped flat before welding"
+      },
+      {
+        "file": "s03_corner_clamp.jpg",
+        "alt": "A corner clamped square"
+      }
+    ],
+    "under_frame": [
+      {
+        "file": "s03a_front_gap.jpg",
+        "alt": "Front, from below: end tube, 20 mm gap, cross; the gap is closed only at both ends"
+      },
+      {
+        "file": "s03a_underside.jpg",
+        "alt": "The underside: the two crosses under the end tubes, the angle across the middle"
+      },
+      {
+        "file": "s03a_under_front.jpg",
+        "alt": "Front: the inner cross tube, the 20 mm gap to the end tube, and the wheel brackets"
+      },
+      {
+        "file": "s03a_under_rear.jpg",
+        "alt": "Rear: the cross with the caster pads"
+      },
+      {
+        "file": "05_under_frame.jpg",
+        "alt": "The bottom of the frame, robot upside down"
+      }
+    ],
+    "weld_top": [
+      {
+        "file": "s04_box_welded.jpg",
+        "alt": "The box welded: bottom, posts and top"
+      }
+    ],
+    "weld_shelves": [
+      {
+        "file": "01_bent_plate_120x50x40.jpg",
+        "alt": "Camera shelf: bent plate 120 x 50 x 40, 5 mm"
+      },
+      {
+        "file": "s05_lidar_plate.jpg",
+        "alt": "Lidar plate: 5 mm, in the gap under the front tube, 70 out"
+      },
+      {
+        "file": "02_tab_75x70x40.jpg",
+        "alt": "Lidar plate, 75 wide"
+      }
+    ],
+    "caster_measure": [
+      {
+        "file": "s07_casters_measured.jpg",
+        "alt": "Casters laid on the frame and measured before the pads"
+      }
+    ],
+    "caster_plates": [
+      {
+        "file": "07_caster_rubber_pad.jpg",
+        "alt": "Rubber pad 100 x 100 x 15 under the rear cross"
+      },
+      {
+        "file": "s03a_under_rear.jpg",
+        "alt": "Rear: both pads, centre 55 from the rear and 70 from the side"
+      }
+    ],
+    "motor_plates": [
+      {
+        "file": "04_wheel_bracket_90x100.jpg",
+        "alt": "Wheel bracket: U, 90 wide, 100 down, 5 mm, welded under the bottom side tube"
+      },
+      {
+        "file": "s09_bracket_welded.jpg",
+        "alt": "A wheel bracket welded on"
+      }
+    ],
+    "paint": [
+      {
+        "file": "s10_cable_holes.jpg",
+        "alt": "The two motor cable holes, 20 mm"
+      },
+      {
+        "file": "08_motor_cable_hole.jpg",
+        "alt": "A cable hole, taped"
+      }
+    ],
+    "wheels": [
+      {
+        "file": "s11_clamp_plates.jpg",
+        "alt": "Inside the wheel bracket: two clamp plates 70 x 30 across the slot, above and below the axle, one M6 x 16 each; the motor cable leaves between them"
+      },
+      {
+        "file": "s09_wheel_on_bracket.jpg",
+        "alt": "The wheel axle in the bracket slot"
+      },
+      {
+        "file": "09_wheel_clamp_plates.jpg",
+        "alt": "Clamp plates 30 x 70, 5 mm, one M6 x 16 socket head screw each"
+      }
+    ],
+    "casters": [
+      {
+        "file": "06_casters_rear.jpg",
+        "alt": "The two rear casters"
+      },
+      {
+        "file": "07_caster_rubber_pad.jpg",
+        "alt": "Caster on its 15 mm rubber pad"
+      },
+      {
+        "file": "s12_caster_on_pad.jpg",
+        "alt": "Caster bolted through the pad"
+      }
+    ],
+    "caps": [
+      {
+        "file": "03_end_cap.jpg",
+        "alt": "A plastic end cap in an open tube end"
+      }
+    ],
+    "frame_check": [
+      {
+        "file": "s14_on_casters.jpg",
+        "alt": "The frame standing on its wheels and casters"
+      },
+      {
+        "file": "s14_finished.jpg",
+        "alt": "The finished first chassis"
+      }
+    ]
+  },
+  "motor-test": {
+    "mains_side": [
+      {
+        "file": "m0a_crimper.jpg",
+        "alt": "The ratchet crimper on hand, Preciva PR-30J. For the red rings of the mains cord: the slot with the red dot",
+        "short": "Red ring: slot with the red dot"
+      },
+      {
+        "file": "m0b_mains_cord.jpg",
+        "alt": "The mains cord, plug out. Green: earth, 7. Blue: N, 8. Brown: L, 9. Only the electrician connects it",
+        "short": "The mains cord: only the electrician connects it"
+      },
+      {
+        "file": "m01_supply_switch_230v.jpg",
+        "alt": "The LRS-350-24: its mains switch, in the side, shows 230V",
+        "short": "Switch shows 230V"
+      },
+      {
+        "file": "m0_meter_beep.jpg",
+        "wide": true,
+        "alt": "The meter on beep. 1: dial on the orange Ω with the sound waves. 2: press FUNC. until the screen shows the sound waves. 3: red lead top right. 4: black lead in COM, bottom right. 5: tips together beep, tips apart show OL. Never the holes 10A and mA",
+        "short": "Meter on beep"
+      },
+      {
+        "file": "m0b_earth_beep.jpg",
+        "wide": true,
+        "alt": "Earth, plug out, meter on beep: one probe on the metal strip of the plug, the other on a screw of the case of the supply. It must beep",
+        "short": "Earth: must beep"
+      },
+      {
+        "file": "m0b_pins_no_beep.jpg",
+        "wide": true,
+        "alt": "Plug out, meter on beep: one probe on a round pin, the other on a screw of the case. No beep. Then the same with the other round pin",
+        "short": "Each round pin: no beep"
+      }
+    ],
+    "supply_alone": [
+      {
+        "file": "m01_ac_button.jpg",
+        "alt": "The Anker: the small button above the right socket is AC",
+        "short": "The AC button is the small one"
+      }
+    ],
+    "clamp_wheel": [
+      {
+        "file": "m3b_wheel_plugs.jpg",
+        "alt": "The plugs of the wheel, for step 3b. Do not cut them",
+        "short": "Do not cut these plugs"
+      }
+    ],
+    "connect_motor": [
+      {
+        "file": "m3b_next_wheel.jpg",
+        "wide": true,
+        "alt": "One wheel to the driver, all unplugged. Terminals from the left: 1 R- and 2 R+ for the resistor, 3 A, 5 B and 7 C for the three motor wires in any order, 4 DC- and 6 DC+ stay empty. The plug with the green seal goes to the thick plug of the wheel. The wide plug of the sensor cable goes to the big white socket, its small plug to the thin plug of the same wheel",
+        "short": "Wheel: motor in 3, 5, 7. Sensor cable"
+      },
+      {
+        "file": "m3b_motor_done.jpg",
+        "wide": true,
+        "alt": "The driver with the resistor on R- and R+, the three motor wires in A, B and C, and the sensor cable in the big white socket. DC- and DC+ are still empty. Below, the other side: the wide sensor plug is fully in, and nothing is in the USB-C port yet. The two free plugs go to the thick and the thin plug of the wheel. The yellow ferrules in the photo look too big: use 4 mm². The resistor must lie on metal",
+        "short": "How it looks before the wheel"
+      },
+      {
+        "file": "m3b_wheel_connected.jpg",
+        "wide": true,
+        "alt": "Our first wheel connected, everything unplugged. 1: the thick plug, for the motor wires in A, B and C. 2: the thin plug, for the sensor. Both are from the same wheel. The resistor is on R+ and R-, and DC+ and DC- are still empty. Better: 4 mm² ferrules on the resistor, and tape over the free plug of the other wheel",
+        "short": "One wheel connected. DC+ and DC- empty"
+      }
+    ],
+    "terminals": [
+      {
+        "file": "m3b_what_goes_where.jpg",
+        "wide": true,
+        "alt": "What goes where on the driver, all unplugged. 1: the two wires of the brake resistor to R- and R+, either way round. 2: the thick plug of the wheel, over the harness, with three separate wires to A, B and C in any order. 3: the thin plug of the wheel, over the harness, to the big white socket. 4, later: black from the - side to DC-, red from the + side to DC+. 5, last: USB-C, only through the isolator. The other small sockets stay empty",
+        "short": "What goes where. Now only 4"
+      },
+      {
+        "file": "m3c_driver_terminals.jpg",
+        "alt": "The S1 with its capacitors on top, terminals at the bottom. From left to right: R- and R+ for the resistor, A motor, DC- black, B motor, DC+ red, C motor. DC- and DC+ are not next to each other",
+        "short": "Capacitors on top: black DC-, red DC+, B between them",
+        "wide": true
+      },
+      {
+        "file": "m3c_driver_turned.jpg",
+        "wide": true,
+        "alt": "The same driver turned round, with its terminals at the top. From the left: C, DC+ for red, B, DC- for black, A, R+, R-. Do not count: read the label at each terminal",
+        "short": "Turned round: read the labels, do not count"
+      }
+    ],
+    "laptop_on": [
+      {
+        "file": "m04_usb_c.jpg",
+        "alt": "The USB-C socket of the S1",
+        "short": "The USB-C socket"
+      }
+    ],
+    "wire_ends": [
+      {
+        "file": "m0a_wire.jpg",
+        "alt": "The wire for red and black: a coil of each, with the print 12AWG 200°C on it",
+        "short": "The wire: print 12AWG 200°C"
+      },
+      {
+        "file": "m0a_crimper.jpg",
+        "alt": "1. The ratchet crimper on hand, Preciva PR-30J, 0.5 to 6 mm². The slot with the yellow dot is for the yellow rings on the 12 AWG wire, the one with the red dot for the red rings on the mains cord, the blue one only for a cord of 2.5 mm²",
+        "short": "1. Ratchet crimper, yellow dot"
+      },
+      {
+        "file": "m0a_ring_strip.jpg",
+        "credit": "sparkfun",
+        "alt": "2. Strip as much copper as the metal tube is long, plus 1 mm. Your yellow sleeve stays on the ring",
+        "short": "2. Strip: metal tube + 1 mm"
+      },
+      {
+        "file": "m0a_ring_push.jpg",
+        "credit": "sparkfun",
+        "alt": "3. All strands in. The insulation stops at the metal tube",
+        "short": "3. Push all strands in"
+      },
+      {
+        "file": "m0a_ring_done.jpg",
+        "credit": "sparkfun",
+        "alt": "4. Squeeze until the tool opens by itself. Then pull hard",
+        "short": "4. Squeeze until it opens. Pull hard"
+      },
+      {
+        "file": "m0a_ferrule_tool.jpg",
+        "credit": "ferrule_tool",
+        "alt": "5. Ferrules need their own pliers, not the ring crimper",
+        "short": "5. Ferrules: their own pliers"
+      },
+      {
+        "file": "m0a_ferrule_done.jpg",
+        "credit": "ferrule_done",
+        "alt": "6. A good ferrule: the copper just reaches the end",
+        "short": "6. Copper reaches the end"
+      }
+    ],
+    "isolator_test": [
+      {
+        "file": "m3d_isolator_test.jpg",
+        "wide": true,
+        "alt": "The test of the USB isolator, plugged into nothing, meter on the beep. No beep from metal shell to metal shell, and none from ground pin to ground pin. A beep: do not use it",
+        "short": "No beep between its two sides"
+      }
+    ],
+    "can_cable": [
+      {
+        "file": "m10b_adapter_switch.jpg",
+        "wide": true,
+        "alt": "Our adapter, with green under CANL, white under CANH and black under GND. The red switch beside them has two levers. ON is down. Lever 2 down is the 120 ohm; lever 1 is Boot and stays up. In the photo both are still up, so both are off",
+        "short": "Both levers still off here. Lever 2 down is the 120R"
+      },
+      {
+        "file": "m10b_driver_switch.jpg",
+        "wide": true,
+        "alt": "The two small levers beside the USB socket of the driver, with the green terminals at the bottom. Driver in the middle, with two CAN cables: both down, RUN and NO R. Last driver, with one CAN cable: left lever down on RUN, right lever up on 120R",
+        "short": "Last driver: right lever up, left lever stays on RUN"
+      },
+      {
+        "file": "m10b_meter_ohm.jpg",
+        "wide": true,
+        "alt": "The meter on ohm. 1: dial on the orange Ω. 2: press FUNC. until the screen shows only Ω. 3: red lead top right. 4: black lead in COM, bottom right. 5: tips together near 0, tips apart OL. Never the holes 10A and mA",
+        "short": "Meter on ohm"
+      }
+    ]
+  },
+  "wiring": {
+    "p1": [
+      {
+        "file": "m0c_supply_screws.jpg",
+        "alt": "The screws of the LRS-350-24, from the left: 3 are +V, 3 are -V. The last 3 are for the electrician"
+      },
+      {
+        "file": "m0c_fuse_mounting_relay.jpg",
+        "alt": "The 30 A fuse in its holder: the fuse, the rings and the wires are drawn on the photo"
+      }
+    ],
+    "p4": [
+      {
+        "file": "m3b_resistor_ends.jpg",
+        "alt": "The resistor: the ends for the wires are under the foam. The black ears are for mounting screws"
+      },
+      {
+        "file": "m3c_driver_terminals.jpg",
+        "alt": "The S1 with its capacitors on top, terminals at the bottom. From left to right: R- and R+ for the resistor, A motor, DC- black, B motor, DC+ red, C motor. DC- and DC+ are not next to each other",
+        "wide": true,
+        "short": "Capacitors on top: black DC-, red DC+, B between them"
+      }
+    ],
+    "m1": [
+      {
+        "file": "m3b_harness.jpg",
+        "wide": true,
+        "alt": "The two cables of the harness for one wheel, all unplugged. Sensor cable, thin wires: the small plug goes to the thin plug of the wheel, the wide plug to the big white socket on the driver. Motor cable, three wires: the plug goes to the thick plug of the wheel, the three open ends get a ferrule each and go to A, B and C, in any order",
+        "short": "The two cables of one wheel: sensor and motor"
+      },
+      {
+        "file": "m3b_wheel_plugs.jpg",
+        "alt": "The wheel cables: the large plug is the motor, the small one is the sensors. Do not cut them"
+      },
+      {
+        "file": "m3b_driver_box.jpg",
+        "wide": true,
+        "alt": "What is in the box of the driver. 1: the ODrive S1 with its green screw terminals. 2: the brake resistor, 2 ohm, 50 W. 3: the clear cover. 4: the green pad, film off both sides. 5: the screws, M3 for the driver and the cover, M4 for the plate. 6: the metal plate that takes the heat",
+        "short": "The parts of the driver"
+      }
+    ],
+    "pe1": [
+      {
+        "file": "w_ideal_robot.jpg",
+        "wide": true,
+        "alt": "Drawing of the supply in the robot, from the side. 1: cover on. 2: the supply bolted straight on the metal base plate, no rubber. 3: the earth wire to a stud on the frame. 4: the fuse in its holder. 5: the + and - studs insulated, covered and far apart",
+        "short": "In the robot: bolted to the plate, earth wire to the frame"
+      }
+    ]
+  }
+}

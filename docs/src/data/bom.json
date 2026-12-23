@@ -1,0 +1,584 @@
+{
+  "schema": 1,
+  "currency": "EUR",
+  "rows": [
+    {
+      "id": "frame",
+      "part": "Welded steel frame: box, inner cross tubes, floor plate, wheel brackets, clamp plates, lidar shelf and camera shelf",
+      "qty": 1,
+      "unit_price_eur": null,
+      "line_eur": null,
+      "price_status": "TBD",
+      "supplier": null,
+      "link": null,
+      "datasheets": [],
+      "module": null,
+      "notes": "Made to drawing",
+      "parts": [
+        "rail_bottom_left",
+        "rail_bottom_right",
+        "cross_bottom_front",
+        "cross_bottom_rear",
+        "rail_top_left",
+        "rail_top_right",
+        "cross_top_front",
+        "cross_top_rear",
+        "post_front_left",
+        "post_front_right",
+        "post_rear_left",
+        "post_rear_right",
+        "floor_plate",
+        "under_cross_front",
+        "under_cross_rear",
+        "under_cross_middle",
+        "under_spacer_front_left",
+        "under_spacer_front_right",
+        "under_spacer_rear_left",
+        "under_spacer_rear_right",
+        "wheel_bracket_left",
+        "wheel_clamp_left_upper",
+        "wheel_clamp_left_lower",
+        "wheel_bracket_right",
+        "wheel_clamp_right_upper",
+        "wheel_clamp_right_lower",
+        "lidar_shelf_upright",
+        "lidar_shelf",
+        "camera_shelf_upright",
+        "camera_shelf",
+        "welds_and_bolts"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "caps",
+      "part": "Plastic end caps for 40 x 40 mm tube, pack (use 8)",
+      "qty": 1,
+      "unit_price_eur": 8,
+      "line_eur": 8,
+      "price_status": "estimate",
+      "supplier": null,
+      "link": null,
+      "datasheets": [],
+      "module": null,
+      "notes": "Cover the open tube ends",
+      "parts": [
+        "cap_bottom_left_front",
+        "cap_bottom_left_rear",
+        "cap_bottom_right_front",
+        "cap_bottom_right_rear",
+        "cap_top_left_front",
+        "cap_top_left_rear",
+        "cap_top_right_front",
+        "cap_top_right_rear"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "drive",
+      "part": "ODrive BotWheel and S1 kit, 2-pack: 2 hub wheels, 2 motor drivers, 2 harnesses, 2 enclosures",
+      "qty": 1,
+      "unit_price_eur": 675,
+      "line_eur": 675,
+      "price_status": "listing",
+      "supplier": "ODrive EU",
+      "link": "https://eu.odriverobotics.com/shop/botwheel-and-odrive-s1-kit",
+      "datasheets": [
+        {
+          "label": "ODrive S1 datasheet",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html"
+        },
+        {
+          "label": "BotWheel specifications",
+          "url": "https://eu.odriverobotics.com/shop/botwheels"
+        },
+        {
+          "label": "BotWheel motor constants",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/odrive-motors.html"
+        }
+      ],
+      "module": null,
+      "notes": "The two drive wheels and their drivers. Assumes 21 % VAT is added at checkout",
+      "parts": [
+        "wheel_left",
+        "wheel_right",
+        "motor_driver_left",
+        "motor_driver_right"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "brake",
+      "part": "Brake resistors 2 ohm 50 W, set of 8 (use 2)",
+      "qty": 1,
+      "unit_price_eur": 23,
+      "line_eur": 23,
+      "price_status": "listing",
+      "supplier": "ODrive EU",
+      "link": "https://eu.odriverobotics.com/shop/set-of-8-brake-resistors",
+      "datasheets": [],
+      "module": null,
+      "notes": "Take the braking energy the 24 V supply cannot absorb",
+      "parts": [
+        "motor_driver_left",
+        "motor_driver_right"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "pads",
+      "part": "Rubber pads 100 x 100 x 15 mm, under the casters",
+      "qty": 2,
+      "unit_price_eur": null,
+      "line_eur": null,
+      "price_status": "TBD",
+      "supplier": null,
+      "link": null,
+      "datasheets": [],
+      "module": null,
+      "notes": "One between the frame and each caster",
+      "parts": [
+        "caster_pad_left",
+        "caster_pad_right"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "caster",
+      "part": "HMF 6710 swivel caster set, 130 mm high (use the 2 with a brake)",
+      "qty": 1,
+      "unit_price_eur": 56,
+      "line_eur": 56,
+      "price_status": "estimate",
+      "supplier": "Amazon.es",
+      "link": "https://www.amazon.es/dp/B098PHRZDJ",
+      "datasheets": [],
+      "module": null,
+      "notes": "The two rear swivel wheels",
+      "parts": [
+        "caster_fork_left",
+        "caster_wheel_left",
+        "caster_fork_right",
+        "caster_wheel_right"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "battery",
+      "part": "Anker SOLIX C300 power station (288 Wh)",
+      "qty": 1,
+      "unit_price_eur": 269.99,
+      "line_eur": 269.99,
+      "price_status": "listing",
+      "supplier": "Anker EU",
+      "link": "https://www.anker.com/eu-en/products/a17223z1",
+      "datasheets": [
+        {
+          "label": "Anker SOLIX C300 specifications",
+          "url": "https://www.anker.com/eu-en/products/a17223z1"
+        }
+      ],
+      "module": null,
+      "notes": "The only energy source. Its AC button is the stop of the robot. The AC version, not the C300 DC",
+      "parts": [
+        "battery"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "strap",
+      "part": "Strap 25 mm, pad and 2 footman loops",
+      "qty": 1,
+      "unit_price_eur": 10,
+      "line_eur": 10,
+      "price_status": "estimate",
+      "supplier": null,
+      "link": null,
+      "datasheets": [],
+      "module": null,
+      "notes": "Holds the battery down",
+      "parts": [
+        "battery"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "psu",
+      "part": "Mean Well RSP-320-24 supply, 24 V 13.4 A",
+      "qty": 1,
+      "unit_price_eur": 61,
+      "line_eur": 61,
+      "price_status": "listing",
+      "supplier": "TME",
+      "link": "https://www.tme.eu/es/details/rsp-320-24/fuentes-de-alimentacion-para-montar/mean-well/",
+      "datasheets": [
+        {
+          "label": "Mean Well RSP-320 datasheet (PDF)",
+          "url": "https://www.meanwell.com/Upload/PDF/RSP-320/RSP-320-SPEC.PDF"
+        }
+      ],
+      "module": null,
+      "notes": "24 V for the drives",
+      "parts": [
+        "power_supply"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "mains",
+      "part": "Mains cord and 2-socket adapter",
+      "qty": 1,
+      "unit_price_eur": 16,
+      "line_eur": 16,
+      "price_status": "listing",
+      "supplier": "Amazon.es",
+      "link": "https://www.amazon.es/dp/B077CT1KFN",
+      "datasheets": [],
+      "module": null,
+      "notes": "Shares one battery outlet. The link is the cord only; the adapter is sold separately",
+      "parts": [
+        "ac_adapters"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "ac_adapters",
+      "part": "AC adapters of the computer and the network switch",
+      "qty": 1,
+      "unit_price_eur": null,
+      "line_eur": null,
+      "price_status": "TBD",
+      "supplier": null,
+      "link": null,
+      "datasheets": [],
+      "module": null,
+      "notes": "Supplied with those parts",
+      "parts": [
+        "ac_adapters"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "fuse",
+      "part": "MIDI fuse holder and 30 A fuse, pack of 2",
+      "qty": 2,
+      "unit_price_eur": 12,
+      "line_eur": 24,
+      "price_status": "listing",
+      "supplier": "Amazon.es",
+      "link": "https://www.amazon.es/dp/B0BSF9667B",
+      "datasheets": [],
+      "module": null,
+      "notes": "The main 24 V fuse, and one for each motor driver: 3 used, 1 spare",
+      "parts": [
+        "controls"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "din",
+      "part": "DIN rail kit: rail, 10 terminal blocks, end plates, bridges",
+      "qty": 1,
+      "unit_price_eur": 15,
+      "line_eur": 15,
+      "price_status": "listing",
+      "supplier": "Amazon.es",
+      "link": "https://www.amazon.es/dp/B0BF9VCML2",
+      "datasheets": [],
+      "module": null,
+      "notes": "Holds the terminal blocks and the USB-CAN adapter",
+      "parts": [
+        "controls"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "wire",
+      "part": "Wiring kit: silicone wire, earth wire, lugs, ferrules, studs, grommets, sleeving",
+      "qty": 1,
+      "unit_price_eur": 97,
+      "line_eur": 97,
+      "price_status": "estimate",
+      "supplier": "Several shops",
+      "link": "https://www.rotorama.com/product/12awg-kabel-1-metr",
+      "datasheets": [],
+      "module": null,
+      "notes": "The link is the 12 AWG wire",
+      "parts": [
+        "wiring"
+      ],
+      "on_model": false
+    },
+    {
+      "id": "canjst",
+      "part": "JST-GH 4-pin CAN cable 0.5 m",
+      "qty": 3,
+      "unit_price_eur": 5,
+      "line_eur": 15,
+      "price_status": "listing",
+      "supplier": "ODrive EU",
+      "link": "https://eu.odriverobotics.com/shop/jst-gh-can-cable",
+      "datasheets": [],
+      "module": null,
+      "notes": "15 EUR for the three",
+      "parts": [
+        "wiring"
+      ],
+      "on_model": false
+    },
+    {
+      "id": "canusb",
+      "part": "Isolated USB-CAN adapter (DSD TECH SH-C31G)",
+      "qty": 1,
+      "unit_price_eur": 36,
+      "line_eur": 36,
+      "price_status": "estimate",
+      "supplier": "Amazon.es",
+      "link": "https://www.amazon.es/dp/B0FHHCSZY8",
+      "datasheets": [
+        {
+          "label": "SH-C31G specifications",
+          "url": "https://www.deshide.com/product-details_SH-C31G.html"
+        }
+      ],
+      "module": null,
+      "notes": "CAN port for the computer. The price is a guess, not read from the page",
+      "parts": [
+        "controls"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "usb_isolator",
+      "part": "USB isolator, for one motor driver at a time",
+      "qty": 1,
+      "unit_price_eur": null,
+      "line_eur": null,
+      "price_status": "TBD",
+      "supplier": null,
+      "link": null,
+      "datasheets": [],
+      "module": null,
+      "notes": "For the setup of a motor driver over USB, on the table",
+      "parts": [],
+      "on_model": false
+    },
+    {
+      "id": "jetson",
+      "part": "NVIDIA Jetson Orin Nano developer kit",
+      "qty": 1,
+      "unit_price_eur": 386.59,
+      "line_eur": 386.59,
+      "price_status": "listing",
+      "supplier": "Generation Robots",
+      "link": "https://www.generationrobots.com/en/404217-nvidia-jetson-orin-nano-development-kit-8gb.html",
+      "datasheets": [
+        {
+          "label": "Jetson Orin Nano developer kit user guide",
+          "url": "https://developer.nvidia.com/embedded/learn/jetson-orin-nano-devkit-user-guide/index.html"
+        }
+      ],
+      "module": null,
+      "notes": "The Super developer kit, with its power supply",
+      "parts": [
+        "computer"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "network_switch",
+      "part": "TP-Link TL-SG1005P PoE+ switch and camera Ethernet cable",
+      "qty": 1,
+      "unit_price_eur": 39.99,
+      "line_eur": 39.99,
+      "price_status": "listing",
+      "supplier": "PcComponentes",
+      "link": "https://www.pccomponentes.com/tp-link-tl-sg1005p-switch-de-sobremesa-5-puertos-gigabit-con-4-puertos-poe",
+      "datasheets": [
+        {
+          "label": "TL-SG1005P specifications",
+          "url": "https://www.tp-link.com/en/business-networking/poe-switch/tl-sg1005p/"
+        }
+      ],
+      "module": null,
+      "notes": "The price is for the switch, with its power supply. The camera cable is not in it",
+      "parts": [
+        "network_switch"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "patch",
+      "part": "RJ45 patch cable Cat6 0.3 m",
+      "qty": 1,
+      "unit_price_eur": 2,
+      "line_eur": 2,
+      "price_status": "listing",
+      "supplier": "TME",
+      "link": "https://www.tme.eu/es/details/dk-1618-003s-b/rj45-cables-and-adapters/digitus/",
+      "datasheets": [],
+      "module": null,
+      "notes": "Computer to network switch",
+      "parts": [
+        "network_switch"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "lidar",
+      "part": "Slamtec RPLIDAR C1 with its USB adapter",
+      "qty": 1,
+      "unit_price_eur": 84.9,
+      "line_eur": 84.9,
+      "price_status": "listing",
+      "supplier": "Funduinoshop",
+      "link": "https://funduinoshop.com/en/electronic-modules/sensors/movement-distance/rplidar-c1-dtof-lidar-3600-laser-range-scanner-12m-ip54-slamtec",
+      "datasheets": [
+        {
+          "label": "RPLIDAR C1 specifications",
+          "url": "https://www.slamtec.com/en/c1/spec"
+        }
+      ],
+      "module": null,
+      "notes": "",
+      "parts": [
+        "lidar_base",
+        "lidar_head"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "camera",
+      "part": "Luxonis OAK 4 D Pro, wide lens",
+      "qty": 1,
+      "unit_price_eur": 1049,
+      "line_eur": 1049,
+      "price_status": "estimate",
+      "supplier": "Luxonis",
+      "link": "https://shop.luxonis.com",
+      "datasheets": [
+        {
+          "label": "OAK 4 D Pro documentation",
+          "url": "https://docs.luxonis.com/hardware/products/OAK%204%20D%20Pro"
+        }
+      ],
+      "module": null,
+      "notes": "Luxonis lists 1,049 USD. The price in EUR is not read",
+      "parts": [
+        "camera"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "camera_bracket_printed",
+      "part": "Printed camera bracket, one piece, PETG (third-party design)",
+      "qty": 1,
+      "unit_price_eur": null,
+      "line_eur": null,
+      "price_status": "TBD",
+      "supplier": null,
+      "link": null,
+      "datasheets": [],
+      "module": null,
+      "notes": "Not included in the CAD files. The 3D model has five boxes estimated from pictures of it",
+      "parts": [
+        "camera_bracket_printed"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "lidar_plate",
+      "part": "Printed lidar plate, PETG (our design, file on the robot page)",
+      "qty": 1,
+      "unit_price_eur": null,
+      "line_eur": null,
+      "price_status": "TBD",
+      "supplier": null,
+      "link": null,
+      "datasheets": [],
+      "module": null,
+      "notes": "Designed 2026-12-09, not printed yet. 4 M2.5 x 8 countersunk into the lidar, 2 M4 x 10 with washer and nut into the shelf",
+      "parts": [
+        "lidar_plate_printed"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "fix",
+      "part": "3M Dual Lock 1 m, cable-tie bases, clear heat-shrink",
+      "qty": 1,
+      "unit_price_eur": 22,
+      "line_eur": 22,
+      "price_status": "estimate",
+      "supplier": null,
+      "link": null,
+      "datasheets": [],
+      "module": null,
+      "notes": "Holds the computer and the cables",
+      "parts": [
+        "wiring"
+      ],
+      "on_model": false
+    },
+    {
+      "id": "bolts",
+      "part": "Fasteners: wheels (4 M6 x 16 socket head), casters, power supply, camera bracket (4 M4 x 16, washers and nyloc nuts); the lidar's screws wait for its printed plate",
+      "qty": 1,
+      "unit_price_eur": 48,
+      "line_eur": 48,
+      "price_status": "estimate",
+      "supplier": "ManoMano ES",
+      "link": "https://www.manomano.es/p/juego-de-300-tornillos-de-cabeza-hueca-hexagonal-m25-m3-m4-m5-m6-y-m8-surtidos-en-acero-inoxidable-94605095",
+      "datasheets": [],
+      "module": null,
+      "notes": "The link is the screw kit",
+      "parts": [
+        "wheel_clamp_left_upper",
+        "wheel_clamp_left_lower",
+        "wheel_clamp_right_upper",
+        "wheel_clamp_right_lower",
+        "camera_bracket_printed",
+        "lidar_plate_printed",
+        "welds_and_bolts"
+      ],
+      "on_model": true
+    },
+    {
+      "id": "service",
+      "part": "M5 steel rivet nuts, setting tool and captive thumb screws",
+      "qty": 1,
+      "unit_price_eur": 79,
+      "line_eur": 79,
+      "price_status": "estimate",
+      "supplier": "TME and others",
+      "link": "https://www.tme.eu/es/details/pre-59713/nuts/proline/59713/",
+      "datasheets": [],
+      "module": null,
+      "notes": "The setting tool is most of the cost. The link is the rivet nuts",
+      "parts": [],
+      "on_model": false
+    },
+    {
+      "id": "mesh",
+      "part": "Stainless woven mesh 300 x 300 mm, about 1 mm aperture",
+      "qty": 1,
+      "unit_price_eur": 9,
+      "line_eur": 9,
+      "price_status": "estimate",
+      "supplier": null,
+      "link": null,
+      "datasheets": [],
+      "module": null,
+      "notes": "For the vents",
+      "parts": [],
+      "on_model": false
+    }
+  ],
+  "not_on_model": [
+    "wire",
+    "canjst",
+    "usb_isolator",
+    "fix",
+    "service",
+    "mesh"
+  ]
+}

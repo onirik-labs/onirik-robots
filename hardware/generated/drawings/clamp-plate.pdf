@@ -1,0 +1,120 @@
+%PDF-1.4
+% Generated from hardware/robot.yaml by make generate. Do not edit.
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Lang (en) /ViewerPreferences << /PrintScaling /None /DisplayDocTitle true >> >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title <FEFF0043006C0061006D007000200070006C006100740065> >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.276 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 3226 >>
+stream
+2.834646 0 0 -2.834646 0 625.039 cm
+1 j 0 G
+0.93 g
+28 57 m 98 57 l 98 27 l 28 27 l h f
+0.5 w [] 0 d
+28 57 m 98 57 l 98 27 l 28 27 l h S
+6 115.2 m 204 115.2 l S
+6 6 m 204 6 l 204 137.2 l 6 137.2 l h S
+66.25 42 m 66.25 43.795 64.795 45.25 63 45.25 c 61.205 45.25 59.75 43.795 59.75 42 c 59.75 40.205 61.205 38.75 63 38.75 c 64.795 38.75 66.25 40.205 66.25 42 c h S
+0.18 w [] 0 d
+28 26 m 28 19 l S
+98 26 m 98 19 l S
+28 20 m 98 20 l S
+99 57 m 106 57 l S
+99 27 m 106 27 l S
+105 57 m 105 27 l S
+28 58 m 28 65 l S
+63 58 m 63 65 l S
+28 64 m 63 64 l S
+27 57 m 20 57 l S
+27 42 m 20 42 l S
+21 57 m 21 42 l S
+63 42 m 115 23 l 116 23 l S
+6 126.2 m 204 126.2 l S
+29.91 126.2 m 29.91 137.2 l S
+55.5 126.2 m 55.5 137.2 l S
+79.41 126.2 m 79.41 137.2 l S
+108.024 126.2 m 108.024 137.2 l S
+131.934 126.2 m 131.934 137.2 l S
+152.484 126.2 m 152.484 137.2 l S
+185.13 126.2 m 185.13 137.2 l S
+0.18 w [4 0.8 0.8 0.8] 0 d
+58.15 42 m 67.85 42 l S
+63 37.15 m 63 46.85 l S
+0 g
+28 20 m 30.4 20.4 l 30.4 19.6 l h f
+98 20 m 95.6 19.6 l 95.6 20.4 l h f
+105 57 m 105.4 54.6 l 104.6 54.6 l h f
+105 27 m 104.6 29.4 l 105.4 29.4 l h f
+28 64 m 30.4 64.4 l 30.4 63.6 l h f
+63 64 m 60.6 63.6 l 60.6 64.4 l h f
+21 57 m 21.4 54.6 l 20.6 54.6 l h f
+21 42 m 20.6 44.4 l 21.4 44.4 l h f
+63 42 m 65.394 41.567 l 65.124 40.814 l h f
+0 g
+BT
+/F2 3.6 Tf 1 0 0 -1 11 14.6 Tm (Seen from inside the robot, as it stands) Tj
+/F1 3.6 Tf 1 0 0 -1 60.998 19 Tm (70) Tj
+/F1 3.6 Tf 0 -1 -1 0 104 44.002 Tm (30) Tj
+/F1 3.6 Tf 1 0 0 -1 43.498 63 Tm (35) Tj
+/F1 3.6 Tf 0 -1 -1 0 20 51.502 Tm (15) Tj
+/F1 3.6 Tf 1 0 0 -1 117 24.26 Tm (6.5) Tj
+/F1 3.6 Tf 1 0 0 -1 11 72.6 Tm (Two for each wheel, inside the web of the wheel bracket, on the side away from the wheel.) Tj
+/F1 3.6 Tf 1 0 0 -1 11 77.6 Tm (They lie across the slot, one just above the axle and one just below it, 12 apart: the motor) Tj
+/F1 3.6 Tf 1 0 0 -1 11 82.6 Tm (cable comes out between them.) Tj
+/F1 3.6 Tf 1 0 0 -1 11 88.4 Tm (One M6 x 16 socket head screw through the hole in the middle, 6.5 for clearance, and the) Tj
+/F1 3.6 Tf 1 0 0 -1 11 93.4 Tm (slot, into the end of the motor axle. Not welded.) Tj
+/F1 3.6 Tf 1 0 0 -1 11 99.2 Tm (Sizes within 1.) Tj
+/F2 3.6 Tf 1 0 0 -1 11 105 Tm (Not set yet) Tj
+/F1 3.6 Tf 1 0 0 -1 11 111 Tm (\225) Tj
+/F1 3.6 Tf 1 0 0 -1 14.5 111 Tm (The thickness of the plates, and the gap between them: read from a photo.) Tj
+/F2 6 Tf 1 0 0 -1 11 122.8 Tm (Clamp plate) Tj
+/F1 3.6 Tf 1 0 0 -1 153.795 122.4 Tm (All dimensions in millimetres) Tj
+/F1 3 Tf 1 0 0 -1 8.5 130.4 Tm (Material) Tj
+/F2 3.6 Tf 1 0 0 -1 8.5 135.2 Tm (Steel) Tj
+/F1 3 Tf 1 0 0 -1 32.41 130.4 Tm (Thickness) Tj
+/F2 3.6 Tf 1 0 0 -1 32.41 135.2 Tm (5) Tj
+/F1 3 Tf 1 0 0 -1 58 130.4 Tm (Quantity) Tj
+/F2 3.6 Tf 1 0 0 -1 58 135.2 Tm (4) Tj
+/F1 3 Tf 1 0 0 -1 81.91 130.4 Tm (Robot) Tj
+/F2 3.6 Tf 1 0 0 -1 81.91 135.2 Tm (Onirik V0) Tj
+/F1 3 Tf 1 0 0 -1 110.524 130.4 Tm (Revision) Tj
+/F2 3.6 Tf 1 0 0 -1 110.524 135.2 Tm (K6.1) Tj
+/F1 3 Tf 1 0 0 -1 134.434 130.4 Tm (Status) Tj
+/F2 3.6 Tf 1 0 0 -1 134.434 135.2 Tm (draft) Tj
+/F1 3 Tf 1 0 0 -1 154.984 130.4 Tm (Projection) Tj
+/F2 3.6 Tf 1 0 0 -1 154.984 135.2 Tm (third angle) Tj
+/F1 3 Tf 1 0 0 -1 187.63 130.4 Tm (Scale) Tj
+/F2 3.6 Tf 1 0 0 -1 187.63 135.2 Tm (1:1) Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000077 00000 n 
+0000000204 00000 n 
+0000000261 00000 n 
+0000000358 00000 n 
+0000000460 00000 n 
+0000000539 00000 n 
+0000000682 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 5 0 R >>
+startxref
+3960
+%%EOF

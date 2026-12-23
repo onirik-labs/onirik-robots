@@ -1,0 +1,42 @@
+---
+// A table that turns into a list of blocks on a narrow page: <Rows head={['Cable', 'From']} rows={[{ id: 'cable-P1', cells: ['P1', 'Supply'] }]} code />
+interface Props {
+  head: string[];
+  rows: { id?: string; cells: string[] }[];
+  /** The first column has names of settings. */
+  code?: boolean;
+  /** On paper it stays a table, which needs less room. For short cells. */
+  paper?: boolean;
+}
+const { head, rows, code, paper } = Astro.props;
+---
+<table class:list={['rows', { paper }]} role="table">
+  <thead role="rowgroup"><tr role="row">{head.map((name) => <th role="columnheader">{name}</th>)}</tr></thead>
+  <tbody role="rowgroup">
+    {rows.map(({ id, cells }) => (
+      <tr role="row" id={id}>
+        {cells.map((text, i) => (i ? <td role="cell" data-label={head[i]}>{text}</td> : <td role="cell">{code ? <code>{text}</code> : <strong>{text}</strong>}</td>))}
+      </tr>
+    ))}
+  </tbody>
+</table>
+<style>
+  .rows { font-size: 0.875rem; }
+  @media (max-width: 60rem) {
+    .rows, .rows tbody { display: block; }
+    .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .rows tr { display: block; padding: 0.75rem 0; border-bottom: 1px solid var(--oni-line); }
+    .rows tr > td { display: block; margin: 0; padding: 0; border: 0; }
+    .rows td[data-label]::before { content: attr(data-label) ' '; color: var(--oni-muted); font: 500 0.75rem/1.4 var(--oni-font-body); }
+  }
+  @media print {
+    .rows tr { break-inside: avoid; }
+    .rows.paper { display: table; width: 100%; font-size: 0.75rem; }
+    .rows.paper tbody { display: table-row-group; }
+    .rows.paper thead { display: table-header-group; position: static; clip-path: none; }
+    .rows.paper tr { display: table-row; }
+    .rows.paper tr > td { display: table-cell; padding: 0.25rem 0.5rem 0.25rem 0; border-bottom: 1px solid var(--oni-line); }
+    .rows.paper td[data-label]::before { content: none; }
+    .rows.paper :is(th, td) { overflow-wrap: normal; }
+  }
+</style>

@@ -1,0 +1,102 @@
+---
+// The modules, and what the robot weighs and costs with them. The slot goes above them. It needs no 3D view; without JavaScript it shows the base robot.
+import configs from '../data/configs.json';
+import StatusPill from './StatusPill.astro';
+import { mass, price, statusLabel } from '../scripts/format.ts';
+import { at } from '../scripts/paths.ts';
+import { totals } from '../scripts/totals.ts';
+const base = configs.configs.find((c) => c.id === configs.default)!;
+const now = totals(base, configs.currency);
+---
+<section class="configurator" aria-labelledby="modules" data-configurator>
+  <slot />
+  <h2 id="modules">Modules</h2>
+  <ul>
+    {configs.modules.map((m) => (
+      <li class:list={['module', { fixed: !m.selectable }]}>
+        <h3><label for={`module-${m.id}`}>{m.name}</label></h3>
+        <input class="needs-js" type="checkbox" role="switch" id={`module-${m.id}`} data-module={m.id} disabled={!m.selectable} aria-describedby={`module-${m.id}-about`} autocomplete="off" />
+        <div id={`module-${m.id}-about`}>
+          <p><StatusPill tone={m.availability === 'available' ? 'ok' : m.selectable ? 'soon' : 'quiet'}>{m.availability}</StatusPill></p>
+          <p>{m.reason}{!m.selectable && ' You cannot select it.'}</p>
+          {m.cost && <p class="adds">+{mass(m.mass_kg)} <small>{m.mass_status && statusLabel(m.mass_status)}</small> · +{price(m.cost.eur, configs.currency)} <small>{m.price_status && statusLabel(m.price_status)}</small></p>}
+        </div>
+      </li>
+    ))}
+  </ul>
+  <p class="later">Arms and other tools are planned for future versions too.</p>
+  <div class="totals">
+    <p class="name" data-total="name">{base.name}</p>
+    <dl>
+      <div><dt>Mass</dt><dd><strong data-total="mass">{now.mass}</strong> <small>{statusLabel(base.mass_status)}</small></dd></div>
+      <div><dt>Parts</dt><dd><strong data-total="price">{now.price}</strong></dd></div>
+      <div><dt>Size</dt><dd><strong data-total="size">{now.size}</strong> <small aria-hidden="true">L × W × H</small><span class="visually-hidden">, length, width and height</span></dd></div>
+    </dl>
+    <p class="go"><a class="button" href={at(base.files.step)} data-total="step" download>STEP file</a></p>
+  </div>
+  <p class="visually-hidden" role="status" data-configurator-says></p>
+</section>
+<style>
+  h2 { margin: 0 0 0.75rem; font-size: 1.375rem; }
+  ul { display: grid; gap: 0.5rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+  .module { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.25rem 1rem; padding: 0.875rem 1rem; border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-card); background: var(--oni-surface); }
+  .module div { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; font-size: 0.875rem; line-height: 1.45; }
+  .later { margin: 0.5rem 0 0; color: var(--oni-muted); font-size: 0.875rem; }
+  .module p { margin: 0; }
+  .module .adds { flex-basis: 100%; color: var(--oni-ink); }
+  .fixed { background: none; }
+  .fixed h3, .fixed label { color: var(--oni-ink-2); }
+  h3 { margin: 0; font-size: 1.125rem; }
+  small { color: var(--oni-muted); font: 400 0.75rem/1.4 var(--oni-font-body); }
+  /* The whole card switches */
+  .module:not(.fixed) label { cursor: pointer; }
+  .module:not(.fixed) label::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .module:not(.fixed):hover { border-color: var(--oni-ink-2); }
+  .module:has(:checked) { border-color: var(--oni-accent); }
+  .module:not(.fixed):hover input { box-shadow: 0 0 0 4px var(--oni-line); }
+  input { appearance: none; position: relative; z-index: 1; width: 2.75rem; height: 1.5rem; margin: 0; border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-round); background: var(--oni-surface-2); cursor: pointer; transition: background 0.15s; }
+  input::before { content: ''; position: absolute; left: 2px; top: 2px; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: var(--oni-ink); transition: transform 0.15s; }
+  input:checked { border-color: var(--oni-accent); background: var(--oni-accent); }
+  input:checked::before { background: var(--oni-bg); transform: translateX(1.25rem); }
+  input:disabled { border-style: dashed; background: none; cursor: not-allowed; }
+  input:disabled::before { background: var(--oni-line); }
+  .name { margin: 1.25rem 0 0.5rem; color: var(--oni-ink); font-size: 0.9375rem; font-weight: 500; }
+  dl { margin: 0 0 1rem; }
+  dl div { display: grid; grid-template-columns: 3.5rem 1fr; gap: 0.5rem; padding: 0.35rem 0; border-top: 1px solid var(--oni-line); }
+  dt { color: var(--oni-muted); font: 400 0.8125rem/1.75rem var(--oni-font-body); }
+  dd { margin: 0; }
+  dd strong { color: var(--oni-ink); font: 400 0.9375rem/1.75rem var(--oni-font-display); letter-spacing: -0.02em; white-space: nowrap; }
+  dd small { font-family: var(--oni-font-body); white-space: nowrap; }
+  .go { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; }
+</style>
+<script>
+  import configs from '../data/configs.json';
+  import { configById, toggleModule } from '../scripts/config-state.ts';
+  import { at } from '../scripts/paths.ts';
+  import { store } from '../scripts/site.ts';
+  import { totals } from '../scripts/totals.ts';
+
+  const root = document.querySelector('[data-configurator]')!;
+  const switches = [...root.querySelectorAll<HTMLInputElement>('[data-module]')];
+  const says = root.querySelector('[data-configurator-says]')!;
+  const put = (name: string, text: string) => { root.querySelector(`[data-total=${name}]`)!.textContent = text; };
+
+  for (const input of switches) {
+    input.addEventListener('change', () => {
+      const next = toggleModule(store.catalog, store.get().config, input.dataset.module!);
+      if (next) store.set({ config: next });
+    });
+  }
+  let before: string | null = null;
+  store.subscribe(({ config }) => {
+    if (config === before) return;
+    const { modules } = configById(store.catalog, config), chosen = configs.configs.find((c) => c.id === config)!;
+    const now = totals(chosen, configs.currency);
+    for (const input of switches) input.checked = modules.includes(input.dataset.module!);
+    put('name', chosen.name);
+    for (const key of ['mass', 'price', 'size'] as const) put(key, now[key]);
+    root.querySelector('[data-total=step]')!.setAttribute('href', at(chosen.files.step));
+    if (before) says.textContent = `${chosen.name}. Mass ${now.mass}. Parts ${now.price}.`;
+    before = config;
+  });
+</script>

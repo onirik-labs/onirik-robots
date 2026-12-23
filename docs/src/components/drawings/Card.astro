@@ -1,0 +1,37 @@
+---
+// One part: its size, material, number and files. The page has every card, and scripts/drawings.ts shows the one of the part that somebody tapped.
+import { at } from '../../scripts/paths.ts';
+import { statusLabel } from '../../scripts/format.ts';
+import { card } from '../../scripts/drawing-data.ts';
+import T from './T.astro';
+import Wait from './Wait.astro';
+const { id } = Astro.props as { id: string };
+const { name, size, sources, facts, wait, files, sheet, like, solid, module } = card(id);
+---
+<div class="part-card" id={`card-${id}`} data-card={id} data-like={like.join(' ')} data-home={sheet} data-module={module} hidden>
+  <h3 tabindex="-1"><T en={name} /></h3>
+  {wait && <p class="warning"><Wait small /></p>}
+  <dl>
+    {size && <div><dt><T en="Size" /></dt><dd><T en={size.en} es={size.es} />{sources.map((s) => <small><T en={statusLabel(s)} /></small>)}</dd></div>}
+    {facts.map((f) => <div><dt><T en={f.label.en} es={f.label.es} /></dt><dd><T en={f.value.en} es={f.value.es} /></dd></div>)}
+  </dl>
+  <p class="twin" hidden><T en="This sheet shows an equal part, so that one is marked." /></p>
+  <p class="links">
+    {solid && <a class="button primary" href={`${at('')}?part=${id}`} data-on-robot={id}><T en="Open in 3D" /></a>}
+    {sheet && <a class="button" href={`?sheet=${sheet}&part=${id}`} data-open-sheet={sheet}><T en="Its drawing" /></a>}
+    {files.map(([kind, file]) => <a class="button" href={at(file)} download>{kind}<span class="visually-hidden">: <T en={name} /></span></a>)}
+  </p>
+  <button class="button" type="button" data-clear><T en="Close" /></button>
+</div>
+<style>
+  .part-card h3 { margin: 0 0 0.25rem; font-size: 1.25rem; }
+  .warning { margin: 0; }
+  dl { display: grid; gap: 0.5rem; margin: 0.75rem 0 1rem; }
+  dl div { display: grid; grid-template-columns: 6rem 1fr; gap: 0.75rem; }
+  dt { color: var(--oni-muted); }
+  dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; margin: 0; color: var(--oni-ink); }
+  small { color: var(--oni-muted); font: 400 0.75rem/1.5 var(--oni-font-body); }
+  .twin { color: var(--oni-muted); font-size: 0.875rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .button { min-height: 2.5rem; padding: 0.3rem 1rem; font-size: 0.875rem; }
+</style>

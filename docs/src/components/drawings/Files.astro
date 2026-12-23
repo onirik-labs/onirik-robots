@@ -1,0 +1,18 @@
+---
+// The files of one sheet as buttons: <Files id="frame" />. Both languages are there, so one can send the other one to a workshop.
+// short: only the PDF in the language of the page.
+import { at } from '../../scripts/paths.ts';
+import { sheets } from '../../scripts/drawing-data.ts';
+import T from './T.astro';
+const { id, short = false } = Astro.props as { id: string; short?: boolean };
+const { files, title } = sheets.find((s) => s.id === id)!;
+---
+<span class="files">
+  <a class:list={['button', { en: short }]} href={at(files.pdf)} download>PDF{!short && ' English'}<span class="visually-hidden">: <T en={title} /></span></a>
+  <a class:list={['button', { es: short }]} href={at(files.pdf_es)} download><span lang="es">PDF{!short && ' español'}</span><span class="visually-hidden">: <T en={title} /></span></a>
+  {files.dxf && <a class="button" href={at(files.dxf)} download>DXF<span class="visually-hidden">: <T en={title} /></span></a>}
+</span>
+<style>
+  .files { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .button { min-height: 2.5rem; padding: 0.3rem 1rem; font-size: 0.875rem; }
+</style>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="es" width="210mm" height="227mm" viewBox="0 0 210 227" role="img" fill="none" stroke="currentColor" stroke-linejoin="round" font-family="sans-serif">
+<!-- Generated from hardware/robot.yaml by make generate. Do not edit. -->
+<title>Chapa de suelo</title>
+<g data-part="floor_plate">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M36 117L140 117L140 109L148 109L148 35L140 35L140 27L36 27L36 35L28 35L28 109L36 109Z"/>
+<path stroke-width="0.5" d="M36 117L140 117L140 109L148 109L148 35L140 35L140 27L36 27L36 35L28 35L28 109L36 109Z"/>
+</g>
+<path stroke-width="0.5" d="M6 198.8L204 198.8M6 6L204 6L204 220.8L6 220.8Z"/>
+<path stroke-width="0.18" d="M28 26L28 19M148 26L148 19M28 20L148 20M149 117L156 117M149 27L156 27M155 117L155 27M28 118L28 125M36 118L36 125M28 124L36 124M27 117L20 117M27 109L20 109M21 117L21 109M28 118L28 132M120 118L120 132M28 131L120 131M149 117L163 117M149 100L163 100M162 117L162 100M149 100L163 100M149 44L163 44M162 100L162 44M6 209.8L204 209.8M28.86 209.8L28.86 220.8M50.04 209.8L50.04 220.8M72.9 209.8L72.9 220.8M100.46 209.8L100.46 220.8M123.32 209.8L123.32 220.8M148.87 209.8L148.87 220.8M184.5 209.8L184.5 220.8"/>
+<circle stroke-width="0.27" stroke-dasharray="2 1.2" cx="120" cy="100" r="2"/>
+<circle stroke-width="0.27" stroke-dasharray="2 1.2" cx="120" cy="44" r="2"/>
+<path stroke-width="0.18" stroke-dasharray="4 0.8 0.8 0.8" d="M116.4 100L123.6 100M120 96.4L120 103.6M116.4 44L123.6 44M120 40.4L120 47.6"/>
+<path fill="currentColor" stroke="none" d="M28 20L30.4 20.4L30.4 19.6ZM148 20L145.6 19.6L145.6 20.4ZM155 117L155.4 114.6L154.6 114.6ZM155 27L154.6 29.4L155.4 29.4ZM28 124L30.4 124.4L30.4 123.6ZM36 124L33.6 123.6L33.6 124.4ZM21 117L21.4 114.6L20.6 114.6ZM21 109L20.6 111.4L21.4 111.4ZM28 131L30.4 131.4L30.4 130.6ZM120 131L117.6 130.6L117.6 131.4ZM162 117L162.4 114.6L161.6 114.6ZM162 100L161.6 102.4L162.4 102.4ZM162 100L162.4 97.6L161.6 97.6ZM162 44L161.6 46.4L162.4 46.4Z"/>
+<g fill="currentColor" stroke="none" font-size="3.6">
+<text x="11" y="14.6" font-weight="700">Vista desde arriba, la parte delantera queda a la derecha</text>
+<text x="88" y="19" text-anchor="middle">600</text>
+<text x="154" y="72" text-anchor="middle" transform="rotate(-90 154 72)">450</text>
+<text x="32" y="123" text-anchor="middle">40</text>
+<text x="20" y="113" text-anchor="middle" transform="rotate(-90 20 113)">40</text>
+<text x="74" y="130" text-anchor="middle">460</text>
+<text x="161" y="108.5" text-anchor="middle" transform="rotate(-90 161 108.5)">85</text>
+<text x="161" y="72" text-anchor="middle" transform="rotate(-90 161 72)">280</text>
+<text x="11" y="139.6">Se apoya en los cuatro tubos de abajo, enrasada con las caras exteriores del bastidor. Las</text>
+<text x="11" y="144.6">cuatro escotaduras de las esquinas, de 40 x 40, rodean los montantes.</text>
+<text x="11" y="150.4">Cordones de 30 de largo, uno cada 100.</text>
+<text x="11" y="156.2">Los dos agujeros a trazos, Ø20, son para los cables de los motores. Se taladran después de</text>
+<text x="11" y="161.2">soldar los soportes de rueda. No están en el archivo DXF.</text>
+<text x="11" y="167">Los 460 hasta los agujeros se miden desde el extremo trasero del bastidor, que coincide con</text>
+<text x="11" y="172">el borde trasero de la chapa.</text>
+<text x="11" y="177.8">Tolerancia de las medidas: ±1.</text>
+<text x="11" y="183.6" font-weight="700">Sin definir todavía</text>
+<text x="11" y="189.6">•</text>
+<text x="14.5" y="189.6">Los agujeros para fijar la electrónica y las anillas de la correa de la batería: se</text>
+<text x="14.5" y="194.6">taladran con las piezas reales en su sitio.</text>
+<text x="11" y="206.4" font-size="6" font-weight="700">Chapa de suelo</text>
+<text x="199" y="206" text-anchor="end">Todas las cotas en milímetros</text>
+<text x="8.5" y="214" font-size="3">Material</text>
+<text x="8.5" y="218.8" font-weight="700">Acero</text>
+<text x="31.36" y="214" font-size="3">Espesor</text>
+<text x="31.36" y="218.8" font-weight="700">1</text>
+<text x="52.54" y="214" font-size="3">Cantidad</text>
+<text x="52.54" y="218.8" font-weight="700">1</text>
+<text x="75.4" y="214" font-size="3">Robot</text>
+<text x="75.4" y="218.8" font-weight="700">Onirik V0</text>
+<text x="102.96" y="214" font-size="3">Revisión</text>
+<text x="102.96" y="218.8" font-weight="700">K6.1</text>
+<text x="125.82" y="214" font-size="3">Estado</text>
+<text x="125.82" y="218.8" font-weight="700">borrador</text>
+<text x="151.37" y="214" font-size="3">Proyección</text>
+<text x="151.37" y="218.8" font-weight="700">tercer diedro</text>
+<text x="187" y="214" font-size="3">Escala</text>
+<text x="187" y="218.8" font-weight="700">1:5</text>
+</g>
+</svg>

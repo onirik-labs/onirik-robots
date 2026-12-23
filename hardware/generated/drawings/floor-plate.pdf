@@ -1,0 +1,142 @@
+%PDF-1.4
+% Generated from hardware/robot.yaml by make generate. Do not edit.
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Lang (en) /ViewerPreferences << /PrintScaling /None /DisplayDocTitle true >> >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title <FEFF0046006C006F006F007200200070006C006100740065> >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.276 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 4250 >>
+stream
+2.834646 0 0 -2.834646 0 742.677 cm
+1 j 0 G
+0.93 g
+36 117 m 140 117 l 140 109 l 148 109 l 148 35 l 140 35 l 140 27 l 36 27 l 36 35 l 28 35 l 28 109 l 36 109 l h f
+0.5 w [] 0 d
+36 117 m 140 117 l 140 109 l 148 109 l 148 35 l 140 35 l 140 27 l 36 27 l 36 35 l 28 35 l 28 109 l 36 109 l h S
+6 198.8 m 204 198.8 l S
+6 6 m 204 6 l 204 220.8 l 6 220.8 l h S
+0.18 w [] 0 d
+28 26 m 28 19 l S
+148 26 m 148 19 l S
+28 20 m 148 20 l S
+149 117 m 156 117 l S
+149 27 m 156 27 l S
+155 117 m 155 27 l S
+28 118 m 28 125 l S
+36 118 m 36 125 l S
+28 124 m 36 124 l S
+27 117 m 20 117 l S
+27 109 m 20 109 l S
+21 117 m 21 109 l S
+28 118 m 28 132 l S
+120 118 m 120 132 l S
+28 131 m 120 131 l S
+149 117 m 163 117 l S
+149 100 m 163 100 l S
+162 117 m 162 100 l S
+149 100 m 163 100 l S
+149 44 m 163 44 l S
+162 100 m 162 44 l S
+6 209.8 m 204 209.8 l S
+29.91 209.8 m 29.91 220.8 l S
+55.5 209.8 m 55.5 220.8 l S
+79.41 209.8 m 79.41 220.8 l S
+108.024 209.8 m 108.024 220.8 l S
+131.934 209.8 m 131.934 220.8 l S
+152.484 209.8 m 152.484 220.8 l S
+185.13 209.8 m 185.13 220.8 l S
+0.27 w [2 1.2] 0 d
+122 100 m 122 101.105 121.105 102 120 102 c 118.895 102 118 101.105 118 100 c 118 98.895 118.895 98 120 98 c 121.105 98 122 98.895 122 100 c h S
+122 44 m 122 45.105 121.105 46 120 46 c 118.895 46 118 45.105 118 44 c 118 42.895 118.895 42 120 42 c 121.105 42 122 42.895 122 44 c h S
+0.18 w [4 0.8 0.8 0.8] 0 d
+116.4 100 m 123.6 100 l S
+120 96.4 m 120 103.6 l S
+116.4 44 m 123.6 44 l S
+120 40.4 m 120 47.6 l S
+0 g
+28 20 m 30.4 20.4 l 30.4 19.6 l h f
+148 20 m 145.6 19.6 l 145.6 20.4 l h f
+155 117 m 155.4 114.6 l 154.6 114.6 l h f
+155 27 m 154.6 29.4 l 155.4 29.4 l h f
+28 124 m 30.4 124.4 l 30.4 123.6 l h f
+36 124 m 33.6 123.6 l 33.6 124.4 l h f
+21 117 m 21.4 114.6 l 20.6 114.6 l h f
+21 109 m 20.6 111.4 l 21.4 111.4 l h f
+28 131 m 30.4 131.4 l 30.4 130.6 l h f
+120 131 m 117.6 130.6 l 117.6 131.4 l h f
+162 117 m 162.4 114.6 l 161.6 114.6 l h f
+162 100 m 161.6 102.4 l 162.4 102.4 l h f
+162 100 m 162.4 97.6 l 161.6 97.6 l h f
+162 44 m 161.6 46.4 l 162.4 46.4 l h f
+0 g
+BT
+/F2 3.6 Tf 1 0 0 -1 11 14.6 Tm (Seen from above, the front is on the right) Tj
+/F1 3.6 Tf 1 0 0 -1 84.998 19 Tm (600) Tj
+/F1 3.6 Tf 0 -1 -1 0 154 75.002 Tm (450) Tj
+/F1 3.6 Tf 1 0 0 -1 29.998 123 Tm (40) Tj
+/F1 3.6 Tf 0 -1 -1 0 20 115.002 Tm (40) Tj
+/F1 3.6 Tf 1 0 0 -1 70.998 130 Tm (460) Tj
+/F1 3.6 Tf 0 -1 -1 0 161 110.502 Tm (85) Tj
+/F1 3.6 Tf 0 -1 -1 0 161 75.002 Tm (280) Tj
+/F1 3.6 Tf 1 0 0 -1 11 139.6 Tm (It lies on the four bottom tubes, flush with the outer sides of the frame. The four corner) Tj
+/F1 3.6 Tf 1 0 0 -1 11 144.6 Tm (notches, 40 x 40, go around the corner posts.) Tj
+/F1 3.6 Tf 1 0 0 -1 11 150.4 Tm (Welds: 30 long, every 100.) Tj
+/F1 3.6 Tf 1 0 0 -1 11 156.2 Tm (The two dashed holes, 20 wide, are for the motor cables. Drill them after the wheel brackets) Tj
+/F1 3.6 Tf 1 0 0 -1 11 161.2 Tm (are welded. They are not in the DXF file.) Tj
+/F1 3.6 Tf 1 0 0 -1 11 167 Tm (The 460 to the holes is from the rear end of the frame, the same as the rear edge of the) Tj
+/F1 3.6 Tf 1 0 0 -1 11 172 Tm (plate.) Tj
+/F1 3.6 Tf 1 0 0 -1 11 177.8 Tm (Sizes within 1.) Tj
+/F2 3.6 Tf 1 0 0 -1 11 183.6 Tm (Not set yet) Tj
+/F1 3.6 Tf 1 0 0 -1 11 189.6 Tm (\225) Tj
+/F1 3.6 Tf 1 0 0 -1 14.5 189.6 Tm (Holes for fixing the electronics and the loops of the battery strap: drill them when the) Tj
+/F1 3.6 Tf 1 0 0 -1 14.5 194.6 Tm (real parts are in place.) Tj
+/F2 6 Tf 1 0 0 -1 11 206.4 Tm (Floor plate) Tj
+/F1 3.6 Tf 1 0 0 -1 153.795 206 Tm (All dimensions in millimetres) Tj
+/F1 3 Tf 1 0 0 -1 8.5 214 Tm (Material) Tj
+/F2 3.6 Tf 1 0 0 -1 8.5 218.8 Tm (Steel) Tj
+/F1 3 Tf 1 0 0 -1 32.41 214 Tm (Thickness) Tj
+/F2 3.6 Tf 1 0 0 -1 32.41 218.8 Tm (1) Tj
+/F1 3 Tf 1 0 0 -1 58 214 Tm (Quantity) Tj
+/F2 3.6 Tf 1 0 0 -1 58 218.8 Tm (1) Tj
+/F1 3 Tf 1 0 0 -1 81.91 214 Tm (Robot) Tj
+/F2 3.6 Tf 1 0 0 -1 81.91 218.8 Tm (Onirik V0) Tj
+/F1 3 Tf 1 0 0 -1 110.524 214 Tm (Revision) Tj
+/F2 3.6 Tf 1 0 0 -1 110.524 218.8 Tm (K6.1) Tj
+/F1 3 Tf 1 0 0 -1 134.434 214 Tm (Status) Tj
+/F2 3.6 Tf 1 0 0 -1 134.434 218.8 Tm (draft) Tj
+/F1 3 Tf 1 0 0 -1 154.984 214 Tm (Projection) Tj
+/F2 3.6 Tf 1 0 0 -1 154.984 218.8 Tm (third angle) Tj
+/F1 3 Tf 1 0 0 -1 187.63 214 Tm (Scale) Tj
+/F2 3.6 Tf 1 0 0 -1 187.63 218.8 Tm (1:5) Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000077 00000 n 
+0000000204 00000 n 
+0000000261 00000 n 
+0000000358 00000 n 
+0000000460 00000 n 
+0000000539 00000 n 
+0000000682 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 5 0 R >>
+startxref
+4984
+%%EOF

@@ -1,0 +1,67 @@
+/* The pictures of tools/oniri_gen/motor_pictures.py: they have classes and no colours. No raw colours here, they are in tokens.css. */
+.picture svg { display: block; width: 100%; height: auto; fill: var(--oni-surface-2); stroke: var(--oni-muted); stroke-width: 1.75; stroke-linejoin: round; stroke-linecap: round; font-family: var(--oni-font-body); }
+.picture .new { stroke: var(--oni-mark); fill: var(--oni-mark-wash); stroke-width: 2; }
+.picture .quiet { stroke: var(--oni-muted); }
+.picture .dim { fill: var(--oni-bg); }
+/* The faces of a box in tutorial_pictures.py: light from above, so the top is brightest and the left side darkest. */
+.picture :is(.face-top, .face-front, .face-side) { fill: var(--oni-muted); stroke: var(--oni-bg); stroke-width: 1; }
+.picture :is(.face-top, .face-front, .face-side).new { fill: var(--oni-mark); stroke: var(--oni-bg); }
+.picture .face-front { filter: brightness(0.78); }
+.picture .face-side { filter: brightness(0.58); }
+.picture .area { fill: none; stroke-dasharray: 4 5; }
+.picture .thin, .picture .gap { stroke-width: 1.25; }
+.picture .gap { stroke-dasharray: 3 4; }
+.picture .dot { fill: currentColor; stroke: none; color: var(--oni-muted); }
+.picture .tape { fill: var(--oni-soon); stroke: none; }
+.picture .open, .picture .wire, .picture .probe, .picture .bare, .picture .go, .picture .measure, .picture .axis, .picture .curve { fill: none; }
+.picture .wire { stroke-width: 5; stroke-linecap: butt; }
+.picture .probe { stroke-width: 3; }
+.picture .bare { stroke: var(--oni-soon); stroke-width: 6; stroke-linecap: butt; }
+.picture .plus { stroke: var(--oni-wire-plus); }
+.picture .minus { stroke: var(--oni-wire-minus); }
+.picture .case { stroke: var(--oni-ink); }
+.picture .wire.case { stroke-width: 8; }
+.picture .probe.case { stroke-width: 5.5; }
+.picture .phase, .picture .brake, .picture .mains { stroke: var(--oni-ink-2); stroke-width: 3.5; }
+.picture .core-brown { stroke: var(--oni-core-brown); }
+.picture .core-blue { stroke: var(--oni-core-blue); }
+.picture .core-earth { stroke: var(--oni-core-earth); }
+.picture .stripe { stroke: var(--oni-core-stripe); stroke-width: 2; stroke-dasharray: 7 7; }
+.picture .caution text.b { fill: var(--oni-soon); }
+.picture .data { stroke: var(--oni-mark); stroke-width: 3.5; }
+.picture .signal { stroke: var(--oni-mark); stroke-width: 2; }
+.picture .faint { opacity: 0.6; }
+.picture .go { stroke: var(--oni-ink); stroke-width: 3; }
+.picture .go.tip, .picture .measure.tip { fill: var(--oni-ink); stroke: none; }
+.picture .measure, .picture .axis { stroke: var(--oni-ink-2); stroke-width: 1.25; }
+.picture .curve { stroke-width: 3.5; }
+.picture .cut, .picture .bad { fill: var(--oni-wire-plus); stroke: var(--oni-ink); }
+.picture .bar { fill: var(--oni-ink); stroke: none; }
+.picture .box { fill: none; stroke: var(--oni-ink); }
+.picture .hand { fill: var(--oni-ink); stroke: var(--oni-bg); stroke-width: 1.5; }
+.picture .light { stroke: var(--oni-ink); }
+.picture .light.blue { fill: var(--oni-mark); }
+.picture .light.red { fill: var(--oni-wire-plus); }
+.picture text { fill: var(--oni-ink-2); stroke: none; font-size: 14px; text-anchor: middle; }
+.picture text.start { text-anchor: start; }
+.picture text.end { text-anchor: end; }
+.picture text.s { font-size: 12.5px; }
+.picture text.b { fill: var(--oni-ink); font-weight: 600; }
+.picture text.big { font-size: 18px; }
+.picture text.n { fill: var(--oni-ink); font: 700 26px var(--oni-font-display); }
+.picture text.m { fill: var(--oni-muted); }
+.picture text.code { font-family: var(--oni-font-mono); }
+.picture text.hot { fill: var(--oni-wire-plus); }
+.picture .badge { fill: var(--oni-bg); stroke-width: 3; }
+.picture .sign { fill: none; stroke-width: 3.5; }
+.picture .ok :is(.badge, .sign) { stroke: var(--oni-ok); }
+.picture .no :is(.badge, .sign) { stroke: var(--oni-wire-plus); }
+
+/* A bolt at 1:1 (tools/oniri_gen/fastener_pictures.py): its size is its own, in millimetres, so .picture's 100 % does not apply. One unit is 1 mm */
+.gauge svg { display: block; overflow: visible; }
+.gauge .new { fill: var(--oni-mark-wash); stroke: var(--oni-mark); stroke-width: 0.25; }
+.gauge .thread { stroke: var(--oni-mark); stroke-width: 0.15; }
+.gauge .ring { fill: var(--oni-muted); stroke: none; }
+.gauge .ruler { stroke: var(--oni-ink-2); stroke-width: 0.15; }
+.gauge text { fill: var(--oni-ink-2); stroke: none; font: 2.4px var(--oni-font-body); text-anchor: end; }
+

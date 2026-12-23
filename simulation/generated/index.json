@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "default": "v0",
+  "configs": [
+    {
+      "id": "v0",
+      "files": {
+        "mjcf": "v0.xml",
+        "urdf": "v0.urdf"
+      },
+      "joints": [
+        "wheel_left_joint",
+        "caster_swivel_left_joint",
+        "caster_wheel_left_joint",
+        "wheel_right_joint",
+        "caster_swivel_right_joint",
+        "caster_wheel_right_joint"
+      ],
+      "actuators": [
+        "wheel_left_motor",
+        "wheel_right_motor"
+      ],
+      "sites": [
+        "lidar",
+        "camera"
+      ]
+    }
+  ]
+}

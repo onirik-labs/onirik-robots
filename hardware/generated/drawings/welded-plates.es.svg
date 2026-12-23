@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="es" width="210mm" height="190mm" viewBox="0 0 210 190" role="img" fill="none" stroke="currentColor" stroke-linejoin="round" font-family="sans-serif">
+<!-- Generated from hardware/robot.yaml by make generate. Do not edit. -->
+<title>Bastidor: dónde van soldadas las placas</title>
+<g data-part="rail_bottom_right">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M28.5 54L88.5 54L88.5 50L28.5 50ZM21.7 134L25.7 134L25.7 130L21.7 130Z"/>
+<path stroke-width="0.18" d="M28.5 54L88.5 54L88.5 50L28.5 50ZM21.7 134L25.7 134L25.7 130L21.7 130Z"/>
+</g>
+<g data-part="rail_top_right">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M28.5 24L88.5 24L88.5 20L28.5 20ZM21.7 104L25.7 104L25.7 100L21.7 100Z"/>
+<path stroke-width="0.18" d="M28.5 24L88.5 24L88.5 20L28.5 20ZM21.7 104L25.7 104L25.7 100L21.7 100Z"/>
+</g>
+<g data-part="post_front_right">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M84.5 50L88.5 50L88.5 24L84.5 24ZM21.7 130L25.7 130L25.7 104L21.7 104Z"/>
+<path stroke-width="0.18" d="M84.5 50L88.5 50L88.5 24L84.5 24ZM21.7 130L25.7 130L25.7 104L21.7 104Z"/>
+</g>
+<g data-part="post_rear_right">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M28.5 50L32.5 50L32.5 24L28.5 24Z"/>
+<path stroke-width="0.18" d="M28.5 50L32.5 50L32.5 24L28.5 24Z"/>
+</g>
+<g data-part="wheel_bracket_right">
+<path stroke-width="0.5" d="M70 64L79 64L79 54L70 54ZM21.7 144L25.7 144L25.7 134L21.7 134Z"/>
+</g>
+<g data-part="caster_pad_right">
+<path stroke-width="0.5" d="M29 55.5L39 55.5L39 54L29 54Z"/>
+</g>
+<g data-part="lidar_shelf_upright">
+<path stroke-width="0.5" d="M88.5 53.9L89 53.9L89 50.4L88.5 50.4ZM40.45 133.9L47.95 133.9L47.95 130.4L40.45 130.4Z"/>
+</g>
+<g data-part="lidar_shelf">
+<path stroke-width="0.5" d="M88.5 50.4L95.5 50.4L95.5 49.9L88.5 49.9ZM40.45 130.4L47.95 130.4L47.95 129.9L40.45 129.9Z"/>
+</g>
+<g data-part="camera_shelf_upright">
+<path stroke-width="0.5" d="M88.5 23.5L89 23.5L89 20L88.5 20ZM38.2 103.5L50.2 103.5L50.2 100L38.2 100Z"/>
+</g>
+<g data-part="camera_shelf">
+<path stroke-width="0.5" d="M88.5 24L93.5 24L93.5 23.5L88.5 23.5ZM38.2 104L50.2 104L50.2 103.5L38.2 103.5Z"/>
+</g>
+<g data-part="rail_bottom_left">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M62.7 134L66.7 134L66.7 130L62.7 130Z"/>
+<path stroke-width="0.18" d="M62.7 134L66.7 134L66.7 130L62.7 130Z"/>
+</g>
+<g data-part="rail_top_left">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M62.7 104L66.7 104L66.7 100L62.7 100Z"/>
+<path stroke-width="0.18" d="M62.7 104L66.7 104L66.7 100L62.7 100Z"/>
+</g>
+<g data-part="cross_bottom_front">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M25.7 134L62.7 134L62.7 130L25.7 130Z"/>
+<path stroke-width="0.18" d="M25.7 134L62.7 134L62.7 130L25.7 130Z"/>
+</g>
+<g data-part="cross_top_front">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M25.7 104L62.7 104L62.7 100L25.7 100Z"/>
+<path stroke-width="0.18" d="M25.7 104L62.7 104L62.7 100L25.7 100Z"/>
+</g>
+<g data-part="post_front_left">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M62.7 130L66.7 130L66.7 104L62.7 104Z"/>
+<path stroke-width="0.18" d="M62.7 130L66.7 130L66.7 104L62.7 104Z"/>
+</g>
+<g data-part="wheel_bracket_left">
+<path stroke-width="0.5" d="M62.7 144L66.7 144L66.7 134L62.7 134Z"/>
+</g>
+<g data-part="wheel_left">
+<path stroke-width="0.27" stroke-dasharray="2 1.2" d="M67.9 148L73.4 148L73.4 130L67.9 130Z"/>
+</g>
+<g data-part="wheel_right">
+<path stroke-width="0.27" stroke-dasharray="2 1.2" d="M15 148L20.5 148L20.5 130L15 130Z"/>
+<circle stroke-width="0.27" stroke-dasharray="2 1.2" cx="74.5" cy="59" r="9"/>
+</g>
+<path stroke-width="0.5" d="M6 162L204 162M6 6L204 6L204 184L6 184Z"/>
+<path stroke-width="0.18" d="M24.5 68L99.5 68M27.5 68L20.5 68M27.5 59L20.5 59M21.5 68L21.5 59M28.5 69L28.5 76M34 69L34 76M23.7 75L38.8 75M28.5 69L28.5 83M74.5 69L74.5 83M28.5 82L74.5 82M96.5 68L103.5 68M96.5 54L103.5 54M102.5 68L102.5 54M96.5 68L110.5 68M96.5 23.5L110.5 23.5M109.5 68L109.5 23.5M96.5 68L117.5 68M96.5 20L117.5 20M116.5 68L116.5 20M34 54.3L43 63L44 63M17.7 148L70.7 148M21.7 99L21.7 92M38.2 99L38.2 92M21.7 93L38.2 93M38.2 99L38.2 92M50.2 99L50.2 92M38.2 93L50.2 93M21.7 149L21.7 156M40.45 149L40.45 156M21.7 155L40.45 155M40.45 149L40.45 156M47.95 149L47.95 156M40.45 155L47.95 155M6 173L204 173M46.94 173L46.94 184M83.18 173L83.18 184M122.11 173L122.11 184M171.12 173L171.12 184"/>
+<path stroke-width="0.18" stroke-dasharray="4 0.8 0.8 0.8" d="M69.5 59L79.5 59M74.5 54L74.5 64M34 68L34 52.5"/>
+<path fill="currentColor" stroke="none" d="M21.5 68L21.9 65.6L21.1 65.6ZM21.5 59L21.1 61.4L21.9 61.4ZM28.5 75L26.1 74.6L26.1 75.4ZM34 75L36.4 75.4L36.4 74.6ZM28.5 82L30.9 82.4L30.9 81.6ZM74.5 82L72.1 81.6L72.1 82.4ZM102.5 68L102.9 65.6L102.1 65.6ZM102.5 54L102.1 56.4L102.9 56.4ZM109.5 68L109.9 65.6L109.1 65.6ZM109.5 23.5L109.1 25.9L109.9 25.9ZM116.5 68L116.9 65.6L116.1 65.6ZM116.5 20L116.1 22.4L116.9 22.4ZM34 54.3L35.55 56.18L36.07 55.57ZM21.7 93L24.1 93.4L24.1 92.6ZM38.2 93L35.8 92.6L35.8 93.4ZM38.2 93L40.6 93.4L40.6 92.6ZM50.2 93L47.8 92.6L47.8 93.4ZM21.7 155L24.1 155.4L24.1 154.6ZM40.45 155L38.05 154.6L38.05 155.4ZM40.45 155L42.85 155.4L42.85 154.6ZM47.95 155L45.55 154.6L45.55 155.4Z"/>
+<g fill="currentColor" stroke="none" font-size="3.6">
+<text x="11" y="14.6" font-weight="700">Vista desde el lado derecho, la parte delantera queda a la derecha</text>
+<text x="20.5" y="63.5" text-anchor="middle" transform="rotate(-90 20.5 63.5)">90</text>
+<text x="31.25" y="74" text-anchor="middle">55</text>
+<text x="51.5" y="81" text-anchor="middle">460</text>
+<text x="101.5" y="61" text-anchor="middle" transform="rotate(-90 101.5 61)">140</text>
+<text x="108.5" y="45.75" text-anchor="middle" transform="rotate(-90 108.5 45.75)">445</text>
+<text x="115.5" y="44" text-anchor="middle" transform="rotate(-90 115.5 44)">480</text>
+<text x="45" y="64.26">Eje de giro</text>
+<text x="11" y="87.6" font-weight="700">Vista desde delante. Esta vista va a la derecha de la anterior</text>
+<text x="29.95" y="92" text-anchor="middle">165</text>
+<text x="44.2" y="92" text-anchor="middle">120</text>
+<text x="31.08" y="154" text-anchor="middle">187,5</text>
+<text x="44.2" y="154" text-anchor="middle">75</text>
+<text x="81.4" y="94.6">Repisa del lidar: doblada, su ala vertical plana contra el</text>
+<text x="81.4" y="99.6">tubo delantero de abajo, su cara superior a nivel con la</text>
+<text x="81.4" y="104.6">chapa de suelo; sobresale 70 por delante.</text>
+<text x="81.4" y="110.4">Repisa de la cámara: en una muesca del tubo delantero de</text>
+<text x="81.4" y="115.4">arriba.</text>
+<text x="81.4" y="121.2">Espárrago de tierra M6: en el montante trasero derecho, por</text>
+<text x="81.4" y="126.2">dentro, 60 sobre la chapa. Sin pintar.</text>
+<text x="81.4" y="132">Soportes de rueda: 90 de ancho, bajo los tubos laterales de</text>
+<text x="81.4" y="137">abajo, alma enrasada fuera.</text>
+<text x="81.4" y="142.8">Tacos de goma, sin soldar: centro a 55 de atrás y a 70 del</text>
+<text x="81.4" y="147.8">lado.</text>
+<text x="81.4" y="153.6">Sin definir: cordones, tornillos de ruedas locas.</text>
+<text x="11" y="169.6" font-size="6" font-weight="700">Bastidor: dónde van soldadas las placas</text>
+<text x="199" y="169.2" text-anchor="end">Todas las cotas en milímetros</text>
+<text x="8.5" y="177.2" font-size="3">Robot</text>
+<text x="8.5" y="182" font-weight="700">Onirik V0</text>
+<text x="49.44" y="177.2" font-size="3">Revisión</text>
+<text x="49.44" y="182" font-weight="700">K6.1</text>
+<text x="85.68" y="177.2" font-size="3">Estado</text>
+<text x="85.68" y="182" font-weight="700">borrador</text>
+<text x="124.61" y="177.2" font-size="3">Proyección</text>
+<text x="124.61" y="182" font-weight="700">tercer diedro</text>
+<text x="173.62" y="177.2" font-size="3">Escala</text>
+<text x="173.62" y="182" font-weight="700">1:10</text>
+</g>
+</svg>

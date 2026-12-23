@@ -1,0 +1,2471 @@
+{
+  "table": [
+    {
+      "id": "T1",
+      "picture": "table-T1",
+      "colour": "brown",
+      "size": "1 mm², or 16 AWG",
+      "rows": [
+        {
+          "id": "T1-a",
+          "side": "From",
+          "part": "Anker",
+          "terminal": "AC socket",
+          "fit": "plug"
+        },
+        {
+          "id": "T1-b",
+          "side": "To",
+          "part": "24 V supply",
+          "terminal": "L",
+          "fit": "insulated ring, red, 0.5-1.5 mm²: the electrician decides"
+        }
+      ],
+      "cable": "AC3",
+      "steps": [
+        "mains_side"
+      ],
+      "who": "electrician"
+    },
+    {
+      "id": "T2",
+      "picture": "table-T2",
+      "colour": "blue",
+      "size": "1 mm², or 16 AWG",
+      "rows": [
+        {
+          "id": "T2-a",
+          "side": "From",
+          "part": "Anker",
+          "terminal": "AC socket",
+          "fit": "plug"
+        },
+        {
+          "id": "T2-b",
+          "side": "To",
+          "part": "24 V supply",
+          "terminal": "N",
+          "fit": "insulated ring, red, 0.5-1.5 mm²: the electrician decides"
+        }
+      ],
+      "cable": "AC3",
+      "steps": [
+        "mains_side"
+      ],
+      "who": "electrician"
+    },
+    {
+      "id": "T3",
+      "picture": "table-T3",
+      "colour": "green, or green and yellow",
+      "size": "1 mm², or 16 AWG",
+      "rows": [
+        {
+          "id": "T3-a",
+          "side": "From",
+          "part": "Anker",
+          "terminal": "AC socket",
+          "fit": "plug"
+        },
+        {
+          "id": "T3-b",
+          "side": "To",
+          "part": "24 V supply",
+          "terminal": "earth",
+          "fit": "insulated ring, red, 0.5-1.5 mm²: the electrician decides"
+        }
+      ],
+      "cable": "AC3",
+      "steps": [
+        "mains_side"
+      ],
+      "who": "electrician"
+    },
+    {
+      "id": "T4-0",
+      "picture": "table-T4-0",
+      "colour": "red",
+      "size": "3.3 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "T4-0-a",
+          "side": "From",
+          "part": "24 V supply",
+          "terminal": "+V, any of screws 1 to 3",
+          "fit": "yellow ring, M4: try it first"
+        },
+        {
+          "id": "T4-0-b",
+          "side": "To",
+          "part": "Fuse of driver 0",
+          "terminal": "one screw",
+          "fit": "yellow ring, probably M5: try it first"
+        }
+      ],
+      "length": "20 cm",
+      "cable": "P1",
+      "steps": [
+        "power_path"
+      ],
+      "note": "At the supply: the electrician only",
+      "open": "Not known, check: size of the fuse screws"
+    },
+    {
+      "id": "T4-1",
+      "picture": "table-T4-1",
+      "colour": "red",
+      "size": "3.3 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "T4-1-a",
+          "side": "From",
+          "part": "24 V supply",
+          "terminal": "+V, any of screws 1 to 3",
+          "fit": "yellow ring, M4: try it first"
+        },
+        {
+          "id": "T4-1-b",
+          "side": "To",
+          "part": "Fuse of driver 1",
+          "terminal": "one screw",
+          "fit": "yellow ring, probably M5: try it first"
+        }
+      ],
+      "length": "20 cm",
+      "cable": "P1",
+      "steps": [
+        "second_driver"
+      ],
+      "note": "At the supply: the electrician only",
+      "open": "Not known, check: size of the fuse screws"
+    },
+    {
+      "id": "T5-0",
+      "picture": "table-T5-0",
+      "colour": "red",
+      "size": "3.3 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "T5-0-a",
+          "side": "From",
+          "part": "Fuse of driver 0",
+          "terminal": "other screw",
+          "fit": "yellow ring, probably M5: try it first"
+        },
+        {
+          "id": "T5-0-b",
+          "side": "To",
+          "part": "Driver 0",
+          "terminal": "DC+",
+          "fit": "ferrule, 4 mm²: try it first"
+        }
+      ],
+      "length": "70 cm",
+      "cable": "P1",
+      "steps": [
+        "terminals",
+        "power_path",
+        "both_power"
+      ],
+      "open": "Not known, check: size of the fuse screws"
+    },
+    {
+      "id": "T6-0",
+      "picture": "table-T6-0",
+      "colour": "black",
+      "size": "3.3 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "T6-0-a",
+          "side": "From",
+          "part": "24 V supply",
+          "terminal": "-V, any of screws 4 to 6",
+          "fit": "yellow ring, M4: try it first"
+        },
+        {
+          "id": "T6-0-b",
+          "side": "To",
+          "part": "Driver 0",
+          "terminal": "DC-",
+          "fit": "ferrule, 4 mm²: try it first"
+        }
+      ],
+      "length": "90 cm",
+      "cable": "P2",
+      "steps": [
+        "terminals",
+        "power_path",
+        "both_power"
+      ],
+      "note": "At the supply: the electrician only"
+    },
+    {
+      "id": "T5-1",
+      "picture": "table-T5-1",
+      "colour": "red",
+      "size": "3.3 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "T5-1-a",
+          "side": "From",
+          "part": "Fuse of driver 1",
+          "terminal": "other screw",
+          "fit": "yellow ring, probably M5: try it first"
+        },
+        {
+          "id": "T5-1-b",
+          "side": "To",
+          "part": "Driver 1",
+          "terminal": "DC+",
+          "fit": "ferrule, 4 mm²: try it first"
+        }
+      ],
+      "length": "70 cm",
+      "cable": "P1",
+      "steps": [
+        "second_driver",
+        "both_power"
+      ],
+      "note": "Measured first, as in step 3a",
+      "open": "Not known, check: size of the fuse screws"
+    },
+    {
+      "id": "T6-1",
+      "picture": "table-T6-1",
+      "colour": "black",
+      "size": "3.3 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "T6-1-a",
+          "side": "From",
+          "part": "24 V supply",
+          "terminal": "-V, any of screws 4 to 6",
+          "fit": "yellow ring, M4: try it first"
+        },
+        {
+          "id": "T6-1-b",
+          "side": "To",
+          "part": "Driver 1",
+          "terminal": "DC-",
+          "fit": "ferrule, 4 mm²: try it first"
+        }
+      ],
+      "length": "90 cm",
+      "cable": "P2",
+      "steps": [
+        "second_driver",
+        "both_power"
+      ],
+      "note": "Measured first, as in step 3a"
+    },
+    {
+      "id": "T9",
+      "picture": "table-T9",
+      "colour": "red",
+      "size": "3.3 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "T9-a",
+          "side": "From",
+          "part": "Fuse of driver 0",
+          "terminal": "other screw",
+          "fit": "ring"
+        },
+        {
+          "id": "T9-b",
+          "side": "To",
+          "part": "Meter",
+          "terminal": "red lead",
+          "fit": "clip"
+        }
+      ],
+      "length": "70 cm",
+      "cable": "P1",
+      "steps": [
+        "supply_alone",
+        "check_wires"
+      ],
+      "note": "The clip holds the ferrule of the red wire"
+    },
+    {
+      "id": "T10",
+      "picture": "table-T10",
+      "colour": "black",
+      "size": "3.3 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "T10-a",
+          "side": "From",
+          "part": "24 V supply",
+          "terminal": "-V, any of screws 4 to 6",
+          "fit": "ring"
+        },
+        {
+          "id": "T10-b",
+          "side": "To",
+          "part": "Meter",
+          "terminal": "black lead",
+          "fit": "clip"
+        }
+      ],
+      "length": "90 cm",
+      "cable": "P2",
+      "steps": [
+        "supply_alone",
+        "check_wires"
+      ],
+      "note": "The clip holds the ferrule of the black wire"
+    },
+    {
+      "id": "T13-0",
+      "picture": "table-T13-0",
+      "colour": "any colour",
+      "size": "2.5 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "T13-0-a",
+          "side": "From",
+          "part": "Resistor 0",
+          "terminal": "one end",
+          "fit": "soldered, under heat-shrink"
+        },
+        {
+          "id": "T13-0-b",
+          "side": "To",
+          "part": "Driver 0",
+          "terminal": "R-",
+          "fit": "ferrule"
+        }
+      ],
+      "cable": "P4",
+      "steps": [
+        "connect_motor"
+      ],
+      "open": "Not known, check: the ends, under the foam"
+    },
+    {
+      "id": "T13-1",
+      "picture": "table-T13-1",
+      "colour": "any colour",
+      "size": "2.5 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "T13-1-a",
+          "side": "From",
+          "part": "Resistor 1",
+          "terminal": "one end",
+          "fit": "soldered, under heat-shrink"
+        },
+        {
+          "id": "T13-1-b",
+          "side": "To",
+          "part": "Driver 1",
+          "terminal": "R-",
+          "fit": "ferrule"
+        }
+      ],
+      "cable": "P4",
+      "steps": [
+        "second_driver"
+      ],
+      "open": "Not known, check: the ends, under the foam"
+    },
+    {
+      "id": "T14-0",
+      "picture": "table-T14-0",
+      "colour": "any colour",
+      "size": "2.5 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "T14-0-a",
+          "side": "From",
+          "part": "Resistor 0",
+          "terminal": "other end",
+          "fit": "soldered, under heat-shrink"
+        },
+        {
+          "id": "T14-0-b",
+          "side": "To",
+          "part": "Driver 0",
+          "terminal": "R+",
+          "fit": "ferrule"
+        }
+      ],
+      "cable": "P4",
+      "steps": [
+        "connect_motor"
+      ],
+      "open": "Not known, check: the ends, under the foam"
+    },
+    {
+      "id": "T14-1",
+      "picture": "table-T14-1",
+      "colour": "any colour",
+      "size": "2.5 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "T14-1-a",
+          "side": "From",
+          "part": "Resistor 1",
+          "terminal": "other end",
+          "fit": "soldered, under heat-shrink"
+        },
+        {
+          "id": "T14-1-b",
+          "side": "To",
+          "part": "Driver 1",
+          "terminal": "R+",
+          "fit": "ferrule"
+        }
+      ],
+      "cable": "P4",
+      "steps": [
+        "second_driver"
+      ],
+      "open": "Not known, check: the ends, under the foam"
+    },
+    {
+      "id": "T15-0",
+      "picture": "table-T15-0",
+      "colour": "blue, green, yellow",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "T15-0-a",
+          "side": "From",
+          "part": "Wheel 0",
+          "terminal": "large plug",
+          "fit": "plug"
+        },
+        {
+          "id": "T15-0-b",
+          "side": "To",
+          "part": "Harness 0",
+          "terminal": "large plug",
+          "fit": "plug"
+        }
+      ],
+      "cable": "M1",
+      "steps": [
+        "connect_motor"
+      ],
+      "open": "Not known, check: whether the plugs fit"
+    },
+    {
+      "id": "T15-1",
+      "picture": "table-T15-1",
+      "colour": "blue, green, yellow",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "T15-1-a",
+          "side": "From",
+          "part": "Wheel 1",
+          "terminal": "large plug",
+          "fit": "plug"
+        },
+        {
+          "id": "T15-1-b",
+          "side": "To",
+          "part": "Harness 1",
+          "terminal": "large plug",
+          "fit": "plug"
+        }
+      ],
+      "cable": "M1",
+      "steps": [
+        "second_driver"
+      ],
+      "open": "Not known, check: whether the plugs fit"
+    },
+    {
+      "id": "T16-0",
+      "picture": "table-T16-0",
+      "colour": "black, all three",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "T16-0-a",
+          "side": "From",
+          "part": "Harness 0",
+          "terminal": "3 black wires",
+          "fit": "as supplied"
+        },
+        {
+          "id": "T16-0-b1",
+          "side": "To",
+          "part": "Driver 0",
+          "terminal": "A",
+          "fit": "Not known: a ferrule, if the wire end is bare"
+        },
+        {
+          "id": "T16-0-b2",
+          "side": "To",
+          "part": "Driver 0",
+          "terminal": "B",
+          "fit": "Not known: a ferrule, if the wire end is bare"
+        },
+        {
+          "id": "T16-0-b3",
+          "side": "To",
+          "part": "Driver 0",
+          "terminal": "C",
+          "fit": "Not known: a ferrule, if the wire end is bare"
+        }
+      ],
+      "cable": "M1",
+      "steps": [
+        "connect_motor"
+      ],
+      "note": "Any order. Black is not minus here"
+    },
+    {
+      "id": "T16-1",
+      "picture": "table-T16-1",
+      "colour": "black, all three",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "T16-1-a",
+          "side": "From",
+          "part": "Harness 1",
+          "terminal": "3 black wires",
+          "fit": "as supplied"
+        },
+        {
+          "id": "T16-1-b1",
+          "side": "To",
+          "part": "Driver 1",
+          "terminal": "A",
+          "fit": "Not known: a ferrule, if the wire end is bare"
+        },
+        {
+          "id": "T16-1-b2",
+          "side": "To",
+          "part": "Driver 1",
+          "terminal": "B",
+          "fit": "Not known: a ferrule, if the wire end is bare"
+        },
+        {
+          "id": "T16-1-b3",
+          "side": "To",
+          "part": "Driver 1",
+          "terminal": "C",
+          "fit": "Not known: a ferrule, if the wire end is bare"
+        }
+      ],
+      "cable": "M1",
+      "steps": [
+        "second_driver"
+      ],
+      "note": "Any order. Black is not minus here"
+    },
+    {
+      "id": "T17-0",
+      "picture": "table-T17-0",
+      "colour": "many thin wires",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "T17-0-a",
+          "side": "From",
+          "part": "Wheel 0",
+          "terminal": "small plug",
+          "fit": "plug"
+        },
+        {
+          "id": "T17-0-b",
+          "side": "To",
+          "part": "Harness 0",
+          "terminal": "small plug",
+          "fit": "plug"
+        }
+      ],
+      "cable": "M2",
+      "steps": [
+        "connect_motor"
+      ],
+      "open": "Not known, check: whether the plugs fit"
+    },
+    {
+      "id": "T17-1",
+      "picture": "table-T17-1",
+      "colour": "many thin wires",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "T17-1-a",
+          "side": "From",
+          "part": "Wheel 1",
+          "terminal": "small plug",
+          "fit": "plug"
+        },
+        {
+          "id": "T17-1-b",
+          "side": "To",
+          "part": "Harness 1",
+          "terminal": "small plug",
+          "fit": "plug"
+        }
+      ],
+      "cable": "M2",
+      "steps": [
+        "second_driver"
+      ],
+      "open": "Not known, check: whether the plugs fit"
+    },
+    {
+      "id": "T18-0",
+      "picture": "table-T18-0",
+      "colour": "black, all",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "T18-0-a",
+          "side": "From",
+          "part": "Harness 0",
+          "terminal": "flat plug",
+          "fit": "plug"
+        },
+        {
+          "id": "T18-0-b",
+          "side": "To",
+          "part": "Driver 0",
+          "terminal": "wide socket",
+          "fit": "plug"
+        }
+      ],
+      "cable": "M2",
+      "steps": [
+        "connect_motor"
+      ],
+      "open": "Not known, check: whether the plug fits"
+    },
+    {
+      "id": "T18-1",
+      "picture": "table-T18-1",
+      "colour": "black, all",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "T18-1-a",
+          "side": "From",
+          "part": "Harness 1",
+          "terminal": "flat plug",
+          "fit": "plug"
+        },
+        {
+          "id": "T18-1-b",
+          "side": "To",
+          "part": "Driver 1",
+          "terminal": "wide socket",
+          "fit": "plug"
+        }
+      ],
+      "cable": "M2",
+      "steps": [
+        "second_driver"
+      ],
+      "open": "Not known, check: whether the plug fits"
+    },
+    {
+      "id": "T19",
+      "picture": "table-T19",
+      "colour": "as supplied",
+      "size": "USB",
+      "rows": [
+        {
+          "id": "T19-a",
+          "side": "From",
+          "part": "Laptop",
+          "terminal": "USB",
+          "fit": "plug"
+        },
+        {
+          "id": "T19-b",
+          "side": "To",
+          "part": "USB isolator",
+          "terminal": "laptop side",
+          "fit": "plug"
+        }
+      ],
+      "steps": [
+        "laptop_on"
+      ],
+      "note": "Test the isolator alone first"
+    },
+    {
+      "id": "T20-0",
+      "picture": "table-T20-0",
+      "colour": "as supplied",
+      "size": "USB data cable",
+      "rows": [
+        {
+          "id": "T20-0-a",
+          "side": "From",
+          "part": "USB isolator",
+          "terminal": "driver side",
+          "fit": "plug"
+        },
+        {
+          "id": "T20-0-b",
+          "side": "To",
+          "part": "Driver 0",
+          "terminal": "USB-C",
+          "fit": "plug"
+        }
+      ],
+      "steps": [
+        "laptop_on"
+      ]
+    },
+    {
+      "id": "T20-1",
+      "picture": "table-T20-1",
+      "colour": "as supplied",
+      "size": "USB data cable",
+      "rows": [
+        {
+          "id": "T20-1-a",
+          "side": "From",
+          "part": "USB isolator",
+          "terminal": "driver side",
+          "fit": "plug"
+        },
+        {
+          "id": "T20-1-b",
+          "side": "To",
+          "part": "Driver 1",
+          "terminal": "USB-C",
+          "fit": "plug"
+        }
+      ],
+      "steps": [
+        "second_driver"
+      ]
+    },
+    {
+      "id": "T23",
+      "picture": "table-T23",
+      "colour": "Not known",
+      "size": "CAN cable",
+      "rows": [
+        {
+          "id": "T23-a",
+          "side": "From",
+          "part": "CAN adapter",
+          "terminal": "CANH",
+          "fit": "ferrule"
+        },
+        {
+          "id": "T23-b",
+          "side": "To",
+          "part": "Driver 0",
+          "terminal": "CAN pin 2",
+          "fit": "plug"
+        }
+      ],
+      "cable": "C1",
+      "steps": [
+        "can_cable"
+      ],
+      "open": "Not known, check: colour of pin 2, before the cut"
+    },
+    {
+      "id": "T24",
+      "picture": "table-T24",
+      "colour": "Not known",
+      "size": "CAN cable",
+      "rows": [
+        {
+          "id": "T24-a",
+          "side": "From",
+          "part": "CAN adapter",
+          "terminal": "CANL",
+          "fit": "ferrule"
+        },
+        {
+          "id": "T24-b",
+          "side": "To",
+          "part": "Driver 0",
+          "terminal": "CAN pin 3",
+          "fit": "plug"
+        }
+      ],
+      "cable": "C1",
+      "steps": [
+        "can_cable"
+      ],
+      "open": "Not known, check: colour of pin 3, before the cut"
+    },
+    {
+      "id": "T25",
+      "picture": "table-T25",
+      "colour": "Not known",
+      "size": "CAN cable",
+      "rows": [
+        {
+          "id": "T25-a",
+          "side": "From",
+          "part": "CAN adapter",
+          "terminal": "GND",
+          "fit": "ferrule"
+        },
+        {
+          "id": "T25-b",
+          "side": "To",
+          "part": "Driver 0",
+          "terminal": "CAN pin 4",
+          "fit": "plug"
+        }
+      ],
+      "cable": "C1",
+      "steps": [
+        "can_cable"
+      ],
+      "open": "Not known, check: colour of pin 4, before the cut"
+    },
+    {
+      "id": "T26",
+      "picture": "table-T26",
+      "colour": "as supplied",
+      "size": "CAN cable",
+      "rows": [
+        {
+          "id": "T26-a",
+          "side": "From",
+          "part": "Driver 0",
+          "terminal": "other CAN plug",
+          "fit": "plug"
+        },
+        {
+          "id": "T26-b",
+          "side": "To",
+          "part": "Driver 1",
+          "terminal": "CAN plug",
+          "fit": "plug"
+        }
+      ],
+      "cable": "C1",
+      "steps": [
+        "can_cable"
+      ],
+      "note": "120 ohm: driver 0 off, driver 1 on, adapter on"
+    },
+    {
+      "id": "T42",
+      "picture": "table-T42",
+      "colour": "red",
+      "size": "meter lead",
+      "rows": [
+        {
+          "id": "T42-a",
+          "side": "From",
+          "part": "Meter",
+          "terminal": "red lead",
+          "fit": "plug"
+        },
+        {
+          "id": "T42-b",
+          "side": "To",
+          "part": "CAN adapter",
+          "terminal": "CANH",
+          "fit": "clip"
+        }
+      ],
+      "steps": [
+        "can_cable"
+      ],
+      "note": "All off: only to measure ohm"
+    },
+    {
+      "id": "T43",
+      "picture": "table-T43",
+      "colour": "black",
+      "size": "meter lead",
+      "rows": [
+        {
+          "id": "T43-a",
+          "side": "From",
+          "part": "Meter",
+          "terminal": "black lead",
+          "fit": "plug"
+        },
+        {
+          "id": "T43-b",
+          "side": "To",
+          "part": "CAN adapter",
+          "terminal": "CANL",
+          "fit": "clip"
+        }
+      ],
+      "steps": [
+        "can_cable"
+      ],
+      "note": "All off: only to measure ohm"
+    },
+    {
+      "id": "T27",
+      "picture": "table-T27",
+      "colour": "black",
+      "size": "0.5 mm², or 20 AWG",
+      "rows": [
+        {
+          "id": "T27-a",
+          "side": "From",
+          "part": "CAN adapter",
+          "terminal": "GND",
+          "fit": "ferrule"
+        },
+        {
+          "id": "T27-b",
+          "side": "To",
+          "part": "24 V supply",
+          "terminal": "-V, any of screws 4 to 6",
+          "fit": "ring"
+        }
+      ],
+      "cable": "C2",
+      "steps": [
+        "can_cable"
+      ],
+      "note": "Only this one wire, to a free -V screw"
+    },
+    {
+      "id": "T28",
+      "picture": "table-T28",
+      "colour": "as supplied",
+      "size": "USB cable",
+      "rows": [
+        {
+          "id": "T28-a",
+          "side": "From",
+          "part": "CAN adapter",
+          "terminal": "USB",
+          "fit": "plug"
+        },
+        {
+          "id": "T28-b",
+          "side": "To",
+          "part": "Laptop",
+          "terminal": "USB",
+          "fit": "plug"
+        }
+      ],
+      "steps": [
+        "heartbeats"
+      ]
+    }
+  ],
+  "table_free": [
+    {
+      "part": "Driver 0",
+      "terminals": [
+        "CAN pin 1"
+      ],
+      "why": "Its wire stays free and taped: it is a 12 V input of the driver"
+    }
+  ],
+  "robot": [
+    {
+      "id": "PE1",
+      "picture": "robot-PE1",
+      "colour": "green and yellow",
+      "size": "2.5 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "PE1-a",
+          "side": "From",
+          "part": "24 V supply",
+          "terminal": "earth",
+          "fit": "ring"
+        },
+        {
+          "id": "PE1-b",
+          "side": "To",
+          "part": "Earth stud",
+          "terminal": "on the frame",
+          "fit": "M6 ring, serrated washer"
+        }
+      ],
+      "cable": "PE1"
+    },
+    {
+      "id": "PE2",
+      "picture": "robot-PE2",
+      "colour": "Not known",
+      "size": "Not known",
+      "rows": [
+        {
+          "id": "PE2-a",
+          "side": "From",
+          "part": "24 V supply",
+          "terminal": "-V, any of screws 4 to 6",
+          "fit": "ring"
+        },
+        {
+          "id": "PE2-b",
+          "side": "To",
+          "part": "Earth stud",
+          "terminal": "on the frame",
+          "fit": "M6 ring, same stud"
+        }
+      ],
+      "cable": "PE2"
+    },
+    {
+      "id": "AC3-L",
+      "picture": "robot-AC3-L",
+      "colour": "brown",
+      "size": "1 mm², or 16 AWG",
+      "rows": [
+        {
+          "id": "AC3-L-a",
+          "side": "From",
+          "part": "Double adapter",
+          "terminal": "socket B",
+          "fit": "plug"
+        },
+        {
+          "id": "AC3-L-b",
+          "side": "To",
+          "part": "24 V supply",
+          "terminal": "L",
+          "fit": "insulated ring, red, 0.5-1.5 mm²: the electrician decides"
+        }
+      ],
+      "cable": "AC3",
+      "note": "The plug stays out",
+      "open": "Not known, check: rating, earth of the adapter"
+    },
+    {
+      "id": "AC3-N",
+      "picture": "robot-AC3-N",
+      "colour": "blue",
+      "size": "1 mm², or 16 AWG",
+      "rows": [
+        {
+          "id": "AC3-N-a",
+          "side": "From",
+          "part": "Double adapter",
+          "terminal": "socket B",
+          "fit": "plug"
+        },
+        {
+          "id": "AC3-N-b",
+          "side": "To",
+          "part": "24 V supply",
+          "terminal": "N",
+          "fit": "insulated ring, red, 0.5-1.5 mm²: the electrician decides"
+        }
+      ],
+      "cable": "AC3",
+      "note": "The plug stays out",
+      "open": "Not known, check: rating, earth of the adapter"
+    },
+    {
+      "id": "AC3-PE",
+      "picture": "robot-AC3-PE",
+      "colour": "green, or green and yellow",
+      "size": "1 mm², or 16 AWG",
+      "rows": [
+        {
+          "id": "AC3-PE-a",
+          "side": "From",
+          "part": "Double adapter",
+          "terminal": "socket B",
+          "fit": "plug"
+        },
+        {
+          "id": "AC3-PE-b",
+          "side": "To",
+          "part": "24 V supply",
+          "terminal": "earth",
+          "fit": "insulated ring, red, 0.5-1.5 mm²: the electrician decides"
+        }
+      ],
+      "cable": "AC3",
+      "note": "The plug stays out",
+      "open": "Not known, check: rating, earth of the adapter"
+    },
+    {
+      "id": "P1-1",
+      "picture": "robot-P1-1",
+      "colour": "red",
+      "size": "3.3 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "P1-1-a",
+          "side": "From",
+          "part": "24 V supply",
+          "terminal": "+V, any of screws 1 to 3",
+          "fit": "ring"
+        },
+        {
+          "id": "P1-1-b",
+          "side": "To",
+          "part": "Fuse 30 A",
+          "terminal": "one screw",
+          "fit": "ring"
+        }
+      ],
+      "cable": "P1",
+      "open": "Not known, check: size of the fuse screws"
+    },
+    {
+      "id": "P1-2",
+      "picture": "robot-P1-2",
+      "colour": "red",
+      "size": "3.3 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "P1-2-a",
+          "side": "From",
+          "part": "Fuse 30 A",
+          "terminal": "other screw",
+          "fit": "ring"
+        },
+        {
+          "id": "P1-2-b",
+          "side": "To",
+          "part": "+ stud",
+          "terminal": "on the stud",
+          "fit": "ring"
+        }
+      ],
+      "cable": "P1",
+      "note": "No relay"
+    },
+    {
+      "id": "P3-left-1",
+      "picture": "robot-P3-left-1",
+      "colour": "red",
+      "size": "3.3 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "P3-left-1-a",
+          "side": "From",
+          "part": "+ stud",
+          "terminal": "on the stud",
+          "fit": "ring"
+        },
+        {
+          "id": "P3-left-1-b",
+          "side": "To",
+          "part": "Fuse 30 A left",
+          "terminal": "one screw",
+          "fit": "ring"
+        }
+      ],
+      "cable": "P3",
+      "open": "Not known, check: size of the fuse screws"
+    },
+    {
+      "id": "P3-right-1",
+      "picture": "robot-P3-right-1",
+      "colour": "red",
+      "size": "3.3 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "P3-right-1-a",
+          "side": "From",
+          "part": "+ stud",
+          "terminal": "on the stud",
+          "fit": "ring"
+        },
+        {
+          "id": "P3-right-1-b",
+          "side": "To",
+          "part": "Fuse 30 A right",
+          "terminal": "one screw",
+          "fit": "ring"
+        }
+      ],
+      "cable": "P3",
+      "open": "Not known, check: size of the fuse screws"
+    },
+    {
+      "id": "P3-left-2",
+      "picture": "robot-P3-left-2",
+      "colour": "red",
+      "size": "3.3 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "P3-left-2-a",
+          "side": "From",
+          "part": "Fuse 30 A left",
+          "terminal": "other screw",
+          "fit": "ring"
+        },
+        {
+          "id": "P3-left-2-b",
+          "side": "To",
+          "part": "Driver left",
+          "terminal": "DC+",
+          "fit": "ferrule"
+        }
+      ],
+      "cable": "P3",
+      "note": "Measured first, as in step 3a"
+    },
+    {
+      "id": "P3-right-2",
+      "picture": "robot-P3-right-2",
+      "colour": "red",
+      "size": "3.3 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "P3-right-2-a",
+          "side": "From",
+          "part": "Fuse 30 A right",
+          "terminal": "other screw",
+          "fit": "ring"
+        },
+        {
+          "id": "P3-right-2-b",
+          "side": "To",
+          "part": "Driver right",
+          "terminal": "DC+",
+          "fit": "ferrule"
+        }
+      ],
+      "cable": "P3",
+      "note": "Measured first, as in step 3a"
+    },
+    {
+      "id": "P2-1",
+      "picture": "robot-P2-1",
+      "colour": "black",
+      "size": "3.3 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "P2-1-a",
+          "side": "From",
+          "part": "24 V supply",
+          "terminal": "-V, any of screws 4 to 6",
+          "fit": "ring"
+        },
+        {
+          "id": "P2-1-b",
+          "side": "To",
+          "part": "- stud",
+          "terminal": "on the stud",
+          "fit": "ring"
+        }
+      ],
+      "cable": "P2"
+    },
+    {
+      "id": "P2-left",
+      "picture": "robot-P2-left",
+      "colour": "black",
+      "size": "3.3 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "P2-left-a",
+          "side": "From",
+          "part": "- stud",
+          "terminal": "on the stud",
+          "fit": "ring"
+        },
+        {
+          "id": "P2-left-b",
+          "side": "To",
+          "part": "Driver left",
+          "terminal": "DC-",
+          "fit": "ferrule"
+        }
+      ],
+      "cable": "P2",
+      "note": "Measured first, as in step 3a"
+    },
+    {
+      "id": "P2-right",
+      "picture": "robot-P2-right",
+      "colour": "black",
+      "size": "3.3 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "P2-right-a",
+          "side": "From",
+          "part": "- stud",
+          "terminal": "on the stud",
+          "fit": "ring"
+        },
+        {
+          "id": "P2-right-b",
+          "side": "To",
+          "part": "Driver right",
+          "terminal": "DC-",
+          "fit": "ferrule"
+        }
+      ],
+      "cable": "P2",
+      "note": "Measured first, as in step 3a"
+    },
+    {
+      "id": "P4-left-1",
+      "picture": "robot-P4-left-1",
+      "colour": "any colour",
+      "size": "2.5 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "P4-left-1-a",
+          "side": "From",
+          "part": "Driver left",
+          "terminal": "R-",
+          "fit": "ferrule"
+        },
+        {
+          "id": "P4-left-1-b",
+          "side": "To",
+          "part": "Resistor left",
+          "terminal": "one end",
+          "fit": "soldered, under heat-shrink"
+        }
+      ],
+      "cable": "P4",
+      "open": "Not known, check: the ends, under the foam"
+    },
+    {
+      "id": "P4-right-1",
+      "picture": "robot-P4-right-1",
+      "colour": "any colour",
+      "size": "2.5 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "P4-right-1-a",
+          "side": "From",
+          "part": "Driver right",
+          "terminal": "R-",
+          "fit": "ferrule"
+        },
+        {
+          "id": "P4-right-1-b",
+          "side": "To",
+          "part": "Resistor right",
+          "terminal": "one end",
+          "fit": "soldered, under heat-shrink"
+        }
+      ],
+      "cable": "P4",
+      "open": "Not known, check: the ends, under the foam"
+    },
+    {
+      "id": "P4-left-2",
+      "picture": "robot-P4-left-2",
+      "colour": "any colour",
+      "size": "2.5 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "P4-left-2-a",
+          "side": "From",
+          "part": "Driver left",
+          "terminal": "R+",
+          "fit": "ferrule"
+        },
+        {
+          "id": "P4-left-2-b",
+          "side": "To",
+          "part": "Resistor left",
+          "terminal": "other end",
+          "fit": "soldered, under heat-shrink"
+        }
+      ],
+      "cable": "P4",
+      "open": "Not known, check: the ends, under the foam"
+    },
+    {
+      "id": "P4-right-2",
+      "picture": "robot-P4-right-2",
+      "colour": "any colour",
+      "size": "2.5 mm², or 12 AWG",
+      "rows": [
+        {
+          "id": "P4-right-2-a",
+          "side": "From",
+          "part": "Driver right",
+          "terminal": "R+",
+          "fit": "ferrule"
+        },
+        {
+          "id": "P4-right-2-b",
+          "side": "To",
+          "part": "Resistor right",
+          "terminal": "other end",
+          "fit": "soldered, under heat-shrink"
+        }
+      ],
+      "cable": "P4",
+      "open": "Not known, check: the ends, under the foam"
+    },
+    {
+      "id": "M1-left-1",
+      "picture": "robot-M1-left-1",
+      "colour": "blue, green, yellow",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "M1-left-1-a",
+          "side": "From",
+          "part": "Wheel left",
+          "terminal": "large plug",
+          "fit": "plug"
+        },
+        {
+          "id": "M1-left-1-b",
+          "side": "To",
+          "part": "Harness left",
+          "terminal": "large plug",
+          "fit": "plug"
+        }
+      ],
+      "cable": "M1",
+      "open": "Not known, check: whether the plugs fit"
+    },
+    {
+      "id": "M1-right-1",
+      "picture": "robot-M1-right-1",
+      "colour": "blue, green, yellow",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "M1-right-1-a",
+          "side": "From",
+          "part": "Wheel right",
+          "terminal": "large plug",
+          "fit": "plug"
+        },
+        {
+          "id": "M1-right-1-b",
+          "side": "To",
+          "part": "Harness right",
+          "terminal": "large plug",
+          "fit": "plug"
+        }
+      ],
+      "cable": "M1",
+      "open": "Not known, check: whether the plugs fit"
+    },
+    {
+      "id": "M1-left-2",
+      "picture": "robot-M1-left-2",
+      "colour": "black, all three",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "M1-left-2-a",
+          "side": "From",
+          "part": "Harness left",
+          "terminal": "3 black wires",
+          "fit": "as supplied"
+        },
+        {
+          "id": "M1-left-2-b1",
+          "side": "To",
+          "part": "Driver left",
+          "terminal": "A",
+          "fit": "Not known: a ferrule, if the wire end is bare"
+        },
+        {
+          "id": "M1-left-2-b2",
+          "side": "To",
+          "part": "Driver left",
+          "terminal": "B",
+          "fit": "Not known: a ferrule, if the wire end is bare"
+        },
+        {
+          "id": "M1-left-2-b3",
+          "side": "To",
+          "part": "Driver left",
+          "terminal": "C",
+          "fit": "Not known: a ferrule, if the wire end is bare"
+        }
+      ],
+      "cable": "M1",
+      "note": "Any order. Black is not minus here"
+    },
+    {
+      "id": "M1-right-2",
+      "picture": "robot-M1-right-2",
+      "colour": "black, all three",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "M1-right-2-a",
+          "side": "From",
+          "part": "Harness right",
+          "terminal": "3 black wires",
+          "fit": "as supplied"
+        },
+        {
+          "id": "M1-right-2-b1",
+          "side": "To",
+          "part": "Driver right",
+          "terminal": "A",
+          "fit": "Not known: a ferrule, if the wire end is bare"
+        },
+        {
+          "id": "M1-right-2-b2",
+          "side": "To",
+          "part": "Driver right",
+          "terminal": "B",
+          "fit": "Not known: a ferrule, if the wire end is bare"
+        },
+        {
+          "id": "M1-right-2-b3",
+          "side": "To",
+          "part": "Driver right",
+          "terminal": "C",
+          "fit": "Not known: a ferrule, if the wire end is bare"
+        }
+      ],
+      "cable": "M1",
+      "note": "Any order. Black is not minus here"
+    },
+    {
+      "id": "M2-left-1",
+      "picture": "robot-M2-left-1",
+      "colour": "many thin wires",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "M2-left-1-a",
+          "side": "From",
+          "part": "Wheel left",
+          "terminal": "small plug",
+          "fit": "plug"
+        },
+        {
+          "id": "M2-left-1-b",
+          "side": "To",
+          "part": "Harness left",
+          "terminal": "small plug",
+          "fit": "plug"
+        }
+      ],
+      "cable": "M2",
+      "open": "Not known, check: whether the plugs fit"
+    },
+    {
+      "id": "M2-right-1",
+      "picture": "robot-M2-right-1",
+      "colour": "many thin wires",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "M2-right-1-a",
+          "side": "From",
+          "part": "Wheel right",
+          "terminal": "small plug",
+          "fit": "plug"
+        },
+        {
+          "id": "M2-right-1-b",
+          "side": "To",
+          "part": "Harness right",
+          "terminal": "small plug",
+          "fit": "plug"
+        }
+      ],
+      "cable": "M2",
+      "open": "Not known, check: whether the plugs fit"
+    },
+    {
+      "id": "M2-left-2",
+      "picture": "robot-M2-left-2",
+      "colour": "black, all",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "M2-left-2-a",
+          "side": "From",
+          "part": "Harness left",
+          "terminal": "flat plug",
+          "fit": "plug"
+        },
+        {
+          "id": "M2-left-2-b",
+          "side": "To",
+          "part": "Driver left",
+          "terminal": "wide socket",
+          "fit": "plug"
+        }
+      ],
+      "cable": "M2",
+      "open": "Not known, check: whether the plug fits"
+    },
+    {
+      "id": "M2-right-2",
+      "picture": "robot-M2-right-2",
+      "colour": "black, all",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "M2-right-2-a",
+          "side": "From",
+          "part": "Harness right",
+          "terminal": "flat plug",
+          "fit": "plug"
+        },
+        {
+          "id": "M2-right-2-b",
+          "side": "To",
+          "part": "Driver right",
+          "terminal": "wide socket",
+          "fit": "plug"
+        }
+      ],
+      "cable": "M2",
+      "open": "Not known, check: whether the plug fits"
+    },
+    {
+      "id": "C1-1",
+      "picture": "robot-C1-1",
+      "colour": "as supplied",
+      "size": "USB cable",
+      "rows": [
+        {
+          "id": "C1-1-a",
+          "side": "From",
+          "part": "Computer",
+          "terminal": "USB 1",
+          "fit": "plug"
+        },
+        {
+          "id": "C1-1-b",
+          "side": "To",
+          "part": "CAN adapter",
+          "terminal": "USB",
+          "fit": "plug"
+        }
+      ],
+      "cable": "C1"
+    },
+    {
+      "id": "C1-2",
+      "picture": "robot-C1-2",
+      "colour": "Not known",
+      "size": "CAN cable",
+      "rows": [
+        {
+          "id": "C1-2-a",
+          "side": "From",
+          "part": "CAN adapter",
+          "terminal": "CANH",
+          "fit": "ferrule"
+        },
+        {
+          "id": "C1-2-b",
+          "side": "To",
+          "part": "Driver left",
+          "terminal": "CAN pin 2",
+          "fit": "plug"
+        }
+      ],
+      "cable": "C1",
+      "open": "Not known, check: colour of pin 2, before the cut"
+    },
+    {
+      "id": "C1-3",
+      "picture": "robot-C1-3",
+      "colour": "Not known",
+      "size": "CAN cable",
+      "rows": [
+        {
+          "id": "C1-3-a",
+          "side": "From",
+          "part": "CAN adapter",
+          "terminal": "CANL",
+          "fit": "ferrule"
+        },
+        {
+          "id": "C1-3-b",
+          "side": "To",
+          "part": "Driver left",
+          "terminal": "CAN pin 3",
+          "fit": "plug"
+        }
+      ],
+      "cable": "C1",
+      "open": "Not known, check: colour of pin 3, before the cut"
+    },
+    {
+      "id": "C1-4",
+      "picture": "robot-C1-4",
+      "colour": "Not known",
+      "size": "CAN cable",
+      "rows": [
+        {
+          "id": "C1-4-a",
+          "side": "From",
+          "part": "CAN adapter",
+          "terminal": "GND",
+          "fit": "ferrule"
+        },
+        {
+          "id": "C1-4-b",
+          "side": "To",
+          "part": "Driver left",
+          "terminal": "CAN pin 4",
+          "fit": "plug"
+        }
+      ],
+      "cable": "C1",
+      "open": "Not known, check: colour of pin 4, before the cut"
+    },
+    {
+      "id": "C1-5",
+      "picture": "robot-C1-5",
+      "colour": "as supplied",
+      "size": "CAN cable",
+      "rows": [
+        {
+          "id": "C1-5-a",
+          "side": "From",
+          "part": "Driver left",
+          "terminal": "other CAN plug",
+          "fit": "plug"
+        },
+        {
+          "id": "C1-5-b",
+          "side": "To",
+          "part": "Driver right",
+          "terminal": "CAN plug",
+          "fit": "plug"
+        }
+      ],
+      "cable": "C1",
+      "note": "120 ohm: left off, right on, adapter on"
+    },
+    {
+      "id": "C2",
+      "picture": "robot-C2",
+      "colour": "black",
+      "size": "0.5 mm², or 20 AWG",
+      "rows": [
+        {
+          "id": "C2-a",
+          "side": "From",
+          "part": "CAN adapter",
+          "terminal": "GND",
+          "fit": "ferrule"
+        },
+        {
+          "id": "C2-b",
+          "side": "To",
+          "part": "- stud",
+          "terminal": "on the stud",
+          "fit": "ring"
+        }
+      ],
+      "cable": "C2",
+      "note": "Only this one wire"
+    },
+    {
+      "id": "E2",
+      "picture": "robot-E2",
+      "colour": "as supplied",
+      "size": "Cat6",
+      "rows": [
+        {
+          "id": "E2-a",
+          "side": "From",
+          "part": "Computer",
+          "terminal": "Ethernet",
+          "fit": "plug"
+        },
+        {
+          "id": "E2-b",
+          "side": "To",
+          "part": "Network switch",
+          "terminal": "any port",
+          "fit": "plug"
+        }
+      ],
+      "cable": "E2"
+    },
+    {
+      "id": "E1",
+      "picture": "robot-E1",
+      "colour": "as supplied",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "E1-a",
+          "side": "From",
+          "part": "Network switch",
+          "terminal": "PoE+ port",
+          "fit": "plug"
+        },
+        {
+          "id": "E1-b",
+          "side": "To",
+          "part": "Camera",
+          "terminal": "RJ45",
+          "fit": "plug"
+        }
+      ],
+      "cable": "E1"
+    },
+    {
+      "id": "L1-1",
+      "picture": "robot-L1-1",
+      "colour": "as supplied",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "L1-1-a",
+          "side": "From",
+          "part": "Lidar",
+          "terminal": "its plug",
+          "fit": "plug"
+        },
+        {
+          "id": "L1-1-b",
+          "side": "To",
+          "part": "Lidar board",
+          "terminal": "lidar plug",
+          "fit": "plug"
+        }
+      ],
+      "cable": "L1"
+    },
+    {
+      "id": "L1-2",
+      "picture": "robot-L1-2",
+      "colour": "as supplied",
+      "size": "USB cable",
+      "rows": [
+        {
+          "id": "L1-2-a",
+          "side": "From",
+          "part": "Lidar board",
+          "terminal": "USB",
+          "fit": "plug"
+        },
+        {
+          "id": "L1-2-b",
+          "side": "To",
+          "part": "Computer",
+          "terminal": "USB 2",
+          "fit": "plug"
+        }
+      ],
+      "cable": "L1"
+    },
+    {
+      "id": "AC1-1",
+      "picture": "robot-AC1-1",
+      "colour": "as supplied",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "AC1-1-a",
+          "side": "From",
+          "part": "Battery",
+          "terminal": "outlet 1",
+          "fit": "plug"
+        },
+        {
+          "id": "AC1-1-b",
+          "side": "To",
+          "part": "PC adapter",
+          "terminal": "mains plug",
+          "fit": "as supplied"
+        }
+      ],
+      "cable": "AC1",
+      "note": "The mains plug stays out"
+    },
+    {
+      "id": "AC1-2",
+      "picture": "robot-AC1-2",
+      "colour": "as supplied",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "AC1-2-a",
+          "side": "From",
+          "part": "PC adapter",
+          "terminal": "output",
+          "fit": "as supplied"
+        },
+        {
+          "id": "AC1-2-b",
+          "side": "To",
+          "part": "Computer",
+          "terminal": "power in",
+          "fit": "plug"
+        }
+      ],
+      "cable": "AC1"
+    },
+    {
+      "id": "AC2-1",
+      "picture": "robot-AC2-1",
+      "colour": "as supplied",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "AC2-1-a",
+          "side": "From",
+          "part": "Battery",
+          "terminal": "outlet 2",
+          "fit": "plug"
+        },
+        {
+          "id": "AC2-1-b",
+          "side": "To",
+          "part": "Double adapter",
+          "terminal": "plug",
+          "fit": "as supplied"
+        }
+      ],
+      "cable": "AC2",
+      "note": "The mains plug stays out",
+      "open": "Not known, check: rating, earth of the adapter"
+    },
+    {
+      "id": "AC2-2",
+      "picture": "robot-AC2-2",
+      "colour": "as supplied",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "AC2-2-a",
+          "side": "From",
+          "part": "Double adapter",
+          "terminal": "socket A",
+          "fit": "plug"
+        },
+        {
+          "id": "AC2-2-b",
+          "side": "To",
+          "part": "Switch adapter",
+          "terminal": "mains plug",
+          "fit": "as supplied"
+        }
+      ],
+      "cable": "AC2",
+      "note": "The mains plug stays out",
+      "open": "Not known, check: rating, earth of the adapter"
+    },
+    {
+      "id": "AC2-3",
+      "picture": "robot-AC2-3",
+      "colour": "as supplied",
+      "size": "as supplied",
+      "rows": [
+        {
+          "id": "AC2-3-a",
+          "side": "From",
+          "part": "Switch adapter",
+          "terminal": "output",
+          "fit": "as supplied"
+        },
+        {
+          "id": "AC2-3-b",
+          "side": "To",
+          "part": "Network switch",
+          "terminal": "power in",
+          "fit": "plug"
+        }
+      ],
+      "cable": "AC2"
+    }
+  ],
+  "robot_free": [
+    {
+      "part": "Driver left",
+      "terminals": [
+        "CAN pin 1"
+      ],
+      "why": "Its wire stays free and insulated: it is a 12 V input of the driver"
+    }
+  ],
+  "checklists": {
+    "wheels": [
+      {
+        "id": "before",
+        "at": "0",
+        "title": "Before you start",
+        "before": [],
+        "warn": [
+          "The AC button of the Anker is the stop: it cuts power."
+        ],
+        "wires": [],
+        "fields": [],
+        "after": [
+          "Every part is there. The AC press is rehearsed."
+        ]
+      },
+      {
+        "id": "wire_ends",
+        "at": "0a",
+        "title": "Cut and end wires",
+        "before": [],
+        "warn": [
+          "A ring's colour is its size, not + or -."
+        ],
+        "wires": [],
+        "fields": [],
+        "after": [
+          "The ring M4 fits the screw of the supply.",
+          "The ring for the fuse goes over the screw of its holder, probably M5.",
+          "The ferrule of 4 mm² fits the terminal of the S1.",
+          "Two test crimps of each kind, pulled hard: no crimp moves."
+        ]
+      },
+      {
+        "id": "mains_side",
+        "at": "0b",
+        "title": "Mains side: electrician",
+        "before": [
+          "Cord, plug out: green beeps to the metal strip of the plug, blue and brown each to its own round pin, no beep between the three.",
+          "The electrician checked the cord: the size of its cores, 1 mm², and the yellow stripe of the green core."
+        ],
+        "warn": [
+          "230 V can kill: only the electrician."
+        ],
+        "wires": [
+          "T1",
+          "T2",
+          "T3"
+        ],
+        "fields": [],
+        "after": [
+          "Switch 230V, cover on, plug out: two people saw it."
+        ]
+      },
+      {
+        "id": "power_path",
+        "at": "0c",
+        "title": "Supply, fuse, wires",
+        "before": [],
+        "warn": [
+          "Supply ends, beside 230 V: only the electrician."
+        ],
+        "wires": [
+          "T4-0"
+        ],
+        "fields": [],
+        "after": [
+          "Plug out. No ring turns by hand. Fuse lid closed. No wire moves."
+        ]
+      },
+      {
+        "id": "supply_alone",
+        "at": "1",
+        "title": "The supply alone",
+        "before": [],
+        "warn": [
+          "Not 24.0 V? Only the electrician adjusts it."
+        ],
+        "wires": [
+          "T9",
+          "T10"
+        ],
+        "fields": [
+          {
+            "id": "supply_v",
+            "name": "The supply gives",
+            "unit": "V"
+          },
+          {
+            "id": "discharge_s",
+            "name": "Time from AC off to under 1 V",
+            "unit": "s"
+          }
+        ],
+        "after": [
+          "Plug in, AC on, read, AC off. 24.0 V while on, then under 1 V."
+        ]
+      },
+      {
+        "id": "clamp_wheel",
+        "at": "2",
+        "title": "Clamp the wheel",
+        "before": [],
+        "warn": [
+          "Loose, it jumps off the table."
+        ],
+        "wires": [],
+        "fields": [],
+        "after": [
+          "Turned by hand, it touches nothing."
+        ]
+      },
+      {
+        "id": "check_wires",
+        "at": "3a",
+        "title": "Check the power wires",
+        "before": [
+          "AC off. Meter under 1 V. Plug out."
+        ],
+        "warn": [
+          "Keep the open ends apart."
+        ],
+        "wires": [],
+        "fields": [
+          {
+            "id": "wires_v",
+            "name": "Between red and black",
+            "unit": "V"
+          }
+        ],
+        "after": [
+          "Plug in, AC on, read, AC off. +24.0 V, no minus sign. After AC off: under 1 V."
+        ]
+      },
+      {
+        "id": "connect_motor",
+        "at": "3b",
+        "title": "Resistor and motor",
+        "before": [
+          "AC off. Meter under 1 V. Plug out.",
+          "The resistor alone, before it is connected: about 2 ohm, and no connection from each of its wires to its black body."
+        ],
+        "warn": [],
+        "wires": [
+          "T13-0",
+          "T14-0",
+          "T15-0",
+          "T16-0",
+          "T17-0",
+          "T18-0"
+        ],
+        "fields": [
+          {
+            "id": "resistor_ohm",
+            "name": "The brake resistor",
+            "unit": "ohm"
+          }
+        ],
+        "after": [
+          "No wire pulls out."
+        ]
+      },
+      {
+        "id": "terminals",
+        "at": "3c",
+        "title": "Red and black in",
+        "before": [
+          "AC off. Meter under 1 V. Plug out."
+        ],
+        "warn": [
+          "Swapped can destroy the driver. Unsure? Stop and ask."
+        ],
+        "wires": [
+          "T5-0",
+          "T6-0"
+        ],
+        "fields": [],
+        "after": [
+          "Two people read it on the board: black DC-, red DC+."
+        ]
+      },
+      {
+        "id": "isolator_test",
+        "at": "3d",
+        "title": "Test the isolator",
+        "before": [],
+        "warn": [
+          "A connection? Do not use this isolator."
+        ],
+        "wires": [],
+        "fields": [],
+        "after": [
+          "Metal shell to metal shell: no connection.",
+          "Ground pin to ground pin: no connection."
+        ]
+      },
+      {
+        "id": "laptop_on",
+        "at": "4",
+        "title": "Laptop, then power",
+        "before": [
+          "AC off. Meter under 1 V. Plug out."
+        ],
+        "warn": [
+          "Never USB and 24 V without the isolator."
+        ],
+        "wires": [
+          "T19",
+          "T20-0"
+        ],
+        "fields": [
+          {
+            "id": "driver_meter_point",
+            "name": "Meter point, with red and black in the driver",
+            "unit": ""
+          },
+          {
+            "id": "gui_v",
+            "name": "Voltage that the driver shows",
+            "unit": "V"
+          }
+        ],
+        "after": [
+          "Every box above is ticked: plug in, AC on. Light blue or teal. GUI: 24.0 V."
+        ]
+      },
+      {
+        "id": "firmware",
+        "at": "5a",
+        "title": "New firmware first",
+        "before": [],
+        "warn": [
+          "It erases all settings, so it comes first."
+        ],
+        "wires": [],
+        "fields": [
+          {
+            "id": "firmware",
+            "name": "Firmware",
+            "unit": ""
+          }
+        ],
+        "after": [
+          "Firmware 0.6.12-1 or newer."
+        ]
+      },
+      {
+        "id": "limits",
+        "at": "5b",
+        "title": "Settings for the test",
+        "before": [],
+        "warn": [
+          "Resistor on only when it is connected."
+        ],
+        "wires": [],
+        "fields": [],
+        "after": [
+          "Two people: every value read back matches. Resistor on."
+        ]
+      },
+      {
+        "id": "calibration",
+        "at": "6",
+        "title": "Calibration",
+        "before": [],
+        "warn": [
+          "It moves by itself. Nobody touches it."
+        ],
+        "wires": [],
+        "fields": [],
+        "after": [
+          "Wheel still, light teal, no error."
+        ]
+      },
+      {
+        "id": "slow_turn",
+        "at": "7",
+        "title": "First slow turn",
+        "before": [],
+        "warn": [
+          "Hands off until speed 0 and motor off."
+        ],
+        "wires": [],
+        "fields": [
+          {
+            "id": "v_at_rest",
+            "name": "Volts at speed 0",
+            "unit": "V"
+          },
+          {
+            "id": "v_first",
+            "name": "Lowest and highest volts at 0.2",
+            "unit": "V"
+          },
+          {
+            "id": "v_second",
+            "name": "Lowest and highest volts at 0.5",
+            "unit": "V"
+          },
+          {
+            "id": "v_brake",
+            "name": "Highest volts while it slows down",
+            "unit": "V"
+          },
+          {
+            "id": "direction",
+            "name": "A positive speed turns the wheel, seen from its free side",
+            "unit": "clockwise or not"
+          }
+        ],
+        "after": [
+          "Turns took 5 s, then 2 s. 22 to 26.5 V."
+        ]
+      },
+      {
+        "id": "switch_off",
+        "at": "8",
+        "title": "Stop and switch off",
+        "before": [],
+        "warn": [
+          "The resistor can still be hot."
+        ],
+        "wires": [],
+        "fields": [
+          {
+            "id": "off_s",
+            "name": "Time from AC off to under 1 V, with the driver",
+            "unit": "s"
+          }
+        ],
+        "after": [
+          "AC off, meter under 1 V, then both plugs out."
+        ]
+      },
+      {
+        "id": "second_driver",
+        "at": "9",
+        "title": "Second driver and wheel",
+        "before": [
+          "AC off. Meter under 1 V. Plug out. Red and black are off the first driver.",
+          "The second resistor alone: about 2 ohm, and no connection from each of its wires to its black body.",
+          "Its red and black wire, measured as in step 3a before they go into the driver: +24.0 V, no minus sign. After AC off: under 1 V."
+        ],
+        "warn": [
+          "One driver at a time has power."
+        ],
+        "wires": [
+          "T4-1",
+          "T5-1",
+          "T6-1",
+          "T13-1",
+          "T14-1",
+          "T15-1",
+          "T16-1",
+          "T17-1",
+          "T18-1",
+          "T20-1"
+        ],
+        "fields": [
+          {
+            "id": "second_resistor_ohm",
+            "name": "The second brake resistor",
+            "unit": "ohm"
+          },
+          {
+            "id": "second_v_first",
+            "name": "Lowest and highest volts at 0.2",
+            "unit": "V"
+          },
+          {
+            "id": "second_v_second",
+            "name": "Lowest and highest volts at 0.5",
+            "unit": "V"
+          },
+          {
+            "id": "second_v_brake",
+            "name": "Highest volts while it slows down",
+            "unit": "V"
+          },
+          {
+            "id": "second_direction",
+            "name": "A positive speed turns the wheel, seen from its free side",
+            "unit": "clockwise or not"
+          }
+        ],
+        "after": [
+          "Two people read it on the board: black DC-, red DC+.",
+          "Every value read back matches, with the CAN number 1. Resistor on.",
+          "Steps 2 to 8 are done again."
+        ]
+      }
+    ],
+    "table_tests": [
+      {
+        "id": "both_power",
+        "at": "10a",
+        "title": "Power for both drivers",
+        "before": [
+          "AC off. Meter under 1 V. Plug out. No USB cable is left.",
+          "Each driver: its own fuse.",
+          "Each pair of red and black, measured as in step 3a before it goes into a driver: +24.0 V, no minus sign. After AC off: under 1 V."
+        ],
+        "warn": [
+          "Wire only unplugged, under 1 V."
+        ],
+        "wires": [
+          "T5-0",
+          "T6-0",
+          "T5-1",
+          "T6-1"
+        ],
+        "fields": [],
+        "after": [
+          "Two people read both boards: DC- black, DC+ red."
+        ]
+      },
+      {
+        "id": "can_cable",
+        "at": "10b",
+        "title": "The data cable",
+        "before": [
+          "AC off. Meter under 1 V. Plug out."
+        ],
+        "warn": [
+          "Pin 1 stays free and taped."
+        ],
+        "wires": [
+          "T23",
+          "T24",
+          "T25",
+          "T26",
+          "T42",
+          "T43",
+          "T27"
+        ],
+        "fields": [
+          {
+            "id": "can_ohm",
+            "name": "Between CANH and CANL",
+            "unit": "ohm"
+          }
+        ],
+        "after": [
+          "All off: about 60 ohm, CANH to CANL."
+        ]
+      },
+      {
+        "id": "heartbeats",
+        "at": "10c",
+        "title": "Two heartbeats",
+        "before": [],
+        "warn": [
+          "Motors stay off: only listen here."
+        ],
+        "wires": [
+          "T28"
+        ],
+        "fields": [
+          {
+            "id": "can_seen",
+            "name": "The numbers that you saw",
+            "unit": ""
+          }
+        ],
+        "after": [
+          "001 and 021 repeat. Wheels stand. AC off, under 1 V before plugs."
+        ]
+      },
+      {
+        "id": "stop_here",
+        "at": "11b",
+        "title": "Ready for the robot",
+        "before": [],
+        "warn": [
+          "The wheels stay off the floor until part 4."
+        ],
+        "wires": [],
+        "fields": [],
+        "after": [
+          "The checklist with your numbers is printed or saved."
+        ]
+      }
+    ]
+  }
+}

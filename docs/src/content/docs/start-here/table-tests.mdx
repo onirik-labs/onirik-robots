@@ -1,0 +1,13 @@
+---
+title: 3.1 Last tests on the table
+description: Part 3 of the build begins on the table. Both motor drivers get power together, each over its own fuse, and both answer on the data cable. Then they go into the robot.
+tableOfContents: false
+---
+
+import MotorTest from '../../../components/motor-test/MotorTest.astro';
+
+<MotorTest page="table_tests">
+  [Part 3](../build-robot/) begins on the table of [part 2](../motor-test/), when both wheels have turned in it. Both drivers get power together, each with its own fuse. Then the data cable joins them to the computer. There is no relay: in the robot, too, each driver hangs on its own fuse, and the AC button of the Anker is the stop. The step numbers go on from part 2. The last step is 11b: no step is missing, the number stays so that old links work. To tick and to write down, [print the checklist](../table-tests-checklist/).
+
+  <Fragment slot="end">**The table is done.** Before the 24 V supply goes into the frame, do [test 1 of the first power test](../first-power/#1-on-the-table) here, on the table. Next: [3.2 Fit the parts](../fit-parts/).</Fragment>
+</MotorTest>

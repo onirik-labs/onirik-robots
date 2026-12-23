@@ -1,0 +1,378 @@
+{
+  "schema": 1,
+  "name": "Onirik",
+  "version": "v0",
+  "revision": "K6.1",
+  "poster": "poster.svg",
+  "default": "v0",
+  "currency": "EUR",
+  "configs": [
+    {
+      "id": "v0",
+      "name": "Onirik V0",
+      "modules": [],
+      "parts": [
+        "rail_bottom_left",
+        "rail_bottom_right",
+        "cross_bottom_front",
+        "cross_bottom_rear",
+        "rail_top_left",
+        "rail_top_right",
+        "cross_top_front",
+        "cross_top_rear",
+        "post_front_left",
+        "post_front_right",
+        "post_rear_left",
+        "post_rear_right",
+        "cap_bottom_left_front",
+        "cap_bottom_left_rear",
+        "cap_bottom_right_front",
+        "cap_bottom_right_rear",
+        "cap_top_left_front",
+        "cap_top_left_rear",
+        "cap_top_right_front",
+        "cap_top_right_rear",
+        "floor_plate",
+        "under_cross_front",
+        "under_cross_rear",
+        "under_cross_middle",
+        "under_spacer_front_left",
+        "under_spacer_front_right",
+        "under_spacer_rear_left",
+        "under_spacer_rear_right",
+        "wheel_bracket_left",
+        "wheel_clamp_left_upper",
+        "wheel_clamp_left_lower",
+        "wheel_left",
+        "wheel_bracket_right",
+        "wheel_clamp_right_upper",
+        "wheel_clamp_right_lower",
+        "wheel_right",
+        "caster_pad_left",
+        "caster_fork_left",
+        "caster_wheel_left",
+        "caster_pad_right",
+        "caster_fork_right",
+        "caster_wheel_right",
+        "lidar_shelf_upright",
+        "lidar_shelf",
+        "camera_shelf_upright",
+        "camera_shelf",
+        "camera_bracket_printed",
+        "lidar_plate_printed",
+        "battery",
+        "power_supply",
+        "ac_adapters",
+        "controls",
+        "computer",
+        "network_switch",
+        "motor_driver_left",
+        "motor_driver_right",
+        "wiring",
+        "welds_and_bolts",
+        "lidar_base",
+        "lidar_head",
+        "camera"
+      ],
+      "mass_kg": 35.235,
+      "dimensions_mm": {
+        "length": 704.8,
+        "width": 584,
+        "height": 534.5
+      },
+      "cost": {
+        "eur": 3026.47,
+        "unpriced": 6
+      }
+    }
+  ],
+  "modules": [
+    {
+      "id": "mast",
+      "name": "Sensor mast",
+      "availability": "concept",
+      "mass_kg": null,
+      "mass_status": null,
+      "cost": null,
+      "price_status": null
+    }
+  ],
+  "specs": [
+    {
+      "id": "length",
+      "group": "Size",
+      "label": "Overall length",
+      "value": 704.8,
+      "unit": "mm",
+      "status": "estimate",
+      "datasheets": []
+    },
+    {
+      "id": "width",
+      "group": "Size",
+      "label": "Overall width",
+      "value": 584,
+      "unit": "mm",
+      "status": "listing",
+      "datasheets": []
+    },
+    {
+      "id": "height",
+      "group": "Size",
+      "label": "Overall height",
+      "value": 534.5,
+      "unit": "mm",
+      "status": "estimate",
+      "datasheets": []
+    },
+    {
+      "id": "frame_top",
+      "group": "Size",
+      "label": "Height of the frame top",
+      "value": 480,
+      "unit": "mm",
+      "status": "listing",
+      "datasheets": []
+    },
+    {
+      "id": "mass",
+      "group": "Size",
+      "label": "Mass",
+      "value": 35.2,
+      "unit": "kg",
+      "status": "estimate",
+      "datasheets": []
+    },
+    {
+      "id": "chassis_mass",
+      "group": "Size",
+      "label": "Chassis, with wheels and casters, no battery or sensors, weighed 2026-12-14",
+      "value": 19.5,
+      "unit": "kg",
+      "status": "measured",
+      "datasheets": []
+    },
+    {
+      "id": "centre_of_mass",
+      "group": "Size",
+      "label": "Height of the centre of mass",
+      "value": 215.7,
+      "unit": "mm",
+      "status": "estimate",
+      "datasheets": []
+    },
+    {
+      "id": "drive_type",
+      "group": "Drive",
+      "label": "Drive",
+      "value": "Differential drive, two hub motors",
+      "unit": null,
+      "status": "estimate",
+      "datasheets": [
+        {
+          "label": "ODrive S1 datasheet",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html"
+        },
+        {
+          "label": "BotWheel specifications",
+          "url": "https://eu.odriverobotics.com/shop/botwheels"
+        },
+        {
+          "label": "BotWheel motor constants",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/odrive-motors.html"
+        }
+      ]
+    },
+    {
+      "id": "wheel_diameter",
+      "group": "Drive",
+      "label": "Drive wheel diameter",
+      "value": 180,
+      "unit": "mm",
+      "status": "listing",
+      "datasheets": []
+    },
+    {
+      "id": "track_width",
+      "group": "Drive",
+      "label": "Track width",
+      "value": 529,
+      "unit": "mm",
+      "status": "listing",
+      "datasheets": []
+    },
+    {
+      "id": "wheel_torque",
+      "group": "Drive",
+      "label": "Torque limit per wheel",
+      "value": 8,
+      "unit": "N m",
+      "status": "estimate",
+      "datasheets": []
+    },
+    {
+      "id": "drive_share",
+      "group": "Drive",
+      "label": "Weight on the drive wheels",
+      "value": 64.8,
+      "unit": "%",
+      "status": "estimate",
+      "datasheets": []
+    },
+    {
+      "id": "caster_diameter",
+      "group": "Drive",
+      "label": "Caster wheel diameter",
+      "value": 100,
+      "unit": "mm",
+      "status": "listing",
+      "datasheets": []
+    },
+    {
+      "id": "battery",
+      "group": "Power",
+      "label": "Battery",
+      "value": "Anker SOLIX C300",
+      "unit": null,
+      "status": "datasheet",
+      "datasheets": [
+        {
+          "label": "Anker SOLIX C300 specifications",
+          "url": "https://www.anker.com/eu-en/products/a17223z1"
+        }
+      ]
+    },
+    {
+      "id": "battery_energy",
+      "group": "Power",
+      "label": "Battery energy",
+      "value": 288,
+      "unit": "Wh",
+      "status": "datasheet",
+      "datasheets": []
+    },
+    {
+      "id": "battery_output",
+      "group": "Power",
+      "label": "Battery output",
+      "value": 300,
+      "unit": "W",
+      "status": "datasheet",
+      "datasheets": []
+    },
+    {
+      "id": "supply",
+      "group": "Power",
+      "label": "Drive supply",
+      "value": "Mean Well RSP-320-24",
+      "unit": null,
+      "status": "datasheet",
+      "datasheets": [
+        {
+          "label": "Mean Well RSP-320 datasheet (PDF)",
+          "url": "https://www.meanwell.com/Upload/PDF/RSP-320/RSP-320-SPEC.PDF"
+        }
+      ]
+    },
+    {
+      "id": "supply_voltage",
+      "group": "Power",
+      "label": "Drive supply voltage",
+      "value": 24,
+      "unit": "V DC",
+      "status": "datasheet",
+      "datasheets": []
+    },
+    {
+      "id": "supply_current",
+      "group": "Power",
+      "label": "Drive supply current",
+      "value": 13.4,
+      "unit": "A",
+      "status": "datasheet",
+      "datasheets": []
+    },
+    {
+      "id": "computer",
+      "group": "Compute",
+      "label": "Computer",
+      "value": "NVIDIA Jetson Orin Nano developer kit",
+      "unit": null,
+      "status": "datasheet",
+      "datasheets": [
+        {
+          "label": "Jetson Orin Nano developer kit user guide",
+          "url": "https://developer.nvidia.com/embedded/learn/jetson-orin-nano-devkit-user-guide/index.html"
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "group": "Compute",
+      "label": "Network",
+      "value": "TP-Link TL-SG1005P PoE+ switch",
+      "unit": null,
+      "status": "datasheet",
+      "datasheets": [
+        {
+          "label": "TL-SG1005P specifications",
+          "url": "https://www.tp-link.com/en/business-networking/poe-switch/tl-sg1005p/"
+        }
+      ]
+    },
+    {
+      "id": "lidar",
+      "group": "Sensors",
+      "label": "2D lidar",
+      "value": "Slamtec RPLIDAR C1",
+      "unit": null,
+      "status": "datasheet",
+      "datasheets": [
+        {
+          "label": "RPLIDAR C1 specifications",
+          "url": "https://www.slamtec.com/en/c1/spec"
+        }
+      ]
+    },
+    {
+      "id": "lidar_height",
+      "group": "Sensors",
+      "label": "Lidar scan height",
+      "value": 215.8,
+      "unit": "mm",
+      "status": "listing",
+      "datasheets": []
+    },
+    {
+      "id": "camera",
+      "group": "Sensors",
+      "label": "RGB-D camera",
+      "value": "Luxonis OAK 4 D Pro, wide lens",
+      "unit": null,
+      "status": "datasheet",
+      "datasheets": [
+        {
+          "label": "OAK 4 D Pro documentation",
+          "url": "https://docs.luxonis.com/hardware/products/OAK%204%20D%20Pro"
+        }
+      ]
+    },
+    {
+      "id": "camera_height",
+      "group": "Sensors",
+      "label": "Camera height",
+      "value": 513.2,
+      "unit": "mm",
+      "status": "estimate",
+      "datasheets": []
+    }
+  ],
+  "links": {
+    "explore": "?config={config}",
+    "part": "?config={config}&part={part}",
+    "drawings": "drawings/?config={config}&part={part}",
+    "cad": "drawings/?config={config}&part={part}",
+    "bom": "reference/bom/",
+    "specs": "reference/specs/"
+  }
+}

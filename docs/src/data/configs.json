@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "name": "Onirik",
+  "version": "v0",
+  "revision": "K6.1",
+  "default": "v0",
+  "currency": "EUR",
+  "aliases": {},
+  "modules": [
+    {
+      "id": "mast",
+      "name": "Sensor mast",
+      "availability": "concept",
+      "selectable": false,
+      "reason": "Planned for a future version: V0 revision K6.1 has no mast socket to attach it to.",
+      "parts": [],
+      "mass_kg": null,
+      "mass_status": null,
+      "cost": null,
+      "price_status": null
+    }
+  ],
+  "configs": [
+    {
+      "id": "v0",
+      "name": "Onirik V0",
+      "modules": [],
+      "parts": [
+        "rail_bottom_left",
+        "rail_bottom_right",
+        "cross_bottom_front",
+        "cross_bottom_rear",
+        "rail_top_left",
+        "rail_top_right",
+        "cross_top_front",
+        "cross_top_rear",
+        "post_front_left",
+        "post_front_right",
+        "post_rear_left",
+        "post_rear_right",
+        "cap_bottom_left_front",
+        "cap_bottom_left_rear",
+        "cap_bottom_right_front",
+        "cap_bottom_right_rear",
+        "cap_top_left_front",
+        "cap_top_left_rear",
+        "cap_top_right_front",
+        "cap_top_right_rear",
+        "floor_plate",
+        "under_cross_front",
+        "under_cross_rear",
+        "under_cross_middle",
+        "under_spacer_front_left",
+        "under_spacer_front_right",
+        "under_spacer_rear_left",
+        "under_spacer_rear_right",
+        "wheel_bracket_left",
+        "wheel_clamp_left_upper",
+        "wheel_clamp_left_lower",
+        "wheel_left",
+        "wheel_bracket_right",
+        "wheel_clamp_right_upper",
+        "wheel_clamp_right_lower",
+        "wheel_right",
+        "caster_pad_left",
+        "caster_fork_left",
+        "caster_wheel_left",
+        "caster_pad_right",
+        "caster_fork_right",
+        "caster_wheel_right",
+        "lidar_shelf_upright",
+        "lidar_shelf",
+        "camera_shelf_upright",
+        "camera_shelf",
+        "camera_bracket_printed",
+        "lidar_plate_printed",
+        "battery",
+        "power_supply",
+        "ac_adapters",
+        "controls",
+        "computer",
+        "network_switch",
+        "motor_driver_left",
+        "motor_driver_right",
+        "wiring",
+        "welds_and_bolts",
+        "lidar_base",
+        "lidar_head",
+        "camera"
+      ],
+      "mass_kg": 35.235,
+      "mass_status": "estimate",
+      "centre_of_mass_mm": [
+        17.6,
+        0.3,
+        215.7
+      ],
+      "dimensions_mm": {
+        "length": 704.8,
+        "width": 584,
+        "height": 534.5
+      },
+      "cost": {
+        "eur": 3026.47,
+        "unpriced": 6
+      },
+      "files": {
+        "step": "files/v0.step"
+      }
+    }
+  ],
+  "files": {
+    "glb": "files/robot.glb"
+  }
+}

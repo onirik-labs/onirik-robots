@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hardware/assembly/motor-test.yaml, with its numbers filled in",
+  "description": "The patterns count words: a step is read on a phone, beside a wheel that turns. docs/dev/TUTORIALS.md: a title of 4 words, one warning, short names in the parts box. motor_test.py counts do, warn and done together. A longer text belongs in details.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "revision", "limits", "motor", "gui", "sources", "pages", "meter", "steps"],
+  "properties": {
+    "schema": { "const": 1 },
+    "revision": { "type": "string" },
+    "limits": { "type": "object", "additionalProperties": { "type": ["number", "string"] } },
+    "motor": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z0-9_.]+ = [A-Za-z0-9_./ ]+$" } },
+    "gui": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["page", "field"],
+        "oneOf": [{ "required": ["setting"] }, { "required": ["value"] }],
+        "properties": { "page": { "type": "string" }, "field": { "type": "string" }, "setting": { "type": "string" }, "value": { "type": "string" } }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9_]+$", "not": { "const": "ours" } },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "url"],
+        "properties": { "name": { "type": "string" }, "url": { "type": "string", "pattern": "^https://" } }
+      }
+    },
+    "pages": { "type": "object", "minProperties": 1, "additionalProperties": { "type": "string" } },
+    "meter": { "type": "array", "minItems": 1, "items": { "type": "string", "maxLength": 200 } },
+    "steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/step" } }
+  },
+  "$defs": {
+    "line": { "type": "string", "pattern": "^\\S+( \\S+){0,11}$" },
+    "result": { "type": "string", "pattern": "^\\S+( \\S+){0,17}$" },
+    "title": { "type": "string", "pattern": "^\\S+( \\S+){0,3}$" },
+    "label": { "type": "string", "pattern": "^\\S+( \\S+){0,9}$" },
+    "caption": { "type": "string", "pattern": "^\\S+( \\S+){0,5}$" },
+    "from": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+    "way": { "type": "array", "minItems": 1, "maxItems": 3, "items": { "type": "string" } },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "at", "title", "connects", "who", "need", "done", "details"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z_]+$" },
+        "at": { "type": "string", "pattern": "^[0-9]+[a-d]?$" },
+        "title": { "$ref": "#/$defs/title" },
+        "connects": { "type": "integer", "minimum": 0 },
+        "who": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Electrician", "Mechanic", "Welder", "Software", "Two people"] } },
+        "power": { "const": true },
+        "again": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "string" } },
+        "need": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["thing", "name"],
+            "properties": { "thing": { "type": "string" }, "count": { "type": "integer", "minimum": 1 }, "also": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } }, "name": { "$ref": "#/$defs/label" } }
+          }
+        },
+        "do": { "type": "array", "minItems": 1, "maxItems": 2, "items": { "$ref": "#/$defs/line" } },
+        "careful": { "$ref": "#/$defs/line" },
+        "notes": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "type": "string", "maxLength": 140 } },
+        "buy": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "use", "url"],
+            "properties": { "name": { "type": "string", "maxLength": 60 }, "use": { "type": "string", "maxLength": 100 }, "url": { "type": "string", "pattern": "^https://" } }
+          }
+        },
+        "done": { "$ref": "#/$defs/result" },
+        "warn": { "type": "array", "minItems": 1, "maxItems": 1, "items": { "$ref": "#/$defs/line" } },
+        "danger": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["right", "wrong"],
+          "properties": { "right": { "$ref": "#/$defs/caption" }, "wrong": { "$ref": "#/$defs/caption" } }
+        },
+        "ways": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["gui", "odrivetool"],
+          "properties": { "gui": { "$ref": "#/$defs/way" }, "odrivetool": { "$ref": "#/$defs/way" } }
+        },
+        "code": { "type": "string" },
+        "check": { "type": "string" },
+        "measure": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "unit"],
+            "properties": { "id": { "type": "string", "pattern": "^[a-z_0-9]+$" }, "name": { "type": "string" }, "unit": { "type": "string" } }
+          }
+        },
+        "details": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text", "from"],
+            "properties": { "text": { "type": "string" }, "from": { "$ref": "#/$defs/from" }, "code": { "type": "string" }, "link": { "enum": ["motor_test", "table_tests", "fit_parts", "wiring", "first_power"] } }
+          }
+        },
+        "wrong": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["see", "do", "from"],
+            "properties": { "see": { "type": "string" }, "do": { "type": "string" }, "from": { "$ref": "#/$defs/from" } }
+          }
+        }
+      }
+    }
+  }
+}

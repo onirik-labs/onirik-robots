@@ -1,0 +1,4173 @@
+{
+  "schema": 1,
+  "parts": [
+    {
+      "id": "rail_bottom_left",
+      "name": "Bottom rail, left",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          600,
+          40,
+          40
+        ]
+      },
+      "position_mm": [
+        0,
+        205,
+        160
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 600,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 1.088,
+          "unit": "kg",
+          "status": "estimate"
+        },
+        {
+          "label": "Material",
+          "value": "S235 steel",
+          "unit": null,
+          "status": "measured"
+        },
+        {
+          "label": "Tube wall",
+          "value": 1.5,
+          "unit": "mm",
+          "status": "measured"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/rail_bottom_left.step"
+      }
+    },
+    {
+      "id": "rail_bottom_right",
+      "name": "Bottom rail, right",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          600,
+          40,
+          40
+        ]
+      },
+      "position_mm": [
+        0,
+        -205,
+        160
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 600,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 1.088,
+          "unit": "kg",
+          "status": "estimate"
+        },
+        {
+          "label": "Material",
+          "value": "S235 steel",
+          "unit": null,
+          "status": "measured"
+        },
+        {
+          "label": "Tube wall",
+          "value": 1.5,
+          "unit": "mm",
+          "status": "measured"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/rail_bottom_right.step"
+      }
+    },
+    {
+      "id": "cross_bottom_front",
+      "name": "Bottom cross tube, front",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          40,
+          370,
+          40
+        ]
+      },
+      "position_mm": [
+        280,
+        0,
+        160
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 370,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 0.671,
+          "unit": "kg",
+          "status": "estimate"
+        },
+        {
+          "label": "Material",
+          "value": "S235 steel",
+          "unit": null,
+          "status": "measured"
+        },
+        {
+          "label": "Tube wall",
+          "value": 1.5,
+          "unit": "mm",
+          "status": "measured"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/cross_bottom_front.step"
+      }
+    },
+    {
+      "id": "cross_bottom_rear",
+      "name": "Bottom cross tube, rear",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          40,
+          370,
+          40
+        ]
+      },
+      "position_mm": [
+        -280,
+        0,
+        160
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 370,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 0.671,
+          "unit": "kg",
+          "status": "estimate"
+        },
+        {
+          "label": "Material",
+          "value": "S235 steel",
+          "unit": null,
+          "status": "measured"
+        },
+        {
+          "label": "Tube wall",
+          "value": 1.5,
+          "unit": "mm",
+          "status": "measured"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/cross_bottom_rear.step"
+      }
+    },
+    {
+      "id": "rail_top_left",
+      "name": "Top rail, left",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          600,
+          40,
+          40
+        ]
+      },
+      "position_mm": [
+        0,
+        205,
+        460
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 600,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 1.088,
+          "unit": "kg",
+          "status": "estimate"
+        },
+        {
+          "label": "Material",
+          "value": "S235 steel",
+          "unit": null,
+          "status": "measured"
+        },
+        {
+          "label": "Tube wall",
+          "value": 1.5,
+          "unit": "mm",
+          "status": "measured"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/rail_top_left.step"
+      }
+    },
+    {
+      "id": "rail_top_right",
+      "name": "Top rail, right",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          600,
+          40,
+          40
+        ]
+      },
+      "position_mm": [
+        0,
+        -205,
+        460
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 600,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 1.088,
+          "unit": "kg",
+          "status": "estimate"
+        },
+        {
+          "label": "Material",
+          "value": "S235 steel",
+          "unit": null,
+          "status": "measured"
+        },
+        {
+          "label": "Tube wall",
+          "value": 1.5,
+          "unit": "mm",
+          "status": "measured"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/rail_top_right.step"
+      }
+    },
+    {
+      "id": "cross_top_front",
+      "name": "Top cross tube, front",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          40,
+          370,
+          40
+        ]
+      },
+      "position_mm": [
+        280,
+        0,
+        460
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 370,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 0.671,
+          "unit": "kg",
+          "status": "estimate"
+        },
+        {
+          "label": "Material",
+          "value": "S235 steel",
+          "unit": null,
+          "status": "measured"
+        },
+        {
+          "label": "Tube wall",
+          "value": 1.5,
+          "unit": "mm",
+          "status": "measured"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/cross_top_front.step"
+      }
+    },
+    {
+      "id": "cross_top_rear",
+      "name": "Top cross tube, rear",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          40,
+          370,
+          40
+        ]
+      },
+      "position_mm": [
+        -280,
+        0,
+        460
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 370,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 0.671,
+          "unit": "kg",
+          "status": "estimate"
+        },
+        {
+          "label": "Material",
+          "value": "S235 steel",
+          "unit": null,
+          "status": "measured"
+        },
+        {
+          "label": "Tube wall",
+          "value": 1.5,
+          "unit": "mm",
+          "status": "measured"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/cross_top_rear.step"
+      }
+    },
+    {
+      "id": "post_front_left",
+      "name": "Corner post, front left",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          40,
+          40,
+          260
+        ]
+      },
+      "position_mm": [
+        280,
+        205,
+        310
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 260,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 0.471,
+          "unit": "kg",
+          "status": "estimate"
+        },
+        {
+          "label": "Material",
+          "value": "S235 steel",
+          "unit": null,
+          "status": "measured"
+        },
+        {
+          "label": "Tube wall",
+          "value": 1.5,
+          "unit": "mm",
+          "status": "measured"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/post_front_left.step"
+      }
+    },
+    {
+      "id": "post_front_right",
+      "name": "Corner post, front right",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          40,
+          40,
+          260
+        ]
+      },
+      "position_mm": [
+        280,
+        -205,
+        310
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 260,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 0.471,
+          "unit": "kg",
+          "status": "estimate"
+        },
+        {
+          "label": "Material",
+          "value": "S235 steel",
+          "unit": null,
+          "status": "measured"
+        },
+        {
+          "label": "Tube wall",
+          "value": 1.5,
+          "unit": "mm",
+          "status": "measured"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/post_front_right.step"
+      }
+    },
+    {
+      "id": "post_rear_left",
+      "name": "Corner post, rear left",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          40,
+          40,
+          260
+        ]
+      },
+      "position_mm": [
+        -280,
+        205,
+        310
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 260,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 0.471,
+          "unit": "kg",
+          "status": "estimate"
+        },
+        {
+          "label": "Material",
+          "value": "S235 steel",
+          "unit": null,
+          "status": "measured"
+        },
+        {
+          "label": "Tube wall",
+          "value": 1.5,
+          "unit": "mm",
+          "status": "measured"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/post_rear_left.step"
+      }
+    },
+    {
+      "id": "post_rear_right",
+      "name": "Corner post, rear right",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          40,
+          40,
+          260
+        ]
+      },
+      "position_mm": [
+        -280,
+        -205,
+        310
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 260,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 0.471,
+          "unit": "kg",
+          "status": "estimate"
+        },
+        {
+          "label": "Material",
+          "value": "S235 steel",
+          "unit": null,
+          "status": "measured"
+        },
+        {
+          "label": "Tube wall",
+          "value": 1.5,
+          "unit": "mm",
+          "status": "measured"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/post_rear_right.step"
+      }
+    },
+    {
+      "id": "cap_bottom_left_front",
+      "name": "End cap, bottom left front",
+      "system": "frame",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          11,
+          40,
+          40
+        ]
+      },
+      "position_mm": [
+        297.5,
+        205,
+        160
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 11,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 0.01,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "caps"
+      ],
+      "files": {
+        "step": "files/parts/cap_bottom_left_front.step"
+      }
+    },
+    {
+      "id": "cap_bottom_left_rear",
+      "name": "End cap, bottom left rear",
+      "system": "frame",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          11,
+          40,
+          40
+        ]
+      },
+      "position_mm": [
+        -297.5,
+        205,
+        160
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        180
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 11,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 0.01,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "caps"
+      ],
+      "files": {
+        "step": "files/parts/cap_bottom_left_rear.step"
+      }
+    },
+    {
+      "id": "cap_bottom_right_front",
+      "name": "End cap, bottom right front",
+      "system": "frame",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          11,
+          40,
+          40
+        ]
+      },
+      "position_mm": [
+        297.5,
+        -205,
+        160
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 11,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 0.01,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "caps"
+      ],
+      "files": {
+        "step": "files/parts/cap_bottom_right_front.step"
+      }
+    },
+    {
+      "id": "cap_bottom_right_rear",
+      "name": "End cap, bottom right rear",
+      "system": "frame",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          11,
+          40,
+          40
+        ]
+      },
+      "position_mm": [
+        -297.5,
+        -205,
+        160
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        180
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 11,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 0.01,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "caps"
+      ],
+      "files": {
+        "step": "files/parts/cap_bottom_right_rear.step"
+      }
+    },
+    {
+      "id": "cap_top_left_front",
+      "name": "End cap, top left front",
+      "system": "frame",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          11,
+          40,
+          40
+        ]
+      },
+      "position_mm": [
+        297.5,
+        205,
+        460
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 11,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 0.01,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "caps"
+      ],
+      "files": {
+        "step": "files/parts/cap_top_left_front.step"
+      }
+    },
+    {
+      "id": "cap_top_left_rear",
+      "name": "End cap, top left rear",
+      "system": "frame",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          11,
+          40,
+          40
+        ]
+      },
+      "position_mm": [
+        -297.5,
+        205,
+        460
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        180
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 11,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 0.01,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "caps"
+      ],
+      "files": {
+        "step": "files/parts/cap_top_left_rear.step"
+      }
+    },
+    {
+      "id": "cap_top_right_front",
+      "name": "End cap, top right front",
+      "system": "frame",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          11,
+          40,
+          40
+        ]
+      },
+      "position_mm": [
+        297.5,
+        -205,
+        460
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 11,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 0.01,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "caps"
+      ],
+      "files": {
+        "step": "files/parts/cap_top_right_front.step"
+      }
+    },
+    {
+      "id": "cap_top_right_rear",
+      "name": "End cap, top right rear",
+      "system": "frame",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          11,
+          40,
+          40
+        ]
+      },
+      "position_mm": [
+        -297.5,
+        -205,
+        460
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        180
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 11,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 0.01,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "caps"
+      ],
+      "files": {
+        "step": "files/parts/cap_top_right_rear.step"
+      }
+    },
+    {
+      "id": "floor_plate",
+      "name": "Floor plate",
+      "system": "frame",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          600,
+          450,
+          1
+        ]
+      },
+      "position_mm": [
+        0,
+        0,
+        180.5
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        -60
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 600,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 450,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 1,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 2.069,
+          "unit": "kg",
+          "status": "estimate"
+        },
+        {
+          "label": "Corner notches",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/floor_plate.step"
+      }
+    },
+    {
+      "id": "under_cross_front",
+      "name": "Inner cross tube, front",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          40,
+          370,
+          40
+        ]
+      },
+      "position_mm": [
+        220,
+        0,
+        160
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        -40
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 370,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 0.671,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/under_cross_front.step"
+      }
+    },
+    {
+      "id": "under_cross_rear",
+      "name": "Inner cross tube, rear",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          40,
+          370,
+          40
+        ]
+      },
+      "position_mm": [
+        -220,
+        0,
+        160
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        -40
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 370,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 0.671,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/under_cross_rear.step"
+      }
+    },
+    {
+      "id": "under_cross_middle",
+      "name": "Inner cross tube, middle",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          40,
+          370,
+          40
+        ]
+      },
+      "position_mm": [
+        0,
+        0,
+        160
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        -40
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 370,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 0.671,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/under_cross_middle.step"
+      }
+    },
+    {
+      "id": "under_spacer_front_left",
+      "name": "Spacer, front left",
+      "system": "frame",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          20,
+          40,
+          40
+        ]
+      },
+      "position_mm": [
+        250,
+        165,
+        160
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 20,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 0.036,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/under_spacer_front_left.step"
+      }
+    },
+    {
+      "id": "under_spacer_front_right",
+      "name": "Spacer, front right",
+      "system": "frame",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          20,
+          40,
+          40
+        ]
+      },
+      "position_mm": [
+        250,
+        -165,
+        160
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 20,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 0.036,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/under_spacer_front_right.step"
+      }
+    },
+    {
+      "id": "under_spacer_rear_left",
+      "name": "Spacer, rear left",
+      "system": "frame",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          20,
+          40,
+          40
+        ]
+      },
+      "position_mm": [
+        -250,
+        165,
+        160
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 20,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 0.036,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/under_spacer_rear_left.step"
+      }
+    },
+    {
+      "id": "under_spacer_rear_right",
+      "name": "Spacer, rear right",
+      "system": "frame",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          20,
+          40,
+          40
+        ]
+      },
+      "position_mm": [
+        -250,
+        -165,
+        160
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 20,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 0.036,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/under_spacer_rear_right.step"
+      }
+    },
+    {
+      "id": "wheel_bracket_left",
+      "name": "Wheel bracket, left",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          90,
+          40,
+          100
+        ]
+      },
+      "position_mm": [
+        160,
+        205,
+        90
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        60,
+        -40
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 90,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 100,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 0.593,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/wheel_bracket_left.step"
+      }
+    },
+    {
+      "id": "wheel_clamp_left_upper",
+      "name": "Clamp plate, left upper",
+      "system": "frame",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          70,
+          5,
+          30
+        ]
+      },
+      "position_mm": [
+        160,
+        217.5,
+        111
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        30,
+        -40
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 70,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 5,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 30,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 0.082,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "frame",
+        "bolts"
+      ],
+      "files": {
+        "step": "files/parts/wheel_clamp_left_upper.step"
+      }
+    },
+    {
+      "id": "wheel_clamp_left_lower",
+      "name": "Clamp plate, left lower",
+      "system": "frame",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          70,
+          5,
+          30
+        ]
+      },
+      "position_mm": [
+        160,
+        217.5,
+        69
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        30,
+        -40
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 70,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 5,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 30,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 0.082,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "frame",
+        "bolts"
+      ],
+      "files": {
+        "step": "files/parts/wheel_clamp_left_lower.step"
+      }
+    },
+    {
+      "id": "wheel_left",
+      "name": "Drive wheel, left",
+      "system": "drive",
+      "module": null,
+      "status": "listing",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "cylinder",
+        "diameter_mm": 180,
+        "length_mm": 55,
+        "axis": "y"
+      },
+      "position_mm": [
+        160,
+        264.5,
+        90
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        180,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Diameter",
+          "value": 180,
+          "unit": "mm",
+          "status": "listing"
+        },
+        {
+          "label": "Width",
+          "value": 55,
+          "unit": "mm",
+          "status": "listing"
+        },
+        {
+          "label": "Mass",
+          "value": 2.2,
+          "unit": "kg",
+          "status": "listing"
+        },
+        {
+          "label": "Model",
+          "value": "ODrive BotWheel",
+          "unit": null,
+          "status": "listing"
+        }
+      ],
+      "bom": [
+        "drive"
+      ],
+      "files": {
+        "step": "files/parts/wheel_left.step"
+      }
+    },
+    {
+      "id": "wheel_bracket_right",
+      "name": "Wheel bracket, right",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          90,
+          40,
+          100
+        ]
+      },
+      "position_mm": [
+        160,
+        -205,
+        90
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        -60,
+        -40
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 90,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 40,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 100,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 0.593,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/wheel_bracket_right.step"
+      }
+    },
+    {
+      "id": "wheel_clamp_right_upper",
+      "name": "Clamp plate, right upper",
+      "system": "frame",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          70,
+          5,
+          30
+        ]
+      },
+      "position_mm": [
+        160,
+        -217.5,
+        111
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        -30,
+        -40
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 70,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 5,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 30,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 0.082,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "frame",
+        "bolts"
+      ],
+      "files": {
+        "step": "files/parts/wheel_clamp_right_upper.step"
+      }
+    },
+    {
+      "id": "wheel_clamp_right_lower",
+      "name": "Clamp plate, right lower",
+      "system": "frame",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          70,
+          5,
+          30
+        ]
+      },
+      "position_mm": [
+        160,
+        -217.5,
+        69
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        -30,
+        -40
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 70,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 5,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 30,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 0.082,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "frame",
+        "bolts"
+      ],
+      "files": {
+        "step": "files/parts/wheel_clamp_right_lower.step"
+      }
+    },
+    {
+      "id": "wheel_right",
+      "name": "Drive wheel, right",
+      "system": "drive",
+      "module": null,
+      "status": "listing",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "cylinder",
+        "diameter_mm": 180,
+        "length_mm": 55,
+        "axis": "y"
+      },
+      "position_mm": [
+        160,
+        -264.5,
+        90
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        -180,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Diameter",
+          "value": 180,
+          "unit": "mm",
+          "status": "listing"
+        },
+        {
+          "label": "Width",
+          "value": 55,
+          "unit": "mm",
+          "status": "listing"
+        },
+        {
+          "label": "Mass",
+          "value": 2.2,
+          "unit": "kg",
+          "status": "listing"
+        },
+        {
+          "label": "Model",
+          "value": "ODrive BotWheel",
+          "unit": null,
+          "status": "listing"
+        }
+      ],
+      "bom": [
+        "drive"
+      ],
+      "files": {
+        "step": "files/parts/wheel_right.step"
+      }
+    },
+    {
+      "id": "caster_pad_left",
+      "name": "Caster pad, left",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          100,
+          100,
+          15
+        ]
+      },
+      "position_mm": [
+        -245,
+        155,
+        132.5
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        -40
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 100,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 100,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 15,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 0.18,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "pads"
+      ],
+      "files": {
+        "step": "files/parts/caster_pad_left.step"
+      }
+    },
+    {
+      "id": "caster_fork_left",
+      "name": "Caster fork, left",
+      "system": "drive",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          50,
+          44,
+          70
+        ]
+      },
+      "position_mm": [
+        -264,
+        155,
+        90
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        -110
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 50,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 44,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 70,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 1.24,
+          "unit": "kg",
+          "status": "measured"
+        },
+        {
+          "label": "Model",
+          "value": "HMF 6710",
+          "unit": null,
+          "status": "listing"
+        },
+        {
+          "label": "Swivel offset",
+          "value": 38,
+          "unit": "mm",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "caster"
+      ],
+      "files": {
+        "step": "files/parts/caster_fork_left.step"
+      }
+    },
+    {
+      "id": "caster_wheel_left",
+      "name": "Caster wheel, left",
+      "system": "drive",
+      "module": null,
+      "status": "listing",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "cylinder",
+        "diameter_mm": 100,
+        "length_mm": 32,
+        "axis": "y"
+      },
+      "position_mm": [
+        -283,
+        155,
+        50
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        -180
+      ],
+      "spec": [
+        {
+          "label": "Diameter",
+          "value": 100,
+          "unit": "mm",
+          "status": "listing"
+        },
+        {
+          "label": "Width",
+          "value": 32,
+          "unit": "mm",
+          "status": "listing"
+        },
+        {
+          "label": "Mass",
+          "value": 0.36,
+          "unit": "kg",
+          "status": "estimate"
+        },
+        {
+          "label": "Model",
+          "value": "HMF 6710",
+          "unit": null,
+          "status": "listing"
+        }
+      ],
+      "bom": [
+        "caster"
+      ],
+      "files": {
+        "step": "files/parts/caster_wheel_left.step"
+      }
+    },
+    {
+      "id": "caster_pad_right",
+      "name": "Caster pad, right",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          100,
+          100,
+          15
+        ]
+      },
+      "position_mm": [
+        -245,
+        -155,
+        132.5
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        -40
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 100,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 100,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 15,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 0.18,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "pads"
+      ],
+      "files": {
+        "step": "files/parts/caster_pad_right.step"
+      }
+    },
+    {
+      "id": "caster_fork_right",
+      "name": "Caster fork, right",
+      "system": "drive",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          50,
+          44,
+          70
+        ]
+      },
+      "position_mm": [
+        -264,
+        -155,
+        90
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        -110
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 50,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 44,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 70,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 1.24,
+          "unit": "kg",
+          "status": "measured"
+        },
+        {
+          "label": "Model",
+          "value": "HMF 6710",
+          "unit": null,
+          "status": "listing"
+        },
+        {
+          "label": "Swivel offset",
+          "value": 38,
+          "unit": "mm",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "caster"
+      ],
+      "files": {
+        "step": "files/parts/caster_fork_right.step"
+      }
+    },
+    {
+      "id": "caster_wheel_right",
+      "name": "Caster wheel, right",
+      "system": "drive",
+      "module": null,
+      "status": "listing",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "cylinder",
+        "diameter_mm": 100,
+        "length_mm": 32,
+        "axis": "y"
+      },
+      "position_mm": [
+        -283,
+        -155,
+        50
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        -180
+      ],
+      "spec": [
+        {
+          "label": "Diameter",
+          "value": 100,
+          "unit": "mm",
+          "status": "listing"
+        },
+        {
+          "label": "Width",
+          "value": 32,
+          "unit": "mm",
+          "status": "listing"
+        },
+        {
+          "label": "Mass",
+          "value": 0.36,
+          "unit": "kg",
+          "status": "estimate"
+        },
+        {
+          "label": "Model",
+          "value": "HMF 6710",
+          "unit": null,
+          "status": "listing"
+        }
+      ],
+      "bom": [
+        "caster"
+      ],
+      "files": {
+        "step": "files/parts/caster_wheel_right.step"
+      }
+    },
+    {
+      "id": "lidar_shelf_upright",
+      "name": "Lidar shelf, upright",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          5,
+          75,
+          35
+        ]
+      },
+      "position_mm": [
+        302.5,
+        0,
+        158.5
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        60,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 5,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 75,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 35,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 0.103,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/lidar_shelf_upright.step"
+      }
+    },
+    {
+      "id": "lidar_shelf",
+      "name": "Lidar shelf",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          70,
+          75,
+          5
+        ]
+      },
+      "position_mm": [
+        335,
+        0,
+        178.5
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        60,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 70,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 75,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 5,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 0.206,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/lidar_shelf.step"
+      }
+    },
+    {
+      "id": "camera_shelf_upright",
+      "name": "Camera shelf, upright",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          5,
+          120,
+          35
+        ]
+      },
+      "position_mm": [
+        302.5,
+        0,
+        462.5
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        50,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 5,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 120,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 35,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 0.165,
+          "unit": "kg",
+          "status": "estimate"
+        },
+        {
+          "label": "Holes",
+          "value": null,
+          "unit": null,
+          "status": "TBD"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/camera_shelf_upright.step"
+      }
+    },
+    {
+      "id": "camera_shelf",
+      "name": "Camera shelf",
+      "system": "frame",
+      "module": null,
+      "status": "measured",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          50,
+          120,
+          5
+        ]
+      },
+      "position_mm": [
+        325,
+        0,
+        442.5
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        50,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 50,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Width",
+          "value": 120,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Height",
+          "value": 5,
+          "unit": "mm",
+          "status": "measured"
+        },
+        {
+          "label": "Mass",
+          "value": 0.236,
+          "unit": "kg",
+          "status": "estimate"
+        },
+        {
+          "label": "Holes",
+          "value": null,
+          "unit": null,
+          "status": "TBD"
+        }
+      ],
+      "bom": [
+        "frame"
+      ],
+      "files": {
+        "step": "files/parts/camera_shelf.step"
+      }
+    },
+    {
+      "id": "camera_bracket_printed",
+      "name": "Printed camera bracket",
+      "system": "sensors",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": true,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          53,
+          110,
+          87
+        ]
+      },
+      "position_mm": [
+        325,
+        0,
+        488.5
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        130,
+        0,
+        30
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 53,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 110,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 87,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 0.129,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "camera_bracket_printed",
+        "bolts"
+      ],
+      "files": {}
+    },
+    {
+      "id": "lidar_plate_printed",
+      "name": "Printed lidar plate",
+      "system": "sensors",
+      "module": null,
+      "status": "design",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          64.5,
+          70,
+          5
+        ]
+      },
+      "position_mm": [
+        335,
+        0,
+        183.5
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        130,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 64.5,
+          "unit": "mm",
+          "status": "design"
+        },
+        {
+          "label": "Width",
+          "value": 70,
+          "unit": "mm",
+          "status": "design"
+        },
+        {
+          "label": "Height",
+          "value": 5,
+          "unit": "mm",
+          "status": "design"
+        },
+        {
+          "label": "Mass",
+          "value": 0.029,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "lidar_plate",
+        "bolts"
+      ],
+      "files": {
+        "step": "files/parts/lidar_plate_printed.step",
+        "stl": "files/parts/lidar_plate_printed.stl"
+      }
+    },
+    {
+      "id": "battery",
+      "name": "Battery power station",
+      "system": "power",
+      "module": null,
+      "status": "listing",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          164,
+          161,
+          240
+        ]
+      },
+      "position_mm": [
+        150,
+        0,
+        304
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        420
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 164,
+          "unit": "mm",
+          "status": "listing"
+        },
+        {
+          "label": "Width",
+          "value": 161,
+          "unit": "mm",
+          "status": "listing"
+        },
+        {
+          "label": "Height",
+          "value": 240,
+          "unit": "mm",
+          "status": "listing"
+        },
+        {
+          "label": "Mass",
+          "value": 4.13,
+          "unit": "kg",
+          "status": "estimate"
+        },
+        {
+          "label": "Model",
+          "value": "Anker SOLIX C300",
+          "unit": null,
+          "status": "datasheet"
+        },
+        {
+          "label": "Energy",
+          "value": 288,
+          "unit": "Wh",
+          "status": "datasheet"
+        },
+        {
+          "label": "Output voltage",
+          "value": 230,
+          "unit": "V AC",
+          "status": "datasheet"
+        },
+        {
+          "label": "Output power",
+          "value": 300,
+          "unit": "W",
+          "status": "datasheet"
+        }
+      ],
+      "bom": [
+        "battery",
+        "strap"
+      ],
+      "files": {
+        "step": "files/parts/battery.step"
+      }
+    },
+    {
+      "id": "power_supply",
+      "name": "24 V power supply",
+      "system": "power",
+      "module": null,
+      "status": "datasheet",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          215,
+          115,
+          30
+        ]
+      },
+      "position_mm": [
+        -150,
+        -70,
+        196
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        220
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 215,
+          "unit": "mm",
+          "status": "datasheet"
+        },
+        {
+          "label": "Width",
+          "value": 115,
+          "unit": "mm",
+          "status": "datasheet"
+        },
+        {
+          "label": "Height",
+          "value": 30,
+          "unit": "mm",
+          "status": "datasheet"
+        },
+        {
+          "label": "Mass",
+          "value": 0.9,
+          "unit": "kg",
+          "status": "datasheet"
+        },
+        {
+          "label": "Model",
+          "value": "Mean Well RSP-320-24",
+          "unit": null,
+          "status": "datasheet"
+        },
+        {
+          "label": "Output voltage",
+          "value": 24,
+          "unit": "V DC",
+          "status": "datasheet"
+        },
+        {
+          "label": "Output current",
+          "value": 13.4,
+          "unit": "A",
+          "status": "datasheet"
+        }
+      ],
+      "bom": [
+        "psu"
+      ],
+      "files": {
+        "step": "files/parts/power_supply.step"
+      }
+    },
+    {
+      "id": "ac_adapters",
+      "name": "AC adapters",
+      "system": "power",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          160,
+          100,
+          40
+        ]
+      },
+      "position_mm": [
+        -120,
+        160,
+        201
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        220
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 160,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 100,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 40,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 0.8,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "ac_adapters",
+        "mains"
+      ],
+      "files": {
+        "step": "files/parts/ac_adapters.step"
+      }
+    },
+    {
+      "id": "controls",
+      "name": "Control rail and fuses",
+      "system": "power",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          150,
+          50,
+          80
+        ]
+      },
+      "position_mm": [
+        -175,
+        -165,
+        221
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        220
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 150,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 50,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 80,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 0.8,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "din",
+        "fuse",
+        "canusb"
+      ],
+      "files": {
+        "step": "files/parts/controls.step"
+      }
+    },
+    {
+      "id": "computer",
+      "name": "Computer",
+      "system": "compute",
+      "module": null,
+      "status": "datasheet",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          103,
+          90.5,
+          34.77
+        ]
+      },
+      "position_mm": [
+        -85,
+        60,
+        200.385
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        220
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 103,
+          "unit": "mm",
+          "status": "datasheet"
+        },
+        {
+          "label": "Width",
+          "value": 90.5,
+          "unit": "mm",
+          "status": "datasheet"
+        },
+        {
+          "label": "Height",
+          "value": 34.77,
+          "unit": "mm",
+          "status": "datasheet"
+        },
+        {
+          "label": "Mass",
+          "value": 0.66,
+          "unit": "kg",
+          "status": "estimate"
+        },
+        {
+          "label": "Model",
+          "value": "NVIDIA Jetson Orin Nano developer kit",
+          "unit": null,
+          "status": "datasheet"
+        }
+      ],
+      "bom": [
+        "jetson"
+      ],
+      "files": {
+        "step": "files/parts/computer.step"
+      }
+    },
+    {
+      "id": "network_switch",
+      "name": "Network switch",
+      "system": "compute",
+      "module": null,
+      "status": "datasheet",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          99.8,
+          98,
+          25
+        ]
+      },
+      "position_mm": [
+        -195,
+        60,
+        193.5
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        220
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 99.8,
+          "unit": "mm",
+          "status": "datasheet"
+        },
+        {
+          "label": "Width",
+          "value": 98,
+          "unit": "mm",
+          "status": "datasheet"
+        },
+        {
+          "label": "Height",
+          "value": 25,
+          "unit": "mm",
+          "status": "datasheet"
+        },
+        {
+          "label": "Mass",
+          "value": 0.66,
+          "unit": "kg",
+          "status": "estimate"
+        },
+        {
+          "label": "Model",
+          "value": "TP-Link TL-SG1005P PoE+ switch",
+          "unit": null,
+          "status": "datasheet"
+        }
+      ],
+      "bom": [
+        "network_switch",
+        "patch"
+      ],
+      "files": {
+        "step": "files/parts/network_switch.step"
+      }
+    },
+    {
+      "id": "motor_driver_left",
+      "name": "Motor driver, left",
+      "system": "drive",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          70,
+          56,
+          38
+        ]
+      },
+      "position_mm": [
+        15,
+        150,
+        200
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        220
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 70,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 56,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 38,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 0.44,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "drive",
+        "brake"
+      ],
+      "files": {
+        "step": "files/parts/motor_driver_left.step"
+      }
+    },
+    {
+      "id": "motor_driver_right",
+      "name": "Motor driver, right",
+      "system": "drive",
+      "module": null,
+      "status": "estimate",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          70,
+          56,
+          38
+        ]
+      },
+      "position_mm": [
+        15,
+        -150,
+        200
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        220
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 70,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Width",
+          "value": 56,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Height",
+          "value": 38,
+          "unit": "mm",
+          "status": "estimate"
+        },
+        {
+          "label": "Mass",
+          "value": 0.44,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "drive",
+        "brake"
+      ],
+      "files": {
+        "step": "files/parts/motor_driver_right.step"
+      }
+    },
+    {
+      "id": "wiring",
+      "name": "Wiring",
+      "system": "power",
+      "module": null,
+      "status": "estimate",
+      "solid": false,
+      "external": false,
+      "note": null,
+      "shape": null,
+      "position_mm": [
+        0,
+        0,
+        185
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        220
+      ],
+      "spec": [
+        {
+          "label": "Mass",
+          "value": 1.3,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "wire",
+        "canjst",
+        "fix"
+      ],
+      "files": {}
+    },
+    {
+      "id": "welds_and_bolts",
+      "name": "Welds and bolts",
+      "system": "frame",
+      "module": null,
+      "status": "estimate",
+      "solid": false,
+      "external": false,
+      "note": null,
+      "shape": null,
+      "position_mm": [
+        0,
+        0,
+        179.5
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        0,
+        0,
+        0
+      ],
+      "spec": [
+        {
+          "label": "Mass",
+          "value": 0.75,
+          "unit": "kg",
+          "status": "estimate"
+        }
+      ],
+      "bom": [
+        "frame",
+        "bolts"
+      ],
+      "files": {}
+    },
+    {
+      "id": "lidar_base",
+      "name": "Lidar base",
+      "system": "sensors",
+      "module": null,
+      "status": "datasheet",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          55.6,
+          55.6,
+          23.1
+        ]
+      },
+      "position_mm": [
+        335,
+        0,
+        197.55
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        130,
+        0,
+        30
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 55.6,
+          "unit": "mm",
+          "status": "datasheet"
+        },
+        {
+          "label": "Width",
+          "value": 55.6,
+          "unit": "mm",
+          "status": "datasheet"
+        },
+        {
+          "label": "Height",
+          "value": 23.1,
+          "unit": "mm",
+          "status": "datasheet"
+        },
+        {
+          "label": "Mass",
+          "value": 0.068,
+          "unit": "kg",
+          "status": "datasheet"
+        },
+        {
+          "label": "Model",
+          "value": "Slamtec RPLIDAR C1",
+          "unit": null,
+          "status": "datasheet"
+        }
+      ],
+      "bom": [
+        "lidar"
+      ],
+      "files": {
+        "step": "files/parts/lidar_base.step"
+      }
+    },
+    {
+      "id": "lidar_head",
+      "name": "Lidar head",
+      "system": "sensors",
+      "module": null,
+      "status": "datasheet",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "cylinder",
+        "diameter_mm": 55.6,
+        "length_mm": 18.2,
+        "axis": "z"
+      },
+      "position_mm": [
+        335,
+        0,
+        218.2
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        130,
+        0,
+        80
+      ],
+      "spec": [
+        {
+          "label": "Diameter",
+          "value": 55.6,
+          "unit": "mm",
+          "status": "datasheet"
+        },
+        {
+          "label": "Height",
+          "value": 18.2,
+          "unit": "mm",
+          "status": "datasheet"
+        },
+        {
+          "label": "Mass",
+          "value": 0.042,
+          "unit": "kg",
+          "status": "datasheet"
+        },
+        {
+          "label": "Model",
+          "value": "Slamtec RPLIDAR C1",
+          "unit": null,
+          "status": "datasheet"
+        }
+      ],
+      "bom": [
+        "lidar"
+      ],
+      "files": {
+        "step": "files/parts/lidar_head.step"
+      }
+    },
+    {
+      "id": "camera",
+      "name": "RGB-D camera",
+      "system": "sensors",
+      "module": null,
+      "status": "listing",
+      "solid": true,
+      "external": false,
+      "note": null,
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          67.34,
+          144.78,
+          42.5
+        ]
+      },
+      "position_mm": [
+        338.17,
+        0,
+        513.25
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "explode_mm": [
+        220,
+        0,
+        60
+      ],
+      "spec": [
+        {
+          "label": "Length",
+          "value": 67.34,
+          "unit": "mm",
+          "status": "listing"
+        },
+        {
+          "label": "Width",
+          "value": 144.78,
+          "unit": "mm",
+          "status": "listing"
+        },
+        {
+          "label": "Height",
+          "value": 42.5,
+          "unit": "mm",
+          "status": "listing"
+        },
+        {
+          "label": "Mass",
+          "value": 0.674,
+          "unit": "kg",
+          "status": "listing"
+        },
+        {
+          "label": "Model",
+          "value": "Luxonis OAK 4 D Pro, wide lens",
+          "unit": null,
+          "status": "datasheet"
+        }
+      ],
+      "bom": [
+        "camera"
+      ],
+      "files": {
+        "step": "files/parts/camera.step"
+      }
+    }
+  ]
+}

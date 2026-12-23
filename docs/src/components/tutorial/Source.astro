@@ -1,0 +1,9 @@
+---
+// Where a detail was read: <Source of={['datasheet']} sources={...} />. "ours" is what nobody else says.
+import type { Source } from './types.ts';
+const { of, sources } = Astro.props as { of: string[]; sources: Record<string, Source> };
+---
+<small>Source: {of.map((id, i) => <>{i > 0 && ', '}{id === 'ours' ? 'our own note' : <a href={sources[id]!.url}>{sources[id]!.name}</a>}</>)}</small>
+<style>
+  small { color: var(--oni-muted); }
+</style>

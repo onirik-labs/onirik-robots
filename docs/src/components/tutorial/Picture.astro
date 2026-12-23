@@ -1,0 +1,10 @@
+---
+// A picture of a tutorial, inside the page so that it takes the colours of the theme: <Picture set="motor-test" id="terminals" />
+// The files come from tools/oniri_gen (motor_pictures.py, tutorial_pictures.py). The small things of a parts box are all in the set motor-test.
+import '../../styles/pictures.css';
+const texts = import.meta.glob<string>('../../data/*/*.svg', { query: '?raw', import: 'default', eager: true });
+const { set, id } = Astro.props as { set: string; id: string };
+const svg = texts[`../../data/${id.startsWith('thing-') ? 'motor-test' : id.startsWith('cuts-') ? 'connections' : set}/${id}.svg`];
+if (!svg) throw new Error(`there is no picture ${set}/${id}`);
+---
+<Fragment set:html={svg.slice(svg.indexOf('<svg'))} />

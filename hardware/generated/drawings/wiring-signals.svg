@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="en" width="210mm" height="154mm" viewBox="0 0 210 154" role="img" fill="none" stroke="currentColor" stroke-linejoin="round" font-family="sans-serif">
+<!-- Generated from hardware/robot.yaml by make generate. Do not edit. -->
+<title>Wiring: data</title>
+<g data-part="computer">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M11 27L45 27L45 107L11 107Z"/>
+<path stroke-width="0.5" d="M11 27L45 27L45 107L11 107Z"/>
+</g>
+<g data-part="usb_can">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M62 27L98 27L98 47L62 47Z"/>
+<path stroke-width="0.5" d="M62 27L98 27L98 47L62 47Z"/>
+</g>
+<g data-part="motor_driver_left">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M116 27L150 27L150 47L116 47Z"/>
+<path stroke-width="0.5" d="M116 27L150 27L150 47L116 47Z"/>
+</g>
+<g data-part="motor_driver_right">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M165 27L199 27L199 47L165 47Z"/>
+<path stroke-width="0.5" d="M165 27L199 27L199 47L165 47Z"/>
+</g>
+<g data-part="lidar_base">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M116 64L150 64L150 78L116 78Z"/>
+<path stroke-width="0.5" d="M116 64L150 64L150 78L116 78Z"/>
+</g>
+<g data-part="network_switch">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M62 90L98 90L98 104L62 104Z"/>
+<path stroke-width="0.5" d="M62 90L98 90L98 104L62 104Z"/>
+</g>
+<g data-part="camera">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M116 90L150 90L150 104L116 104Z"/>
+<path stroke-width="0.5" d="M116 90L150 90L150 104L116 104Z"/>
+</g>
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M62 64L98 64L98 78L62 78Z"/>
+<path stroke-width="0.5" d="M89.5 52L94.5 52M62 64L98 64L98 78L62 78ZM6 125.8L204 125.8M6 6L204 6L204 147.8L6 147.8Z"/>
+<circle stroke-width="0.5" cx="45" cy="37" r="0.8"/>
+<circle stroke-width="0.5" cx="45" cy="71" r="0.8"/>
+<circle stroke-width="0.5" cx="45" cy="97" r="0.8"/>
+<circle stroke-width="0.5" cx="98" cy="37" r="0.8"/>
+<circle stroke-width="0.5" cx="92" cy="47" r="0.8"/>
+<circle stroke-width="0.5" cx="116" cy="37" r="0.8"/>
+<circle stroke-width="0.5" cx="150" cy="37" r="0.8"/>
+<circle stroke-width="0.5" cx="165" cy="37" r="0.8"/>
+<path stroke-width="0.18" d="M92 47L92 52M6 136.8L204 136.8M76.26 136.8L76.26 147.8M141.81 136.8L141.81 147.8"/>
+<path stroke-width="0.27" stroke-dasharray="2 1.2" d="M45 37L62 37M98 37L116 37M150 37L165 37M45 71L62 71M98 71L116 71M45 97L62 97M98 97L116 97"/>
+<g fill="currentColor" stroke="none" font-size="3.6">
+<text x="11" y="14.6" font-weight="700">Data</text>
+<text x="23" y="68.3" text-anchor="middle" font-weight="700">Computer</text>
+<text x="43" y="38.08" text-anchor="end" font-size="3.0">USB</text>
+<text x="43" y="72.08" text-anchor="end" font-size="3.0">USB</text>
+<text x="43" y="98.08" text-anchor="end" font-size="3.0">Ethernet</text>
+<text x="80" y="35.8" text-anchor="middle" font-weight="700">USB-CAN</text>
+<text x="80" y="40.8" text-anchor="middle" font-weight="700">adapter</text>
+<text x="92" y="45.2" text-anchor="middle" font-size="3.0">GND</text>
+<text x="133" y="35.8" text-anchor="middle" font-weight="700">Motor driver,</text>
+<text x="133" y="40.8" text-anchor="middle" font-weight="700">left</text>
+<text x="182" y="35.8" text-anchor="middle" font-weight="700">Motor driver,</text>
+<text x="182" y="40.8" text-anchor="middle" font-weight="700">right</text>
+<text x="53.5" y="36" text-anchor="middle" font-weight="700">C1</text>
+<text x="107" y="36" text-anchor="middle" font-weight="700">C1</text>
+<text x="157.5" y="36" text-anchor="middle" font-weight="700">C1</text>
+<text x="98" y="52" text-anchor="middle" font-weight="700">C2</text>
+<text x="92" y="56" text-anchor="middle" font-size="3.0">Stud -</text>
+<text x="74" y="51.5" text-anchor="middle" font-size="3.0">120 ohm on</text>
+<text x="133" y="51.5" text-anchor="middle" font-size="3.0">120 ohm off</text>
+<text x="182" y="51.5" text-anchor="middle" font-size="3.0">120 ohm on</text>
+<text x="80" y="69.8" text-anchor="middle" font-weight="700">Lidar USB</text>
+<text x="80" y="74.8" text-anchor="middle" font-weight="700">board</text>
+<text x="133" y="72.3" text-anchor="middle" font-weight="700">Lidar</text>
+<text x="53.5" y="70" text-anchor="middle" font-weight="700">L1</text>
+<text x="80" y="95.8" text-anchor="middle" font-weight="700">Network</text>
+<text x="80" y="100.8" text-anchor="middle" font-weight="700">switch</text>
+<text x="133" y="98.3" text-anchor="middle" font-weight="700">Camera</text>
+<text x="53.5" y="96" text-anchor="middle" font-weight="700">E2</text>
+<text x="107" y="96" text-anchor="middle" font-weight="700">E1</text>
+<text x="11" y="116.6">Thick lines carry power, thin lines a signal, dashed lines data. The names are the ones of</text>
+<text x="11" y="121.6">the cable table. A dot joins wires.</text>
+<text x="11" y="133.4" font-size="6" font-weight="700">Wiring: data</text>
+<text x="199" y="133" text-anchor="end">As built</text>
+<text x="8.5" y="141" font-size="3">Robot</text>
+<text x="8.5" y="145.8" font-weight="700">Onirik V0</text>
+<text x="78.76" y="141" font-size="3">Revision</text>
+<text x="78.76" y="145.8" font-weight="700">K6.1</text>
+<text x="144.31" y="141" font-size="3">Status</text>
+<text x="144.31" y="145.8" font-weight="700">draft</text>
+</g>
+</svg>

@@ -1,0 +1,13 @@
+target/
+.venv
+__pycache__/
+.pytest_cache/
+/packs/
+.example-site/
+/dist-site/
+
+# Build photos: served by the docs site, never committed (owner, 2026-12-14). make photos gets them.
+/docs/src/photos/
+
+# The browser simulation's scan (14 MB) and its download: make sim-assets fetches and builds them, never committed
+/simulation/browser/assets/

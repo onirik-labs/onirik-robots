@@ -1,0 +1,2391 @@
+{
+  "revision": "K6.1",
+  "sources": {
+    "datasheet": {
+      "name": "ODrive S1 datasheet",
+      "url": "https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html"
+    },
+    "getting_started": {
+      "name": "ODrive, Getting Started",
+      "url": "https://docs.odriverobotics.com/v/latest/guides/getting-started.html"
+    },
+    "gui": {
+      "name": "ODrive, Web GUI",
+      "url": "https://docs.odriverobotics.com/v/latest/interfaces/gui.html"
+    },
+    "gui_program": {
+      "name": "the program of ODrive's GUI, not its documents",
+      "url": "https://gui.odriverobotics.com"
+    },
+    "odrivetool": {
+      "name": "ODrive, odrivetool",
+      "url": "https://docs.odriverobotics.com/v/latest/interfaces/odrivetool.html"
+    },
+    "odrivetool_setup": {
+      "name": "ODrive, odrivetool Setup",
+      "url": "https://docs.odriverobotics.com/v/latest/guides/odrivetool-setup.html"
+    },
+    "hardware_config": {
+      "name": "ODrive, Hardware Configuration",
+      "url": "https://docs.odriverobotics.com/v/latest/manual/hardware-config.html"
+    },
+    "control": {
+      "name": "ODrive, Control",
+      "url": "https://docs.odriverobotics.com/v/latest/manual/control.html"
+    },
+    "api": {
+      "name": "ODrive API reference",
+      "url": "https://docs.odriverobotics.com/v/latest/fibre_types/com_odriverobotics_ODrive.html"
+    },
+    "firmware": {
+      "name": "ODrive, Firmware Update",
+      "url": "https://docs.odriverobotics.com/v/latest/guides/firmware-update.html"
+    },
+    "changelog": {
+      "name": "ODrive changelog",
+      "url": "https://docs.odriverobotics.com/v/latest/CHANGE-LOG.html"
+    },
+    "overview": {
+      "name": "ODrive Overview, status LED",
+      "url": "https://docs.odriverobotics.com/v/latest/manual/overview.html"
+    },
+    "components": {
+      "name": "ODrive, Component Selection",
+      "url": "https://docs.odriverobotics.com/v/latest/articles/component-selection.html"
+    },
+    "motors": {
+      "name": "ODrive, motors",
+      "url": "https://docs.odriverobotics.com/v/latest/hardware/odrive-motors.html"
+    },
+    "motor_parameters": {
+      "name": "ODrive, Motor Parameters",
+      "url": "https://docs.odriverobotics.com/v/latest/articles/motor-parameters.html"
+    },
+    "troubleshooting": {
+      "name": "ODrive, Troubleshooting",
+      "url": "https://docs.odriverobotics.com/v/latest/troubleshooting/troubleshooting.html"
+    },
+    "can_guide": {
+      "name": "ODrive, CAN Bus Guide",
+      "url": "https://docs.odriverobotics.com/v/latest/guides/can-guide.html"
+    },
+    "can_protocol": {
+      "name": "ODrive, CAN Protocol",
+      "url": "https://docs.odriverobotics.com/v/latest/manual/can-protocol.html"
+    },
+    "shop_wheel": {
+      "name": "ODrive shop, BotWheels",
+      "url": "https://shop.odriverobotics.com/products/botwheels"
+    },
+    "shop_s1": {
+      "name": "ODrive shop, S1",
+      "url": "https://shop.odriverobotics.com/products/odrive-s1"
+    },
+    "shop_kit": {
+      "name": "ODrive shop, BotWheel and S1 kit",
+      "url": "https://shop.odriverobotics.com/products/botwheel-and-odrive-s1-kit"
+    },
+    "build_guide": {
+      "name": "ODrive, build guide of its two-wheel robot",
+      "url": "https://odriverobotics.notion.site/Botwheel-Explorer-REV-B-Hardware-Build-0eb19815a7b847a2a037a4246647d13c"
+    },
+    "staff_resistor": {
+      "name": "ODrive staff in the forum, 2 July 2026",
+      "url": "https://discourse.odriverobotics.com/t/14318"
+    },
+    "staff_ac_side": {
+      "name": "ODrive staff in the forum, 25 August 2026",
+      "url": "https://discourse.odriverobotics.com/t/14479"
+    },
+    "staff_trip": {
+      "name": "ODrive staff in the forum, 17 September 2025",
+      "url": "https://discourse.odriverobotics.com/t/13493"
+    },
+    "staff_negative": {
+      "name": "ODrive staff in the forum, 21 August 2026",
+      "url": "https://discourse.odriverobotics.com/t/14467"
+    },
+    "staff_can": {
+      "name": "ODrive staff in the forum, December 2024",
+      "url": "https://discourse.odriverobotics.com/t/12114"
+    },
+    "user_push": {
+      "name": "a user in ODrive's forum, not ODrive",
+      "url": "https://discourse.odriverobotics.com/t/12661"
+    },
+    "user_hall": {
+      "name": "a user in ODrive's forum, not ODrive",
+      "url": "https://discourse.odriverobotics.com/t/10619"
+    },
+    "mean_well": {
+      "name": "Mean Well RSP-320 datasheet",
+      "url": "https://www.meanwell.com/Upload/PDF/RSP-320/RSP-320-SPEC.PDF"
+    },
+    "mean_well_lrs": {
+      "name": "Mean Well LRS-350 datasheet",
+      "url": "https://www.meanwell.com/Upload/PDF/LRS-350/LRS-350-SPEC.PDF"
+    },
+    "mean_well_manual": {
+      "name": "Mean Well, installation manual of the enclosed types",
+      "url": "https://www.meanwell.com/Upload/PDF/Enclosed_Type_EN.pdf"
+    },
+    "design": {
+      "name": "the design of Onirik V0, in hardware/",
+      "url": "https://github.com/onirik-labs/onirik-robots/tree/main/hardware"
+    }
+  },
+  "steps": [
+    {
+      "id": "parts",
+      "page": "build",
+      "at": "0",
+      "title": "Check the parts",
+      "who": [
+        "Welder",
+        "Mechanic"
+      ],
+      "need": [
+        {
+          "thing": "tube",
+          "name": "Square tube, 40 mm, from the cut list",
+          "group": "Parts"
+        },
+        {
+          "thing": "plate",
+          "name": "Steel sheet, as the drawings say",
+          "group": "Parts"
+        },
+        {
+          "thing": "tube",
+          "count": 2,
+          "name": "Long bottom tube",
+          "group": "Parts"
+        },
+        {
+          "thing": "tube",
+          "count": 2,
+          "name": "Bottom cross tube",
+          "group": "Parts"
+        },
+        {
+          "thing": "plate",
+          "count": 1,
+          "name": "Floor plate",
+          "group": "Parts"
+        },
+        {
+          "thing": "tube",
+          "count": 3,
+          "name": "Inner cross tubes, 370 mm",
+          "group": "Parts"
+        },
+        {
+          "thing": "tube",
+          "count": 4,
+          "name": "Spacers, 20 mm long",
+          "group": "Parts"
+        },
+        {
+          "thing": "tube",
+          "count": 4,
+          "name": "Corner post",
+          "group": "Parts"
+        },
+        {
+          "thing": "tube",
+          "count": 2,
+          "name": "Long top tube",
+          "group": "Parts"
+        },
+        {
+          "thing": "tube",
+          "count": 2,
+          "name": "Top cross tube",
+          "group": "Parts"
+        },
+        {
+          "thing": "plate",
+          "count": 1,
+          "name": "Lidar shelf, bent",
+          "group": "Parts"
+        },
+        {
+          "thing": "plate",
+          "count": 1,
+          "name": "Camera shelf, bent",
+          "group": "Parts"
+        },
+        {
+          "thing": "plate",
+          "count": 2,
+          "name": "Rubber pad, 100 x 100 x 15 mm",
+          "group": "Parts"
+        },
+        {
+          "thing": "plate",
+          "count": 2,
+          "name": "Wheel bracket, bent",
+          "group": "Parts"
+        },
+        {
+          "thing": "wheel",
+          "count": 2,
+          "name": "Drive wheel",
+          "group": "Parts"
+        },
+        {
+          "thing": "plate",
+          "count": 4,
+          "name": "Clamp plate",
+          "group": "Parts"
+        },
+        {
+          "thing": "grommet",
+          "count": 2,
+          "name": "Grommet for the cable hole",
+          "group": "Parts"
+        },
+        {
+          "thing": "caster",
+          "count": 2,
+          "name": "Swivel caster with a brake pedal, measured in step 7",
+          "group": "Parts"
+        },
+        {
+          "thing": "cap",
+          "count": 8,
+          "name": "Tube end cap, 40 mm",
+          "group": "Parts"
+        },
+        {
+          "thing": "bolt",
+          "count": 1,
+          "name": "Stud M6 x 20",
+          "gauge": "gauge-m6x20-stud",
+          "group": "Bolts, at their real size"
+        },
+        {
+          "thing": "bolt",
+          "count": 4,
+          "name": "M6 x 16 socket head",
+          "gauge": "gauge-m6x16-socket",
+          "group": "Bolts, at their real size"
+        },
+        {
+          "thing": "bolt",
+          "count": 8,
+          "name": "Bolts and nuts, size not decided",
+          "group": "Bolts, at their real size"
+        },
+        {
+          "thing": "saw",
+          "name": "Metal saw and a file",
+          "group": "Tools"
+        },
+        {
+          "thing": "tape_measure",
+          "name": "Tape measure and square",
+          "group": "Tools"
+        },
+        {
+          "thing": "saw",
+          "name": "Saw, grinder, or a laser cutter",
+          "group": "Tools"
+        },
+        {
+          "thing": "clamp",
+          "name": "Vice or press brake, for the bends",
+          "group": "Tools"
+        },
+        {
+          "thing": "welder",
+          "name": "Welding machine, grinder, zinc spray",
+          "group": "Tools"
+        },
+        {
+          "thing": "welder",
+          "name": "Welding machine",
+          "group": "Tools"
+        },
+        {
+          "thing": "level",
+          "name": "Square and spirit level",
+          "group": "Tools"
+        },
+        {
+          "thing": "tape_measure",
+          "name": "Caliper and tape measure",
+          "group": "Tools"
+        },
+        {
+          "thing": "drill",
+          "name": "Drill",
+          "group": "Tools"
+        },
+        {
+          "thing": "drill",
+          "name": "Drill, 20 mm",
+          "group": "Tools"
+        },
+        {
+          "thing": "spray",
+          "name": "Primer and paint",
+          "group": "Tools"
+        },
+        {
+          "thing": "tape_measure",
+          "name": "Tape measure and spirit level",
+          "group": "Tools"
+        }
+      ],
+      "do": [
+        "Lay out every part. Count it against the box."
+      ],
+      "done": "Every part in the box is on the table.",
+      "details": [
+        {
+          "text": "The box lists what every step of this page uses: the parts, the bolts at their real size, and the tools. Nothing is typed twice: it is made from the steps.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "A bolt's picture is at its real size when the page is printed at 100 %. Lay the bolt on it: the ruler starts under the head. The sizes of heads, washers and nuts are those of the ISO standards.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "Where a size is not decided yet, the step that needs it says so. Do not buy those parts before it is decided.",
+          "from": [
+            "ours"
+          ]
+        }
+      ],
+      "frames": [
+        "parts-1"
+      ],
+      "es": {
+        "title": "Revisa las piezas",
+        "do": [
+          "Pon todas las piezas a la vista. Cuéntalas con la lista."
+        ],
+        "done": "Todas las piezas de la lista están en la mesa."
+      }
+    },
+    {
+      "id": "cut_tubes",
+      "page": "build",
+      "at": "1",
+      "title": "Cut the tubes",
+      "who": [
+        "Welder"
+      ],
+      "need": [
+        {
+          "thing": "tube",
+          "name": "Square tube, 40 mm, from the cut list"
+        },
+        {
+          "thing": "saw",
+          "count": 1,
+          "name": "Metal saw and a file"
+        },
+        {
+          "thing": "tape_measure",
+          "count": 1,
+          "name": "Tape measure and square"
+        }
+      ],
+      "do": [
+        "Cut every tube of the cut list, ends straight."
+      ],
+      "done": "Tubes with the same letter match within 1 mm. No burrs.",
+      "details": [
+        {
+          "text": "Cut the tubes of the list. Their ends are straight. Remove the burrs from both ends of every tube.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "The cut list, with every length, is on the page of build notes, and on the drawing of the frame.",
+          "from": [
+            "design"
+          ],
+          "link": "build_notes"
+        },
+        {
+          "text": "The first chassis was cut from this list, measured: 4 x 600, 7 x 370, 4 x 260 mm of 40 x 40 x 1.5 tube. The box takes four of each length and four of the seven 370 mm tubes; the other three are the inner cross tubes, in the plane of the bottom rectangle.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "All lengths are in millimetres. All screws are metric, in the US too, because the threads in the bought parts are metric.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "In the US: Use 40 mm tube. An inch version is not designed yet. A tube of 1.5 inch is 38.1 mm: it changes the height, the plates and the models.",
+          "from": [
+            "design"
+          ]
+        }
+      ],
+      "frames": [
+        "cut_tubes-1"
+      ],
+      "es": {
+        "title": "Corta los tubos",
+        "do": [
+          "Corta cada tubo de la lista de corte, con los extremos rectos."
+        ],
+        "done": "Los tubos con la misma letra coinciden dentro de 1 mm. Sin rebabas."
+      }
+    },
+    {
+      "id": "cut_plates",
+      "page": "build",
+      "at": "2",
+      "title": "Cut the plates",
+      "who": [
+        "Welder"
+      ],
+      "need": [
+        {
+          "thing": "plate",
+          "name": "Steel sheet, as the drawings say"
+        },
+        {
+          "thing": "saw",
+          "count": 1,
+          "name": "Saw, grinder, or a laser cutter"
+        },
+        {
+          "thing": "clamp",
+          "count": 1,
+          "name": "Vice or press brake, for the bends"
+        }
+      ],
+      "do": [
+        "Cut every plate. Bend both shelves and both wheel brackets."
+      ],
+      "done": "A tube fits in each corner cut-out of the floor plate.",
+      "details": [
+        {
+          "text": "Cut the floor plate, the lidar shelf, the camera shelf, the two wheel brackets and the four clamp plates. None of them gets a round hole before it is welded.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Bend the lidar shelf and the camera shelf once and each wheel bracket twice, as their drawings show. They have no DXF file, because the bend allowance is not known.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "The floor plate goes around the corner posts: hold a piece of tube in each cut-out.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "The DXF files are for a laser or plasma cutter. They are on the page of build notes, with the drawings.",
+          "from": [
+            "design"
+          ],
+          "link": "build_notes"
+        }
+      ],
+      "frames": [
+        "cut_plates-1"
+      ],
+      "es": {
+        "title": "Corta las chapas",
+        "do": [
+          "Corta todas las chapas. Dobla las dos repisas y los dos soportes de rueda."
+        ],
+        "done": "Un tubo entra en cada recorte de esquina de la chapa de suelo."
+      }
+    },
+    {
+      "id": "weld_bottom",
+      "page": "build",
+      "at": "3",
+      "title": "Weld the bottom",
+      "who": [
+        "Welder",
+        "Two people"
+      ],
+      "need": [
+        {
+          "thing": "tube",
+          "count": 2,
+          "name": "Long bottom tube"
+        },
+        {
+          "thing": "tube",
+          "count": 2,
+          "name": "Bottom cross tube"
+        },
+        {
+          "thing": "plate",
+          "count": 1,
+          "name": "Floor plate"
+        },
+        {
+          "thing": "welder",
+          "count": 1,
+          "name": "Welding machine, grinder, zinc spray"
+        }
+      ],
+      "do": [
+        "Tack; diagonals equal within 2 mm; weld corners.",
+        "Floor plate on top: 30 mm every 100 mm."
+      ],
+      "done": "Diagonals 750 mm, within 2 mm.",
+      "warn": [
+        "Grind the zinc off first: toxic fumes."
+      ],
+      "danger": {
+        "right": "Zinc ground off first",
+        "wrong": "Welding over the zinc"
+      },
+      "details": [
+        {
+          "text": "Work from three faces: the rear end, the right side and the underside of the frame. All places are measured from them.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Bottom rectangle: two long tubes and two cross tubes. Tack them, measure both diagonals, then weld the corners all along the joint.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Floor plate: on top of the four bottom tubes. Weld 30 mm every 100 mm. It must go in before the top, because it is larger than the opening.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Galvanised tube gives toxic fumes when you weld it. Grind the zinc off at every joint first, and repair it with zinc spray afterwards.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "Nothing is welded on top of the floor plate.",
+          "from": [
+            "design"
+          ]
+        }
+      ],
+      "frames": [
+        "weld_bottom-1",
+        "weld_bottom-2"
+      ],
+      "es": {
+        "title": "Suelda la base",
+        "do": [
+          "Puntea; diagonales iguales con 2 mm de margen; suelda las esquinas.",
+          "Chapa de suelo encima: 30 mm cada 100 mm."
+        ],
+        "done": "Diagonales de 750 mm, dentro de 2 mm.",
+        "warn": [
+          "Primero quita el zinc con la amoladora: humos tóxicos."
+        ],
+        "danger": {
+          "right": "Zinc quitado antes",
+          "wrong": "Soldar sobre el zinc"
+        }
+      }
+    },
+    {
+      "id": "under_frame",
+      "page": "build",
+      "at": "3a",
+      "title": "Inner cross tubes",
+      "who": [
+        "Welder"
+      ],
+      "need": [
+        {
+          "thing": "tube",
+          "count": 3,
+          "name": "Inner cross tubes, 370 mm"
+        },
+        {
+          "thing": "tube",
+          "count": 4,
+          "name": "Spacers, 20 mm long"
+        },
+        {
+          "thing": "welder",
+          "count": 1,
+          "name": "Welding machine"
+        }
+      ],
+      "do": [
+        "Cross tubes: 20 mm inside each end, one in the middle.",
+        "A spacer at each end of the gap. Weld."
+      ],
+      "done": "Undersides flush with the box.",
+      "open": [
+        {
+          "name": "Spacer section: a piece of the same tube?",
+          "value": "Not decided yet"
+        },
+        {
+          "name": "Middle tube: its place, from a photo",
+          "value": "Not decided yet"
+        }
+      ],
+      "details": [
+        {
+          "text": "Three cross tubes of 370 mm go between the two bottom side tubes, in the plane of the bottom rectangle: one 20 mm inside the rear end tube, one 20 mm inside the front one, so 60 mm from each end of the frame. The third goes across the middle.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "Two spacers, 20 mm long, close each gap at its ends, welded to the end tube and to the cross tube. Between them the gap stays open.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "The caster pads go under the rear end tube, the gap and the rear cross tube.",
+          "from": [
+            "ours"
+          ]
+        }
+      ],
+      "frames": [
+        "under_frame-1",
+        "under_frame-2"
+      ],
+      "es": {
+        "title": "Travesaños interiores",
+        "do": [
+          "Travesaños: a 20 mm por dentro de cada extremo, uno en el centro.",
+          "Un separador en cada extremo del hueco. Soldar."
+        ],
+        "done": "Caras inferiores enrasadas con la caja."
+      }
+    },
+    {
+      "id": "weld_top",
+      "page": "build",
+      "at": "4",
+      "title": "Posts and top",
+      "who": [
+        "Welder"
+      ],
+      "need": [
+        {
+          "thing": "tube",
+          "count": 4,
+          "name": "Corner post"
+        },
+        {
+          "thing": "tube",
+          "count": 2,
+          "name": "Long top tube"
+        },
+        {
+          "thing": "tube",
+          "count": 2,
+          "name": "Top cross tube"
+        },
+        {
+          "thing": "welder",
+          "count": 1,
+          "name": "Welding machine"
+        },
+        {
+          "thing": "level",
+          "count": 1,
+          "name": "Square and spirit level"
+        }
+      ],
+      "do": [
+        "Posts upright on the four corners.",
+        "Top: diagonals equal within 2 mm, flat within 1.5 mm; weld."
+      ],
+      "done": "Top diagonals 750 mm; the four corners in one plane, within 1.5 mm.",
+      "details": [
+        {
+          "text": "Corner posts: upright on the four corners. Top rectangle: two long tubes and two cross tubes. Measure both diagonals again before you weld. Nothing goes between the top tubes.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Diagonals: 750 mm, within 2 mm, at the bottom and at the top. The four corners lie in one plane, within 1.5 mm.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Grind the zinc off at every joint first, as in step 3.",
+          "from": [
+            "ours"
+          ]
+        }
+      ],
+      "frames": [
+        "weld_top-1",
+        "weld_top-2"
+      ],
+      "es": {
+        "title": "Postes y parte superior",
+        "do": [
+          "Postes verticales en las cuatro esquinas.",
+          "Arriba: diagonales iguales con 2 mm de margen, plano con 1,5 mm; suelda."
+        ],
+        "done": "Diagonales superiores de 750 mm; las cuatro esquinas en un plano, dentro de 1,5 mm."
+      }
+    },
+    {
+      "id": "weld_shelves",
+      "page": "build",
+      "at": "5",
+      "title": "Lidar and camera shelves",
+      "who": [
+        "Welder"
+      ],
+      "need": [
+        {
+          "thing": "plate",
+          "count": 1,
+          "name": "Lidar shelf, bent"
+        },
+        {
+          "thing": "plate",
+          "count": 1,
+          "name": "Camera shelf, bent"
+        },
+        {
+          "thing": "welder",
+          "count": 1,
+          "name": "Welding machine"
+        }
+      ],
+      "do": [
+        "Lidar shelf: upright flat on the front bottom tube.",
+        "Camera shelf: in a notch of the top front tube."
+      ],
+      "done": "Both sit in the middle. The shelves are level.",
+      "open": [
+        {
+          "name": "Depth of the notch and the flange in it",
+          "value": "Not decided yet"
+        },
+        {
+          "name": "Lidar shelf: which bend side faces the tube",
+          "value": "Not decided yet"
+        }
+      ],
+      "details": [
+        {
+          "text": "Lidar shelf: a bent plate, 75 mm wide and 5 mm thick, 70 mm forward and 40 mm high. Weld its upright flat on the front face of the front bottom tube, in the middle, with the top of the shelf level with the top of the floor plate.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "The lidar stands on a printed plate, in the middle of this shelf: steps 17 and 18.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "Camera shelf: a bent plate. Its upright stands in a notch of the top front tube, in the middle, flush with the top, and the shelf points forward 40 mm below the top.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "Nobody has checked how much the notch weakens the top front tube.",
+          "from": [
+            "ours"
+          ]
+        }
+      ],
+      "frames": [
+        "weld_shelves-1",
+        "weld_shelves-2"
+      ],
+      "es": {
+        "title": "Repisas del lidar y la cámara",
+        "do": [
+          "Repisa del lidar: ala vertical plana contra el tubo delantero de abajo.",
+          "Repisa de la cámara: en una muesca del travesaño delantero de arriba."
+        ],
+        "done": "Las dos quedan en el centro. Las repisas están niveladas."
+      }
+    },
+    {
+      "id": "earth_stud",
+      "page": "build",
+      "at": "6",
+      "title": "The earth stud",
+      "who": [
+        "Welder"
+      ],
+      "need": [
+        {
+          "thing": "bolt",
+          "count": 1,
+          "name": "Stud M6 x 20",
+          "gauge": "gauge-m6x20-stud"
+        },
+        {
+          "thing": "welder",
+          "count": 1,
+          "name": "Welding machine"
+        }
+      ],
+      "do": [
+        "Weld the stud inside the rear right post."
+      ],
+      "done": "It stands 60 mm above the floor plate, bare steel.",
+      "details": [
+        {
+          "text": "Earth stud: an M6 x 20 stud on the side of the rear right post that looks into the box, 60 mm above the floor plate. Keep it free of paint: it is the earth of the robot.",
+          "from": [
+            "design"
+          ]
+        }
+      ],
+      "frames": [
+        "earth_stud-1"
+      ],
+      "es": {
+        "title": "El borne de tierra",
+        "do": [
+          "Suelda el borne por dentro del poste trasero derecho."
+        ],
+        "done": "Sobresale 60 mm sobre la chapa de suelo, acero desnudo."
+      }
+    },
+    {
+      "id": "caster_measure",
+      "page": "build",
+      "at": "7",
+      "title": "Measure the caster",
+      "who": [
+        "Mechanic"
+      ],
+      "need": [
+        {
+          "thing": "caster",
+          "count": 1,
+          "name": "The caster that goes on, real",
+          "again": true
+        },
+        {
+          "thing": "tape_measure",
+          "count": 1,
+          "name": "Caliper and tape measure"
+        }
+      ],
+      "do": [
+        "Measure height, wheel, trail and the farthest swing point."
+      ],
+      "done": "The four numbers are written down.",
+      "open": [
+        {
+          "name": "Height, floor to caster plate",
+          "value": "Not measured. The design takes 125 mm, from the shop page"
+        },
+        {
+          "name": "Wheel diameter",
+          "value": "Not measured. The design takes 100 mm, from the shop page"
+        },
+        {
+          "name": "Trail, swivel axis to axle",
+          "value": "Not measured. The design takes 38 mm, an estimate"
+        },
+        {
+          "name": "Measure the swing: axis to farthest wheel or pedal point",
+          "value": "Not decided yet"
+        }
+      ],
+      "measure": [
+        {
+          "id": "caster_height",
+          "name": "Height: floor to the top of the caster's plate",
+          "unit": "mm"
+        },
+        {
+          "id": "caster_wheel",
+          "name": "Wheel diameter",
+          "unit": "mm"
+        },
+        {
+          "id": "caster_trail",
+          "name": "Trail: from the swivel axis back to the wheel axle",
+          "unit": "mm"
+        },
+        {
+          "id": "caster_swing",
+          "name": "Swing: from the swivel axis to the farthest point, usually the tip of the brake pedal",
+          "unit": "mm"
+        },
+        {
+          "id": "caster_bolts",
+          "name": "Bolt pattern of its plate",
+          "unit": "mm"
+        }
+      ],
+      "details": [
+        {
+          "text": "Measure the caster that you will fit: the height from the floor to its plate, the diameter of the wheel, the trail from the swivel axis back to the wheel axle, and the point farthest from the swivel axis. That is usually the tip of the brake pedal, if it has one.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "As built, each swivel axis is under the middle of its pad: 55 mm from the rear edge and 70 mm from the side. That is an estimate. The swing is about 88 mm, the trail and the wheel radius, plus the brake pedal: an estimate, typical for this size; the listing does not give it. So the wheel swings about 33 mm past the rear edge and 18 mm past the side.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "Put the numbers in hardware/robot.yaml and run make generate. The height also sets how level the robot stands.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "The casters at the rear corners are swivel casters with a brake pedal. Each weighs 1.6 kg, weighed. Measure one of them, with its pedal.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "The listings agree on the wheel, 100 x 32 mm polyurethane, the plate, 62 x 93 mm, its bolt holes, 45 x 75 mm, a height of 130 mm (measured: 125 to the top of the plate) and 115 kg per caster. None gives the trail or the swing: those are estimates.",
+          "from": [
+            "ours"
+          ]
+        }
+      ],
+      "frames": [
+        "caster_measure-1"
+      ],
+      "es": {
+        "title": "Mide la rueda loca",
+        "do": [
+          "Mide la altura, la rueda, el avance y el punto de giro más alejado."
+        ],
+        "done": "Los cuatro números están apuntados."
+      }
+    },
+    {
+      "id": "caster_plates",
+      "page": "build",
+      "at": "8",
+      "title": "Caster pads",
+      "who": [
+        "Mechanic"
+      ],
+      "need": [
+        {
+          "thing": "plate",
+          "count": 2,
+          "name": "Rubber pad, 100 x 100 x 15 mm"
+        },
+        {
+          "thing": "drill",
+          "count": 1,
+          "name": "Drill"
+        }
+      ],
+      "do": [
+        "Pad under each rear corner, flat on the steel.",
+        "Mark the caster's four holes; drill pad and frame."
+      ],
+      "done": "Each pad lies flat; its middle is 55 mm from the rear.",
+      "open": [
+        {
+          "name": "Bolt size and length",
+          "value": "Not decided yet"
+        }
+      ],
+      "details": [
+        {
+          "text": "A rubber pad of 100 x 100 x 15 mm goes under each rear corner, its middle 55 mm from the rear edge and 70 mm from the side edge. It lies flat under the rear end tube, the gap and the rear inner cross tube.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "Hold the real caster on the pad, mark its four holes, and drill them through the pad and the tubes.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "What holds the casters is not decided: the size of the bolts and their nuts.",
+          "from": [
+            "design"
+          ]
+        }
+      ],
+      "frames": [
+        "caster_plates-1"
+      ],
+      "es": {
+        "title": "Tacos de las ruedas locas",
+        "do": [
+          "Un taco bajo cada esquina trasera, plano sobre el acero.",
+          "Marca los cuatro agujeros de la rueda loca; taladra el taco y el bastidor."
+        ],
+        "done": "Cada taco queda plano; su centro está a 55 mm de atrás."
+      }
+    },
+    {
+      "id": "motor_plates",
+      "page": "build",
+      "at": "9",
+      "title": "Weld wheel brackets",
+      "who": [
+        "Welder"
+      ],
+      "need": [
+        {
+          "thing": "plate",
+          "count": 2,
+          "name": "Wheel bracket, bent"
+        },
+        {
+          "thing": "welder",
+          "count": 1,
+          "name": "Welding machine"
+        }
+      ],
+      "do": [
+        "Each bracket under the box's bottom side tube, slot upright."
+      ],
+      "done": "Slots upright, centred 460 mm from the rear, web flush outside.",
+      "details": [
+        {
+          "text": "Weld each wheel bracket under the bottom side tube of the box, the U hanging down: its web flush with the outer side, its slot upright and centred on the axle, 460 mm from the rear edge.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "The axle place, 140 mm from the front, is measured. The box underside is 140 mm off the floor at the rear, on the pads, and 170 mm above the axle, so the robot stands 4.2 degrees nose-up. Moving the axle up the slot to 50 mm below the frame, from 80 mm as built, levels it: step 11 clamps it there.",
+          "from": [
+            "ours"
+          ]
+        }
+      ],
+      "frames": [
+        "motor_plates-1"
+      ],
+      "es": {
+        "title": "Suelda los soportes de rueda",
+        "do": [
+          "Cada soporte bajo el larguero de abajo de la caja, ranura vertical."
+        ],
+        "done": "Ranuras verticales, centradas a 460 mm de atrás, alma enrasada por fuera."
+      }
+    },
+    {
+      "id": "paint",
+      "page": "build",
+      "at": "10",
+      "title": "Holes, then paint",
+      "who": [
+        "Welder"
+      ],
+      "need": [
+        {
+          "thing": "drill",
+          "count": 1,
+          "name": "Drill, 20 mm"
+        },
+        {
+          "thing": "spray",
+          "count": 1,
+          "name": "Primer and paint"
+        }
+      ],
+      "do": [
+        "Drill two 20 mm cable holes.",
+        "Primer, then paint. Leave the earth stud bare."
+      ],
+      "done": "Paint is dry; the earth stud is bare steel.",
+      "open": [
+        {
+          "name": "Whether the first chassis was painted",
+          "value": "Not decided yet"
+        }
+      ],
+      "details": [
+        {
+          "text": "Drill the two holes of 20 mm for the motor cables in the floor plate, 140 mm from the front and 85 mm from each side. Their places are on the floor plan.",
+          "from": [
+            "ours"
+          ],
+          "link": "build_notes"
+        },
+        {
+          "text": "Paint the frame now, not before: primer, then paint. Leave the earth stud bare.",
+          "from": [
+            "design"
+          ]
+        }
+      ],
+      "frames": [
+        "paint-1"
+      ],
+      "es": {
+        "title": "Agujeros, luego pintura",
+        "do": [
+          "Taladra dos agujeros de 20 mm para los cables.",
+          "Imprimación, luego pintura. Deja el borne de tierra sin pintar."
+        ],
+        "done": "La pintura está seca; el borne de tierra es acero desnudo."
+      }
+    },
+    {
+      "id": "wheels",
+      "page": "build",
+      "at": "11",
+      "title": "Fit the wheels",
+      "who": [
+        "Mechanic"
+      ],
+      "need": [
+        {
+          "thing": "wheel",
+          "count": 2,
+          "name": "Drive wheel"
+        },
+        {
+          "thing": "plate",
+          "count": 4,
+          "name": "Clamp plate"
+        },
+        {
+          "thing": "grommet",
+          "count": 2,
+          "name": "Grommet for the cable hole"
+        },
+        {
+          "thing": "bolt",
+          "count": 4,
+          "name": "M6 x 16 socket head",
+          "gauge": "gauge-m6x16-socket"
+        }
+      ],
+      "do": [
+        "Cable through the slot, then up the floor hole.",
+        "Clamp the axle 50 mm below the frame: one M6 each."
+      ],
+      "done": "Tyre turns free; the frame stands level.",
+      "open": [
+        {
+          "name": "Cable length needed, wheel to driver",
+          "value": "Not decided yet"
+        },
+        {
+          "name": "Gap between the clamp plates",
+          "value": "Not measured. The design takes 12 mm, an estimate"
+        }
+      ],
+      "details": [
+        {
+          "text": "Pull the motor cable through first: through the slot of the wheel bracket, between the two clamp plates, and up through the hole in the floor plate with its grommet.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "Two clamp plates, 70 mm across the slot and 30 mm high, inside the web, on the side away from the wheel: one just above the axle, one just below it, both centred on the axle.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "One M6 x 16 socket head screw through the middle of each plate and the slot, into the end of the motor axle. The motor cable comes out between the two plates.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "The tyre turns free of the bracket. The design has 12 mm between them; the bracket may leave less.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Clamp the axle 50 mm below the frame, not at the bottom of the slot. There, 80 mm below, the robot stood 4.2 degrees nose-up. At 50 mm it stands level, as the drawings and the model have it, and the heights of step 14 hold.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "Nobody has clamped the axle at 50 mm yet. The tyre and the bracket at that height, and the cable between the clamp plates, are not checked on the robot.",
+          "from": [
+            "ours"
+          ]
+        }
+      ],
+      "frames": [
+        "wheels-1",
+        "wheels-2"
+      ],
+      "es": {
+        "title": "Monta las ruedas",
+        "do": [
+          "El cable por la ranura y luego arriba por el agujero del suelo.",
+          "Fija el eje a 50 mm bajo el bastidor: un M6 en cada pletina."
+        ],
+        "done": "El neumático gira libre; el bastidor queda nivelado."
+      }
+    },
+    {
+      "id": "casters",
+      "page": "build",
+      "at": "12",
+      "title": "Fit the casters",
+      "who": [
+        "Mechanic"
+      ],
+      "need": [
+        {
+          "thing": "caster",
+          "count": 2,
+          "name": "Swivel caster with a brake pedal, measured in step 7"
+        },
+        {
+          "thing": "bolt",
+          "count": 8,
+          "name": "Bolts and nuts, size not decided"
+        }
+      ],
+      "do": [
+        "Pad, then caster: bolt the caster through its pad."
+      ],
+      "done": "Both casters swivel all round and touch nothing.",
+      "open": [
+        {
+          "name": "Bolt size and length",
+          "value": "Not decided yet"
+        }
+      ],
+      "details": [
+        {
+          "text": "Put the pad flat under the rear corner and the caster on the pad, and bolt the caster through the pad to the frame, four bolts each.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "Both casters turn all the way around and touch nothing. With the estimated swing, the wheel goes about 33 mm past the rear edge and 18 mm past the side.",
+          "from": [
+            "ours"
+          ]
+        }
+      ],
+      "frames": [
+        "casters-1"
+      ],
+      "es": {
+        "title": "Monta las ruedas locas",
+        "do": [
+          "Primero el taco, luego la rueda loca: atornillarla a través del taco."
+        ],
+        "done": "Las dos ruedas locas dan la vuelta entera sin tocar nada."
+      }
+    },
+    {
+      "id": "caps",
+      "page": "build",
+      "at": "13",
+      "title": "End caps",
+      "who": [
+        "Mechanic"
+      ],
+      "need": [
+        {
+          "thing": "cap",
+          "count": 8,
+          "name": "Tube end cap, 40 mm"
+        }
+      ],
+      "do": [
+        "Press a cap into both ends of the long tubes."
+      ],
+      "done": "Eight caps in.",
+      "open": [
+        {
+          "name": "Any other open tube end",
+          "value": "Not decided yet"
+        }
+      ],
+      "details": [
+        {
+          "text": "Press a cap into both ends of the four long tubes: eight caps.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Whether the first chassis has other open tube ends is not written down yet.",
+          "from": [
+            "ours"
+          ]
+        }
+      ],
+      "frames": [
+        "caps-1"
+      ],
+      "es": {
+        "title": "Tapones",
+        "do": [
+          "Mete un tapón en los dos extremos de los tubos largos."
+        ],
+        "done": "Ocho tapones puestos."
+      }
+    },
+    {
+      "id": "frame_check",
+      "page": "build",
+      "at": "14",
+      "title": "Check the frame",
+      "who": [
+        "Mechanic",
+        "Two people"
+      ],
+      "need": [
+        {
+          "thing": "tape_measure",
+          "count": 1,
+          "name": "Tape measure and spirit level"
+        }
+      ],
+      "do": [
+        "Frame top 480; underside 140 front and rear, ±2 mm.",
+        "Shelves: lidar 181, camera 445, ±2 mm.",
+        "Tyre gap equal ±1 mm. Push 5 m: note drift."
+      ],
+      "done": "All within tolerance.",
+      "open": [
+        {
+          "name": "Weight of one drive wheel",
+          "value": "Not decided yet"
+        },
+        {
+          "name": "Floor plate at the rear: 200 measured, 180 expected",
+          "value": "Not decided yet"
+        },
+        {
+          "name": "Frame side to the tyre",
+          "value": "Not measured. The design takes 12 mm, an estimate"
+        },
+        {
+          "name": "Swivel axis, from the middle",
+          "value": "Not measured. The design takes -245 mm, an estimate"
+        },
+        {
+          "name": "Clamp plates and spacers: thickness, number",
+          "value": "Not decided yet"
+        }
+      ],
+      "details": [
+        {
+          "text": "Stand the robot on a flat floor, on its wheels and casters, with nothing in it. Push it 5 m straight ahead and write down how far it goes to one side.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Floor to the top of the frame, at the rear: 480 mm, the box standing on the pads.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "With the axle at the bottom of its slot the robot stood 4.2 degrees nose-up: the underside of the box was 140 mm off the floor at the rear, on the pads, and 170 mm above the axle. Step 11 clamps the axle 50 mm below the frame, which levels it, as the drawings and the model have it.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "At the rear the floor plate was measured 200 mm off the floor. On the bottom tubes it would be 180 mm: the 20 mm between them is not explained yet.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "Underside of the frame: 140 mm at the rear and above the axle, each within 2 mm. Distance between the two tyres, in front and behind: the same, within 1 mm.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Top of the lidar shelf: 181 mm, within 2 mm, and level within 0.5 degrees. Top of the camera shelf: 445 mm, within 2 mm, and level within 0.5 degrees.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "The chassis weighed 19.5 kg with its wheels and casters, and the model has 24.2 kg for the same parts. Weigh one drive wheel: the model has 2.2 kg, not weighed.",
+          "from": [
+            "ours"
+          ]
+        }
+      ],
+      "frames": [
+        "frame_check-1"
+      ],
+      "es": {
+        "title": "Comprueba el bastidor",
+        "do": [
+          "Bastidor arriba a 480; cara inferior a 140 delante y detrás, ±2 mm.",
+          "Repisas: lidar a 181, cámara a 445 mm, ±2 mm.",
+          "Distancia entre neumáticos igual ±1 mm. Empujar 5 m: anotar la deriva."
+        ],
+        "done": "Todo dentro de la tolerancia."
+      }
+    },
+    {
+      "id": "camera_bracket",
+      "page": "fit_parts",
+      "at": "15",
+      "title": "Camera bracket",
+      "who": [
+        "Mechanic"
+      ],
+      "need": [
+        {
+          "thing": "printer",
+          "count": 1,
+          "name": "Bracket printed in PETG, third-party design"
+        },
+        {
+          "thing": "bolt",
+          "count": 4,
+          "name": "M4 x 16, washer, nyloc nut",
+          "gauge": "gauge-m4x16-hex-washer-nyloc"
+        }
+      ],
+      "do": [
+        "Bracket on the shelf, flat on the upright, in the middle."
+      ],
+      "done": "It lies flat on the shelf and against the upright.",
+      "open": [
+        {
+          "name": "Camera screw holes, from the printed camera bracket",
+          "value": "Not decided yet"
+        }
+      ],
+      "details": [
+        {
+          "text": "Print the bracket from the designer's files, in PETG.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Put it on the camera shelf, its back flat against the upright, in the middle.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "The base of the bracket is 53 mm deep and the shelf has 45 mm in front of the upright: the bracket stands over its front edge.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "Bolt the bracket from below: bolt, shelf, base, washer and nyloc nut.",
+          "from": [
+            "design"
+          ]
+        }
+      ],
+      "frames": [
+        "camera_bracket-1"
+      ],
+      "es": {
+        "title": "Soporte de la cámara",
+        "do": [
+          "Soporte sobre la repisa, plano contra el montante, en el centro."
+        ],
+        "done": "Queda plano sobre la repisa y contra el montante."
+      }
+    },
+    {
+      "id": "camera",
+      "page": "fit_parts",
+      "at": "16",
+      "title": "Fit the camera",
+      "who": [
+        "Mechanic"
+      ],
+      "need": [
+        {
+          "thing": "camera",
+          "count": 1,
+          "name": "Camera, wide lens version"
+        },
+        {
+          "thing": "screwdriver",
+          "count": 1,
+          "name": "Screws of the bracket's design"
+        }
+      ],
+      "do": [
+        "Camera on the seat, back against the ears. Bolt it.",
+        "Cable between the ears, into the box, to the switch."
+      ],
+      "done": "Level, and the lens is 513.2 mm above the floor.",
+      "details": [
+        {
+          "text": "Put the camera on the seat, its back against the two ears. Bolt it from below into its threads and to the ears, with the screws of the bracket's design.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Lead the camera cable from the plug at the back of the camera between the two ears, over the front top tube, down into the box, and along the left side of the floor to the network switch.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "The plug of the camera cable is about 7 mm above the top tube. If the cable rubs on it, use a cable with an angled M12 plug.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "The camera is level. Use a spirit level or a phone. The middle of the lens is 513.2 mm above the floor.",
+          "from": [
+            "design"
+          ]
+        }
+      ],
+      "frames": [
+        "camera-1"
+      ],
+      "es": {
+        "title": "Monta la cámara",
+        "do": [
+          "Cámara en su asiento, la parte trasera contra las orejas. Atorníllala.",
+          "Cable entre las orejas, dentro de la caja, hasta el switch."
+        ],
+        "done": "Nivelada, y la lente está a 513,2 mm del suelo."
+      }
+    },
+    {
+      "id": "lidar_plate",
+      "page": "fit_parts",
+      "at": "17",
+      "title": "Drill the shelf",
+      "who": [
+        "Mechanic"
+      ],
+      "need": [
+        {
+          "thing": "printer",
+          "count": 1,
+          "name": "Lidar plate, printed in PETG from its file"
+        },
+        {
+          "thing": "drill",
+          "count": 1,
+          "name": "Drill, 4.5 mm"
+        }
+      ],
+      "do": [
+        "Plate on the shelf, in the middle, nut pockets up.",
+        "Drill the shelf through the plate's two big holes."
+      ],
+      "done": "Two holes in the shelf, under the plate's.",
+      "details": [
+        {
+          "text": "The plate is 64.5 mm by 70 mm: it leaves about 2.8 mm of shelf in front of it and behind it, and 2.5 mm on each side. Clamp it there.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "The two holes for the M4 bolts are on the middle line, 32 mm apart. The plate is the template: drill 4.5 mm through steel, then take the plate off.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Print the plate from its file on the robot page, in PETG. The four small holes are for the lidar, countersunk from below; the two hex pockets on top hold the M4 nuts.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Nobody has printed the plate or tried it on the lidar yet.",
+          "from": [
+            "ours"
+          ]
+        }
+      ],
+      "frames": [
+        "lidar_plate-1"
+      ],
+      "es": {
+        "title": "Taladra la repisa",
+        "do": [
+          "Placa sobre la repisa, en el centro, con los alojamientos de las tuercas arriba.",
+          "Taladra la repisa a través de los dos agujeros grandes de la placa."
+        ],
+        "done": "Dos taladros en la repisa, bajo los de la placa."
+      }
+    },
+    {
+      "id": "lidar",
+      "page": "fit_parts",
+      "at": "18",
+      "title": "Fit the lidar",
+      "who": [
+        "Mechanic"
+      ],
+      "need": [
+        {
+          "thing": "lidar",
+          "count": 1,
+          "name": "Lidar, arrow to the front"
+        },
+        {
+          "thing": "cable_tie",
+          "name": "Cable ties, clear heat-shrink"
+        },
+        {
+          "thing": "bolt",
+          "count": 4,
+          "name": "M2.5 x 8 countersunk",
+          "gauge": "gauge-m2_5x8-countersunk"
+        },
+        {
+          "thing": "bolt",
+          "count": 2,
+          "name": "M4 x 10, washer, nut",
+          "gauge": "gauge-m4x10-hex-washer-nut"
+        }
+      ],
+      "do": [
+        "On the bench: an M4 nut in each pocket.",
+        "Then the lidar: four M2.5 from below.",
+        "Two M4 up through the shelf."
+      ],
+      "done": "Firm, arrow forward. No tip touches the lidar.",
+      "details": [
+        {
+          "text": "On the bench, put an M4 nut in each pocket on top of the plate first. The pockets are under the lidar: once the lidar is on, no nut goes in.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Then screw the lidar to its plate: four M2.5 x 8 countersunk screws from below, into the four threads under the lidar. They go 3 mm into it; the datasheet allows at most 4 mm.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Put the plate with the lidar on the shelf, arrow forward. From below: M4 x 10 with one washer, up through the shelf into the nut.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "The tip of an M4 x 10 ends 0.8 mm under the lidar. With two washers it would not fill the nut; with M4 x 12 and one washer it would touch the lidar. Take bolt length minus washers minus shelf: it must be 4.2 to 4.6 mm.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Lead its cable along the front bottom tube into the box and fix it with cable ties. Put clear heat-shrink around its small USB board.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "The lidar looks out at 215.8 mm above the floor. Nothing on the robot is in front of it.",
+          "from": [
+            "design"
+          ]
+        }
+      ],
+      "frames": [
+        "lidar-1",
+        "lidar-2"
+      ],
+      "bench": [
+        "lidar-1"
+      ],
+      "es": {
+        "title": "Monta el lidar",
+        "do": [
+          "En el banco: una tuerca M4 en cada alojamiento.",
+          "Después el lidar: cuatro M2,5 desde abajo.",
+          "Dos M4 hacia arriba a través de la repisa."
+        ],
+        "done": "Firme, flecha hacia delante. Ninguna punta toca el lidar."
+      }
+    },
+    {
+      "id": "supply",
+      "page": "fit_parts",
+      "at": "19",
+      "title": "The 24 V supply",
+      "who": [
+        "Mechanic",
+        "Electrician",
+        "Two people"
+      ],
+      "need": [
+        {
+          "thing": "supply",
+          "count": 1,
+          "name": "24 V supply, RSP-320-24"
+        },
+        {
+          "thing": "drill",
+          "count": 1,
+          "name": "Drill"
+        },
+        {
+          "thing": "bolt",
+          "count": 4,
+          "name": "M4 x 5 with 2 washers, from below",
+          "gauge": "gauge-m4x5-hex-2washers"
+        }
+      ],
+      "do": [
+        "Drill from the real supply, taken out.",
+        "Flat, terminals forward, bolted from below."
+      ],
+      "done": "Screws at most 3 mm deep. Vents free.",
+      "warn": [
+        "Cover stays on. Only an electrician opens it."
+      ],
+      "danger": {
+        "right": "Terminal cover stays on",
+        "wrong": "Cover off: mains inside"
+      },
+      "details": [
+        {
+          "text": "Take the places of the holes from the real supply. Drill the floor plate with the supply out of the robot. Lay it flat with its terminals to the front, and bolt it from below.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Leave the terminal cover on. Only a qualified electrician opens it, for the mains side.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "No screw goes more than 3 mm into the case. An M4 x 5 with 2 washers under its head, through the floor plate of 1 mm, goes 2.4 mm in; with one washer it would go too far. Nothing covers the openings of its case.",
+          "from": [
+            "design"
+          ]
+        }
+      ],
+      "frames": [
+        "supply-1"
+      ],
+      "es": {
+        "title": "La fuente de 24 V",
+        "do": [
+          "Taladra según la fuente real, sacada del robot.",
+          "Plana, terminales hacia delante, atornillada desde abajo."
+        ],
+        "done": "Tornillos de 3 mm de profundidad como mucho. Rejillas libres.",
+        "warn": [
+          "La tapa queda puesta. Solo un electricista la abre."
+        ],
+        "danger": {
+          "right": "La tapa de terminales queda puesta",
+          "wrong": "Sin tapa: red eléctrica dentro"
+        }
+      }
+    },
+    {
+      "id": "rail",
+      "page": "fit_parts",
+      "at": "20",
+      "title": "The control rail",
+      "who": [
+        "Mechanic"
+      ],
+      "need": [
+        {
+          "thing": "din_rail",
+          "count": 1,
+          "name": "DIN rail, 150 mm"
+        },
+        {
+          "thing": "can_adapter",
+          "count": 1,
+          "name": "USB-CAN adapter"
+        }
+      ],
+      "do": [
+        "Rail along the right side, screwed to the floor.",
+        "Rear to front: terminal blocks, USB-CAN adapter."
+      ],
+      "done": "Everything on the rail is 15 mm or more from the earth stud.",
+      "details": [
+        {
+          "text": "Cut the rail to 150 mm and screw it to the floor plate, along the right side.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "From the rear to the front: the terminal blocks with their end plates, the USB-CAN adapter.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Which screws hold the DIN rail is not decided yet.",
+          "from": [
+            "design"
+          ]
+        }
+      ],
+      "frames": [
+        "rail-1"
+      ],
+      "es": {
+        "title": "El carril de control",
+        "do": [
+          "Carril a lo largo del lado derecho, atornillado al suelo.",
+          "De atrás hacia delante: bornas, adaptador USB-CAN."
+        ],
+        "done": "Todo lo del carril está a 15 mm o más del borne de tierra."
+      }
+    },
+    {
+      "id": "power_parts",
+      "page": "fit_parts",
+      "at": "21",
+      "title": "Fuses and studs",
+      "who": [
+        "Electrician"
+      ],
+      "need": [
+        {
+          "thing": "fuse",
+          "count": 3,
+          "name": "Fuse holder, 30 A fuse"
+        },
+        {
+          "thing": "studs",
+          "count": 2,
+          "name": "Studs + and -, with covers"
+        }
+      ],
+      "do": [
+        "Fuse holders: beside +V (short wire), and by each driver.",
+        "The two studs. Mark them + and -."
+      ],
+      "done": "The studs cannot touch each other or the frame.",
+      "details": [
+        {
+          "text": "Put the fuse holder beside the +V terminal of the supply, so that the wire before the fuse is short. The fuse comes first, right after the supply.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Then the two studs. Mark them + and -. Both have a cover or a cap when the wires are on. There is no relay: the AC button of the Anker is the stop.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "The two studs cannot touch each other or the frame, also when a lug turns.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Each motor driver has its own fuse of 30 A, after the + stud: one holder beside the front end of each driver. The fuse beside the supply stays: it protects the wires to the studs.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "How the fuses and the studs are fixed to the floor plate is not decided yet.",
+          "from": [
+            "design"
+          ]
+        }
+      ],
+      "frames": [
+        "power_parts-1",
+        "power_parts-2",
+        "power_parts-3"
+      ],
+      "es": {
+        "title": "Fusibles y bornes",
+        "do": [
+          "Portafusibles: junto a +V (cable corto) y junto a cada controlador.",
+          "Los dos bornes. Marcarlos + y -."
+        ],
+        "done": "Los bornes no pueden tocarse entre sí ni tocar el bastidor."
+      }
+    },
+    {
+      "id": "drivers",
+      "page": "fit_parts",
+      "at": "22",
+      "title": "Motor drivers",
+      "who": [
+        "Mechanic"
+      ],
+      "need": [
+        {
+          "thing": "driver",
+          "count": 2,
+          "name": "Motor driver in the enclosure of the kit"
+        },
+        {
+          "thing": "resistor",
+          "count": 2,
+          "name": "Brake resistor, one per driver"
+        },
+        {
+          "thing": "isolator",
+          "count": 1,
+          "name": "USB isolator"
+        }
+      ],
+      "do": [
+        "Each driver beside its own wheel.",
+        "Its brake resistor beside it, flat on steel."
+      ],
+      "done": "No cable touches a brake resistor.",
+      "warn": [
+        "USB to a powered driver only through the isolator."
+      ],
+      "details": [
+        {
+          "text": "Put each motor driver in the enclosure of the kit, and on the side of its wheel.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Screw one brake resistor beside each driver. It lies flat on the steel with its whole surface, because the plate takes the heat away.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Each driver has its own resistor. Two drivers never share one. The set has eight, you use two. They get hot.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "The USB plug of a motor driver is not isolated. A driver that has 24 V gets a USB cable only through the USB isolator.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "Which screws hold the brake resistors, and how the drivers are fixed, is not decided yet.",
+          "from": [
+            "design"
+          ]
+        }
+      ],
+      "frames": [
+        "drivers-1",
+        "drivers-2"
+      ],
+      "es": {
+        "title": "Controladores de motor",
+        "do": [
+          "Cada controlador junto a su propia rueda.",
+          "Su resistencia de frenado al lado, plana sobre el acero."
+        ],
+        "done": "Ningún cable toca una resistencia de frenado.",
+        "warn": [
+          "USB a un controlador con corriente solo a través del aislador."
+        ]
+      }
+    },
+    {
+      "id": "computer",
+      "page": "fit_parts",
+      "at": "23",
+      "title": "The computer",
+      "who": [
+        "Mechanic"
+      ],
+      "need": [
+        {
+          "thing": "computer",
+          "count": 1,
+          "name": "Computer"
+        },
+        {
+          "thing": "strap",
+          "count": 1,
+          "name": "Dual Lock tape, strap, two cable-tie bases"
+        }
+      ],
+      "do": [
+        "Computer: Dual Lock tape and a strap."
+      ],
+      "done": "You reach the connectors; air reaches the fan.",
+      "details": [
+        {
+          "text": "Fix the computer with Dual Lock tape, and with a strap through two cable-tie bases, on the left side of the battery.",
+          "from": [
+            "design"
+          ]
+        }
+      ],
+      "frames": [
+        "computer-1"
+      ],
+      "es": {
+        "title": "El ordenador",
+        "do": [
+          "Ordenador: cinta Dual Lock y una correa."
+        ],
+        "done": "Llegas a los conectores; el aire llega al ventilador."
+      }
+    },
+    {
+      "id": "network",
+      "page": "fit_parts",
+      "at": "24",
+      "title": "Network switch",
+      "who": [
+        "Mechanic"
+      ],
+      "need": [
+        {
+          "thing": "network_switch",
+          "count": 1,
+          "name": "Network switch with PoE+"
+        }
+      ],
+      "do": [
+        "Switch behind the computer, at the rear."
+      ],
+      "done": "It sits where the floor plan shows it.",
+      "details": [
+        {
+          "text": "Put the switch behind the computer, at the rear.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "How the network switch is fixed to the floor plate is not decided yet.",
+          "from": [
+            "design"
+          ]
+        }
+      ],
+      "frames": [
+        "network-1"
+      ],
+      "es": {
+        "title": "Switch de red",
+        "do": [
+          "Switch detrás del ordenador, en la parte trasera."
+        ],
+        "done": "Está donde lo muestra el plano del suelo."
+      }
+    },
+    {
+      "id": "adapters",
+      "page": "fit_parts",
+      "at": "25",
+      "title": "AC adapters",
+      "who": [
+        "Mechanic"
+      ],
+      "need": [
+        {
+          "thing": "adapter",
+          "count": 2,
+          "name": "AC adapter: computer, network switch"
+        },
+        {
+          "thing": "adapter",
+          "count": 1,
+          "name": "Double socket adapter"
+        }
+      ],
+      "do": [
+        "Three adapters along the left side. Nothing plugged in."
+      ],
+      "done": "The double adapter fits the battery outlet beside the first plug.",
+      "details": [
+        {
+          "text": "Put the three adapters along the left side. Do not plug them in yet.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "The double adapter fits in the outlet of the battery beside the walls of the box and the first plug.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "In the US: The double adapter and the mains cord have another plug. Take the ones that fit the sockets of your battery.",
+          "from": [
+            "design"
+          ]
+        }
+      ],
+      "frames": [
+        "adapters-1"
+      ],
+      "es": {
+        "title": "Adaptadores de corriente",
+        "do": [
+          "Tres adaptadores a lo largo del lado izquierdo. Nada enchufado."
+        ],
+        "done": "El adaptador doble cabe en la toma de la batería junto al primer enchufe."
+      }
+    },
+    {
+      "id": "cables",
+      "page": "fit_parts",
+      "at": "27",
+      "title": "Cable routes",
+      "who": [
+        "Mechanic"
+      ],
+      "need": [
+        {
+          "thing": "cable_tie",
+          "name": "Cable-tie bases, ties, spiral wrap"
+        },
+        {
+          "thing": "grommet",
+          "name": "A grommet for every hole"
+        }
+      ],
+      "do": [
+        "Motor cables flat along the sides, 50 mm loop.",
+        "Tie every cable down; grommet in every hole."
+      ],
+      "done": "Wheels and casters turn all round; no cable touches them.",
+      "details": [
+        {
+          "text": "Lead each motor cable from the hole in the floor plate back along its side, flat on the floor, to its driver. Put spiral wrap around it and leave a loop of 50 mm.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Screw cable-tie bases to the floor plate where cables run, and tie every cable down. Put a grommet in every hole that a cable goes through.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "The battery still comes out from above without moving a cable.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Now connect everything, one cable at a time, on the page about the wiring. The battery comes after that, on a page of its own.",
+          "from": [
+            "design"
+          ],
+          "link": "wiring"
+        }
+      ],
+      "frames": [
+        "cables-1"
+      ],
+      "es": {
+        "title": "Recorrido de los cables",
+        "do": [
+          "Cables del motor planos a lo largo de los lados, bucle de 50 mm.",
+          "Ata cada cable; pasacables en cada agujero."
+        ],
+        "done": "Las ruedas y las ruedas locas giran del todo; ningún cable las toca."
+      }
+    },
+    {
+      "id": "battery",
+      "page": "fit_battery",
+      "at": "28",
+      "title": "The battery",
+      "who": [
+        "Mechanic"
+      ],
+      "need": [
+        {
+          "thing": "battery",
+          "count": 1,
+          "name": "Anker, off and unplugged"
+        },
+        {
+          "thing": "strap",
+          "count": 1,
+          "name": "Rubber pad and strap"
+        },
+        {
+          "thing": "bolt",
+          "count": 2,
+          "name": "M5"
+        }
+      ],
+      "do": [
+        "Pad on the floor, battery upright over the axle.",
+        "Strap it to the two loops."
+      ],
+      "done": "A push does not move it.",
+      "warn": [
+        "Off and unplugged until the first power test."
+      ],
+      "open": [
+        {
+          "name": "Battery: confirm the C300 AC datasheet mass and size",
+          "value": "Not decided yet"
+        }
+      ],
+      "details": [
+        {
+          "text": "Lay the rubber pad on the floor plate. It is about 3 mm thick. Put the battery on it, upright, over the drive axle. It goes in from above, through the open top.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Put the strap over it and fix it to the two loops, one on each side. Where the two loops go is not decided yet.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "It does not move when you push it or when you brake the robot by hand. You can reach its button and its outlets.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "Keep the battery switched off and unplugged until the first power test. Go on with the first power test, and do not skip a check.",
+          "from": [
+            "ours"
+          ],
+          "link": "first_power"
+        },
+        {
+          "text": "In the US: The battery is another version. It gives 120 V, 60 Hz and at most 2.5 A, which is 300 W. Measure its size too.",
+          "from": [
+            "design"
+          ]
+        }
+      ],
+      "frames": [
+        "battery-1"
+      ],
+      "es": {
+        "title": "La batería",
+        "do": [
+          "Almohadilla en el suelo, batería de pie sobre el eje.",
+          "Átala con la correa a las dos anillas."
+        ],
+        "done": "Un empujón no la mueve.",
+        "warn": [
+          "Apagada y desenchufada hasta la primera prueba con corriente."
+        ]
+      }
+    },
+    {
+      "id": "open_top",
+      "page": "fit_battery",
+      "at": "29",
+      "title": "Leave the top open",
+      "who": [
+        "Mechanic"
+      ],
+      "need": [
+        {
+          "thing": "plate",
+          "name": "Nothing yet: the panels are not designed"
+        }
+      ],
+      "do": [
+        "Leave the top open until the first drive."
+      ],
+      "done": "Nothing lies on the open top.",
+      "warn": [
+        "The open top carries nothing. Keep hands out."
+      ],
+      "details": [
+        {
+          "text": "The top plate, the cover and the panels around the box are not designed yet. Do it after the first drive.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "The rivet nuts, the thumb screws and the mesh are for the side panels, which come later. You do not need to buy them now.",
+          "from": [
+            "design"
+          ]
+        },
+        {
+          "text": "The open top is not a load surface. Nothing goes on it until a plate is designed and bolted on.",
+          "from": [
+            "ours"
+          ]
+        },
+        {
+          "text": "Nothing covers the electronics. Nobody reaches into the box while the battery is on.",
+          "from": [
+            "ours"
+          ]
+        }
+      ],
+      "frames": [
+        "open_top-1"
+      ],
+      "es": {
+        "title": "Deja abierta la parte superior",
+        "do": [
+          "Deja la parte superior abierta hasta la primera marcha."
+        ],
+        "done": "No hay nada sobre la parte superior abierta.",
+        "warn": [
+          "La parte superior abierta no lleva nada. No metas las manos."
+        ]
+      }
+    }
+  ]
+}

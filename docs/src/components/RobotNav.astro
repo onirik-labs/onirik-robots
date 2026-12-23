@@ -1,0 +1,24 @@
+---
+// The two pages about the robot, below the bar: the 3D view and the drawings. Layout and size are the same on both, so nothing moves when one changes.
+// The links take along what is chosen, and the language of the drawings. Only the page with the drawings has both languages.
+import T from './drawings/T.astro';
+import { at } from '../scripts/paths.ts';
+interface Props { current: 'robot' | 'drawings' }
+const { current } = Astro.props;
+const here = (page: string) => (page === current ? 'page' : undefined);
+---
+<nav class="robot-nav" aria-label="Robot">
+  <ul>
+    <li><a href={at('')} data-carry="config part lang" aria-current={here('robot')}>{current === 'drawings' ? <T en="3D view" /> : '3D view'}</a></li>
+    <li><a href={at('drawings/')} data-carry="config part lang" aria-current={here('drawings')}>{current === 'drawings' ? <T en="Drawings" /> : 'Drawings'}</a></li>
+  </ul>
+</nav>
+<style>
+  .robot-nav { padding: 0 var(--side); border-bottom: 1px solid var(--oni-line); }
+  ul { display: flex; gap: 1.75rem; margin: 0; padding: 0; list-style: none; }
+  a { position: relative; display: flex; align-items: center; min-width: 2.75rem; height: 2.75rem; color: var(--oni-ink-2); font: 600 0.9375rem/1 var(--oni-font-body); white-space: nowrap; text-decoration: none; transition: color 0.2s; }
+  a:hover { color: var(--oni-accent); }
+  a[aria-current] { color: var(--oni-ink); }
+  a[aria-current]::after { content: ''; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--oni-logo); }
+  a:focus-visible { outline-offset: -4px; border-radius: 4px; }
+</style>

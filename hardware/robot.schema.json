@@ -1,0 +1,563 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Onirik V0 robot description",
+  "description": "Shape of hardware/robot.yaml. References between blocks are checked by make validate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "name",
+    "version",
+    "revision",
+    "frame",
+    "drive",
+    "casters",
+    "power",
+    "compute",
+    "mounts",
+    "components",
+    "sensors",
+    "interfaces",
+    "modules",
+    "measured",
+    "simulation"
+  ],
+  "properties": {
+    "schema": {"const": 1},
+    "name": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "pattern": "^v[0-9]+$"},
+    "revision": {"type": "string", "minLength": 1},
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "material", "length_m", "width_m", "height_m", "tube_m", "tube_wall_m", "underside_front_m", "floor_plate_rear_m", "mass", "bom", "floor_plate", "under_frame", "end_caps"],
+      "properties": {
+        "status": {"$ref": "#/$defs/status"},
+        "material": {"type": "string", "minLength": 1},
+        "length_m": {"$ref": "#/$defs/size"},
+        "width_m": {"$ref": "#/$defs/size"},
+        "height_m": {"$ref": "#/$defs/size"},
+        "tube_m": {"$ref": "#/$defs/size"},
+        "tube_wall_m": {"$ref": "#/$defs/size"},
+        "underside_front_m": {"$ref": "#/$defs/size"},
+        "floor_plate_rear_m": {"$ref": "#/$defs/size"},
+        "mass": {"$ref": "#/$defs/mass"},
+        "bom": {"$ref": "#/$defs/bom"},
+        "floor_plate": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "length_m", "width_m", "thickness_m", "corner_notch_m", "mass", "bom"],
+          "properties": {
+            "status": {"$ref": "#/$defs/status"},
+            "length_m": {"$ref": "#/$defs/size"},
+            "width_m": {"$ref": "#/$defs/size"},
+            "thickness_m": {"$ref": "#/$defs/size"},
+            "corner_notch_m": {"$ref": "#/$defs/size"},
+            "mass": {"$ref": "#/$defs/mass"},
+            "bom": {"$ref": "#/$defs/bom"}
+          }
+        },
+        "under_frame": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "length_m", "gap_m", "middle", "mass", "bom", "spacer"],
+          "properties": {
+            "status": {"$ref": "#/$defs/status"},
+            "length_m": {"$ref": "#/$defs/size"},
+            "gap_m": {"$ref": "#/$defs/size"},
+            "middle": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["status", "x_m"],
+              "properties": {"status": {"$ref": "#/$defs/status"}, "x_m": {"$ref": "#/$defs/number"}}
+            },
+            "mass": {"$ref": "#/$defs/mass"},
+            "bom": {"$ref": "#/$defs/bom"},
+            "spacer": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["status", "per_cross", "size_m", "mass"],
+              "properties": {
+                "status": {"$ref": "#/$defs/status"},
+                "per_cross": {"enum": [2, 3]},
+                "size_m": {"$ref": "#/$defs/size3"},
+                "mass": {"$ref": "#/$defs/mass"}
+              }
+            }
+          }
+        },
+        "end_caps": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "material", "head_m", "plug_m", "mass", "bom"],
+          "properties": {
+            "status": {"$ref": "#/$defs/status"},
+            "material": {"type": "string", "minLength": 1},
+            "head_m": {"$ref": "#/$defs/size"},
+            "plug_m": {"$ref": "#/$defs/size"},
+            "mass": {"$ref": "#/$defs/mass"},
+            "bom": {"$ref": "#/$defs/bom"}
+          }
+        }
+      }
+    },
+    "drive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "type", "axle_x_m", "wheel_gap_m", "torque_limit_nm", "wheel", "wheel_bracket", "wheel_clamp"],
+      "properties": {
+        "status": {"$ref": "#/$defs/status"},
+        "type": {"enum": ["differential"]},
+        "axle_x_m": {"$ref": "#/$defs/number"},
+        "wheel_gap_m": {"$ref": "#/$defs/size"},
+        "torque_limit_nm": {"$ref": "#/$defs/size"},
+        "wheel": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "model", "diameter_m", "width_m", "mass", "bolt_circle_m", "bom"],
+          "properties": {
+            "status": {"$ref": "#/$defs/status"},
+            "model": {"type": "string", "minLength": 1},
+            "diameter_m": {"$ref": "#/$defs/size"},
+            "width_m": {"$ref": "#/$defs/size"},
+            "mass": {"$ref": "#/$defs/mass"},
+            "bolt_circle_m": {"$ref": "#/$defs/size"},
+            "bom": {"$ref": "#/$defs/bom"}
+          }
+        },
+        "wheel_bracket": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "width_m", "drop_m", "side_m", "thickness_m", "slot_m", "mass", "bom"],
+          "properties": {
+            "status": {"$ref": "#/$defs/status"},
+            "width_m": {"$ref": "#/$defs/size"},
+            "drop_m": {"$ref": "#/$defs/size"},
+            "side_m": {"$ref": "#/$defs/size"},
+            "thickness_m": {"$ref": "#/$defs/size"},
+            "slot_m": {"$ref": "#/$defs/size2"},
+            "mass": {"$ref": "#/$defs/mass"},
+            "bom": {"$ref": "#/$defs/bom"}
+          }
+        },
+        "wheel_clamp": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "size_m", "gap_m", "hole_m", "mass", "bom"],
+          "properties": {
+            "status": {"$ref": "#/$defs/status"},
+            "size_m": {"$ref": "#/$defs/size3"},
+            "gap_m": {"$ref": "#/$defs/size"},
+            "hole_m": {"$ref": "#/$defs/size"},
+            "mass": {"$ref": "#/$defs/mass"},
+            "bom": {"$ref": "#/$defs/bom"}
+          }
+        }
+      }
+    },
+    "casters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "model",
+        "height_m",
+        "bom",
+        "bolt_pattern_m",
+        "plate_m",
+        "wheel",
+        "fork",
+        "pad",
+        "pivot"
+      ],
+      "properties": {
+        "status": {"$ref": "#/$defs/status"},
+        "model": {"type": "string", "minLength": 1},
+        "height_m": {"$ref": "#/$defs/size"},
+        "bom": {"$ref": "#/$defs/bom"},
+        "bolt_pattern_m": {
+          "anyOf": [
+            {"$ref": "#/$defs/tbd"},
+            {"type": "array", "items": {"$ref": "#/$defs/size"}, "minItems": 2, "maxItems": 2}
+          ]
+        },
+        "plate_m": {"type": "array", "items": {"$ref": "#/$defs/size"}, "minItems": 2, "maxItems": 2},
+        "wheel": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "diameter_m", "width_m", "mass"],
+          "properties": {
+            "status": {"$ref": "#/$defs/status"},
+            "diameter_m": {"$ref": "#/$defs/size"},
+            "width_m": {"$ref": "#/$defs/size"},
+            "mass": {"$ref": "#/$defs/mass"}
+          }
+        },
+        "fork": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "size_m", "trail_m", "mass"],
+          "properties": {
+            "status": {"$ref": "#/$defs/status"},
+            "size_m": {"$ref": "#/$defs/size3"},
+            "trail_m": {"$ref": "#/$defs/size"},
+            "mass": {"$ref": "#/$defs/mass"}
+          }
+        },
+        "pad": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "size_m", "from_rear_m", "from_side_m", "mass", "bom"],
+          "properties": {
+            "status": {"$ref": "#/$defs/status"},
+            "size_m": {"$ref": "#/$defs/size3"},
+            "from_rear_m": {"$ref": "#/$defs/size"},
+            "from_side_m": {"$ref": "#/$defs/size"},
+            "mass": {"$ref": "#/$defs/mass"},
+            "bom": {"$ref": "#/$defs/bom"}
+          }
+        },
+        "pivot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "x_m", "y_m"],
+          "properties": {
+            "status": {"$ref": "#/$defs/status"},
+            "x_m": {"$ref": "#/$defs/number"},
+            "y_m": {"$ref": "#/$defs/size"}
+          }
+        }
+      }
+    },
+    "power": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "battery_model",
+        "battery_energy_wh",
+        "battery_output_v_ac",
+        "battery_output_w",
+        "supply_model",
+        "supply_output_v_dc",
+        "supply_output_a"
+      ],
+      "properties": {
+        "status": {"$ref": "#/$defs/status"},
+        "battery_model": {"type": "string", "minLength": 1},
+        "battery_energy_wh": {"$ref": "#/$defs/size"},
+        "battery_output_v_ac": {"$ref": "#/$defs/size"},
+        "battery_output_w": {"$ref": "#/$defs/size"},
+        "supply_model": {"type": "string", "minLength": 1},
+        "supply_output_v_dc": {"$ref": "#/$defs/size"},
+        "supply_output_a": {"$ref": "#/$defs/size"}
+      }
+    },
+    "compute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "model", "network"],
+      "properties": {
+        "status": {"$ref": "#/$defs/status"},
+        "model": {"type": "string", "minLength": 1},
+        "network": {"type": "string", "minLength": 1}
+      }
+    },
+    "mounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lidar_shelf", "camera_shelf", "camera_bracket_printed"],
+      "properties": {
+        "lidar_shelf": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "width_m", "out_m", "height_m", "thickness_m", "mass", "bom"],
+          "properties": {
+            "status": {"$ref": "#/$defs/status"},
+            "width_m": {"$ref": "#/$defs/size"},
+            "out_m": {"$ref": "#/$defs/size"},
+            "height_m": {"$ref": "#/$defs/size"},
+            "thickness_m": {"$ref": "#/$defs/size"},
+            "mass": {"$ref": "#/$defs/mass"},
+            "bom": {"$ref": "#/$defs/bom"}
+          }
+        },
+        "camera_shelf": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "width_m", "out_m", "drop_m", "thickness_m", "mass", "bom", "holes"],
+          "properties": {
+            "status": {"$ref": "#/$defs/status"},
+            "width_m": {"$ref": "#/$defs/size"},
+            "out_m": {"$ref": "#/$defs/size"},
+            "drop_m": {"$ref": "#/$defs/size"},
+            "thickness_m": {"$ref": "#/$defs/size"},
+            "mass": {"$ref": "#/$defs/mass"},
+            "bom": {"$ref": "#/$defs/bom"},
+            "holes": {
+              "anyOf": [
+                {"$ref": "#/$defs/tbd"},
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["status", "pitch_m", "hole_m"],
+                  "properties": {
+                    "status": {"$ref": "#/$defs/status"},
+                    "pitch_m": {"$ref": "#/$defs/size2"},
+                    "hole_m": {"$ref": "#/$defs/size"}
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "camera_bracket_printed": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "external", "size_m", "mount", "mass", "bom", "plate_m", "wall_m", "wall_height_m", "ear_m", "ear_y_m"],
+          "properties": {
+            "status": {"$ref": "#/$defs/status"},
+            "external": {"const": true},
+            "size_m": {"$ref": "#/$defs/size3"},
+            "mount": {"$ref": "#/$defs/mount"},
+            "mass": {"$ref": "#/$defs/mass"},
+            "bom": {"$ref": "#/$defs/bom"},
+            "plate_m": {"$ref": "#/$defs/size"},
+            "wall_m": {"$ref": "#/$defs/size"},
+            "wall_height_m": {"$ref": "#/$defs/size"},
+            "ear_m": {"$ref": "#/$defs/size2"},
+            "ear_y_m": {"$ref": "#/$defs/size"}
+          }
+        },
+        "lidar_plate_printed": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "size_m", "mount", "mass", "bom", "lidar_holes", "shelf_bolts"],
+          "properties": {
+            "status": {"$ref": "#/$defs/status"},
+            "size_m": {"$ref": "#/$defs/size3"},
+            "mount": {"$ref": "#/$defs/mount"},
+            "mass": {"$ref": "#/$defs/mass"},
+            "bom": {"$ref": "#/$defs/bom"},
+            "lidar_holes": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["status", "pitch_m", "hole_m", "head_m", "head_depth_m"],
+              "properties": {"status": {"$ref": "#/$defs/status"}, "pitch_m": {"$ref": "#/$defs/size"}, "hole_m": {"$ref": "#/$defs/size"}, "head_m": {"$ref": "#/$defs/size"}, "head_depth_m": {"$ref": "#/$defs/size"}}
+            },
+            "shelf_bolts": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["status", "pitch_m", "hole_m", "nut_m", "nut_depth_m"],
+              "properties": {"status": {"$ref": "#/$defs/status"}, "pitch_m": {"$ref": "#/$defs/size"}, "hole_m": {"$ref": "#/$defs/size"}, "nut_m": {"$ref": "#/$defs/size"}, "nut_depth_m": {"$ref": "#/$defs/size"}}
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "system", "status", "size_m", "mount", "mass", "bom"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "system": {"$ref": "#/$defs/system"},
+          "status": {"$ref": "#/$defs/status"},
+          "solid": {"type": "boolean"},
+          "note": {"type": "string", "minLength": 1},
+          "size_m": {"$ref": "#/$defs/size3"},
+          "mount": {"$ref": "#/$defs/mount"},
+          "mass": {"$ref": "#/$defs/mass"},
+          "bom": {"$ref": "#/$defs/bom"}
+        }
+      },
+      "minProperties": 1
+    },
+    "sensors": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "type", "model", "status", "mount", "frame_xyz_m", "bom", "housing", "sim"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "type": {"enum": ["lidar_2d", "lidar_3d", "rgbd"]},
+          "model": {"type": "string", "minLength": 1},
+          "status": {"$ref": "#/$defs/status"},
+          "mount": {"$ref": "#/$defs/mount"},
+          "frame_xyz_m": {"$ref": "#/$defs/vector"},
+          "bom": {"$ref": "#/$defs/bom"},
+          "housing": {
+            "type": "object",
+            "propertyNames": {"$ref": "#/$defs/id"},
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["status", "name", "shape", "size_m", "xyz_m", "mass"],
+              "properties": {
+                "status": {"$ref": "#/$defs/status"},
+                "name": {"type": "string", "minLength": 1},
+                "shape": {"enum": ["box", "cylinder"]},
+                "size_m": {"$ref": "#/$defs/size3"},
+                "xyz_m": {"$ref": "#/$defs/vector"},
+                "mass": {"$ref": "#/$defs/mass"}
+              }
+            },
+            "minProperties": 1
+          },
+          "sim": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status"],
+            "properties": {
+              "status": {"$ref": "#/$defs/status"},
+              "rays": {"anyOf": [{"$ref": "#/$defs/tbd"}, {"type": "integer", "minimum": 1}]},
+              "range_m": {"$ref": "#/$defs/size"},
+              "hfov_deg": {"$ref": "#/$defs/size"},
+              "vfov_deg": {"$ref": "#/$defs/size"}
+            }
+          }
+        }
+      }
+    },
+    "interfaces": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "name", "seat"],
+        "properties": {
+          "status": {"$ref": "#/$defs/status"},
+          "name": {"type": "string", "minLength": 1},
+          "seat": {"enum": ["above", "flush"]}
+        }
+      }
+    },
+    "modules": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z][a-z0-9]*$"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "availability", "interface", "parts"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "availability": {"enum": ["available", "planned", "concept"]},
+          "interface": {"$ref": "#/$defs/id"},
+          "parts": {
+            "type": "object",
+            "propertyNames": {"$ref": "#/$defs/id"},
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "status", "material", "size_m", "mass", "bom"],
+              "properties": {
+                "name": {"type": "string", "minLength": 1},
+                "status": {"$ref": "#/$defs/status"},
+                "material": {"type": "string", "minLength": 1},
+                "size_m": {"$ref": "#/$defs/size3"},
+                "mass": {"$ref": "#/$defs/mass"},
+                "bom": {"$ref": "#/$defs/bom"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "measured": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chassis", "cut_list"],
+      "properties": {
+        "cut_list": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "date", "tubes_m"],
+          "properties": {
+            "status": {"const": "measured"},
+            "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+            "tubes_m": {
+              "type": "array",
+              "minItems": 1,
+              "items": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "integer", "minimum": 1}], "minItems": 2, "maxItems": 2}
+            }
+          }
+        },
+        "chassis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "date", "kg"],
+          "properties": {
+            "status": {"const": "measured"},
+            "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+            "kg": {"$ref": "#/$defs/size"}
+          }
+        }
+      }
+    },
+    "simulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "timestep_s", "wheel_speed_gain", "wheel", "caster_wheel", "caster_swivel"],
+      "properties": {
+        "status": {"$ref": "#/$defs/status"},
+        "timestep_s": {"$ref": "#/$defs/size"},
+        "wheel_speed_gain": {"$ref": "#/$defs/size"},
+        "wheel": {"$ref": "#/$defs/joint"},
+        "caster_wheel": {"$ref": "#/$defs/joint"},
+        "caster_swivel": {"$ref": "#/$defs/joint"}
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "status": {"enum": ["design", "datasheet", "listing", "estimate", "measured"]},
+    "system": {"enum": ["frame", "drive", "power", "compute", "sensors", "covers"]},
+    "tbd": {"const": "TBD"},
+    "number": {"anyOf": [{"$ref": "#/$defs/tbd"}, {"type": "number"}]},
+    "size": {"anyOf": [{"$ref": "#/$defs/tbd"}, {"type": "number", "exclusiveMinimum": 0}]},
+    "zero_or_more": {"anyOf": [{"$ref": "#/$defs/tbd"}, {"type": "number", "minimum": 0}]},
+    "size2": {
+      "anyOf": [{"$ref": "#/$defs/tbd"}, {"type": "array", "items": {"$ref": "#/$defs/size"}, "minItems": 2, "maxItems": 2}]
+    },
+    "size3": {
+      "anyOf": [{"$ref": "#/$defs/tbd"}, {"type": "array", "items": {"$ref": "#/$defs/size"}, "minItems": 3, "maxItems": 3}]
+    },
+    "vector": {
+      "anyOf": [{"$ref": "#/$defs/tbd"}, {"type": "array", "items": {"$ref": "#/$defs/number"}, "minItems": 3, "maxItems": 3}]
+    },
+    "mount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parent", "xyz_m", "rpy_deg"],
+      "properties": {"parent": {"$ref": "#/$defs/id"}, "xyz_m": {"$ref": "#/$defs/vector"}, "rpy_deg": {"$ref": "#/$defs/vector"}, "status": {"$ref": "#/$defs/status"}}
+    },
+    "mass": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {"$ref": "#/$defs/status"},
+        "kg": {"$ref": "#/$defs/size"},
+        "density_kg_m3": {"$ref": "#/$defs/size"}
+      },
+      "oneOf": [{"required": ["kg"]}, {"required": ["density_kg_m3"]}]
+    },
+    "bom": {"type": "array", "items": {"$ref": "#/$defs/id"}, "minItems": 1, "uniqueItems": true},
+    "joint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["damping", "friction_loss"],
+      "properties": {
+        "friction": {"type": "array", "items": {"$ref": "#/$defs/zero_or_more"}, "minItems": 3, "maxItems": 3},
+        "damping": {"$ref": "#/$defs/zero_or_more"},
+        "friction_loss": {"$ref": "#/$defs/zero_or_more"}
+      }
+    }
+  }
+}

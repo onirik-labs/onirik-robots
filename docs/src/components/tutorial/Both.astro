@@ -1,0 +1,11 @@
+---
+// A text of a step in English and, if there is one, in Spanish. Without JavaScript only the English shows; the language buttons of the
+// tutorial swap them. The Spanish comes from the tutorials of hardware/assembly/es.yaml, and nobody has checked it yet.
+import { inline } from '../../scripts/inline.ts';
+interface Props {
+  en: string;
+  es?: string | undefined;
+}
+const { en, es } = Astro.props;
+---
+{es ? <><span data-en set:html={inline(en)} /><span data-es lang="es" hidden set:html={inline(es)} /></> : <span set:html={inline(en)} />}

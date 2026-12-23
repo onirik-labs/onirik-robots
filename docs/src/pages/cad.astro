@@ -1,0 +1,18 @@
+---
+// The old address of the page with the drawings. Links to it are out in the world, with ?config= and ?part=, so it stays and sends them on.
+import { at } from '../scripts/paths.ts';
+const to = at('drawings/');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Onirik V0 drawings</title>
+    <link rel="canonical" href={new URL(to, Astro.site)} />
+    <script is:inline>location.replace('../drawings/' + location.search + location.hash);</script>
+    <noscript><meta http-equiv="refresh" content={`0; url=${to}`} /></noscript>
+  </head>
+  <body><p>This page is now at <a href={to}>Drawings</a>.</p></body>
+</html>

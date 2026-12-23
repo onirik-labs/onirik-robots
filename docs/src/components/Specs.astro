@@ -1,0 +1,23 @@
+---
+// The specs table, from docs/src/data/robot.json.
+import robot from '../data/robot.json';
+import StatusPill from './StatusPill.astro';
+import { quantity, statusLabel } from '../scripts/format.ts';
+const groups = [...new Set(robot.specs.map((s) => s.group))];
+---
+<p>{robot.name} {robot.version.toUpperCase()}, revision {robot.revision}, without modules.</p>
+{groups.map((group) => (
+  <h2>{group}</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Value</th><th>Source</th></tr></thead>
+    <tbody>
+      {robot.specs.filter((s) => s.group === group).map((s) => <tr><td>{s.label}</td><td><span class={s.unit ? 'q' : undefined}>{quantity(s)}</span>{s.datasheets.map((d) => <><br /><small><a href={d.url}>{d.label}</a></small></>)}</td><td><StatusPill status={s.status} /></td></tr>)}
+    </tbody>
+  </table>
+))}
+<h2>Source of each number</h2>
+<ul>{Object.entries(robot.statuses).map(([id, text]) => <li><strong>{statusLabel(id)}</strong>: {text}</li>)}</ul>
+
+<style>
+  .q { white-space: nowrap; } /* a number and its unit stay on one line, also on a phone. A value without a unit is a name, and a name may break */
+</style>

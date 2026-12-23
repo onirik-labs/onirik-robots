@@ -1,0 +1,23 @@
+---
+// The tests of the motor drivers, <MotorTest page="motor_test" /> or <MotorTest page="table_tests" />: a wheel turns, so the order of the steps is part of the safety. Next never waits: the numbers only help a person keep track. Everything that it says is in hardware/assembly/motor-test.yaml.
+// The steps and the numbers are those of components/tutorial; the names that the browser keeps stay those of the first page.
+import motorTest from '../../data/motor-test.json';
+import Tutorial from '../tutorial/Tutorial.astro';
+import type { Step } from '../tutorial/types.ts';
+const { page } = Astro.props as { page: 'motor_test' | 'table_tests' };
+const all = motorTest.steps as unknown as Step[];
+const moved = all.filter((step) => step.page !== page); // the page "motor_test" had all steps before
+const labels: Record<string, string> = {
+  install: 'In a terminal of the laptop', firmware: 'In a terminal of the laptop', settings: 'In odrivetool: all lines at once', calibration: 'In odrivetool: one line at a time',
+  turn: 'In odrivetool: one line at a time', stop: 'In odrivetool: one line at a time', second: 'In odrivetool, for the second driver', can: 'In a terminal: one line at a time',
+  readback: 'Read the values back, after the restart. -0.00999 is -0.01',
+  backup: 'In a terminal. The second line only after a firmware update', two_turns: 'In odrivetool: one line at a time',
+};
+const of = all.filter((step) => step.page === page);
+const rest = { set: 'motor-test', store: 'motor-test', prefix: 'motor', sources: motorTest.sources, code: motorTest.code, labels, gui: motorTest.gui, cut: 'AC button of the Anker. It does not brake.' };
+---
+<Tutorial {...rest} steps={of} moved={page === 'motor_test' ? moved : []}>
+  <slot />
+  <p slot="wrong"><strong>First AC off.</strong> Then read. In odrivetool, <code>dump_errors(odrv0)</code> shows the errors, and <code>odrv0.clear_errors()</code> clears them when the cause is gone.</p>
+  <Fragment slot="end"><slot name="end" /></Fragment>
+</Tutorial>

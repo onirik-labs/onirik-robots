@@ -1,0 +1,18 @@
+---
+title: 3.3 Wire Onirik V0
+description: Part 3 of the build. Every cable of the robot, one at a time, with both of its ends. The motor drivers hang on the 24 V supply, each over its own fuse.
+tableOfContents: false
+---
+
+import Safety from '../../../components/build/Safety.astro';
+import Wiring from '../../../components/build/Wiring.astro';
+
+[Part 3](../build-robot/): one cable for each step, in the order in which they go in. The steps are W0 to W17, so that they do not mix with the steps of the build. Do this after [3.2 Fit the parts](../fit-parts/). To tick both ends of every wire, [print the list](../connections/#the-robot). The [wiring notes](../../reference/wiring-notes/) have the diagrams and the settings of the motor drivers.
+
+There is no relay. Each motor driver hangs on the 24 V supply over its own fuse. The AC button of the Anker is the stop: it cuts the supply, and with it both drivers.
+
+<Safety of="before" />
+
+<Wiring>
+  <Fragment slot="end">**All cables are in.** Now check every wire on the [list of connections](../connections/#the-robot): pulled, and seen by a second person. Next: [3.4 Fit the battery](../fit-battery/).</Fragment>
+</Wiring>

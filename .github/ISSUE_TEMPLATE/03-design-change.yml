@@ -1,0 +1,34 @@
+name: A change to the design
+description: Another sensor, another size, a part that is easier to make, or a fault you found.
+title: "Design: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Open the issue before you send a large change, so we can agree on it first.
+        Changes to the power side, the motors or the stop need a review by us before anybody builds them.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of the robot?
+      options:
+        - Frame and plates
+        - Wheels, motors and motor drivers
+        - Power and wiring
+        - Sensors and computer
+        - Simulation
+        - Docs and site
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What do you want to change, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: numbers
+    attributes:
+      label: The numbers of make pack
+      description: "If you tried the change on your computer: paste what `make pack CHANGE=<file>` printed."
+      render: text

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="en" width="210mm" height="144mm" viewBox="0 0 210 144" role="img" fill="none" stroke="currentColor" stroke-linejoin="round" font-family="sans-serif">
+<!-- Generated from hardware/robot.yaml by make generate. Do not edit. -->
+<title>Clamp plate</title>
+<g data-part="wheel_clamp_left_upper">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M28 57L98 57L98 27L28 27Z"/>
+<path stroke-width="0.5" d="M28 57L98 57L98 27L28 27Z"/>
+<circle stroke-width="0.5" cx="63" cy="42" r="3.25"/>
+</g>
+<path stroke-width="0.5" d="M6 115.2L204 115.2M6 6L204 6L204 137.2L6 137.2Z"/>
+<path stroke-width="0.18" d="M28 26L28 19M98 26L98 19M28 20L98 20M99 57L106 57M99 27L106 27M105 57L105 27M28 58L28 65M63 58L63 65M28 64L63 64M27 57L20 57M27 42L20 42M21 57L21 42M63 42L115 23L116 23M6 126.2L204 126.2M29.91 126.2L29.91 137.2M55.5 126.2L55.5 137.2M79.41 126.2L79.41 137.2M108.02 126.2L108.02 137.2M131.93 126.2L131.93 137.2M152.48 126.2L152.48 137.2M185.13 126.2L185.13 137.2"/>
+<path stroke-width="0.18" stroke-dasharray="4 0.8 0.8 0.8" d="M58.15 42L67.85 42M63 37.15L63 46.85"/>
+<path fill="currentColor" stroke="none" d="M28 20L30.4 20.4L30.4 19.6ZM98 20L95.6 19.6L95.6 20.4ZM105 57L105.4 54.6L104.6 54.6ZM105 27L104.6 29.4L105.4 29.4ZM28 64L30.4 64.4L30.4 63.6ZM63 64L60.6 63.6L60.6 64.4ZM21 57L21.4 54.6L20.6 54.6ZM21 42L20.6 44.4L21.4 44.4ZM63 42L65.39 41.57L65.12 40.81Z"/>
+<g fill="currentColor" stroke="none" font-size="3.6">
+<text x="11" y="14.6" font-weight="700">Seen from inside the robot, as it stands</text>
+<text x="63" y="19" text-anchor="middle">70</text>
+<text x="104" y="42" text-anchor="middle" transform="rotate(-90 104 42)">30</text>
+<text x="45.5" y="63" text-anchor="middle">35</text>
+<text x="20" y="49.5" text-anchor="middle" transform="rotate(-90 20 49.5)">15</text>
+<text x="117" y="24.26">6.5</text>
+<text x="11" y="72.6">Two for each wheel, inside the web of the wheel bracket, on the side away from the wheel.</text>
+<text x="11" y="77.6">They lie across the slot, one just above the axle and one just below it, 12 apart: the motor</text>
+<text x="11" y="82.6">cable comes out between them.</text>
+<text x="11" y="88.4">One M6 x 16 socket head screw through the hole in the middle, 6.5 for clearance, and the</text>
+<text x="11" y="93.4">slot, into the end of the motor axle. Not welded.</text>
+<text x="11" y="99.2">Sizes within 1.</text>
+<text x="11" y="105" font-weight="700">Not set yet</text>
+<text x="11" y="111">•</text>
+<text x="14.5" y="111">The thickness of the plates, and the gap between them: read from a photo.</text>
+<text x="11" y="122.8" font-size="6" font-weight="700">Clamp plate</text>
+<text x="199" y="122.4" text-anchor="end">All dimensions in millimetres</text>
+<text x="8.5" y="130.4" font-size="3">Material</text>
+<text x="8.5" y="135.2" font-weight="700">Steel</text>
+<text x="32.41" y="130.4" font-size="3">Thickness</text>
+<text x="32.41" y="135.2" font-weight="700">5</text>
+<text x="58" y="130.4" font-size="3">Quantity</text>
+<text x="58" y="135.2" font-weight="700">4</text>
+<text x="81.91" y="130.4" font-size="3">Robot</text>
+<text x="81.91" y="135.2" font-weight="700">Onirik V0</text>
+<text x="110.52" y="130.4" font-size="3">Revision</text>
+<text x="110.52" y="135.2" font-weight="700">K6.1</text>
+<text x="134.43" y="130.4" font-size="3">Status</text>
+<text x="134.43" y="135.2" font-weight="700">draft</text>
+<text x="154.98" y="130.4" font-size="3">Projection</text>
+<text x="154.98" y="135.2" font-weight="700">third angle</text>
+<text x="187.63" y="130.4" font-size="3">Scale</text>
+<text x="187.63" y="135.2" font-weight="700">1:1</text>
+</g>
+</svg>

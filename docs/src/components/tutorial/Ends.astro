@@ -1,0 +1,34 @@
+---
+// One cable of a wiring step: its wire, and a close-up of each end with the terminal and what goes on the wire. The words come from wiring.yaml.
+import Picture from './Picture.astro';
+import type { Cable, End } from './types.ts';
+interface Props {
+  set: string;
+  cable: Cable;
+  ends: End[];
+}
+const { set, cable, ends } = Astro.props;
+---
+<div class="cable" id={`cable-${cable.id}`}>
+  <p><strong>Cable {cable.id}:</strong> {cable.wire}, {cable.length}</p>
+  <div class="ends">
+    {ends.map((end) => (
+      <figure class="picture end">
+        <Picture set={set} id={end.picture} />
+        <figcaption><strong>{end.side}</strong> {end.place}: {end.terminal}. <span class="fit">{end.fit}</span></figcaption>
+      </figure>
+    ))}
+  </div>
+</div>
+<style>
+  .cable { display: grid; gap: 0.5rem; max-width: 34rem; }
+  .cable p { margin: 0; color: var(--oni-ink); line-height: 1.35; }
+  .ends { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  figure { margin: 0; border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-card); background: var(--oni-surface); overflow: hidden; }
+  figcaption { padding: 0.375rem 0.625rem 0.5rem; color: var(--oni-ink); font-size: 0.9375rem; line-height: 1.3; }
+  .fit { color: var(--oni-ink-2); }
+  @media print {
+    .ends { gap: 0.4rem; }
+    figcaption { padding: 0.15rem 0.4rem; font-size: 8pt; }
+  }
+</style>

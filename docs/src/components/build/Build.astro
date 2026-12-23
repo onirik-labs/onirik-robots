@@ -1,0 +1,14 @@
+---
+// The steps of build.yaml that one page has, as a tutorial with a filter by trade: <Build page="build" /> is the chassis, see pages in hardware/assembly/build.yaml.
+// No step has power in it: a person may do the steps of their trade in any order. The facts of every step are in the build notes.
+import tutorial from '../../data/build-tutorial.json';
+import Tutorial from '../tutorial/Tutorial.astro';
+import type { Step } from '../tutorial/types.ts';
+const { page } = Astro.props as { page: 'build' | 'fit_parts' | 'fit_battery' };
+const all = tutorial.steps as unknown as Step[];
+const moved = page === 'build' ? all.filter((step) => step.page !== page) : []; // this page had all steps before
+---
+<Tutorial steps={all.filter((step) => step.page === page)} moved={moved} set="build" store="build-steps" prefix="build" sources={tutorial.sources} filter>
+  <slot />
+  <Fragment slot="end"><slot name="end" /></Fragment>
+</Tutorial>

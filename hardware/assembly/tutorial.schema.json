@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A step of the build and wiring tutorials (build.yaml steps, wiring.yaml tutorial), with its numbers filled in",
+  "description": "open: what is not measured or decided; with a pointer the page shows what robot.yaml has and where it comes from, without one \"Not decided yet\", never a value typed here. docs/dev/TUTORIALS.md: a title of 4 words, at most 3 lines of 12 words, one warning, short names in the parts box. tutorial.py counts do, warn and done together: never more than 30 words. A longer text belongs in details.",
+  "$defs": {
+    "line": { "type": "string", "pattern": "^\\S+( \\S+){0,11}$" },
+    "label": { "type": "string", "pattern": "^\\S+( \\S+){0,9}$" },
+    "caption": { "type": "string", "pattern": "^\\S+( \\S+){0,5}$" },
+    "title": { "type": "string", "pattern": "^\\S+( \\S+){0,3}$" },
+    "result": { "type": "string", "pattern": "^\\S+( \\S+){0,17}$" },
+    "from": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+    "step": {
+      "type": "object",
+      "required": ["at", "title", "who", "need", "frames", "do", "done", "details"],
+      "properties": {
+        "at": { "type": "string", "pattern": "^W?[0-9]+[a-c]?$" },
+        "title": { "$ref": "#/$defs/title" },
+        "who": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Electrician", "Mechanic", "Welder", "Software", "Two people"] } },
+        "power": { "const": true },
+        "need": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["thing", "name"],
+            "properties": { "thing": { "type": "string" }, "count": { "type": "integer", "minimum": 1 }, "name": { "$ref": "#/$defs/label" }, "again": { "const": true, "description": "a part that another step brings: the inventory of step 0 counts it once" } }
+          }
+        },
+        "frames": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["view"],
+            "properties": { "view": { "enum": ["robot", "floor", "caster", "ends"] }, "lit": { "type": "array", "items": { "type": "string" } }, "alone": { "const": true }, "turned": { "const": true, "description": "the robot turned over, its underside up, as one works under it" }, "bench": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "a sub-assembly on the bench, in a box: these parts grey, the lit ones in colour, and nothing of the robot" } }
+          }
+        },
+        "do": { "type": "array", "minItems": 1, "maxItems": 3, "items": { "$ref": "#/$defs/line" } },
+        "done": { "$ref": "#/$defs/result" },
+        "warn": { "type": "array", "minItems": 1, "maxItems": 1, "items": { "$ref": "#/$defs/line" } },
+        "danger": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["right", "wrong"],
+          "properties": { "right": { "$ref": "#/$defs/caption" }, "wrong": { "$ref": "#/$defs/caption" } }
+        },
+        "open": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "object", "additionalProperties": false, "required": ["name"], "properties": { "name": { "$ref": "#/$defs/label" }, "pointer": { "type": "string", "pattern": "^/" } } }
+        },
+        "measure": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "unit"],
+            "properties": { "id": { "type": "string", "pattern": "^[a-z_0-9]+$" }, "name": { "type": "string" }, "unit": { "type": "string" } }
+          }
+        },
+        "details": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text", "from"],
+            "properties": { "text": { "type": "string" }, "from": { "$ref": "#/$defs/from" }, "link": { "enum": ["build", "motor_test", "table_tests", "fit_parts", "wiring", "fit_battery", "first_power", "build_notes", "wiring_notes"] } }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,322 @@
+# The robot, described once. Models, CAD, docs data and prices are generated from this file and bom.csv.
+#
+# Units are in the key: _m metres, _deg degrees, _kg kilograms. Axes: x forward, y left, z up.
+# The origin is on the ground, under the centre of the frame.
+#
+# status, on every block and every mass, says where the numbers come from:
+#   design     chosen by us            datasheet  from the manufacturer
+#   listing    from a shop page, not measured yet
+#   estimate   our best guess          measured   measured on a real part
+# Any value may be TBD. A generator that needs a TBD value stops and names it.
+#
+# mount places a part: xyz_m goes from the centre of the parent part's top face to the centre of this part's bottom face.
+# Totals (mass, centre of mass, track width, drive share) are derived, never typed here.
+
+schema: 1
+name: Onirik                 # shown with the version in capitals: Onirik V0
+version: v0
+revision: K6.1
+
+frame:
+  status: measured            # the main box, as the owner built it
+  material: S235 steel
+  length_m: 0.600
+  width_m: 0.450
+  height_m: 0.340
+  tube_m: 0.040               # square tube, welded box, outer members only, open top
+  tube_wall_m: 0.0015         # owner, measured at an open end (K6 had 2)
+  underside_front_m: 0.170    # owner, measured above the axle; at the rear the underside is caster + pad, so the robot leans, see registry.stance
+  floor_plate_rear_m: 0.200   # owner, measured at the rear to the floor plate: a cross-check of the rear height, see registry.plate_miss
+  mass: { status: estimate, kg: 8.922 }       # all 12 tubes, 4.92 m at 1.813 kg/m (40 x 40 x 1.5 at 7850 kg/m3), shared out by length; see measured/chassis
+  bom: [frame]
+  floor_plate:                # welded on top of the four bottom tubes, its corners notched around the corner posts (owner)
+    status: estimate          # the thickness is the owner's; the full 600 x 450 follows from the cable holes measured 460 from the rear
+    length_m: 0.600
+    width_m: 0.450
+    thickness_m: 0.001        # owner (K6 had 1.5)
+    corner_notch_m: 0.040     # square, at each corner, around the post; may have about 1 mm of clearance
+    mass: { status: estimate, kg: 2.069 }     # 263,600 mm3 of steel without the notches, at 7850 kg/m3; not weighed
+    bom: [frame]
+  under_frame:                # three inner cross tubes of the same 40 x 40 x 1.5, in the plane of the bottom rectangle, between the side tubes
+    status: measured          # owner: the three extra 370 tubes of the cut list, one 20 mm inside each end tube, one across the middle
+    length_m: 0.370           # along y
+    gap_m: 0.020              # owner: between the end tube and the inner cross tube; from each end, tube 0..40, gap 40..60, cross 60..100
+    middle: { status: estimate, x_m: 0.0 }    # the middle one, at mid-length (owner); its place is read from a photo
+    mass: { status: estimate, kg: 2.013 }     # 1.11 m at 1.813 kg/m, as the box; shared out by length
+    bom: [frame]
+    spacer:                   # in the gap between the end tube and the inner cross tube, at both ends; the gap is open between them
+      status: estimate
+      per_cross: 2            # owner's photo from below, measured: closed only at both ends, no middle spacer
+      size_m: [0.020, 0.040, 0.040]           # 20 long across the gap (owner); the 40 x 40 section is read from a photo
+      mass: { status: estimate, kg: 0.036 }   # each: 231 mm2 of wall, 20 mm long, at 7850 kg/m3; not in the measured cut list
+  end_caps:                   # owner's photos: plastic caps at the top corners. The long tubes are the only ones with open ends in the model: one cap in each end
+    status: estimate
+    material: black PE
+    head_m: 0.003             # 40 x 40, outside the tube end
+    plug_m: 0.008             # into the tube, as large as its inside
+    mass: { status: estimate, kg: 0.080 }     # all 8, about 0.01 kg each
+    bom: [caps]
+
+drive:
+  status: estimate
+  type: differential
+  axle_x_m: 0.160             # owner: 140 from the front end of the frame (half length 300), the same as the cable hole
+  wheel_gap_m: 0.012          # side of the frame to the inner face of the wheel; the K6 design, the brackets may leave about 6
+  torque_limit_nm: 8.0        # per wheel, set in the motor driver
+  wheel:
+    status: listing
+    model: ODrive BotWheel
+    diameter_m: 0.180         # owner, measured 2026-12-14 (the listing said 0.171); the axle is still below the slot, see /drive/wheel_bracket
+    width_m: 0.055
+    mass: { status: listing, kg: 2.2 }        # each: https://shop.odriverobotics.com/products/botwheels; owner: very likely 2.2, not weighed
+    bolt_circle_m: 0.036      # four M6 threads in the mounting face, at 45 degrees
+    bom: [drive]
+  wheel_bracket:              # one per side: a bent steel channel, owner: welded under the bottom side tube of the box, 140 from the front
+    status: measured
+    width_m: 0.090            # along x, centred on the axle
+    drop_m: 0.100             # below the underside of the side tube
+    side_m: 0.040             # the two bent sides, across the rail
+    thickness_m: 0.005
+    slot_m: [0.015, 0.060]    # owner: 15 wide, ending 20 from the top and the bottom edge, so 20..80 below the box; the axle and the motor cable pass it
+    mass: { status: estimate, kg: 0.593 }     # each: 75,500 mm3 of steel without the 15 x 60 slot; its outer box would weigh 3.3 kg
+    bom: [frame]
+  wheel_clamp:                # two per wheel, inside the web, across the slot: one just above the axle, one just below; one M6 x 16 each into the axle end
+    status: estimate
+    size_m: [0.070, 0.005, 0.030]             # owner: 70 along, across the slot, and 30 high; the 5 mm thickness is read from a photo
+    gap_m: 0.012              # between the two plates, about the flat of the axle, where the motor cable comes out; read from a photo (10 to 15)
+    hole_m: 0.0065            # owner: one through hole at the middle of the plate, the standard clearance for the M6
+    mass: { status: estimate, density_kg_m3: 7850 }
+    bom: [frame, bolts]
+
+casters:
+  status: listing
+  model: HMF 6710
+  height_m: 0.125             # owner, measured: floor to the top of the caster's own plate (the shop page said 0.130)
+  bom: [caster]
+  bolt_pattern_m: [0.045, 0.075]            # listing (otto.de, bueromarkt-ag.de, manomano, amazon.de agree): spacing of the four holes
+  plate_m: [0.062, 0.093]     # listing: the caster's own mounting plate; 115 kg per caster
+  wheel:
+    status: listing           # polyurethane, the listings agree
+    diameter_m: 0.100
+    width_m: 0.032
+    mass: { status: estimate, kg: 0.36 }      # each
+  fork:
+    status: estimate
+    size_m: [0.050, 0.044, 0.070]
+    trail_m: 0.038            # swivel offset, pivot back to the wheel axle: typical for this size; the listing does not give it
+    mass: { status: measured, kg: 1.24 }      # each: a whole caster weighs 1.6 kg (owner, 2026-12-14), less the 0.36 of its wheel; K6 had 0.24
+  pad:                        # rubber pad between the frame and each caster, at the rear corners
+    status: measured
+    size_m: [0.100, 0.100, 0.015]             # owner, measured: 15 thick
+    from_rear_m: 0.055        # its centre, from the rear edge of the frame
+    from_side_m: 0.070        # and from the side edge
+    mass: { status: estimate, density_kg_m3: 1200 }     # not weighed, may be foam
+    bom: [pads]
+  pivot:                      # the swivel axis, taken under the centre of the pad
+    status: estimate
+    x_m: -0.245
+    y_m: 0.155
+
+power:
+  status: datasheet
+  battery_model: Anker SOLIX C300
+  battery_energy_wh: 288
+  battery_output_v_ac: 230
+  battery_output_w: 300
+  supply_model: Mean Well RSP-320-24
+  supply_output_v_dc: 24
+  supply_output_a: 13.4
+
+compute:
+  status: datasheet
+  model: NVIDIA Jetson Orin Nano developer kit
+  network: TP-Link TL-SG1005P PoE+ switch
+
+# What carries the sensors
+mounts:
+  lidar_shelf:                # bent plate like the camera shelf: its upright welded flat on the front face of the front bottom tube, the shelf forward
+    status: measured          # owner, 2026-12-14: 75 wide, 70 out, 40 high, 5 thick; its top level with the top of the floor plate. Which side of the bend is on the tube, and the place across (centred), are estimates
+    width_m: 0.075
+    out_m: 0.070              # the shelf, forward from the front face of the frame
+    height_m: 0.040           # the whole bent plate, from the top of the shelf down
+    thickness_m: 0.005
+    mass: { status: estimate, density_kg_m3: 7850 }
+    bom: [frame]
+  camera_shelf:               # bent steel plate in a notch of the top front tube: down its front face, then forward
+    status: measured
+    width_m: 0.120
+    out_m: 0.050              # the shelf, forward from the front of the frame
+    drop_m: 0.040             # from the top of the frame to the underside of the shelf
+    thickness_m: 0.005
+    mass: { status: estimate, density_kg_m3: 7850 }
+    bom: [frame]
+    holes: TBD                # owner: left out until decided, with the printed camera bracket
+  camera_bracket_printed:     # one-piece printed bracket of the camera, third-party design; five boxes estimated from pictures of it
+    status: estimate
+    external: true
+    size_m: [0.053, 0.110, 0.087]             # base to the top of the ears
+    mount: { parent: camera_shelf, xyz_m: [0, 0, 0], rpy_deg: [0, 0, 0] }    # owner: its holes centred on the shelf, so the bracket too; its back then runs 6.5 into the upright
+    mass: { status: estimate, kg: 0.1293 }    # the five boxes, 101,794 mm3 of solid PETG at 1270 kg/m3; no bolts
+    bom: [camera_bracket_printed, bolts]
+    plate_m: 0.005            # base and camera seat, both as large as the bracket in x and y
+    wall_m: 0.006             # back wall, centre web and ears
+    wall_height_m: 0.037      # back wall and centre web, between the base and the seat
+    ear_m: [0.018, 0.040]     # width and height of each of the two ears, on the seat at the back
+    ear_y_m: 0.046            # from the middle to the centre of each ear
+  lidar_plate_printed:        # printed plate between the lidar shelf and the lidar: 4 M2.5 from below into the lidar, 2 M4 from below through the shelf into nuts in pockets
+    status: design            # designed 2026-12-09 for the RPLIDAR C1, for a 65 x 70 x 6 shelf; it fits K6.1's 70 x 75 x 5. Not printed yet
+    size_m: [0.0645, 0.070, 0.005]            # forward, across, thick
+    mount: { parent: lidar_shelf, xyz_m: [0, 0, 0], rpy_deg: [0, 0, 0] }    # centred on the shelf: about 2.75 mm spare front and back, 2.5 mm each side
+    mass: { status: estimate, density_kg_m3: 1270 }   # solid PETG; the holes are left out
+    bom: [lidar_plate, bolts]
+    lidar_holes: { status: datasheet, pitch_m: 0.043, hole_m: 0.0029, head_m: 0.0052, head_depth_m: 0.0016 }   # 4 M2.5 on a square (C1 datasheet, figure 4-1: at most 4 mm into the lidar), countersunk from below
+    shelf_bolts: { status: design, pitch_m: 0.032, hole_m: 0.0045, nut_m: 0.0073, nut_depth_m: 0.0032 }   # 2 M4 on the centre line, one behind the other; a hex pocket for each nut, open at the top
+
+# Boxes that stand for real parts. solid: false is a mass with no shape: the models use it, the CAD does not draw it.
+# note says something the numbers do not; the docs show it.
+components:
+  battery:
+    name: Battery power station
+    system: power
+    status: listing
+    size_m: [0.164, 0.161, 0.240]
+    mount: { parent: floor_plate, xyz_m: [0.150, 0, 0.003], rpy_deg: [0, 0, 0] }    # over the drive axle, on a 3 mm pad
+    mass: { status: estimate, kg: 4.13 }
+    bom: [battery, strap]
+  power_supply:
+    name: 24 V power supply
+    system: power
+    status: datasheet
+    size_m: [0.215, 0.115, 0.030]             # datasheet L x W x H: https://www.meanwell.com/Upload/PDF/RSP-320/RSP-320-SPEC.PDF
+    mount: { parent: floor_plate, xyz_m: [-0.150, -0.070, 0], rpy_deg: [0, 0, 0] }
+    mass: { status: datasheet, kg: 0.9 }      # the same datasheet, under PACKING
+    bom: [psu]
+  ac_adapters:
+    name: AC adapters
+    system: power
+    status: estimate
+    size_m: [0.160, 0.100, 0.040]
+    mount: { parent: floor_plate, xyz_m: [-0.120, 0.160, 0], rpy_deg: [0, 0, 0] }
+    mass: { status: estimate, kg: 0.8 }
+    bom: [ac_adapters, mains]
+  controls:
+    name: Control rail and fuses
+    system: power
+    status: estimate
+    size_m: [0.150, 0.050, 0.080]
+    mount: { parent: floor_plate, xyz_m: [-0.175, -0.165, 0], rpy_deg: [0, 0, 0] }
+    mass: { status: estimate, kg: 0.8 }
+    bom: [din, fuse, canusb]
+  computer:
+    name: Computer
+    system: compute
+    status: datasheet
+    size_m: [0.103, 0.0905, 0.03477]          # NVIDIA datasheet of the developer kit, 103 x 90.5 x 34.77
+    mount: { parent: floor_plate, xyz_m: [-0.085, 0.060, 0.002], rpy_deg: [0, 0, 0] }
+    mass: { status: estimate, kg: 0.66 }      # not published
+    bom: [jetson]
+  network_switch:
+    name: Network switch
+    system: compute
+    status: datasheet
+    size_m: [0.0998, 0.098, 0.025]            # https://static.tp-link.com/upload/product-overview/2026/202606/20260612/TL-SG1005P(UN)6.0_datasheet.pdf
+    mount: { parent: floor_plate, xyz_m: [-0.195, 0.060, 0], rpy_deg: [0, 0, 0] }
+    mass: { status: estimate, kg: 0.66 }      # not published
+    bom: [network_switch, patch]
+  motor_driver_left:
+    name: Motor driver, left
+    system: drive
+    status: estimate
+    size_m: [0.070, 0.056, 0.038]
+    mount: { parent: floor_plate, xyz_m: [0.015, 0.150, 0], rpy_deg: [0, 0, 0] }
+    mass: { status: estimate, kg: 0.44 }      # ODrive S1 0.055 with screw terminals, board 66 x 50 (listing, https://shop.odriverobotics.com/products/odrive-s1); the other 0.385 its enclosure and brake resistor, estimate
+    bom: [drive, brake]
+  motor_driver_right:
+    name: Motor driver, right
+    system: drive
+    status: estimate
+    size_m: [0.070, 0.056, 0.038]
+    mount: { parent: floor_plate, xyz_m: [0.015, -0.150, 0], rpy_deg: [0, 0, 0] }
+    mass: { status: estimate, kg: 0.44 }      # as the left one
+    bom: [drive, brake]
+  wiring:
+    name: Wiring
+    system: power
+    status: estimate
+    solid: false
+    size_m: [0.020, 0.020, 0.008]
+    mount: { parent: floor_plate, xyz_m: [0, 0, 0], rpy_deg: [0, 0, 0] }
+    mass: { status: estimate, kg: 1.3 }
+    bom: [wire, canjst, fix]
+  welds_and_bolts:
+    name: Welds and bolts
+    system: frame
+    status: estimate
+    solid: false
+    size_m: [0.020, 0.020, 0.004]
+    mount: { parent: floor_plate, xyz_m: [0, 0, -0.0035], rpy_deg: [0, 0, 0] }
+    mass: { status: estimate, kg: 0.75 }
+    bom: [frame, bolts]
+
+# frame_xyz_m is where the sensor measures from, seen from its mount. Each housing part sits at xyz_m from the mount
+# and has its own status.
+sensors:
+  lidar:
+    name: Lidar
+    type: lidar_2d
+    model: Slamtec RPLIDAR C1
+    status: datasheet
+    mount: { parent: lidar_plate_printed, xyz_m: [0, 0, 0], rpy_deg: [0, 0, 0], status: design }   # on its printed plate, centred, the arrow forward
+    frame_xyz_m: [0, 0, 0.0298]
+    bom: [lidar]
+    housing:                  # http://www.slamtec.com/en/c1/spec: 55.6 x 55.6 x 41.3, 0.110 kg; the split between base and head is ours, by volume
+      lidar_base: { status: datasheet, name: Lidar base, shape: box, size_m: [0.0556, 0.0556, 0.0231], xyz_m: [0, 0, 0], mass: { status: datasheet, kg: 0.068 } }
+      lidar_head: { status: datasheet, name: Lidar head, shape: cylinder, size_m: [0.0556, 0.0556, 0.0182], xyz_m: [0, 0, 0.0231], mass: { status: datasheet, kg: 0.042 } }
+    sim: { status: estimate, rays: 720, range_m: 12.0 }
+  camera:
+    name: RGB-D camera
+    type: rgbd
+    model: Luxonis OAK 4 D Pro, wide lens
+    status: datasheet
+    mount: { parent: camera_shelf, xyz_m: [0.01317, 0, 0.047], rpy_deg: [0, 0, 0] }    # on the seat of the printed bracket, its back against the ears
+    frame_xyz_m: [0.03367, 0, 0.02125]        # front face, half height
+    bom: [camera]
+    housing:
+      camera: { status: listing, name: RGB-D camera, shape: box, size_m: [0.06734, 0.14478, 0.0425], xyz_m: [0, 0, 0], mass: { status: listing, kg: 0.674 } }   # https://checkout.luxonis.com/products/oak-4-d
+    sim: { status: estimate, hfov_deg: 127.0, vfov_deg: 80.0 }
+
+# Where a module can attach. Both are at the top of the frame, and nothing uses them yet.
+interfaces:
+  frame_top: { status: design, name: Top of the frame, seat: above }
+  frame_opening: { status: design, name: Opening between the top tubes, seat: flush }
+
+# availability: available  built on this revision
+#               planned    fits this revision and its parts are listed, but it is not built
+#               concept    this revision has no interface for it, so it cannot be selected
+modules:
+  mast:
+    name: Sensor mast
+    availability: concept
+    interface: mast_socket
+    parts: {}
+
+# Numbers measured on the real robot as a whole. Nothing is generated from them: make validate compares them with the model.
+# The model's chassis is heavier than the scale. The scale is right; the estimated masses are not, and none is fitted to it
+measured:
+  chassis:                    # frame with the drive wheels and the casters, no battery and no sensors, on a scale
+    status: measured
+    date: "2026-12-14"
+    kg: 19.5
+  cut_list:                   # every piece of 40 x 40 x 1.5 tube in the chassis, from the owner: the box takes 4 x 600, 4 x 370 and 4 x 260, the inner cross tubes 3 x 370
+    status: measured
+    date: "2026-12-14"
+    tubes_m: [[0.600, 4], [0.370, 7], [0.260, 4]]   # length, and how many: 5.99 m
+
+# Contact and joint values for the physics model
+simulation:
+  status: estimate
+  timestep_s: 0.001
+  wheel_speed_gain: 20
+  wheel: { friction: [0.9, 0.005, 0.0001], damping: 0.01, friction_loss: 0.15 }
+  caster_wheel: { friction: [0.6, 0.005, 0.0001], damping: 0.002, friction_loss: 0 }
+  caster_swivel: { damping: 0.05, friction_loss: 0 }

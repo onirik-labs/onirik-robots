@@ -1,0 +1,29 @@
+---
+// A pill with a dot. Give it a status of robot.json, and it shows the word and its explanation:
+//   <StatusPill status="estimate" />
+// or your own words, such as the availability of a module and the reason from configs.json:
+//   <StatusPill tone="soon" text={module.reason}>{module.availability}</StatusPill>
+import robot from '../data/robot.json';
+import { statusLabel } from '../scripts/format.ts';
+interface Props {
+  status?: string;
+  tone?: 'ok' | 'soon' | 'quiet';
+  /** Explanation: a tooltip, and read out by a screen reader. */
+  text?: string;
+}
+const { status, tone = status === 'measured' ? 'ok' : 'quiet', text = status && (robot.statuses as Record<string, string>)[status] } = Astro.props;
+if (status && !text) throw new Error(`robot.json has no status ${status}`);
+---
+<span class:list={['pill', tone]} title={text}><slot>{status && statusLabel(status)}</slot>{text && <span class="visually-hidden">: {text}</span>}</span>
+<style>
+  .pill {
+    display: inline-flex; align-items: center; gap: 0.5em; padding: 0.25em 0.8em; border: 1px solid var(--oni-line); border-radius: var(--oni-radius-chip);
+    background: var(--oni-surface); color: var(--oni-muted); font: 600 0.8125rem/1.5 var(--oni-font-body); white-space: nowrap;
+  }
+  .pill::before { content: ''; flex: none; width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--oni-muted); }
+  .ok { border-color: currentColor; color: var(--oni-ok); }
+  .soon { border-color: currentColor; color: var(--oni-soon); }
+  :is(.ok, .soon)::before { background: currentColor; }
+  /* Also here, because the documentation pages do not load experience.css */
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>

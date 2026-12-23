@@ -1,0 +1,12 @@
+---
+// A text of the page with the drawings, in English and in Spanish: <T en="Files" />. The switch on that page shows one of them.
+// The Spanish words are in hardware/assembly/es.yaml. tools/oniri_gen/words.py reads the texts between the quotes here, and the build stops when one is missing.
+import { inSpanish } from '../../scripts/drawing-data.ts';
+interface Props {
+  en: string;
+  /** Only for what is no sentence, such as a size with a decimal comma. */
+  es?: string;
+}
+const { en, es = inSpanish(en) } = Astro.props;
+---
+{en === es ? en : <><span class="en">{en}</span><span class="es" lang="es">{es}</span></>}

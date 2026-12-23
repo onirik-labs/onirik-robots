@@ -1,0 +1,830 @@
+# How Onirik V0 goes together: what the build guide, the drawings and the floor plan need and robot.yaml does not have.
+#
+# Units: millimetres unless the key says otherwise. Places: from the rear end of the frame, from its right side, and above the floor plate.
+# A text can use {name}: a key of values below, or a size that tools/oniri_gen/assembly.py works out from robot.yaml.
+# make generate writes docs/src/data/build.json from it, and make check fails on a name, part, bom row or drawing that does not exist.
+#
+# The first robot is built in the EU. us, in a step, says what is different in the US. Everything else is the same there.
+#
+# Only facts of the design go in here. What nobody has decided or measured goes in undecided or measure, or in the open list of a step, never as a guess.
+
+schema: 1
+revision: K6.1                # must be the revision of robot.yaml: go through this file when that changes
+
+values:
+  tolerance: 1                # of every size that has no other one
+  diagonal_tolerance: 2
+  flatness: 1.5               # the four corners of a finished rectangle
+  floor_weld: 30              # length of each weld of the floor plate
+  floor_weld_pitch: 100       # from one weld to the next
+  wheel_height_tolerance: 0.5
+  ground_tolerance: 2         # height of the underside and of both shelves
+  tyre_tolerance: 1           # between the tyres, front against back
+  level_deg: 0.5
+  push_m: 5
+  supply_screw_max: 3         # and into the case of the 24 V supply
+  supply_screw: 5             # M4 x 5, up through the floor plate into the supply
+  supply_washers: 2           # under its head: with one, it would go 3.2 mm into the case
+  floor_hole: 20              # for a motor cable, with its grommet; owner, as built
+  motor_lead_spare: 50
+  stud_above_floor: 60
+  rail: 150                   # length of the DIN rail
+  camera_plug_above_tube: 7   # the plug of the camera cable, above the front top tube; estimated from pictures of the printed bracket
+  caster_swing_margin: 5      # room between a swinging caster (wheel or brake pedal) and the edge of the frame, for the picture of step 7
+  lidar_screw: 8              # M2.5 x 8 countersunk, up through the printed lidar plate into the lidar
+  lidar_screw_max: 4          # into the lidar, at most: RPLIDAR C1 datasheet, figure 4-1
+  shelf_bolt: 10              # M4 x 10, up through the lidar shelf into the nut in the plate
+  washer: 0.8                 # under the head of the M4: ISO 7089
+  nut_fill: 0.75              # the share of the nut that the M4 must fill
+  tip_clearance: 0.4          # what the tip of the M4 leaves under the lidar, at least
+
+materials:                    # what is not here has no grade yet
+  lidar_shelf: S235 steel
+
+# Drawings of plates that wait until the real wheels and casters are measured. None waits: the first chassis is built
+wait: []
+
+# The other drawings of the PDF for the welder, in this order. Those that wait come after them, behind a page that says so
+welder: [frame, under-frame, welded-plates, floor-plate, lidar-shelf, camera-shelf, wheel-bracket, clamp-plate]
+
+# Small parts on the floor plate. They take the place of these boxes of robot.yaml, or stand beside the others
+split: [controls, ac_adapters]
+small_parts:
+  terminals: { name: Terminal blocks, bom: din, at: [105, 60], size: [32, 50, 40] }
+  usb_can: { name: USB-CAN adapter, bom: canusb, at: [170, 60], size: [60, 25, 18] }
+  fuse: { name: 30 A fuse, bom: fuse, at: [300, 165], size: [50, 25, 30] }
+  fuse_left: { name: "Fuse 30 A, left driver", bom: fuse, at: [380, 350], size: [50, 25, 30] }    # each driver its own fuse (owner, 2026-12-17), beside the front end of its driver
+  fuse_right: { name: "Fuse 30 A, right driver", bom: fuse, at: [380, 100], size: [50, 25, 30] }
+  stud_plus: { name: Stud +24 V, bom: wire, at: [340, 125], size: [20, 20, 30] }
+  stud_minus: { name: Stud -V, bom: wire, at: [340, 165], size: [20, 20, 30] }
+  brake_left: { name: "Brake resistor, left", bom: brake, at: [315, 430], size: [50, 20, 16] }
+  brake_right: { name: "Brake resistor, right", bom: brake, at: [315, 20], size: [50, 20, 16] }
+  double_adapter: { name: Double socket adapter, bom: mains, at: [100, 375], size: [120, 55, 40] }
+  computer_adapter: { name: AC adapter of the computer, bom: ac_adapters, at: [220, 365], size: [110, 50, 32] }
+  switch_adapter: { name: AC adapter of the switch, bom: ac_adapters, at: [220, 420], size: [110, 50, 32] }
+  cable_hole_left: { name: "Motor cable hole, left", bom: wire, at: [460, 365], size: [20, 20, 0], round: true }    # owner: 140 from the front, 85 from the side
+  cable_hole_right: { name: "Motor cable hole, right", bom: wire, at: [460, 85], size: [20, 20, 0], round: true }
+  earth_stud: { name: "Earth stud, on the rear right post", bom: wire, at: [20, 50], size: [6, 20, 6], above: 60 }
+
+# What the drawings expect of sizes that are TBD in robot.yaml, by the id of the measure in tools/oniri_gen/drawings.py
+expect:
+  caster_bolts: About 45 x 75 mm, for M6
+
+# Measure these on the real parts, besides the sizes that tools/oniri_gen/drawings.py takes from robot.yaml
+measure:
+  - { label: "Lidar: its screw holes", expect: "4 holes, M2.5, on a square of {lidar_holes_pitch} mm: from the datasheet, not measured yet", affects: "The printed lidar plate" }
+  - { label: "Drive wheel: depth of the threads, where the cable comes out, length of the cable", expect: "4 threads M6 on a circle of {bolt_circle} mm; the cable needs {motor_lead_spare} mm to spare on a route that is not measured yet", affects: "Length of the clamp screws, and whether the cable needs an extension" }
+  - { label: "Printed camera bracket: its size and holes, from the designer's STEP file", expect: "Estimated from pictures: {bracket_size} mm", affects: "The screw holes in the camera shelf, the height of the camera" }
+  - { label: "Battery: the mains sockets of your version", expect: "Two sockets: one for the computer, one for the double adapter. The US version can have another number", affects: How the adapters and the 24 V supply get their power }
+  - { label: "Battery: length, width and height", expect: "{battery_size} mm", affects: Its place over the drive axle }
+  - { label: "24 V supply: the holes in its underside", expect: "4 holes, M4, {supply_screw_max} mm deep", affects: The holes in the floor plate }
+  - { label: "USB-CAN adapter, lidar board, network switch and AC adapters: their sizes", expect: The sizes in the floor plan, affects: Their places on the floor plate }
+
+undecided:
+  - "What holds the casters: the bolts through the pads and the frame, their size and their nuts."
+  - "How these are fixed to the floor plate: the three 30 A fuses, the two studs, motor drivers, network switch, AC adapters and double adapter."
+  - "Where the two loops of the battery strap go."
+  - "Which screws hold the brake resistors and the DIN rail."
+  - "Tightening torques. None is given for any bolt."
+  - "The side, front and rear panels, and with them the mesh, the rivet nuts and the thumb screws."
+  - "A plate for the open top, a cover for the electronics, and how they are fixed to the frame."
+  - "Where to get the printed camera bracket. It is a third-party design and is not in these files."
+  - "The printed lidar plate is designed and not printed yet: nobody has tried it on the lidar or on the shelf."
+  - "Which screws hold the camera in the printed bracket: they are part of the bracket's design."
+  - "What the 1.5 mm floor plate carries on one point. Nobody has checked it."
+
+arrival:
+  - "Weigh one drive wheel, the battery and the camera."
+  - "Battery: check its sockets, see the list above. Turn off the function that switches it off by itself."
+  - "Camera: read the label. These files are for the version with the wide lens."
+  - "24 V supply: the label says RSP-320-24, and the terminal cover is in the box."
+  - "Casters: the set has two with a brake and two without. The two with a brake pedal go at the rear corners."
+
+# One step for each action, in the form of docs/dev/TUTORIALS.md and hardware/assembly/tutorial.schema.json: a title of 4 words, at most 3 lines,
+# never more than 30 words for do, warn and done together. at is the number that people see: never renumber a published step.
+# parts, bom, drawings, places and fasteners say what the step uses (make check fails on one that does not exist); the fasteners also go in the parts box.
+# frames: the picture row, one frame for each line of do. view robot: the robot from the front left, lit: the parts that this frame adds.
+# alone: only the lit parts, where they will go, and nothing is on the robot yet (they are only cut). view caster: the rear corner from below. danger: right and wrong pictures, see tools/oniri_gen/tutorial_pictures.py.
+# open: what nobody has measured or decided yet; the step shows it, and never a guess. us: what is different in the US.
+#
+# The page of each step, by its first step: build is part 1, the chassis, with no electronics. The other two are in part 3, the electrics in the robot,
+# and the wiring is between them, because the battery goes in over the cables. The names are those of LINKS in docs/src/components/tutorial/types.ts.
+pages: { build: parts, fit_parts: camera_bracket, fit_battery: battery }
+
+steps:
+  parts:
+    at: "0"
+    title: Check the parts
+    who: [Welder, Mechanic]
+    inventory: true
+    need:
+      - { thing: tape_measure, name: "Filled by tutorial.py from the other steps of its page" }
+    frames:
+      - { view: robot }
+    do:
+      - "Lay out every part. Count it against the box."
+    done: "Every part in the box is on the table."
+    details:
+      - { text: "The box lists what every step of this page uses: the parts, the bolts at their real size, and the tools. Nothing is typed twice: it is made from the steps.", from: [ours] }
+      - { text: "A bolt's picture is at its real size when the page is printed at 100 %. Lay the bolt on it: the ruler starts under the head. The sizes of heads, washers and nuts are those of the ISO standards.", from: [ours] }
+      - { text: "Where a size is not decided yet, the step that needs it says so. Do not buy those parts before it is decided.", from: [ours] }
+
+  cut_tubes:
+    at: "1"
+    title: Cut the tubes
+    who: [Welder]
+    parts: [rail_bottom_left, rail_bottom_right, rail_top_left, rail_top_right, cross_bottom_front, cross_bottom_rear, cross_top_front, cross_top_rear, post_front_left, post_front_right, post_rear_left, post_rear_right, under_cross_front, under_cross_rear, under_cross_middle]
+    bom: [frame]
+    drawings: [frame, under-frame]
+    need:
+      - { thing: tube, name: "Square tube, 40 mm, from the cut list" }
+      - { thing: saw, count: 1, name: "Metal saw and a file" }
+      - { thing: tape_measure, count: 1, name: Tape measure and square }
+    frames:
+      - { view: robot, lit: [rail_bottom_left, rail_bottom_right, rail_top_left, rail_top_right, cross_bottom_front, cross_bottom_rear, cross_top_front, cross_top_rear, post_front_left, post_front_right, post_rear_left, post_rear_right, under_cross_front, under_cross_rear, under_cross_middle], alone: true }
+    do:
+      - "Cut every tube of the cut list, ends straight."
+    done: "Tubes with the same letter match within {tolerance} mm. No burrs."
+    us:
+      - "Use 40 mm tube. An inch version is not designed yet. A tube of 1.5 inch is 38.1 mm: it changes the height, the plates and the models."
+    details:
+      - { text: "Cut the tubes of the list. Their ends are straight. Remove the burrs from both ends of every tube.", from: [design] }
+      - { text: "The cut list, with every length, is on the page of build notes, and on the drawing of the frame.", from: [design], link: build_notes }
+      - { text: "The first chassis was cut from this list, measured: {measured_cut_list} mm of 40 x 40 x 1.5 tube. The box takes four of each length and four of the seven 370 mm tubes; the other three are the inner cross tubes, in the plane of the bottom rectangle.", from: [ours] }
+      - { text: "All lengths are in millimetres. All screws are metric, in the US too, because the threads in the bought parts are metric.", from: [design] }
+
+  cut_plates:
+    at: "2"
+    title: Cut the plates
+    who: [Welder]
+    parts: [floor_plate, lidar_shelf_upright, lidar_shelf, camera_shelf_upright, camera_shelf, wheel_bracket_left, wheel_bracket_right, wheel_clamp_left_upper, wheel_clamp_left_lower, wheel_clamp_right_upper, wheel_clamp_right_lower]
+    bom: [frame]
+    drawings: [floor-plate, lidar-shelf, camera-shelf, wheel-bracket, clamp-plate]
+    need:
+      - { thing: plate, name: "Steel sheet, as the drawings say" }
+      - { thing: saw, count: 1, name: "Saw, grinder, or a laser cutter" }
+      - { thing: clamp, count: 1, name: "Vice or press brake, for the bends" }
+    frames:
+      - { view: robot, lit: [floor_plate, lidar_shelf_upright, lidar_shelf, camera_shelf_upright, camera_shelf, wheel_bracket_left, wheel_bracket_right, wheel_clamp_left_upper, wheel_clamp_left_lower, wheel_clamp_right_upper, wheel_clamp_right_lower], alone: true }
+    do:
+      - "Cut every plate. Bend both shelves and both wheel brackets."
+    done: "A tube fits in each corner cut-out of the floor plate."
+    details:
+      - { text: "Cut the floor plate, the lidar shelf, the camera shelf, the two wheel brackets and the four clamp plates. None of them gets a round hole before it is welded.", from: [design] }
+      - { text: "Bend the lidar shelf and the camera shelf once and each wheel bracket twice, as their drawings show. They have no DXF file, because the bend allowance is not known.", from: [design] }
+      - { text: "The floor plate goes around the corner posts: hold a piece of tube in each cut-out.", from: [design] }
+      - { text: "The DXF files are for a laser or plasma cutter. They are on the page of build notes, with the drawings.", from: [design], link: build_notes }
+
+  weld_bottom:
+    at: "3"
+    title: Weld the bottom
+    who: [Welder, Two people]
+    parts: [rail_bottom_left, rail_bottom_right, cross_bottom_front, cross_bottom_rear, floor_plate]
+    bom: [frame]
+    drawings: [frame, welded-plates]
+    danger: { right: "Zinc ground off first", wrong: "Welding over the zinc" }
+    need:
+      - { thing: tube, count: 2, name: "Long bottom tube" }
+      - { thing: tube, count: 2, name: "Bottom cross tube" }
+      - { thing: plate, count: 1, name: Floor plate }
+      - { thing: welder, count: 1, name: "Welding machine, grinder, zinc spray" }
+    frames:
+      - { view: robot, lit: [rail_bottom_left, rail_bottom_right, cross_bottom_front, cross_bottom_rear] }
+      - { view: robot, lit: [floor_plate] }
+    do:
+      - "Tack; diagonals equal within {diagonal_tolerance} mm; weld corners."
+      - "Floor plate on top: {floor_weld} mm every {floor_weld_pitch} mm."
+    done: "Diagonals {diagonal} mm, within {diagonal_tolerance} mm."
+    warn:
+      - "Grind the zinc off first: toxic fumes."
+    details:
+      - { text: "Work from three faces: the rear end, the right side and the underside of the frame. All places are measured from them.", from: [design] }
+      - { text: "Bottom rectangle: two long tubes and two cross tubes. Tack them, measure both diagonals, then weld the corners all along the joint.", from: [design] }
+      - { text: "Floor plate: on top of the four bottom tubes. Weld {floor_weld} mm every {floor_weld_pitch} mm. It must go in before the top, because it is larger than the opening.", from: [design] }
+      - { text: "Galvanised tube gives toxic fumes when you weld it. Grind the zinc off at every joint first, and repair it with zinc spray afterwards.", from: [ours] }
+      - { text: "Nothing is welded on top of the floor plate.", from: [design] }
+
+  under_frame:
+    at: "3a"
+    title: Inner cross tubes
+    who: [Welder]
+    parts: [under_cross_front, under_cross_rear, under_cross_middle, under_spacer_front_left, under_spacer_front_right, under_spacer_rear_left, under_spacer_rear_right]
+    bom: [frame]
+    drawings: [under-frame]
+    need:
+      - { thing: tube, count: 3, name: "Inner cross tubes, 370 mm" }
+      - { thing: tube, count: 4, name: "Spacers, {under_gap} mm long" }
+      - { thing: welder, count: 1, name: Welding machine }
+    frames:
+      - { view: robot, lit: [under_cross_front, under_cross_rear, under_cross_middle], turned: true }
+      - { view: robot, lit: [under_spacer_front_left, under_spacer_front_right, under_spacer_rear_left, under_spacer_rear_right], turned: true }
+    do:
+      - "Cross tubes: {under_gap} mm inside each end, one in the middle."
+      - "A spacer at each end of the gap. Weld."
+    done: "Undersides flush with the box."
+    open:
+      - { name: "Spacer section: a piece of the same tube?" }
+      - { name: "Middle tube: its place, from a photo" }
+    details:
+      - { text: "Three cross tubes of 370 mm go between the two bottom side tubes, in the plane of the bottom rectangle: one {under_gap} mm inside the rear end tube, one {under_gap} mm inside the front one, so {cross_from_end} mm from each end of the frame. The third goes across the middle.", from: [ours] }
+      - { text: "Two spacers, {under_gap} mm long, close each gap at its ends, welded to the end tube and to the cross tube. Between them the gap stays open.", from: [ours] }
+      - { text: "The caster pads go under the rear end tube, the gap and the rear cross tube.", from: [ours] }
+
+  weld_top:
+    at: "4"
+    title: Posts and top
+    who: [Welder]
+    parts: [post_front_left, post_front_right, post_rear_left, post_rear_right, rail_top_left, rail_top_right, cross_top_front, cross_top_rear]
+    bom: [frame]
+    drawings: [frame]
+    need:
+      - { thing: tube, count: 4, name: "Corner post" }
+      - { thing: tube, count: 2, name: "Long top tube" }
+      - { thing: tube, count: 2, name: "Top cross tube" }
+      - { thing: welder, count: 1, name: Welding machine }
+      - { thing: level, count: 1, name: "Square and spirit level" }
+    frames:
+      - { view: robot, lit: [post_front_left, post_front_right, post_rear_left, post_rear_right] }
+      - { view: robot, lit: [rail_top_left, rail_top_right, cross_top_front, cross_top_rear] }
+    do:
+      - "Posts upright on the four corners."
+      - "Top: diagonals equal within {diagonal_tolerance} mm, flat within {flatness} mm; weld."
+    done: "Top diagonals {diagonal} mm; the four corners in one plane, within {flatness} mm."
+    details:
+      - { text: "Corner posts: upright on the four corners. Top rectangle: two long tubes and two cross tubes. Measure both diagonals again before you weld. Nothing goes between the top tubes.", from: [design] }
+      - { text: "Diagonals: {diagonal} mm, within {diagonal_tolerance} mm, at the bottom and at the top. The four corners lie in one plane, within {flatness} mm.", from: [design] }
+      - { text: "Grind the zinc off at every joint first, as in step 3.", from: [ours] }
+
+  weld_shelves:
+    at: "5"
+    title: Lidar and camera shelves
+    who: [Welder]
+    parts: [lidar_shelf_upright, lidar_shelf, camera_shelf_upright, camera_shelf]
+    bom: [frame]
+    drawings: [welded-plates, lidar-shelf, camera-shelf]
+    need:
+      - { thing: plate, count: 1, name: "Lidar shelf, bent" }
+      - { thing: plate, count: 1, name: "Camera shelf, bent" }
+      - { thing: welder, count: 1, name: Welding machine }
+    frames:
+      - { view: robot, lit: [lidar_shelf_upright, lidar_shelf] }
+      - { view: robot, lit: [camera_shelf_upright, camera_shelf] }
+    do:
+      - "Lidar shelf: upright flat on the front bottom tube."
+      - "Camera shelf: in a notch of the top front tube."
+    done: "Both sit in the middle. The shelves are level."
+    open:
+      - { name: "Depth of the notch and the flange in it" }
+      - { name: "Lidar shelf: which bend side faces the tube" }
+    details:
+      - { text: "Lidar shelf: a bent plate, {lidar_shelf_wide} mm wide and {lidar_shelf_thick} mm thick, {lidar_shelf_out} mm forward and {lidar_shelf_high} mm high. Weld its upright flat on the front face of the front bottom tube, in the middle, with the top of the shelf level with the top of the floor plate.", from: [ours] }
+      - { text: "The lidar stands on a printed plate, in the middle of this shelf: steps 17 and 18.", from: [ours] }
+      - { text: "Camera shelf: a bent plate. Its upright stands in a notch of the top front tube, in the middle, flush with the top, and the shelf points forward {camera_shelf_drop} mm below the top.", from: [ours] }
+      - { text: "Nobody has checked how much the notch weakens the top front tube.", from: [ours] }
+
+  earth_stud:
+    at: "6"
+    title: The earth stud
+    who: [Welder]
+    parts: [post_rear_right]
+    bom: [wire]
+    places: [earth_stud]
+    need:
+      - { thing: bolt, count: 1, name: "Stud M6 x 20" }
+      - { thing: welder, count: 1, name: Welding machine }
+    frames:
+      - { view: robot, lit: [post_rear_right] }
+    do:
+      - "Weld the stud inside the rear right post."
+    done: "It stands {stud_above_floor} mm above the floor plate, bare steel."
+    details:
+      - { text: "Earth stud: an M6 x 20 stud on the side of the rear right post that looks into the box, {stud_above_floor} mm above the floor plate. Keep it free of paint: it is the earth of the robot.", from: [design] }
+
+  caster_measure:
+    at: "7"
+    title: Measure the caster
+    who: [Mechanic]
+    parts: [caster_fork_left, caster_fork_right, caster_wheel_left, caster_wheel_right]
+    bom: [caster]
+    need:
+      - { thing: caster, count: 1, name: "The caster that goes on, real", again: true }
+      - { thing: tape_measure, count: 1, name: "Caliper and tape measure" }
+    frames:
+      - { view: caster }
+    do:
+      - "Measure height, wheel, trail and the farthest swing point."
+    done: "The four numbers are written down."
+    open:
+      - { name: "Height, floor to caster plate", pointer: /casters/height_m }
+      - { name: Wheel diameter, pointer: /casters/wheel/diameter_m }
+      - { name: "Trail, swivel axis to axle", pointer: /casters/fork/trail_m }
+      - { name: "Measure the swing: axis to farthest wheel or pedal point" }
+    measure:
+      - { id: caster_height, name: "Height: floor to the top of the caster's plate", unit: mm }
+      - { id: caster_wheel, name: Wheel diameter, unit: mm }
+      - { id: caster_trail, name: "Trail: from the swivel axis back to the wheel axle", unit: mm }
+      - { id: caster_swing, name: "Swing: from the swivel axis to the farthest point, usually the tip of the brake pedal", unit: mm }
+      - { id: caster_bolts, name: "Bolt pattern of its plate", unit: mm }
+    details:
+      - { text: "Measure the caster that you will fit: the height from the floor to its plate, the diameter of the wheel, the trail from the swivel axis back to the wheel axle, and the point farthest from the swivel axis. That is usually the tip of the brake pedal, if it has one.", from: [ours] }
+      - { text: "As built, each swivel axis is under the middle of its pad: {caster_pivot_from_rear} mm from the rear edge and {caster_pivot_from_side} mm from the side. That is an estimate. The swing is about {caster_swing} mm, the trail and the wheel radius, plus the brake pedal: an estimate, typical for this size; the listing does not give it. So the wheel swings about {caster_overhang} mm past the rear edge and {caster_side_overhang} mm past the side.", from: [ours] }
+      - { text: "Put the numbers in hardware/robot.yaml and run make generate. The height also sets how level the robot stands.", from: [design] }
+      - { text: "The casters at the rear corners are swivel casters with a brake pedal. Each weighs 1.6 kg, weighed. Measure one of them, with its pedal.", from: [ours] }
+      - { text: "The listings agree on the wheel, 100 x 32 mm polyurethane, the plate, {caster_plate_0} x {caster_plate_1} mm, its bolt holes, {caster_bolts_0} x {caster_bolts_1} mm, a height of 130 mm (measured: 125 to the top of the plate) and 115 kg per caster. None gives the trail or the swing: those are estimates.", from: [ours] }
+
+  caster_plates:
+    at: "8"
+    title: Caster pads
+    who: [Mechanic]
+    parts: [caster_pad_left, caster_pad_right]
+    bom: [pads]
+    drawings: [welded-plates]
+    need:
+      - { thing: plate, count: 2, name: "Rubber pad, 100 x 100 x 15 mm" }
+      - { thing: drill, count: 1, name: Drill }
+    frames:
+      - { view: robot, lit: [caster_pad_left, caster_pad_right], turned: true }
+    do:
+      - "Pad under each rear corner, flat on the steel."
+      - "Mark the caster's four holes; drill pad and frame."
+    done: "Each pad lies flat; its middle is {pad_from_rear} mm from the rear."
+    open:
+      - { name: "Bolt size and length" }
+    details:
+      - { text: "A rubber pad of 100 x 100 x 15 mm goes under each rear corner, its middle {pad_from_rear} mm from the rear edge and {pad_from_side} mm from the side edge. It lies flat under the rear end tube, the gap and the rear inner cross tube.", from: [ours] }
+      - { text: "Hold the real caster on the pad, mark its four holes, and drill them through the pad and the tubes.", from: [ours] }
+      - { text: "What holds the casters is not decided: the size of the bolts and their nuts.", from: [design] }
+
+  motor_plates:
+    at: "9"
+    title: Weld wheel brackets
+    who: [Welder]
+    parts: [wheel_bracket_left, wheel_bracket_right]
+    bom: [frame]
+    drawings: [wheel-bracket, welded-plates]
+    need:
+      - { thing: plate, count: 2, name: "Wheel bracket, bent" }
+      - { thing: welder, count: 1, name: Welding machine }
+    frames:
+      - { view: robot, lit: [wheel_bracket_left, wheel_bracket_right], turned: true }
+    do:
+      - "Each bracket under the box's bottom side tube, slot upright."
+    done: "Slots upright, centred {axle_from_rear} mm from the rear, web flush outside."
+    details:
+      - { text: "Weld each wheel bracket under the bottom side tube of the box, the U hanging down: its web flush with the outer side, its slot upright and centred on the axle, {axle_from_rear} mm from the rear edge.", from: [ours] }
+      - { text: "The axle place, 140 mm from the front, is measured. The box underside is {under} mm off the floor at the rear, on the pads, and {under_front} mm above the axle, so the robot stands {stance} degrees nose-up. Moving the axle up the slot to {axle_level} mm below the frame, from {axle_now} mm as built, levels it: step 11 clamps it there.", from: [ours] }
+
+  paint:
+    at: "10"
+    title: Holes, then paint
+    who: [Welder]
+    parts: [floor_plate]
+    bom: [frame]
+    places: [cable_hole_left, cable_hole_right]
+    need:
+      - { thing: drill, count: 1, name: "Drill, {floor_hole} mm" }
+      - { thing: spray, count: 1, name: "Primer and paint" }
+    frames:
+      - { view: robot, lit: [floor_plate] }
+    do:
+      - "Drill two {floor_hole} mm cable holes."
+      - "Primer, then paint. Leave the earth stud bare."
+    done: "Paint is dry; the earth stud is bare steel."
+    open:
+      - { name: "Whether the first chassis was painted" }
+    details:
+      - { text: "Drill the two holes of {floor_hole} mm for the motor cables in the floor plate, 140 mm from the front and 85 mm from each side. Their places are on the floor plan.", from: [ours], link: build_notes }
+      - { text: "Paint the frame now, not before: primer, then paint. Leave the earth stud bare.", from: [design] }
+
+  wheels:
+    at: "11"
+    title: Fit the wheels
+    who: [Mechanic]
+    parts: [wheel_left, wheel_right, wheel_clamp_left_upper, wheel_clamp_left_lower, wheel_clamp_right_upper, wheel_clamp_right_lower]
+    bom: [drive, bolts]
+    drawings: [wheel-bracket, clamp-plate]
+    fasteners:
+      - { use: "Each clamp plate into the axle end", size: "M6 x 16 socket head", count: 4 }
+    need:
+      - { thing: wheel, count: 2, name: Drive wheel }
+      - { thing: plate, count: 4, name: Clamp plate }
+      - { thing: grommet, count: 2, name: Grommet for the cable hole }
+    frames:
+      - { view: robot, lit: [wheel_left, wheel_right] }
+      - { view: robot, lit: [wheel_clamp_left_upper, wheel_clamp_left_lower, wheel_clamp_right_upper, wheel_clamp_right_lower] }
+    do:
+      - "Cable through the slot, then up the floor hole."
+      - "Clamp the axle {axle_level} mm below the frame: one M6 each."
+    done: "Tyre turns free; the frame stands level."
+    open:
+      - { name: "Cable length needed, wheel to driver" }
+      - { name: "Gap between the clamp plates", pointer: /drive/wheel_clamp/gap_m }
+    details:
+      - { text: "Pull the motor cable through first: through the slot of the wheel bracket, between the two clamp plates, and up through the hole in the floor plate with its grommet.", from: [ours] }
+      - { text: "Two clamp plates, 70 mm across the slot and 30 mm high, inside the web, on the side away from the wheel: one just above the axle, one just below it, both centred on the axle.", from: [ours] }
+      - { text: "One M6 x 16 socket head screw through the middle of each plate and the slot, into the end of the motor axle. The motor cable comes out between the two plates.", from: [ours] }
+      - { text: "The tyre turns free of the bracket. The design has {tyre_gap} mm between them; the bracket may leave less.", from: [design] }
+      - { text: "Clamp the axle {axle_level} mm below the frame, not at the bottom of the slot. There, {axle_now} mm below, the robot stood {stance} degrees nose-up. At {axle_level} mm it stands level, as the drawings and the model have it, and the heights of step 14 hold.", from: [ours] }
+      - { text: "Nobody has clamped the axle at {axle_level} mm yet. The tyre and the bracket at that height, and the cable between the clamp plates, are not checked on the robot.", from: [ours] }
+
+  casters:
+    at: "12"
+    title: Fit the casters
+    who: [Mechanic]
+    parts: [caster_fork_left, caster_fork_right, caster_wheel_left, caster_wheel_right, caster_pad_left, caster_pad_right]
+    bom: [caster, bolts]
+    drawings: [welded-plates]
+    need:
+      - { thing: caster, count: 2, name: "Swivel caster with a brake pedal, measured in step 7" }
+      - { thing: bolt, count: 8, name: "Bolts and nuts, size not decided" }
+    frames:
+      - { view: robot, lit: [caster_fork_left, caster_fork_right, caster_wheel_left, caster_wheel_right], turned: true }
+    do:
+      - "Pad, then caster: bolt the caster through its pad."
+    done: "Both casters swivel all round and touch nothing."
+    open:
+      - { name: "Bolt size and length" }
+    details:
+      - { text: "Put the pad flat under the rear corner and the caster on the pad, and bolt the caster through the pad to the frame, four bolts each.", from: [ours] }
+      - { text: "Both casters turn all the way around and touch nothing. With the estimated swing, the wheel goes about {caster_overhang} mm past the rear edge and {caster_side_overhang} mm past the side.", from: [ours] }
+
+  caps:
+    at: "13"
+    title: End caps
+    who: [Mechanic]
+    parts: [cap_bottom_left_front, cap_bottom_left_rear, cap_bottom_right_front, cap_bottom_right_rear, cap_top_left_front, cap_top_left_rear, cap_top_right_front, cap_top_right_rear]
+    bom: [caps]
+    need:
+      - { thing: cap, count: 8, name: "Tube end cap, 40 mm" }
+    frames:
+      - { view: robot, lit: [cap_bottom_left_front, cap_bottom_left_rear, cap_bottom_right_front, cap_bottom_right_rear, cap_top_left_front, cap_top_left_rear, cap_top_right_front, cap_top_right_rear] }
+    do:
+      - "Press a cap into both ends of the long tubes."
+    done: "Eight caps in."
+    open:
+      - { name: "Any other open tube end" }
+    details:
+      - { text: "Press a cap into both ends of the four long tubes: eight caps.", from: [design] }
+      - { text: "Whether the first chassis has other open tube ends is not written down yet.", from: [ours] }
+
+  frame_check:
+    at: "14"
+    title: Check the frame
+    who: [Mechanic, Two people]
+    parts: []
+    bom: []
+    drawings: [welded-plates]
+    need:
+      - { thing: tape_measure, count: 1, name: "Tape measure and spirit level" }
+    frames:
+      - { view: robot, lit: [] }
+    do:
+      - "Frame top {frame_top}; underside {under} front and rear, ±{ground_tolerance} mm."
+      - "Shelves: lidar {lidar_shelf_top}, camera {camera_shelf_top}, ±{ground_tolerance} mm."
+      - "Tyre gap equal ±{tyre_tolerance} mm. Push {push_m} m: note drift."
+    done: "All within tolerance."
+    open:
+      - { name: "Weight of one drive wheel" }
+      - { name: "Floor plate at the rear: 200 measured, 180 expected" }
+      - { name: "Frame side to the tyre", pointer: /drive/wheel_gap_m }
+      - { name: "Swivel axis, from the middle", pointer: /casters/pivot/x_m }
+      - { name: "Clamp plates and spacers: thickness, number" }
+    details:
+      - { text: "Stand the robot on a flat floor, on its wheels and casters, with nothing in it. Push it {push_m} m straight ahead and write down how far it goes to one side.", from: [design] }
+      - { text: "Floor to the top of the frame, at the rear: {frame_top} mm, the box standing on the pads.", from: [ours] }
+      - { text: "With the axle at the bottom of its slot the robot stood {stance} degrees nose-up: the underside of the box was {under} mm off the floor at the rear, on the pads, and {under_front} mm above the axle. Step 11 clamps the axle {axle_level} mm below the frame, which levels it, as the drawings and the model have it.", from: [ours] }
+      - { text: "At the rear the floor plate was measured {plate_rear} mm off the floor. On the bottom tubes it would be {plate_model} mm: the {plate_gap} mm between them is not explained yet.", from: [ours] }
+      - { text: "Underside of the frame: {under} mm at the rear and above the axle, each within {ground_tolerance} mm. Distance between the two tyres, in front and behind: the same, within {tyre_tolerance} mm.", from: [design] }
+      - { text: "Top of the lidar shelf: {lidar_shelf_top} mm, within {ground_tolerance} mm, and level within {level_deg} degrees. Top of the camera shelf: {camera_shelf_top} mm, within {ground_tolerance} mm, and level within {level_deg} degrees.", from: [design] }
+      - { text: "The chassis weighed {chassis_weighed} kg with its wheels and casters, and the model has {chassis_model} kg for the same parts. Weigh one drive wheel: the model has 2.2 kg, not weighed.", from: [ours] }
+
+  camera_bracket:
+    at: "15"
+    title: Camera bracket
+    who: [Mechanic]
+    parts: [camera_bracket_printed, camera_shelf]
+    bom: [camera_bracket_printed, bolts]
+    drawings: [camera-shelf]
+    fasteners:
+      - { use: Printed bracket to the camera shelf, size: "M4 x 16, washer, nyloc nut", count: 4 }
+    need:
+      - { thing: printer, count: 1, name: "Bracket printed in PETG, third-party design" }
+    frames:
+      - { view: robot, lit: [camera_bracket_printed] }
+    do:
+      - "Bracket on the shelf, flat on the upright, in the middle."
+    done: "It lies flat on the shelf and against the upright."
+    open:
+      - { name: "Camera screw holes, from the printed camera bracket", pointer: /mounts/camera_shelf/holes }
+    details:
+      - { text: "Print the bracket from the designer's files, in PETG.", from: [design] }
+      - { text: "Put it on the camera shelf, its back flat against the upright, in the middle.", from: [design] }
+      - { text: "The base of the bracket is {bracket_deep} mm deep and the shelf has {shelf_room} mm in front of the upright: the bracket stands over its front edge.", from: [ours] }
+      - { text: "Bolt the bracket from below: bolt, shelf, base, washer and nyloc nut.", from: [design] }
+
+  camera:
+    at: "16"
+    title: Fit the camera
+    who: [Mechanic]
+    parts: [camera]
+    bom: [camera]
+    need:
+      - { thing: camera, count: 1, name: "Camera, wide lens version" }
+      - { thing: screwdriver, count: 1, name: "Screws of the bracket's design" }
+    frames:
+      - { view: robot, lit: [camera] }
+    do:
+      - "Camera on the seat, back against the ears. Bolt it."
+      - "Cable between the ears, into the box, to the switch."
+    done: "Level, and the lens is {camera_height} mm above the floor."
+    details:
+      - { text: "Put the camera on the seat, its back against the two ears. Bolt it from below into its threads and to the ears, with the screws of the bracket's design.", from: [design] }
+      - { text: "Lead the camera cable from the plug at the back of the camera between the two ears, over the front top tube, down into the box, and along the left side of the floor to the network switch.", from: [design] }
+      - { text: "The plug of the camera cable is about {camera_plug_above_tube} mm above the top tube. If the cable rubs on it, use a cable with an angled M12 plug.", from: [design] }
+      - { text: "The camera is level. Use a spirit level or a phone. The middle of the lens is {camera_height} mm above the floor.", from: [design] }
+
+  lidar_plate:
+    at: "17"
+    title: Drill the shelf
+    who: [Mechanic]
+    parts: [lidar_plate_printed]
+    bom: [lidar_plate]
+    drawings: [lidar-shelf]
+    need:
+      - { thing: printer, count: 1, name: "Lidar plate, printed in PETG from its file" }
+      - { thing: drill, count: 1, name: "Drill, {shelf_bolt_hole} mm" }
+    frames:
+      - { view: robot, lit: [lidar_plate_printed] }
+    do:
+      - "Plate on the shelf, in the middle, nut pockets up."
+      - "Drill the shelf through the plate's two big holes."
+    done: "Two holes in the shelf, under the plate's."
+    details:
+      - { text: "The plate is {plate_deep} mm by {plate_wide} mm: it leaves about {plate_spare_front} mm of shelf in front of it and behind it, and {plate_spare_side} mm on each side. Clamp it there.", from: [design] }
+      - { text: "The two holes for the M4 bolts are on the middle line, {shelf_bolt_pitch} mm apart. The plate is the template: drill {shelf_bolt_hole} mm through steel, then take the plate off.", from: [design] }
+      - { text: "Print the plate from its file on the robot page, in PETG. The four small holes are for the lidar, countersunk from below; the two hex pockets on top hold the M4 nuts.", from: [design] }
+      - { text: "Nobody has printed the plate or tried it on the lidar yet.", from: [ours] }
+
+  lidar:
+    at: "18"
+    title: Fit the lidar
+    who: [Mechanic]
+    parts: [lidar_base, lidar_head]
+    bom: [lidar, fix, bolts]
+    fasteners:
+      - { use: Lidar to its plate, size: "M2.5 x 8 countersunk", count: 4 }
+      - { use: Plate to the lidar shelf, size: "M4 x 10, washer, nut", count: 2 }
+    need:
+      - { thing: lidar, count: 1, name: "Lidar, arrow to the front" }
+      - { thing: cable_tie, name: "Cable ties, clear heat-shrink" }
+    frames:
+      - { view: robot, lit: [lidar_base, lidar_head], bench: [lidar_plate_printed] }
+      - { view: robot, lit: [lidar_base, lidar_head] }
+    do:
+      - "On the bench: an M4 nut in each pocket."
+      - "Then the lidar: four M2.5 from below."
+      - "Two M4 up through the shelf."
+    done: "Firm, arrow forward. No tip touches the lidar."
+    details:
+      - { text: "On the bench, put an M4 nut in each pocket on top of the plate first. The pockets are under the lidar: once the lidar is on, no nut goes in.", from: [design] }
+      - { text: "Then screw the lidar to its plate: four M2.5 x 8 countersunk screws from below, into the four threads under the lidar. They go {lidar_screw_in} mm into it; the datasheet allows at most 4 mm.", from: [design] }
+      - { text: "Put the plate with the lidar on the shelf, arrow forward. From below: M4 x 10 with one washer, up through the shelf into the nut.", from: [design] }
+      - { text: "The tip of an M4 x 10 ends {m4_below_lidar} mm under the lidar. With two washers it would not fill the nut; with M4 x 12 and one washer it would touch the lidar. Take bolt length minus washers minus shelf: it must be {m4_tip_min} to {m4_tip_max} mm.", from: [design] }
+      - { text: "Lead its cable along the front bottom tube into the box and fix it with cable ties. Put clear heat-shrink around its small USB board.", from: [design] }
+      - { text: "The lidar looks out at {lidar_height} mm above the floor. Nothing on the robot is in front of it.", from: [design] }
+
+  supply:
+    at: "19"
+    title: The 24 V supply
+    who: [Mechanic, Electrician, Two people]
+    parts: [power_supply]
+    bom: [psu, bolts]
+    drawings: [floor-layout]
+    places: [power_supply]
+    danger: { right: "Terminal cover stays on", wrong: "Cover off: mains inside" }
+    fasteners:
+      - { use: Supply to the floor plate, size: "M4 x {supply_screw} with {supply_washers} washers, from below", count: 4 }
+    need:
+      - { thing: supply, count: 1, name: "24 V supply, RSP-320-24" }
+      - { thing: drill, count: 1, name: Drill }
+    frames:
+      - { view: floor, lit: [power_supply] }
+    do:
+      - "Drill from the real supply, taken out."
+      - "Flat, terminals forward, bolted from below."
+    done: "Screws at most {supply_screw_max} mm deep. Vents free."
+    warn:
+      - "Cover stays on. Only an electrician opens it."
+    details:
+      - { text: "Take the places of the holes from the real supply. Drill the floor plate with the supply out of the robot. Lay it flat with its terminals to the front, and bolt it from below.", from: [design] }
+      - { text: "Leave the terminal cover on. Only a qualified electrician opens it, for the mains side.", from: [ours] }
+      - { text: "No screw goes more than {supply_screw_max} mm into the case. An M4 x {supply_screw} with {supply_washers} washers under its head, through the floor plate of {floor_thick} mm, goes {supply_screw_in} mm in; with one washer it would go too far. Nothing covers the openings of its case.", from: [design] }
+
+  rail:
+    at: "20"
+    title: The control rail
+    who: [Mechanic]
+    parts: [controls]
+    bom: [din, canusb]
+    drawings: [floor-layout]
+    places: [terminals, usb_can]
+    need:
+      - { thing: din_rail, count: 1, name: "DIN rail, {rail} mm" }
+      - { thing: can_adapter, count: 1, name: USB-CAN adapter }
+    frames:
+      - { view: floor, lit: [terminals, usb_can] }
+    do:
+      - "Rail along the right side, screwed to the floor."
+      - "Rear to front: terminal blocks, USB-CAN adapter."
+    done: "Everything on the rail is 15 mm or more from the earth stud."
+    details:
+      - { text: "Cut the rail to {rail} mm and screw it to the floor plate, along the right side.", from: [design] }
+      - { text: "From the rear to the front: the terminal blocks with their end plates, the USB-CAN adapter.", from: [design] }
+      - { text: "Which screws hold the DIN rail is not decided yet.", from: [design] }
+
+  power_parts:
+    at: "21"
+    title: Fuses and studs
+    who: [Electrician]
+    parts: [controls]
+    bom: [fuse, wire]
+    drawings: [floor-layout]
+    places: [fuse, stud_plus, stud_minus, fuse_left, fuse_right]
+    need:
+      - { thing: fuse, count: 3, name: "Fuse holder, 30 A fuse" }
+      - { thing: studs, count: 2, name: "Studs + and -, with covers" }
+    frames:
+      - { view: floor, lit: [fuse] }
+      - { view: floor, lit: [stud_plus, stud_minus] }
+      - { view: floor, lit: [fuse_left, fuse_right] }
+    do:
+      - "Fuse holders: beside +V (short wire), and by each driver."
+      - "The two studs. Mark them + and -."
+    done: "The studs cannot touch each other or the frame."
+    details:
+      - { text: "Put the fuse holder beside the +V terminal of the supply, so that the wire before the fuse is short. The fuse comes first, right after the supply.", from: [design] }
+      - { text: "Then the two studs. Mark them + and -. Both have a cover or a cap when the wires are on. There is no relay: the AC button of the Anker is the stop.", from: [design] }
+      - { text: "The two studs cannot touch each other or the frame, also when a lug turns.", from: [design] }
+      - { text: "Each motor driver has its own fuse of 30 A, after the + stud: one holder beside the front end of each driver. The fuse beside the supply stays: it protects the wires to the studs.", from: [design] }
+      - { text: "How the fuses and the studs are fixed to the floor plate is not decided yet.", from: [design] }
+
+  drivers:
+    at: "22"
+    title: Motor drivers
+    who: [Mechanic]
+    parts: [motor_driver_left, motor_driver_right]
+    bom: [drive, brake, usb_isolator, bolts]
+    drawings: [floor-layout]
+    places: [motor_driver_left, motor_driver_right, brake_left, brake_right]
+    need:
+      - { thing: driver, count: 2, name: "Motor driver in the enclosure of the kit" }
+      - { thing: resistor, count: 2, name: "Brake resistor, one per driver" }
+      - { thing: isolator, count: 1, name: USB isolator }
+    frames:
+      - { view: floor, lit: [motor_driver_left, motor_driver_right] }
+      - { view: floor, lit: [brake_left, brake_right] }
+    do:
+      - "Each driver beside its own wheel."
+      - "Its brake resistor beside it, flat on steel."
+    done: "No cable touches a brake resistor."
+    warn:
+      - "USB to a powered driver only through the isolator."
+    details:
+      - { text: "Put each motor driver in the enclosure of the kit, and on the side of its wheel.", from: [design] }
+      - { text: "Screw one brake resistor beside each driver. It lies flat on the steel with its whole surface, because the plate takes the heat away.", from: [design] }
+      - { text: "Each driver has its own resistor. Two drivers never share one. The set has eight, you use two. They get hot.", from: [design] }
+      - { text: "The USB plug of a motor driver is not isolated. A driver that has 24 V gets a USB cable only through the USB isolator.", from: [ours] }
+      - { text: "Which screws hold the brake resistors, and how the drivers are fixed, is not decided yet.", from: [design] }
+
+  computer:
+    at: "23"
+    title: The computer
+    who: [Mechanic]
+    parts: [computer]
+    bom: [jetson, fix]
+    drawings: [floor-layout]
+    places: [computer]
+    need:
+      - { thing: computer, count: 1, name: Computer }
+      - { thing: strap, count: 1, name: "Dual Lock tape, strap, two cable-tie bases" }
+    frames:
+      - { view: floor, lit: [computer] }
+    do:
+      - "Computer: Dual Lock tape and a strap."
+    done: "You reach the connectors; air reaches the fan."
+    details:
+      - { text: "Fix the computer with Dual Lock tape, and with a strap through two cable-tie bases, on the left side of the battery.", from: [design] }
+
+  network:
+    at: "24"
+    title: Network switch
+    who: [Mechanic]
+    parts: [network_switch]
+    bom: [network_switch, patch]
+    drawings: [floor-layout]
+    places: [network_switch]
+    need:
+      - { thing: network_switch, count: 1, name: "Network switch with PoE+" }
+    frames:
+      - { view: floor, lit: [network_switch] }
+    do:
+      - "Switch behind the computer, at the rear."
+    done: "It sits where the floor plan shows it."
+    details:
+      - { text: "Put the switch behind the computer, at the rear.", from: [design] }
+      - { text: "How the network switch is fixed to the floor plate is not decided yet.", from: [design] }
+
+  adapters:
+    at: "25"
+    title: AC adapters
+    who: [Mechanic]
+    parts: [ac_adapters]
+    bom: [ac_adapters, mains]
+    drawings: [floor-layout]
+    places: [double_adapter, computer_adapter, switch_adapter]
+    us:
+      - "The double adapter and the mains cord have another plug. Take the ones that fit the sockets of your battery."
+    need:
+      - { thing: adapter, count: 2, name: "AC adapter: computer, network switch" }
+      - { thing: adapter, count: 1, name: "Double socket adapter" }
+    frames:
+      - { view: floor, lit: [double_adapter, computer_adapter, switch_adapter] }
+    do:
+      - "Three adapters along the left side. Nothing plugged in."
+    done: "The double adapter fits the battery outlet beside the first plug."
+    details:
+      - { text: "Put the three adapters along the left side. Do not plug them in yet.", from: [design] }
+      - { text: "The double adapter fits in the outlet of the battery beside the walls of the box and the first plug.", from: [design] }
+
+  cables:
+    at: "27"
+    title: Cable routes
+    who: [Mechanic]
+    parts: [wiring]
+    bom: [fix, bolts, wire, canjst]
+    drawings: [floor-layout]
+    need:
+      - { thing: cable_tie, name: "Cable-tie bases, ties, spiral wrap" }
+      - { thing: grommet, name: "A grommet for every hole" }
+    frames:
+      - { view: floor, lit: [cable_hole_left, cable_hole_right, motor_driver_left, motor_driver_right] }
+    do:
+      - "Motor cables flat along the sides, {motor_lead_spare} mm loop."
+      - "Tie every cable down; grommet in every hole."
+    done: "Wheels and casters turn all round; no cable touches them."
+    details:
+      - { text: "Lead each motor cable from the hole in the floor plate back along its side, flat on the floor, to its driver. Put spiral wrap around it and leave a loop of {motor_lead_spare} mm.", from: [design] }
+      - { text: "Screw cable-tie bases to the floor plate where cables run, and tie every cable down. Put a grommet in every hole that a cable goes through.", from: [design] }
+      - { text: "The battery still comes out from above without moving a cable.", from: [design] }
+      - { text: "Now connect everything, one cable at a time, on the page about the wiring. The battery comes after that, on a page of its own.", from: [design], link: wiring }
+
+  battery:
+    at: "28"
+    title: The battery
+    who: [Mechanic]
+    parts: [battery]
+    bom: [battery, strap, bolts]
+    drawings: [floor-layout]
+    places: [battery]
+    us:
+      - "The battery is another version. It gives 120 V, 60 Hz and at most 2.5 A, which is 300 W. Measure its size too."
+    fasteners:
+      - { use: Strap loops to the floor plate, size: M5, count: 2 }
+    need:
+      - { thing: battery, count: 1, name: "Anker, off and unplugged" }
+      - { thing: strap, count: 1, name: "Rubber pad and strap" }
+    frames:
+      - { view: robot, lit: [battery] }
+    do:
+      - "Pad on the floor, battery upright over the axle."
+      - "Strap it to the two loops."
+    done: "A push does not move it."
+    warn:
+      - "Off and unplugged until the first power test."
+    open:
+      - { name: "Battery: confirm the C300 AC datasheet mass and size" }
+    details:
+      - { text: "Lay the rubber pad on the floor plate. It is about {battery_raised} mm thick. Put the battery on it, upright, over the drive axle. It goes in from above, through the open top.", from: [design] }
+      - { text: "Put the strap over it and fix it to the two loops, one on each side. Where the two loops go is not decided yet.", from: [design] }
+      - { text: "It does not move when you push it or when you brake the robot by hand. You can reach its button and its outlets.", from: [design] }
+      - { text: "Keep the battery switched off and unplugged until the first power test. Go on with the first power test, and do not skip a check.", from: [ours], link: first_power }
+
+  open_top:
+    at: "29"
+    title: Leave the top open
+    who: [Mechanic]
+    bom: [service, mesh]
+    need:
+      - { thing: plate, name: "Nothing yet: the panels are not designed" }
+    frames:
+      - { view: robot, lit: [] }
+    do:
+      - "Leave the top open until the first drive."
+    done: "Nothing lies on the open top."
+    warn:
+      - "The open top carries nothing. Keep hands out."
+    details:
+      - { text: "The top plate, the cover and the panels around the box are not designed yet. Do it after the first drive.", from: [design] }
+      - { text: "The rivet nuts, the thumb screws and the mesh are for the side panels, which come later. You do not need to buy them now.", from: [design] }
+      - { text: "The open top is not a load surface. Nothing goes on it until a plate is designed and bolted on.", from: [ours] }
+      - { text: "Nothing covers the electronics. Nobody reaches into the box while the battery is on.", from: [ours] }

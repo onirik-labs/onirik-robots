@@ -1,0 +1,10 @@
+---
+// The tubes to cut, from docs/src/data/build.json.
+import build from '../../data/build.json';
+const { rows, material, section_mm, total_mm } = build.cut_list;
+---
+<table>
+  <thead><tr><th>Letter</th><th>Tube, {section_mm} mm, {material}</th><th>Length</th><th>Number</th></tr></thead>
+  <tbody>{rows.map((r) => <tr><td>{r.mark}</td><td>{r.name}</td><td>{r.length_mm} mm ({r.length_in} in)</td><td>{r.quantity}</td></tr>)}</tbody>
+</table>
+<p>Together {(total_mm / 1000).toLocaleString('en')} m, without what the saw takes.</p>

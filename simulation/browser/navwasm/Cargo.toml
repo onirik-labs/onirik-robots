@@ -1,0 +1,21 @@
+[package]
+name = "onirik-navwasm"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.93"
+publish = false
+description = "nav-rs in the browser simulator: a plain C-ABI wrapper (no wasm-bindgen) that docs/src/scripts/sim/nav.js calls"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# The release v0.2.0 (tag v0.2.0 = 11f4718), by commit so a moved tag changes nothing. Default features off: no helper threads in the browser.
+nav-rs = { git = "https://github.com/onirik-labs/nav-rs", rev = "11f471820aaaf9a08a539ceac8c5a541adf33227", default-features = false }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

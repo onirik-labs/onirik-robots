@@ -1,0 +1,231 @@
+{
+ "config": "v0",
+ "systems": [
+  [
+   "rail_bottom_left",
+   "frame",
+   false
+  ],
+  [
+   "rail_bottom_right",
+   "frame",
+   false
+  ],
+  [
+   "cross_bottom_front",
+   "frame",
+   false
+  ],
+  [
+   "cross_bottom_rear",
+   "frame",
+   false
+  ],
+  [
+   "rail_top_left",
+   "frame",
+   false
+  ],
+  [
+   "rail_top_right",
+   "frame",
+   false
+  ],
+  [
+   "cross_top_front",
+   "frame",
+   false
+  ],
+  [
+   "cross_top_rear",
+   "frame",
+   false
+  ],
+  [
+   "post_front_left",
+   "frame",
+   false
+  ],
+  [
+   "post_front_right",
+   "frame",
+   false
+  ],
+  [
+   "post_rear_left",
+   "frame",
+   false
+  ],
+  [
+   "post_rear_right",
+   "frame",
+   false
+  ],
+  [
+   "floor_plate",
+   "frame",
+   false
+  ],
+  [
+   "motor_flat_left",
+   "frame",
+   false
+  ],
+  [
+   "wheel_left",
+   "drive",
+   false
+  ],
+  [
+   "motor_flat_right",
+   "frame",
+   false
+  ],
+  [
+   "wheel_right",
+   "drive",
+   false
+  ],
+  [
+   "caster_plate_left",
+   "frame",
+   false
+  ],
+  [
+   "caster_fork_left",
+   "drive",
+   false
+  ],
+  [
+   "caster_wheel_left",
+   "drive",
+   false
+  ],
+  [
+   "caster_plate_right",
+   "frame",
+   false
+  ],
+  [
+   "caster_fork_right",
+   "drive",
+   false
+  ],
+  [
+   "caster_wheel_right",
+   "drive",
+   false
+  ],
+  [
+   "lidar_shelf",
+   "frame",
+   false
+  ],
+  [
+   "camera_bracket_leg",
+   "frame",
+   false
+  ],
+  [
+   "camera_bracket_shelf",
+   "frame",
+   false
+  ],
+  [
+   "camera_adapter",
+   "sensors",
+   false
+  ],
+  [
+   "camera_cradle",
+   "sensors",
+   true
+  ],
+  [
+   "battery",
+   "power",
+   false
+  ],
+  [
+   "power_supply",
+   "power",
+   false
+  ],
+  [
+   "ac_adapters",
+   "power",
+   false
+  ],
+  [
+   "controls",
+   "power",
+   false
+  ],
+  [
+   "computer",
+   "compute",
+   false
+  ],
+  [
+   "network_switch",
+   "compute",
+   false
+  ],
+  [
+   "motor_driver_left",
+   "drive",
+   false
+  ],
+  [
+   "motor_driver_right",
+   "drive",
+   false
+  ],
+  [
+   "lidar_base",
+   "sensors",
+   false
+  ],
+  [
+   "lidar_head",
+   "sensors",
+   false
+  ],
+  [
+   "camera",
+   "sensors",
+   false
+  ]
+ ],
+ "axle_x": 0.15,
+ "pivot_x": -0.205,
+ "wheel_y": 0.2645,
+ "pivot_y": 0.14,
+ "wheel_radius": 0.0855,
+ "half_width": 0.29200000000000004,
+ "floor_z": 0.1775,
+ "top_z": 0.476,
+ "clearance": 0.045,
+ "turn_radius": 0.5031152949374527,
+ "torque_limit": 8.0,
+ "lidar": {
+  "housing": [
+   "lidar_base",
+   "lidar_head"
+  ],
+  "x": 0.3325,
+  "z": 0.1718,
+  "rays": 720,
+  "range": 12.0
+ },
+ "camera": {
+  "housing": [
+   "camera"
+  ],
+  "x": 0.38130000000000003,
+  "z": 0.49025,
+  "tilt": 0.0,
+  "hfov": 127.0,
+  "vfov": 80.0
+ }
+}

@@ -1,0 +1,116 @@
+/* Onirik design tokens — SOURCE OF TRUTH for colours, type and radii.
+   The look is "Clean white" (owner, 2026-12-22): white pages, near-black text, thin grey lines, and the orange of the logo as a small accent. The landing
+   page (oniriklabs.ai) has the same, in another repository: change a colour or a font there too. The fonts are npm packages, so the site loads them from its own address.
+   Change a value here, then `make docs`. See docs/dev/DESIGN.md. */
+@import '@fontsource/barlow/latin-400.css';
+@import '@fontsource/barlow/latin-500.css';
+@import '@fontsource/barlow/latin-600.css';
+@import '@fontsource/barlow-semi-condensed/latin-600.css';
+@import '@fontsource/barlow-semi-condensed/latin-700.css';
+
+/* The dark theme that a reader of the documentation can choose. The other pages have none. It comes first in the file, because the pictures
+   and films of the simulation take their colours from here (tools/oniri_gen/tokens.py reads the first value of each name). */
+:root[data-theme='dark'] {
+  --oni-bg: #0E0F13;
+  --oni-surface: #17181E;
+  --oni-surface-2: #24262E;
+  --oni-ink: #F4F5F7;
+  --oni-ink-2: #CDD0D7;
+  --oni-muted: #A0A4AE;
+  --oni-edge: #4A4D57;
+  --oni-line: #2E3038;
+  --oni-side: #131419;
+  --oni-chosen: #2A2C35;
+  --oni-brand: #FF8A61;
+  --oni-brand-wash: #3D2218;
+  --oni-mark: #8FBBFF;
+  --oni-mark-wash: #1B3356;
+  --oni-ok: #5CCB92;
+  --oni-soon: #EDB26A;
+  --oni-wire-plus: #F0695B;
+  --oni-wire-minus: #08080C; /* it lies on a light line, so that one can see it on this page */
+  --oni-glow: #2B2D36;
+  --oni-logo-ink: #ECE8E0;
+}
+
+:root {
+  --oni-bg: #FFFFFF;        /* page */
+  --oni-surface: #FFFFFF;   /* cards, panels */
+  --oni-surface-2: #F4F5F7; /* what lies on a card: code, switches, chips under the pointer */
+  --oni-ink: #0B0B10;       /* near-black, as in the logo: headings, values, the main button */
+  --oni-ink-2: #3A3D45;     /* body copy */
+  --oni-muted: #5F636D;     /* captions, labels */
+  --oni-edge: #C9CDD3;      /* the outline of a card, a picture and a button: 1px, as on the landing page */
+  --oni-line: #E3E5E9;      /* thin lines inside a card and between parts of a page */
+  --oni-side: #F8F9FA;      /* the column with the menu of the documentation */
+  --oni-chosen: #ECEEF1;    /* the page or the sheet one is on, in a menu */
+  --oni-brand: #C2410C;     /* the orange of the logo, dark enough for text: the name of the robot, and what the pointer is on */
+  --oni-brand-wash: #FFE9E1;
+  --oni-mark: #1854BE;      /* blue: the selected part, and what a step adds in a picture. Orange is too close to the red of danger there */
+  --oni-mark-wash: #E3ECFA;
+  --oni-ok: #17704A;        /* status dot: live */
+  --oni-soon: #A34700;      /* status: not decided, wait */
+  --oni-wire-plus: #C9301F;  /* in a picture of wires: the red one, +. Also danger, and how to cut the power */
+  --oni-wire-minus: #14141A; /* the black one, - */
+  --oni-core-brown: #A9683A; /* the cores of the mains cord have their own colours in both themes. The picture also writes the names */
+  --oni-core-blue: #2F7FE0;
+  --oni-core-earth: #2FA35A;
+  --oni-core-stripe: #F2D21B; /* the yellow of green and yellow */
+  --oni-glow: #FFFFFF;      /* the light behind the robot; it fades into the colour of the cards */
+  --oni-accent: var(--oni-brand);          /* focus, what the pointer is on, what is chosen */
+  --oni-accent-wash: var(--oni-brand-wash);
+  --oni-logo-ink: #0B0B10;  /* the logo has its own two colours, from its files */
+  --oni-logo: #FF5B2E;      /* the open panel of the O. Also the line under a link and under the page one is on. Never for text: too light on white */
+
+  /* The 3D model: its lines, and one colour per system; the names are in hardware/cad/registry.py. After a change of a system run
+     make generate: the model files hold these values. All differ from the blue that marks the selected part. */
+  --oni-model-line: #0B0B10;
+  --oni-model-lamp: #FFFFFF;            /* the light on the model, and its pool on the ground */
+  --oni-model-accent: var(--oni-mark); /* the selected part and what the pointer is on: blue, because orange is close to the colour of the sensors */
+  --oni-model-shadow: #0B0B10;
+  --oni-system-frame: #857F75;
+  --oni-system-drive: #5A6C8C;
+  --oni-system-power: #34795A;
+  --oni-system-compute: #6B5BB0;
+  --oni-system-sensors: #BD7B38;
+  --oni-system-covers: #B9B3A6;
+
+  --oni-font-body: 'Barlow', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --oni-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --oni-font-display: 'Barlow Semi Condensed', var(--oni-font-body); /* page titles and large numbers */
+
+  --oni-radius-card: 16px;  /* the robot, a drawing, cards */
+  --oni-radius-small: 8px;  /* buttons, and what lies inside a card */
+  --oni-radius-chip: 6px;   /* labels that say a state */
+  --oni-radius-round: 999px; /* switches, and a number in a circle */
+}
+
+/* Paper is white, so a page prints in the light theme, also when the reader has chosen the dark one. Keep this the same as the colours above. */
+@media print {
+  :root[data-theme='dark'] {
+    --oni-bg: #FFFFFF;
+    --oni-surface: #FFFFFF;
+    --oni-surface-2: #F4F5F7;
+    --oni-ink: #0B0B10;
+    --oni-ink-2: #3A3D45;
+    --oni-muted: #5F636D;
+    --oni-edge: #C9CDD3;
+    --oni-line: #E3E5E9;
+    --oni-side: #F8F9FA;
+    --oni-chosen: #ECEEF1;
+    --oni-brand: #C2410C;
+    --oni-brand-wash: #FFE9E1;
+    --oni-mark: #1854BE;
+    --oni-mark-wash: #E3ECFA;
+    --oni-ok: #17704A;
+    --oni-soon: #A34700;
+    --oni-wire-plus: #C9301F;
+    --oni-wire-minus: #14141A;
+    --oni-core-brown: #A9683A;
+    --oni-core-blue: #2F7FE0;
+    --oni-core-earth: #2FA35A;
+    --oni-core-stripe: #F2D21B;
+    --oni-glow: #FFFFFF;
+    --oni-logo-ink: #0B0B10;
+  }
+}

@@ -1,0 +1,167 @@
+//! The wrapper's loop on a kinematic base, natively: scans ray-marched through a known room
+//! (nav-rs's `sim::room`), the base integrating the commanded twist. What the browser does with
+//! MuJoCo and the simulated Mid-360, minus the physics.
+
+use nav_rs::cells::GRID_UNKNOWN;
+use nav_rs::follow::{Base, DiffDriveBase, Limits};
+use nav_rs::mapping::RangeScan;
+use nav_rs::planner::PlanError;
+use nav_rs::sim::{Rect, room};
+use nav_rs::{Grid, Pose2};
+use onirik_navwasm::{Nav, Status};
+
+const DT: f64 = 0.05;
+const RANGE: f64 = 8.0;
+
+/// Two rooms joined by a door (nav-rs's explore example).
+const WALLS: [Rect; 7] = [
+    (-0.1, -4.0, 0.1, -1.2),
+    (-0.1, 0.4, 0.1, 4.0),
+    (0.1, 1.0, 2.2, 1.1),
+    (-4.0, -4.0, 4.0, -3.9),
+    (-4.0, 3.9, 4.0, 4.0),
+    (-4.0, -4.0, -3.9, 4.0),
+    (3.9, -4.0, 4.0, 4.0),
+];
+
+fn scan(truth: &Grid<i8>, at: Pose2) -> RangeScan {
+    let n = 360;
+    let step = std::f64::consts::TAU / n as f64;
+    let ranges_m = (0..n)
+        .map(|i| {
+            let a = at.theta_rad - std::f64::consts::PI + i as f64 * step;
+            let mut d = 0.0;
+            while d < RANGE {
+                d += truth.res * 0.5;
+                match truth.cell_of(at.x_m + d * a.cos(), at.y_m + d * a.sin()) {
+                    Some((ix, iy)) if truth.at(ix, iy) > 0 => return d,
+                    Some(_) => {}
+                    None => return f64::INFINITY,
+                }
+            }
+            f64::INFINITY
+        })
+        .collect();
+    RangeScan {
+        angle_min_rad: -std::f64::consts::PI,
+        angle_step_rad: step,
+        ranges_m,
+        max_range_m: RANGE,
+    }
+}
+
+fn hits_wall(truth: &Grid<i8>, q: Pose2) -> bool {
+    onirik_navwasm::v0_footprint().first_hit(&nav_rs::costmap::costmap(truth, &Default::default()), q.x_m, q.y_m, q.theta_rad).is_some()
+}
+
+struct World {
+    truth: Grid<i8>,
+    nav: Nav,
+    q: Pose2,
+    base: DiffDriveBase,
+}
+
+fn world(start: Pose2) -> World {
+    let truth = room(8.0, 0.05, &WALLS);
+    let nav = Nav::new((truth.origin_x, truth.origin_y), truth.res, (truth.width, truth.height), start, 0.6, 1.2).unwrap();
+    let base = DiffDriveBase {
+        limits: Limits {
+            v_max: 0.6,
+            w_max: 1.2,
+            a_lin: 0.8,
+            a_ang: 2.5,
+        },
+    };
+    let mut w = World { truth, nav, q: start, base };
+    let s = scan(&w.truth, w.q);
+    w.nav.integrate(w.q, &s);
+    w
+}
+
+impl World {
+    /// Ticks until the navigator stops driving or `max` ticks. Contacts with the true walls.
+    fn run(&mut self, max: usize) -> (usize, usize) {
+        let mut contacts = 0;
+        for t in 0..max {
+            if t % 2 == 0 {
+                let s = scan(&self.truth, self.q);
+                self.nav.integrate(self.q, &s);
+            }
+            let st = self.nav.tick(self.q, DT);
+            if st != Status::Driving {
+                return (t, contacts);
+            }
+            self.q = self.base.step(self.q, self.nav.cmd, DT);
+            contacts += usize::from(hits_wall(&self.truth, self.q));
+        }
+        (max, contacts)
+    }
+}
+
+fn known(g: &Grid<i8>) -> usize {
+    g.data.iter().filter(|&&c| c != GRID_UNKNOWN).count()
+}
+
+#[test]
+fn drives_to_a_seen_goal_without_touching_a_wall() {
+    let start = Pose2 { x_m: -2.5, y_m: -2.0, theta_rad: 0.0 };
+    let mut w = world(start);
+    let goal = Pose2 { x_m: -1.0, y_m: 1.5, theta_rad: 1.57 };
+    assert_eq!(w.nav.set_goal(w.q, goal), Ok(()), "no plan to a goal in the seen room");
+    let (_, contacts) = w.run(2000);
+    assert_eq!(w.nav.status, Status::Arrived);
+    assert!((w.q.x_m - goal.x_m).hypot(w.q.y_m - goal.y_m) < 0.2, "ended at {:?}", w.q);
+    assert_eq!(contacts, 0);
+}
+
+#[test]
+fn drives_to_a_goal_in_unseen_space_through_the_door() {
+    let start = Pose2 { x_m: -2.5, y_m: -2.0, theta_rad: 0.0 };
+    let mut w = world(start);
+    // the east room, behind the wall: not seen from the start
+    let goal = Pose2 { x_m: 2.5, y_m: -2.5, theta_rad: 0.0 };
+    assert!(w.nav.map().cell_of(goal.x_m, goal.y_m).is_some_and(|(ix, iy)| w.nav.map().at(ix, iy) == GRID_UNKNOWN));
+    assert_eq!(w.nav.set_goal(w.q, goal), Ok(()));
+    let (_, contacts) = w.run(4000);
+    assert_eq!(w.nav.status, Status::Arrived);
+    assert!((w.q.x_m - goal.x_m).hypot(w.q.y_m - goal.y_m) < 0.2, "ended at {:?}", w.q);
+    assert_eq!(contacts, 0);
+}
+
+#[test]
+fn a_goal_in_a_wall_moves_to_where_the_base_fits_and_one_off_the_map_is_refused() {
+    let start = Pose2 { x_m: -2.5, y_m: -2.0, theta_rad: 0.0 };
+    let mut w = world(start);
+    // inside the west wall, behind the start (seen by the first scan), facing it: the way the base gets there
+    let goal = Pose2 { x_m: -3.95, y_m: -2.0, theta_rad: std::f64::consts::PI };
+    assert_eq!(w.nav.set_goal(w.q, goal), Ok(()));
+    let end = *w.nav.path().last().unwrap();
+    let moved = (end.0 - goal.x_m).hypot(end.1 - goal.y_m);
+    assert!(moved > 0.1 && moved < 0.55, "the path ends {moved:.2} m from the goal");
+    assert_eq!(w.nav.set_goal(w.q, Pose2 { x_m: 9.0, y_m: 0.0, theta_rad: 0.0 }), Err(PlanError::GoalOffGrid));
+    assert_eq!(w.nav.status, Status::NoPath);
+    assert!(w.nav.goal().is_none());
+}
+
+#[test]
+fn explores_both_rooms() {
+    let start = Pose2 { x_m: -2.5, y_m: -2.0, theta_rad: 1.57 };
+    let mut w = world(start);
+    let before = known(w.nav.map());
+    assert!(w.nav.explore(w.q));
+    let mut contacts = 0;
+    for _ in 0..40 {
+        let (_, c) = w.run(4000);
+        contacts += c;
+        if w.nav.status == Status::ExploreDone {
+            break;
+        }
+    }
+    assert_eq!(w.nav.status, Status::ExploreDone);
+    let after = known(w.nav.map());
+    let free_truth = w.truth.data.iter().filter(|&&c| c <= 0).count();
+    assert!(after > before);
+    assert!(after as f64 > 0.9 * free_truth as f64, "known {after} of {free_truth} free cells");
+    assert!(w.q.x_m > 0.0 || w.nav.map().data.iter().any(|&c| c != GRID_UNKNOWN), "never left the west room");
+    assert_eq!(contacts, 0);
+}

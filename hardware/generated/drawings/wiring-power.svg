@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="en" width="210mm" height="262mm" viewBox="0 0 210 262" role="img" fill="none" stroke="currentColor" stroke-linejoin="round" font-family="sans-serif">
+<!-- Generated from hardware/robot.yaml by make generate. Do not edit. -->
+<title>Wiring: mains and motor power</title>
+<g data-part="battery">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M11 21L45 21L45 71L11 71Z"/>
+<path stroke-width="0.5" d="M11 21L45 21L45 71L11 71Z"/>
+</g>
+<g data-part="computer_adapter">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M64 21L106 21L106 35L64 35Z"/>
+<path stroke-width="0.5" d="M64 21L106 21L106 35L64 35Z"/>
+</g>
+<g data-part="computer">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M157 21L199 21L199 35L157 35Z"/>
+<path stroke-width="0.5" d="M157 21L199 21L199 35L157 35Z"/>
+</g>
+<g data-part="double_adapter">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M64 41L106 41L106 71L64 71Z"/>
+<path stroke-width="0.5" d="M64 41L106 41L106 71L64 71Z"/>
+</g>
+<g data-part="switch_adapter">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M116 41L150 41L150 55L116 55Z"/>
+<path stroke-width="0.5" d="M116 41L150 41L150 55L116 55Z"/>
+</g>
+<g data-part="network_switch">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M165 41L199 41L199 55L165 55Z"/>
+<path stroke-width="0.5" d="M165 41L199 41L199 55L165 55Z"/>
+</g>
+<g data-part="power_supply">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M157 60L199 60L199 74L157 74ZM11 93L41 93L41 145L11 145Z"/>
+<path stroke-width="0.5" d="M157 60L199 60L199 74L157 74ZM11 93L41 93L41 145L11 145Z"/>
+</g>
+<g data-part="fuse">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M50 95L70 95L70 109L50 109Z"/>
+<path stroke-width="0.5" d="M50 95L70 95L70 109L50 109Z"/>
+</g>
+<g data-part="stud_plus">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M116 97L134 97L134 107L116 107Z"/>
+<path stroke-width="0.5" d="M116 97L134 97L134 107L116 107Z"/>
+</g>
+<g data-part="stud_minus">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M116 115L134 115L134 125L116 125Z"/>
+<path stroke-width="0.5" d="M116 115L134 115L134 125L116 125Z"/>
+</g>
+<g data-part="motor_driver_left">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M162 93L199 93L199 115L162 115Z"/>
+<path stroke-width="0.5" d="M162 93L199 93L199 115L162 115Z"/>
+</g>
+<g data-part="motor_driver_right">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M162 123L199 123L199 145L162 145Z"/>
+<path stroke-width="0.5" d="M162 123L199 123L199 145L162 145Z"/>
+</g>
+<g data-part="fuse_left">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M140 92L155 92L155 104L140 104Z"/>
+<path stroke-width="0.5" d="M140 92L155 92L155 104L140 104Z"/>
+</g>
+<g data-part="fuse_right">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M140 122L155 122L155 134L140 134Z"/>
+<path stroke-width="0.5" d="M140 122L155 122L155 134L140 134Z"/>
+</g>
+<g data-part="earth_stud">
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M64 131L110 131L110 145L64 145Z"/>
+<path stroke-width="0.5" d="M64 131L110 131L110 145L64 145Z"/>
+</g>
+<path fill="currentColor" fill-opacity="0.07" stroke="none" d="M54 170L150 170L150 194L54 194ZM11 199L51 199L51 213L11 213ZM166 170L199 170L199 217L166 217Z"/>
+<path stroke-width="0.5" d="M45 28L64 28M106 28L157 28M45 50L64 50M106 48L116 48M150 48L165 48M106 64L157 64M41 102L50 102M70 102L116 102M41 120L116 120M155 98L162 98M155 128L162 128M134 102L136 102L136 98L140 98M136 102L136 128L140 128M134 120L138 120L138 110L162 110M138 120L138 140L162 140M41 138L64 138M48 120L48 128L72 128L72 131M54 170L150 170L150 194L54 194ZM11 199L51 199L51 213L11 213ZM66 194L66 203L51 203M78 194L78 209L51 209M166 170L199 170L199 217L166 217ZM138 194L138 199L166 199M114 194L114 206L166 206M90 194L90 213L166 213M102 194L102 199M126 194L126 199M6 233.8L204 233.8M6 6L204 6L204 255.8L6 255.8Z"/>
+<circle stroke-width="0.5" cx="45" cy="28" r="0.8"/>
+<circle stroke-width="0.5" cx="45" cy="50" r="0.8"/>
+<circle stroke-width="0.5" cx="106" cy="48" r="0.8"/>
+<circle stroke-width="0.5" cx="106" cy="64" r="0.8"/>
+<circle stroke-width="0.5" cx="157" cy="64" r="0.8"/>
+<circle stroke-width="0.5" cx="41" cy="102" r="0.8"/>
+<circle stroke-width="0.5" cx="41" cy="120" r="0.8"/>
+<circle stroke-width="0.5" cx="41" cy="138" r="0.8"/>
+<circle stroke-width="0.5" cx="162" cy="98" r="0.8"/>
+<circle stroke-width="0.5" cx="162" cy="110" r="0.8"/>
+<circle stroke-width="0.5" cx="162" cy="128" r="0.8"/>
+<circle stroke-width="0.5" cx="162" cy="140" r="0.8"/>
+<circle stroke-width="0.5" cx="54" cy="177" r="0.8"/>
+<circle stroke-width="0.5" cx="150" cy="177" r="0.8"/>
+<circle stroke-width="0.5" cx="66" cy="194" r="0.8"/>
+<circle stroke-width="0.5" cx="78" cy="194" r="0.8"/>
+<circle stroke-width="0.5" cx="90" cy="194" r="0.8"/>
+<circle stroke-width="0.5" cx="102" cy="194" r="0.8"/>
+<circle stroke-width="0.5" cx="114" cy="194" r="0.8"/>
+<circle stroke-width="0.5" cx="126" cy="194" r="0.8"/>
+<circle stroke-width="0.5" cx="138" cy="194" r="0.8"/>
+<circle stroke-width="0.5" cx="166" cy="177" r="0.8"/>
+<circle stroke-width="0.5" cx="166" cy="199" r="0.8"/>
+<circle stroke-width="0.5" cx="166" cy="206" r="0.8"/>
+<circle stroke-width="0.5" cx="166" cy="213" r="0.8"/>
+<path stroke-width="0.18" d="M6 244.8L204 244.8M76.26 244.8L76.26 255.8M141.81 244.8L141.81 255.8"/>
+<circle stroke-width="0.18" cx="70" cy="175" r="2.6"/>
+<circle stroke-width="0.18" cx="77" cy="175" r="2.6"/>
+<circle stroke-width="0.18" cx="120" cy="175" r="2.6"/>
+<circle stroke-width="0.18" cx="127" cy="175" r="2.6"/>
+<path stroke-width="0.27" stroke-dasharray="2 1.2" d="M150 177L166 177M48 177L54 177"/>
+<circle fill="currentColor" stroke="none" cx="136" cy="102" r="0.8"/>
+<circle fill="currentColor" stroke="none" cx="138" cy="120" r="0.8"/>
+<circle fill="currentColor" stroke="none" cx="48" cy="120" r="0.8"/>
+<g fill="currentColor" stroke="none" font-size="3.6">
+<text x="11" y="14.6" font-weight="700">Mains, 230 V (EU) or 120 V (US). A qualified electrician wires the 24 V supply</text>
+<text x="20" y="47.3" text-anchor="middle" font-weight="700">Battery</text>
+<text x="43" y="29.08" text-anchor="end" font-size="3.0">Outlet 1</text>
+<text x="43" y="51.08" text-anchor="end" font-size="3.0">Outlet 2</text>
+<text x="85" y="26.8" text-anchor="middle" font-weight="700">AC adapter of</text>
+<text x="85" y="31.8" text-anchor="middle" font-weight="700">the computer</text>
+<text x="178" y="29.3" text-anchor="middle" font-weight="700">Computer</text>
+<text x="54.5" y="27" text-anchor="middle" font-weight="700">AC1</text>
+<text x="85" y="54.8" text-anchor="middle" font-weight="700">Double</text>
+<text x="85" y="59.8" text-anchor="middle" font-weight="700">adapter</text>
+<text x="104" y="49.08" text-anchor="end" font-size="3.0">A</text>
+<text x="104" y="65.08" text-anchor="end" font-size="3.0">B</text>
+<text x="54.5" y="49" text-anchor="middle" font-weight="700">AC2</text>
+<text x="133" y="46.8" text-anchor="middle" font-weight="700">AC adapter of</text>
+<text x="133" y="51.8" text-anchor="middle" font-weight="700">the switch</text>
+<text x="182" y="46.8" text-anchor="middle" font-weight="700">Network</text>
+<text x="182" y="51.8" text-anchor="middle" font-weight="700">switch</text>
+<text x="185" y="68.3" text-anchor="middle" font-weight="700">24 V supply</text>
+<text x="159" y="65.08" font-size="3.0">L N PE</text>
+<text x="131" y="63" text-anchor="middle" font-weight="700">AC3</text>
+<text x="11" y="87.6" font-weight="700">24 V to the motor drivers</text>
+<text x="22" y="117.8" text-anchor="middle" font-weight="700">24 V</text>
+<text x="22" y="122.8" text-anchor="middle" font-weight="700">supply</text>
+<text x="39" y="103.08" text-anchor="end" font-size="3.0">+V</text>
+<text x="39" y="121.08" text-anchor="end" font-size="3.0">-V</text>
+<text x="39" y="139.08" text-anchor="end" font-size="3.0">FG</text>
+<text x="60" y="100.8" text-anchor="middle" font-weight="700">Fuse</text>
+<text x="60" y="105.8" text-anchor="middle" font-weight="700">30 A</text>
+<text x="125" y="103.3" text-anchor="middle" font-weight="700">Stud +</text>
+<text x="125" y="121.3" text-anchor="middle" font-weight="700">Stud -</text>
+<text x="45.5" y="101" text-anchor="middle" font-weight="700">P1</text>
+<text x="80" y="119" text-anchor="middle" font-weight="700">P2</text>
+<text x="184.5" y="100.3" text-anchor="middle" font-weight="700">Motor</text>
+<text x="184.5" y="105.3" text-anchor="middle" font-weight="700">driver,</text>
+<text x="184.5" y="110.3" text-anchor="middle" font-weight="700">left</text>
+<text x="164" y="99.08" font-size="3.0">DC+</text>
+<text x="164" y="111.08" font-size="3.0">DC-</text>
+<text x="184.5" y="130.3" text-anchor="middle" font-weight="700">Motor</text>
+<text x="184.5" y="135.3" text-anchor="middle" font-weight="700">driver,</text>
+<text x="184.5" y="140.3" text-anchor="middle" font-weight="700">right</text>
+<text x="164" y="129.08" font-size="3.0">DC+</text>
+<text x="164" y="141.08" font-size="3.0">DC-</text>
+<text x="147.5" y="96.8" text-anchor="middle" font-weight="700">Fuse</text>
+<text x="147.5" y="101.8" text-anchor="middle" font-weight="700">30 A</text>
+<text x="147.5" y="126.8" text-anchor="middle" font-weight="700">Fuse</text>
+<text x="147.5" y="131.8" text-anchor="middle" font-weight="700">30 A</text>
+<text x="131.5" y="112.5" text-anchor="middle" font-weight="700">P3</text>
+<text x="87" y="136.8" text-anchor="middle" font-weight="700">Earth stud</text>
+<text x="87" y="141.8" text-anchor="middle" font-weight="700">on the frame</text>
+<text x="58" y="137" text-anchor="middle" font-weight="700">PE1</text>
+<text x="58" y="127" text-anchor="middle" font-weight="700">PE2</text>
+<text x="11" y="153" font-weight="700">No relay: the AC button of the battery cuts the 24 V supply, and with it both motor drivers.</text>
+<text x="11" y="164.6" font-weight="700">Each motor driver: one left, one right. The capacitors are above the terminals</text>
+<text x="102" y="180.8" text-anchor="middle" font-weight="700">Motor</text>
+<text x="102" y="185.8" text-anchor="middle" font-weight="700">driver</text>
+<text x="56" y="178.08" font-size="3.0">CAN</text>
+<text x="148" y="178.08" text-anchor="end" font-size="3.0">Feedback</text>
+<text x="66" y="192.2" text-anchor="middle" font-size="3.0">R-</text>
+<text x="78" y="192.2" text-anchor="middle" font-size="3.0">R+</text>
+<text x="90" y="192.2" text-anchor="middle" font-size="3.0">A</text>
+<text x="102" y="192.2" text-anchor="middle" font-size="3.0">DC-</text>
+<text x="114" y="192.2" text-anchor="middle" font-size="3.0">B</text>
+<text x="126" y="192.2" text-anchor="middle" font-size="3.0">DC+</text>
+<text x="138" y="192.2" text-anchor="middle" font-size="3.0">C</text>
+<text x="31" y="204.8" text-anchor="middle" font-weight="700">Brake resistor</text>
+<text x="31" y="209.8" text-anchor="middle" font-weight="700">of this driver</text>
+<text x="57" y="202" text-anchor="middle" font-weight="700">P4</text>
+<text x="182.5" y="192.3" text-anchor="middle" font-weight="700">Drive wheel,</text>
+<text x="182.5" y="197.3" text-anchor="middle" font-weight="700">same side</text>
+<text x="168" y="178.08" font-size="3.0">Sensors</text>
+<text x="155" y="198" text-anchor="middle" font-weight="700">M1</text>
+<text x="158" y="176" text-anchor="middle" font-weight="700">M2</text>
+<text x="103.5" y="203" text-anchor="middle" font-weight="700">P2</text>
+<text x="127.5" y="203" text-anchor="middle" font-weight="700">P3</text>
+<text x="47" y="178" text-anchor="end" font-size="3.0">C1, see the other sheet</text>
+<text x="11" y="224.6">Thick lines carry power, thin lines a signal, dashed lines data. The names are the ones of</text>
+<text x="11" y="229.6">the cable table. A dot joins wires.</text>
+<text x="11" y="241.4" font-size="6" font-weight="700">Wiring: mains and motor power</text>
+<text x="199" y="241" text-anchor="end">As built</text>
+<text x="8.5" y="249" font-size="3">Robot</text>
+<text x="8.5" y="253.8" font-weight="700">Onirik V0</text>
+<text x="78.76" y="249" font-size="3">Revision</text>
+<text x="78.76" y="253.8" font-weight="700">K6.1</text>
+<text x="144.31" y="249" font-size="3">Status</text>
+<text x="144.31" y="253.8" font-weight="700">draft</text>
+</g>
+</svg>

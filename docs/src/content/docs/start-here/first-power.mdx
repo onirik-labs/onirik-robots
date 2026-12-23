@@ -1,0 +1,45 @@
+---
+title: 3.5 First power
+description: Part 3 of the build. The tests from the first power to the first drive of Onirik V0, in order, each with the result that lets you go on.
+---
+
+import FirstPower from '../../../components/build/FirstPower.astro';
+import Safety from '../../../components/build/Safety.astro';
+
+[Part 3](../build-robot/). The parts are [in the frame](../fit-parts/), every wire is [checked](../connections/#the-robot), and the [battery](../fit-battery/) is in, off and unplugged. Only test 1 comes earlier: before the 24 V supply goes into the frame. Go from top to bottom. If one check fails, stop there. Write every number down.
+
+You need two people: one who works, and one with a hand at the AC button of the Anker. That button is the stop. It cuts the 24 V supply, and with it both motor drivers.
+
+## Safety first
+
+<Safety of="before" />
+
+## 1. On the table
+
+<FirstPower id="bench" />
+
+## 2. Everything off
+
+<FirstPower id="dead" />
+
+<span id="3-on-blocks"></span>
+<span id="3-on-supports"></span>
+<span id="6-wheels-in-the-air"></span>
+
+## 3. Wheels in the air
+
+From the status check on, you need the robot software, Foxglove and the controller. Do the [first run](../../operate/first-run/) up to and including the section [The controller](../../operate/first-run/#the-controller), then come back here. The robot software is not public yet: see [What is open](../../explanation/open-and-closed/).
+
+<FirstPower id="supports" />
+
+<span id="7-on-the-floor"></span>
+
+## 4. The first drive
+
+These rules count for every drive, also later:
+
+<Safety of="driving" />
+
+<FirstPower id="floor" />
+
+**The robot drives.** Next: [4. Drive the robot](../drive-robot/).

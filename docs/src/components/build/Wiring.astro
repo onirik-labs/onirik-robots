@@ -1,0 +1,11 @@
+---
+// The wiring as a tutorial: one cable for each step, with both of its ends. Everything that it says is in hardware/assembly/wiring.yaml.
+// The battery stays off during all of it. The safety rules stand above it on the page, never in a step that a filter can hide.
+import tutorial from '../../data/wiring-tutorial.json';
+import Tutorial from '../tutorial/Tutorial.astro';
+import type { Step } from '../tutorial/types.ts';
+---
+<Tutorial steps={tutorial.steps as unknown as Step[]} set="wiring" store="wiring-steps" prefix="wiring" sources={tutorial.sources} filter>
+  <slot />
+  <Fragment slot="end"><slot name="end" /></Fragment>
+</Tutorial>

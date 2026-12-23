@@ -1,0 +1,28 @@
+name: A guide stopped me
+description: A step that is not clear, a number that is wrong, or a part that did not fit.
+title: "Guide: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Stop the work if you are not sure about a step on the power side. Ask first.
+        For a safety problem that should not be public, write to hello@oniriklabs.ai.
+  - type: input
+    id: page
+    attributes:
+      label: Which page?
+      placeholder: https://oniriklabs.ai/robot/start-here/wire-v0/
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: Which step?
+      placeholder: "Step 7"
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: What you did, what you saw, and what you expected. A photo helps.
+    validations:
+      required: true

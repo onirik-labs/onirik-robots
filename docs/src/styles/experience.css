@@ -1,0 +1,52 @@
+/* Base styles of the pages that use layouts/Experience.astro. Colours, fonts and radii come from tokens.css. */
+@import './site-bar.css';
+
+:root { color-scheme: light; overflow-y: scroll; } /* always, so that the bar has the same place on a short page */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--oni-bg); color: var(--oni-ink-2); font: 400 1.0625rem/1.5 var(--oni-font-body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0 0 0.5em; color: var(--oni-ink); font-family: var(--oni-font-display); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+h1 { margin-bottom: 0.3em; font-size: clamp(2.5rem, 4.6vw, 4rem); line-height: 1; }
+h2 { margin-top: 2em; font-size: clamp(1.5rem, 2.4vw, 2rem); }
+h3 { font-size: 1.375rem; line-height: 1.15; }
+p { max-width: 65ch; margin: 0 0 1rem; }
+img { max-width: 100%; height: auto; }
+a { color: var(--oni-ink); font-weight: 600; text-decoration: underline 1.5px var(--oni-logo); text-underline-offset: 0.2em; }
+a:hover { color: var(--oni-accent); }
+:is(main, footer) :is(p, li, td) > a:not(.button) { display: inline-block; min-height: 1.5rem; vertical-align: top; } /* high enough for a finger, also in small text; a bullet stays at the first line */
+code { font-family: var(--oni-font-mono); font-size: 0.9em; overflow-wrap: anywhere; }
+:focus-visible { outline: 2px solid var(--oni-accent); outline-offset: 3px; }
+[tabindex='-1']:focus { outline: none; }
+
+footer ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+main { flex: 1; width: 100%; max-width: 76rem; margin: 0 auto; padding: clamp(1.5rem, 5vh, 3.5rem) var(--side) 4rem; }
+main.wide { max-width: none; padding-top: 1rem; }
+footer { padding: 2rem var(--side); border-top: 1px solid var(--oni-line); font-size: 0.875rem; }
+footer a { color: var(--oni-ink-2); }
+footer a:hover { color: var(--oni-accent); }
+.skip { position: absolute; left: 0.75rem; top: -4rem; z-index: 10; padding: 0.5rem 1rem; border-radius: var(--oni-radius-small); background: var(--oni-ink); color: var(--oni-bg); }
+.skip:focus { top: 0.6rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Building blocks of docs/dev/DESIGN.md */
+.eyebrow { color: var(--oni-brand); font: 700 1.25rem/1.2 var(--oni-font-display); }
+p.eyebrow { max-width: none; }
+.lead { font-size: 1.125rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.card { padding: 1.5rem; border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-card); background: var(--oni-surface); }
+.card > :last-child { margin-bottom: 0; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.4em 1.3em; border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-small); background: var(--oni-surface); color: var(--oni-ink); font: 600 1rem/1.2 var(--oni-font-body); text-decoration: none; cursor: pointer; transition: color 0.2s, background 0.2s; }
+.button:hover { color: var(--oni-accent); }
+.button.primary { border-color: var(--oni-ink); background: var(--oni-ink); color: var(--oni-surface); }
+.button.primary:hover { border-color: var(--oni-brand); background: var(--oni-brand); }
+.scroll { overflow-x: auto; }
+table { width: 100%; margin-bottom: 1rem; border-collapse: collapse; }
+th, td { padding: 0.6rem 1rem 0.6rem 0; border-bottom: 1px solid var(--oni-line); text-align: left; vertical-align: top; }
+th { color: var(--oni-muted); font: 400 0.8125rem/1.4 var(--oni-font-body); }
+
+/* Two notices share a line where they can, so that they push the page down less */
+#config-notices { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+#config-notices > * { flex: 1 1 20rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
+}

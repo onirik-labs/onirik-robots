@@ -1,0 +1,35 @@
+---
+// The start of the build at a glance (audit A24): the finished robot, and the four parts in their order. Parts 1 and 2 do not wait for each
+// other, so they stand side by side, and part 3 needs both. The poster is the generated drawing of robot.yaml, so it follows the design.
+import poster from '../../../public/poster.svg?raw';
+const parts = [
+  { n: '1', name: 'Chassis', href: '../build-v0/', what: 'Frame, wheels, casters' },
+  { n: '2', name: 'Wheels on the table', href: '../motor-test/', what: 'Each wheel turns' },
+];
+---
+<div class="start">
+  <div class="poster" role="img" aria-label="Line drawing of the finished Onirik V0" set:html={poster} />
+  <ol class="flow" aria-label="The four parts, in order">
+    <li class="pair">
+      {parts.map((part) => <a href={part.href}><strong>{part.n}. {part.name}</strong><span>{part.what}</span></a>)}
+      <span class="note">Either one first</span>
+    </li>
+    <li class="arrow" aria-hidden="true">↓</li>
+    <li><a href="../table-tests/"><strong>3. Electrics in the robot</strong><span>3.1 to 3.5, up to the first drive</span></a></li>
+    <li class="arrow" aria-hidden="true">↓</li>
+    <li><a href="../drive-robot/"><strong>4. Drive the robot</strong><span>Hold to drive, let go to stop</span></a></li>
+  </ol>
+</div>
+<style>
+  .start { display: grid; gap: 1rem; margin: 1rem 0 1.5rem; }
+  .poster { max-width: 22rem; margin: 0 auto; color: var(--oni-ink-2); }
+  .poster :global(svg) { display: block; width: 100%; height: auto; }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .flow li { margin: 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .note { grid-column: 1 / -1; text-align: center; font-size: 0.875rem; color: var(--oni-muted); }
+  .arrow { text-align: center; color: var(--oni-muted); }
+  .flow a { display: grid; gap: 0.25rem; min-height: 44px; padding: 0.75rem 1rem; border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-card); background: var(--oni-surface); color: var(--oni-ink); text-decoration: none; }
+  .flow a:hover, .flow a:focus-visible { border-color: var(--oni-accent); }
+  .flow span:not(.note) { color: var(--oni-muted); font-size: 0.875rem; }
+</style>

@@ -1,0 +1,114 @@
+---
+// The checklist of one guide of the table: every step with its wires, its checks and the values to write down, which the guide itself does not have.
+// One list for everybody (owner, 2026-12-17: no grey blocks). It comes from checklists of hardware/assembly/connections.yaml. The wires of the table are
+// only here: the page of every connection has the robot.
+// A box is kept by the id of its wire, or by its step and its own words. So an old tick never gets to another check: new words, new box.
+import motorTest from '../../data/motor-test.json';
+import { LISTS, TABLE } from '../../scripts/connections.ts';
+import { at } from '../../scripts/paths.ts';
+import Picture from '../tutorial/Picture.astro';
+import { stepPath } from '../tutorial/types.ts';
+interface Props { list: keyof typeof LISTS }
+const { list } = Astro.props;
+const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const guide = new Map(motorTest.steps.map((step) => [step.id, stepPath(step)]));
+const wireOf = new Map(TABLE.map((wire) => [wire.id, wire]));
+const BOXES = [['pulled', 'Pulled'], ['second', 'Second person']] as const;
+const stop = motorTest.steps[0]!.warn![0]!;
+---
+<div class="first">
+  <section class="list" data-checklist="all" data-name="done">
+      <p class="warn">{stop}</p>
+      {LISTS[list].map((stage) => {
+        const gate = (text: string) => (
+          <div class="gate">
+            <p>{text}</p>
+            {[['done', 'Done'], ['second', 'Second person']].map(([box, name]) => <label class="tick"><input type="checkbox" data-tick={`table-${stage.id}-${slug(text)}-${box}`} aria-label={`${name}: step ${stage.at}, ${text}`} /><span aria-hidden="true">{name}</span></label>)}
+          </div>
+        );
+        const cards = stage.wires.map((id) => wireOf.get(id)!).map((wire) => (
+          <div class="card" data-wire={wire.id}>
+            <figure class="picture"><Picture set="connections" id={wire.picture} /></figure>
+            <p class="what"><span><strong>{wire.id}</strong> {[wire.colour, wire.length, wire.size].filter(Boolean).join(', ')}{wire.who && ' · Electrician only'}</span>{BOXES.map(([, name]) => <span class="head" aria-hidden="true">{name}</span>)}</p>
+            {wire.rows.map((row) => (
+              <div class="end" data-end={row.id}>
+                <p>{row.side} <strong>{row.part}</strong>, {row.terminal}: {row.fit}</p>
+                {BOXES.map(([key, name]) => <label class="tick"><input type="checkbox" data-tick={`${row.id}-${key}`} aria-label={`${name}: ${wire.id}, ${row.side.toLowerCase()} ${row.part}, ${row.terminal}`} /></label>)}
+              </div>
+            ))}
+          </div>
+        ));
+        const lead = cards.length === 3 ? 3 : 2; // on paper the heading stays with these, and three stand side by side
+        return (
+          <section class="stage">
+            <div class="lead">
+              <h3><a href={at(guide.get(stage.id)!)}>Step {stage.at}: {stage.title}</a></h3>
+              {stage.before.map(gate)}
+              {stage.warn.map((text) => <p class="warn">{text}</p>)}
+              {cards.length > 0 && <div class:list={['cards', { three: lead === 3 }]}>{cards.slice(0, lead)}</div>}
+            </div>
+            {cards.length > lead && <div class="cards">{cards.slice(lead)}</div>}
+            {stage.fields.length > 0 && (
+              <div class="fields">
+                {stage.fields.map(({ id, name, unit }) => <label><span>{name}</span><input type="text" data-fill={id} autocomplete="off" /><span>{unit}</span></label>)}
+              </div>
+            )}
+            {stage.after.map(gate)}
+          </section>
+        );
+      })}
+  </section>
+</div>
+<script>import '../../scripts/table-list.ts';</script>
+<style>
+  .first :is(p, h2, h3, figure, section, label, input, button, span, div) { margin: 0; }
+  .first, .list, .stage, .lead { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .list { margin-top: 1rem; }
+  .stage { margin-top: 0.75rem; }
+  h3 { font-size: 1.125rem; }
+  .warn { padding: 0.375rem 0.75rem; border-left: 3px solid var(--oni-wire-plus); color: var(--oni-ink); font-weight: 500; line-height: 1.4; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); gap: 0.75rem; }
+  .card { border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-card); overflow: hidden; background: var(--oni-surface); }
+  .what, .end, .gate { display: grid; grid-template-columns: minmax(0, 1fr) 3.25rem 3.25rem; gap: 0 0.25rem; align-items: center; padding: 0 0.25rem 0 0.75rem; font-size: 0.8125rem; line-height: 1.35; color: var(--oni-ink-2); }
+  .head { font-size: 0.6875rem; line-height: 1.15; text-align: center; color: var(--oni-muted); }
+  .end, .gate { border-top: 1px solid var(--oni-line); }
+  .gate { border: 1px solid var(--oni-accent); border-radius: var(--oni-radius-card); font-size: 0.875rem; color: var(--oni-ink); }
+  .gate .tick { align-content: start; gap: 0.125rem; padding-top: 0.375rem; } /* the two boxes side by side, also when a name has two lines */
+  .gate p { padding: 0.375rem 0; font-size: inherit; line-height: inherit; }
+  .tick { display: grid; justify-items: center; align-content: center; min-height: 2.75rem; cursor: pointer; }
+  .tick span { font-size: 0.6875rem; line-height: 1.15; text-align: center; color: var(--oni-muted); }
+  input[type='checkbox'] { width: 1.375rem; height: 1.375rem; accent-color: var(--oni-accent); }
+  .fill { grid-column: 1 / -1; display: grid; gap: 0.375rem; padding: 0.625rem 0.5rem 0.625rem 0; }
+  .fill input { width: 100%; min-height: 2.75rem; padding: 0 0.75rem; border: 1px solid var(--oni-edge); border-radius: 0.5rem; background: var(--oni-bg); color: var(--oni-ink); font: inherit; }
+  .fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr)); gap: 0.5rem 1.5rem; }
+  .fields label { display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem 4rem; gap: 0.5rem; align-items: center; color: var(--oni-ink); font-size: 0.875rem; line-height: 1.3; }
+  .fields label span:last-child { color: var(--oni-muted); }
+  .fields input { width: 100%; min-width: 0; min-height: 2.75rem; padding: 0 0.625rem; border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-small); background: var(--oni-bg); color: var(--oni-ink); font: inherit; }
+  @media print {
+    .fields { grid-template-columns: 1fr 1fr; gap: 1mm 4mm; margin-top: 1mm; break-inside: avoid; }
+    .fields label { grid-template-columns: minmax(0, 1fr) 22mm 12mm; gap: 1.5mm; font-size: 8pt; line-height: 1.2; }
+    .fields input { min-height: 6mm; padding: 0 1mm; }
+    .first, .list, .stage, .lead { display: block; }
+    .list { margin-top: 0; }
+    .stage { margin-top: 2mm; }
+    .stage :is(h3, .warn, .gate, .cards, .fields) { margin-top: 1mm; }
+    .lead, .card, .gate { break-inside: avoid; }
+    .lead + .cards { break-before: avoid; }
+    h3 { font-size: 10pt; line-height: 1.2; }
+    .warn { padding: 0 2mm; font-size: 8.5pt; line-height: 1.25; }
+    .cards { grid-template-columns: 1fr 1fr; gap: 1.5mm; }
+    .cards.three { grid-template-columns: repeat(3, 1fr); }
+    figure { max-width: 62mm; margin-inline: auto; }
+    .what, .end, .gate { grid-template-columns: minmax(0, 1fr) 11mm 11mm; padding: 0 1mm 0 2mm; font-size: 7.5pt; line-height: 1.2; }
+    .three :is(.what, .end) { grid-template-columns: minmax(0, 1fr) 8mm 8mm; padding: 0 0.5mm 0 1.5mm; font-size: 7pt; }
+    .gate { font-size: 8.5pt; }
+    .gate p { padding: 0.5mm 0; }
+    .head, .tick span { font-size: 5.5pt; }
+    .tick, .gate .tick { min-height: 5.5mm; gap: 0; padding-top: 0.5mm; }
+    input[type='checkbox'] { appearance: none; width: 4mm; height: 4mm; border: 0.3mm solid CanvasText; background: Canvas; color-scheme: light; } /* empty boxes for a pen */
+    input[type='checkbox']:checked { background: CanvasText; }
+    .fill { padding: 1mm 0; gap: 1mm; }
+    .fill a { display: none; }
+    .fill input { min-height: 8mm; }
+  }
+</style>

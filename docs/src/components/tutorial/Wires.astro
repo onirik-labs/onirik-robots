@@ -1,0 +1,37 @@
+---
+// Each wire that a step connects, with both of its ends: the part, the terminal, the colour and the size of the wire, and what is on its end.
+// On the table they are one tap away, because the picture of the step shows the same wires; in the robot they are open. What nobody knows is in the picture as "Not known".
+import { at } from '../../scripts/paths.ts';
+import type { Wire } from '../../scripts/connections.ts';
+import Picture from './Picture.astro';
+/** list: the checklist of the guide, where it has one of its own. */
+const { wires, list = 'connections' } = Astro.props as { wires: Wire[]; list?: string | undefined };
+// Who may connect them, once for the step and not under each wire (audit B18): the wires that anybody connects are named
+const others = wires.filter((wire) => !wire.who).map((wire) => wire.id);
+---
+<div class="wires">
+  <h3>Each wire, both ends</h3>
+  {others.length < wires.length && <p class="who">Electrician only: {others.length ? `every wire but ${others.join(' and ')}` : 'every wire'}.</p>}
+  <div class="all">
+    {wires.map((wire) => (
+      <figure class="picture wire">
+        <Picture set="connections" id={wire.picture} />
+      </figure>
+    ))}
+  </div>
+  <p>Tick each end on the <a href={at(`start-here/${list}/`)}>{list === 'connections' ? 'checklist of connections' : 'checklist'}</a>.</p>
+</div>
+<style>
+  .wires :is(h3, p, figure, .all) { margin: 0; }
+  .wires { display: grid; gap: 0.75rem; }
+  h3 { font-size: 1rem; }
+  .all { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr)); gap: 0.75rem; }
+  figure { border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-card); background: var(--oni-surface); overflow: hidden; }
+  .who { color: var(--oni-ink); font-weight: 600; }
+  @media print {
+    .wires { gap: 0.3rem; }
+    .wires p { display: none; } /* who does it stands at the top of the step */
+    h3 { font-size: 9pt; line-height: 1.2; }
+    .all { grid-template-columns: repeat(3, 1fr); gap: 0.3rem; }
+  }
+</style>

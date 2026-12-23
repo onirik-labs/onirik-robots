@@ -1,0 +1,51 @@
+---
+// The browser simulation, and what it does and does not do yet.
+import Experience from '../layouts/Experience.astro';
+import BrowserSimulation from '../components/BrowserSimulation.astro';
+import StatusPill from '../components/StatusPill.astro';
+import configs from '../data/configs.json';
+import robot from '../data/robot.json';
+import { at } from '../scripts/paths.ts';
+const title = `${robot.name} ${robot.version.toUpperCase()}`;
+const base = configs.configs.find((c) => c.id === configs.default)!;
+---
+<Experience title={`Simulate ${title}`} description={`${title} in your browser: drive it, let it map a warehouse, and see what its lidar and camera see.`} current="simulate" wide>
+  <p class="eyebrow">{title}</p>
+  <h1>Simulate</h1>
+  <p><StatusPill tone="soon">A first version</StatusPill></p>
+  <p class="lead">{base.name} in your browser, as <code>robot.yaml</code> describes it. Drive it, or press Explore and let it map the place on its own.</p>
+  <p>You chose <strong data-config-name>{base.name}</strong>. The simulation has the base robot: modules are not in it yet.</p>
+
+  <BrowserSimulation />
+
+  <h2>What runs here</h2>
+  <ul>
+    <li>The robot is the generated model of {base.name}: its frame, wheels, casters and masses, its lidar where the shelf holds it, its camera on its bracket.</li>
+    <li>MuJoCo moves it, in your browser. Navigation is nav-rs, the same code that will drive the real robot: it maps from the lidar, plans and drives, and its guard checks every command.</li>
+    <li>The lidar is one plane of rays at the height of the real one, with its range. Where the robot's own frame blocks a ray, the point is orange.</li>
+    <li>The scanned office is a Gaussian splat of a real room. The robot, the lidar and the map see boxes made from the same scan.</li>
+  </ul>
+
+  <h2>What it does not do yet</h2>
+  <ul>
+    <li>Run a round, move a pallet, and report what changed. That comes next.</li>
+    <li>Find its own position. nav-rs is given the true position of the robot: there is no odometry or scan matching here yet.</li>
+    <li>The camera view is a plain picture from the place and the field of view of the camera, with no depth and no image of its own.</li>
+    <li>Back out of a dead end. Explore can stop with its nose at a wall; drive it out with the keys.</li>
+    <li>Explore the scanned office. It is too tight for the robot to turn there, so Explore finds nothing. Drive it by hand.</li>
+    <li>The model stands level. The robot as built leans 4.2° nose up until its axle moves up the slot.</li>
+  </ul>
+
+  <h2>On your computer</h2>
+  <p>The repository can simulate how this robot drives and stops, and compare it with a change that you make. <a href={at('simulation/try-a-change/')}>Try a change</a></p>
+  <p>The model files for the simulation programs that engineers use: <a href={at('reference/sim-vs-real/#model-files')}>where they are</a>.</p>
+  <p><a class="button primary" href={at('')} data-carry="config">Back to the robot</a></p>
+</Experience>
+<script>
+  import { configById } from '../scripts/config-state.ts';
+  import { store } from '../scripts/site.ts';
+
+  store.subscribe(({ config }) => {
+    for (const el of document.querySelectorAll('[data-config-name]')) el.textContent = configById(store.catalog, config).name;
+  });
+</script>

@@ -1,0 +1,29 @@
+id,part,qty,unit_price_eur,price_status,supplier,link,module,notes
+frame,"Welded steel frame: box, inner cross tubes, floor plate, wheel brackets, clamp plates, lidar shelf and camera shelf",1,TBD,TBD,TBD,TBD,base,Made to drawing
+caps,"Plastic end caps for 40 x 40 mm tube, pack (use 8)",1,8,estimate,TBD,TBD,base,Cover the open tube ends
+drive,"ODrive BotWheel and S1 kit, 2-pack: 2 hub wheels, 2 motor drivers, 2 harnesses, 2 enclosures",1,675,listing,ODrive EU,https://eu.odriverobotics.com/shop/botwheel-and-odrive-s1-kit,base,"The two drive wheels and their drivers. Assumes 21 % VAT is added at checkout"
+brake,"Brake resistors 2 ohm 50 W, set of 8 (use 2)",1,23,listing,ODrive EU,https://eu.odriverobotics.com/shop/set-of-8-brake-resistors,base,Take the braking energy the 24 V supply cannot absorb
+pads,"Rubber pads 100 x 100 x 15 mm, under the casters",2,TBD,TBD,TBD,TBD,base,One between the frame and each caster
+caster,"HMF 6710 swivel caster set, 130 mm high (use the 2 with a brake)",1,56,estimate,Amazon.es,https://www.amazon.es/dp/B098PHRZDJ,base,The two rear swivel wheels
+battery,Anker SOLIX C300 power station (288 Wh),1,269.99,listing,Anker EU,https://www.anker.com/eu-en/products/a17223z1,base,"The only energy source. Its AC button is the stop of the robot. The AC version, not the C300 DC"
+strap,"Strap 25 mm, pad and 2 footman loops",1,10,estimate,TBD,TBD,base,Holds the battery down
+psu,"Mean Well RSP-320-24 supply, 24 V 13.4 A",1,61,listing,TME,https://www.tme.eu/es/details/rsp-320-24/fuentes-de-alimentacion-para-montar/mean-well/,base,24 V for the drives
+mains,Mains cord and 2-socket adapter,1,16,listing,Amazon.es,https://www.amazon.es/dp/B077CT1KFN,base,Shares one battery outlet. The link is the cord only; the adapter is sold separately
+ac_adapters,AC adapters of the computer and the network switch,1,TBD,TBD,TBD,TBD,base,Supplied with those parts
+fuse,"MIDI fuse holder and 30 A fuse, pack of 2",2,12,listing,Amazon.es,https://www.amazon.es/dp/B0BSF9667B,base,"The main 24 V fuse, and one for each motor driver: 3 used, 1 spare"
+din,"DIN rail kit: rail, 10 terminal blocks, end plates, bridges",1,15,listing,Amazon.es,https://www.amazon.es/dp/B0BF9VCML2,base,Holds the terminal blocks and the USB-CAN adapter
+wire,"Wiring kit: silicone wire, earth wire, lugs, ferrules, studs, grommets, sleeving",1,97,estimate,Several shops,https://www.rotorama.com/product/12awg-kabel-1-metr,base,The link is the 12 AWG wire
+canjst,JST-GH 4-pin CAN cable 0.5 m,3,5,listing,ODrive EU,https://eu.odriverobotics.com/shop/jst-gh-can-cable,base,15 EUR for the three
+canusb,Isolated USB-CAN adapter (DSD TECH SH-C31G),1,36,estimate,Amazon.es,https://www.amazon.es/dp/B0FHHCSZY8,base,"CAN port for the computer. The price is a guess, not read from the page"
+usb_isolator,"USB isolator, for one motor driver at a time",1,TBD,TBD,TBD,TBD,base,"For the setup of a motor driver over USB, on the table"
+jetson,NVIDIA Jetson Orin Nano developer kit,1,386.59,listing,Generation Robots,https://www.generationrobots.com/en/404217-nvidia-jetson-orin-nano-development-kit-8gb.html,base,"The Super developer kit, with its power supply"
+network_switch,"TP-Link TL-SG1005P PoE+ switch and camera Ethernet cable",1,39.99,listing,PcComponentes,https://www.pccomponentes.com/tp-link-tl-sg1005p-switch-de-sobremesa-5-puertos-gigabit-con-4-puertos-poe,base,"The price is for the switch, with its power supply. The camera cable is not in it"
+patch,RJ45 patch cable Cat6 0.3 m,1,2,listing,TME,https://www.tme.eu/es/details/dk-1618-003s-b/rj45-cables-and-adapters/digitus/,base,Computer to network switch
+lidar,Slamtec RPLIDAR C1 with its USB adapter,1,84.90,listing,Funduinoshop,https://funduinoshop.com/en/electronic-modules/sensors/movement-distance/rplidar-c1-dtof-lidar-3600-laser-range-scanner-12m-ip54-slamtec,base,
+camera,"Luxonis OAK 4 D Pro, wide lens",1,1049,estimate,Luxonis,https://shop.luxonis.com,base,"Luxonis lists 1,049 USD. The price in EUR is not read"
+camera_bracket_printed,"Printed camera bracket, one piece, PETG (third-party design)",1,TBD,TBD,TBD,TBD,base,"Not included in the CAD files. The 3D model has five boxes estimated from pictures of it"
+lidar_plate,"Printed lidar plate, PETG (our design, file on the robot page)",1,TBD,TBD,TBD,TBD,base,"Designed 2026-12-09, not printed yet. 4 M2.5 x 8 countersunk into the lidar, 2 M4 x 10 with washer and nut into the shelf"
+fix,"3M Dual Lock 1 m, cable-tie bases, clear heat-shrink",1,22,estimate,TBD,TBD,base,Holds the computer and the cables
+bolts,"Fasteners: wheels (4 M6 x 16 socket head), casters, power supply, camera bracket (4 M4 x 16, washers and nyloc nuts); the lidar's screws wait for its printed plate",1,48,estimate,ManoMano ES,https://www.manomano.es/p/juego-de-300-tornillos-de-cabeza-hueca-hexagonal-m25-m3-m4-m5-m6-y-m8-surtidos-en-acero-inoxidable-94605095,base,The link is the screw kit
+service,"M5 steel rivet nuts, setting tool and captive thumb screws",1,79,estimate,TME and others,https://www.tme.eu/es/details/pre-59713/nuts/proline/59713/,base,The setting tool is most of the cost. The link is the rivet nuts
+mesh,"Stainless woven mesh 300 x 300 mm, about 1 mm aperture",1,9,estimate,TBD,TBD,base,For the vents

@@ -1,0 +1,11 @@
+bom,label,url
+drive,ODrive S1 datasheet,https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html
+drive,BotWheel specifications,https://eu.odriverobotics.com/shop/botwheels
+drive,BotWheel motor constants,https://docs.odriverobotics.com/v/latest/hardware/odrive-motors.html
+battery,Anker SOLIX C300 specifications,https://www.anker.com/eu-en/products/a17223z1
+psu,Mean Well RSP-320 datasheet (PDF),https://www.meanwell.com/Upload/PDF/RSP-320/RSP-320-SPEC.PDF
+canusb,SH-C31G specifications,https://www.deshide.com/product-details_SH-C31G.html
+jetson,Jetson Orin Nano developer kit user guide,https://developer.nvidia.com/embedded/learn/jetson-orin-nano-devkit-user-guide/index.html
+network_switch,TL-SG1005P specifications,https://www.tp-link.com/en/business-networking/poe-switch/tl-sg1005p/
+lidar,RPLIDAR C1 specifications,https://www.slamtec.com/en/c1/spec
+camera,OAK 4 D Pro documentation,https://docs.luxonis.com/hardware/products/OAK%204%20D%20Pro

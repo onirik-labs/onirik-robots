@@ -1,0 +1,160 @@
+%PDF-1.4
+% Generated from hardware/robot.yaml by make generate. Do not edit.
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Lang (en) /ViewerPreferences << /PrintScaling /None /DisplayDocTitle true >> >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title <FEFF0049006E006E00650072002000630072006F00730073002000740075006200650073> >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.276 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 5476 >>
+stream
+2.834646 0 0 -2.834646 0 752.598 cm
+1 j 0 G
+0.93 g
+128.5 109 m 136.5 109 l 136.5 35 l 128.5 35 l h f
+40.5 109 m 48.5 109 l 48.5 35 l 40.5 35 l h f
+84.5 109 m 92.5 109 l 92.5 35 l 84.5 35 l h f
+136.5 43 m 140.5 43 l 140.5 35 l 136.5 35 l h f
+136.5 109 m 140.5 109 l 140.5 101 l 136.5 101 l h f
+36.5 43 m 40.5 43 l 40.5 35 l 36.5 35 l h f
+36.5 109 m 40.5 109 l 40.5 101 l 36.5 101 l h f
+0.5 w [] 0 d
+128.5 109 m 136.5 109 l 136.5 35 l 128.5 35 l h S
+40.5 109 m 48.5 109 l 48.5 35 l 40.5 35 l h S
+84.5 109 m 92.5 109 l 92.5 35 l 84.5 35 l h S
+136.5 43 m 140.5 43 l 140.5 35 l 136.5 35 l h S
+136.5 109 m 140.5 109 l 140.5 101 l 136.5 101 l h S
+36.5 43 m 40.5 43 l 40.5 35 l 36.5 35 l h S
+36.5 109 m 40.5 109 l 40.5 101 l 36.5 101 l h S
+6 205.8 m 204 205.8 l S
+6 6 m 204 6 l 204 227.8 l 6 227.8 l h S
+0.18 w [] 0 d
+28.5 26 m 28.5 19 l S
+148.5 26 m 148.5 19 l S
+28.5 20 m 148.5 20 l S
+28.5 118 m 28.5 125 l S
+40.5 118 m 40.5 125 l S
+28.5 124 m 40.5 124 l S
+136.5 118 m 136.5 125 l S
+148.5 118 m 148.5 125 l S
+136.5 124 m 148.5 124 l S
+28.5 118 m 28.5 132 l S
+84.5 118 m 84.5 132 l S
+28.5 131 m 84.5 131 l S
+149.5 117 m 156.5 117 l S
+149.5 27 m 156.5 27 l S
+155.5 117 m 155.5 27 l S
+149.5 109 m 163.5 109 l S
+149.5 35 m 163.5 35 l S
+162.5 109 m 162.5 35 l S
+11 140.4 m 187 140.4 l S
+11 145.4 m 187 145.4 l S
+6 216.8 m 204 216.8 l S
+39.326 216.8 m 39.326 227.8 l S
+65.931 216.8 m 65.931 227.8 l S
+97.241 216.8 m 97.241 227.8 l S
+123.847 216.8 m 123.847 227.8 l S
+147.093 216.8 m 147.093 227.8 l S
+182.434 216.8 m 182.434 227.8 l S
+135.4 72 m 135.4 73.602 134.102 74.9 132.5 74.9 c 130.898 74.9 129.6 73.602 129.6 72 c 129.6 70.398 130.898 69.1 132.5 69.1 c 134.102 69.1 135.4 70.398 135.4 72 c h S
+47.4 72 m 47.4 73.602 46.102 74.9 44.5 74.9 c 42.898 74.9 41.6 73.602 41.6 72 c 41.6 70.398 42.898 69.1 44.5 69.1 c 46.102 69.1 47.4 70.398 47.4 72 c h S
+91.4 72 m 91.4 73.602 90.102 74.9 88.5 74.9 c 86.898 74.9 85.6 73.602 85.6 72 c 85.6 70.398 86.898 69.1 88.5 69.1 c 90.102 69.1 91.4 70.398 91.4 72 c h S
+0.27 w [2 1.2] 0 d
+28.5 35 m 148.5 35 l 148.5 27 l 28.5 27 l h S
+28.5 117 m 148.5 117 l 148.5 109 l 28.5 109 l h S
+140.5 109 m 148.5 109 l 148.5 35 l 140.5 35 l h S
+28.5 109 m 36.5 109 l 36.5 35 l 28.5 35 l h S
+0 g
+28.5 20 m 30.9 20.4 l 30.9 19.6 l h f
+148.5 20 m 146.1 19.6 l 146.1 20.4 l h f
+28.5 124 m 30.9 124.4 l 30.9 123.6 l h f
+40.5 124 m 38.1 123.6 l 38.1 124.4 l h f
+136.5 124 m 138.9 124.4 l 138.9 123.6 l h f
+148.5 124 m 146.1 123.6 l 146.1 124.4 l h f
+28.5 131 m 30.9 131.4 l 30.9 130.6 l h f
+84.5 131 m 82.1 130.6 l 82.1 131.4 l h f
+155.5 117 m 155.9 114.6 l 155.1 114.6 l h f
+155.5 27 m 155.1 29.4 l 155.9 29.4 l h f
+162.5 109 m 162.9 106.6 l 162.1 106.6 l h f
+162.5 35 m 162.1 37.4 l 162.9 37.4 l h f
+0 g
+BT
+/F2 3.6 Tf 1 0 0 -1 11 14.6 Tm (Seen from above, the front is on the right) Tj
+/F2 3.6 Tf 1 0 0 -1 131.2 73.296 Tm (C) Tj
+/F2 3.6 Tf 1 0 0 -1 43.2 73.296 Tm (C) Tj
+/F2 3.6 Tf 1 0 0 -1 87.2 73.296 Tm (C) Tj
+/F1 3.6 Tf 1 0 0 -1 85.498 19 Tm (600) Tj
+/F1 3.6 Tf 1 0 0 -1 32.498 123 Tm (60) Tj
+/F1 3.6 Tf 1 0 0 -1 140.498 123 Tm (60) Tj
+/F1 3.6 Tf 1 0 0 -1 53.498 130 Tm (280) Tj
+/F1 3.6 Tf 0 -1 -1 0 154.5 75.002 Tm (450) Tj
+/F1 3.6 Tf 0 -1 -1 0 161.5 75.002 Tm (370) Tj
+/F2 3.6 Tf 1 0 0 -1 19 139.4 Tm (Tubes to cut) Tj
+/F2 3.6 Tf 1 0 0 -1 121.001 139.4 Tm (Length) Tj
+/F2 3.6 Tf 1 0 0 -1 145.198 139.4 Tm (\050inches\051) Tj
+/F2 3.6 Tf 1 0 0 -1 170.398 139.4 Tm (Quantity) Tj
+/F1 3.6 Tf 1 0 0 -1 11 144.4 Tm (C) Tj
+/F1 3.6 Tf 1 0 0 -1 19 144.4 Tm (Inner cross tubes) Tj
+/F1 3.6 Tf 1 0 0 -1 126.995 144.4 Tm (370) Tj
+/F1 3.6 Tf 1 0 0 -1 147.595 144.4 Tm (\05014.57\051) Tj
+/F1 3.6 Tf 1 0 0 -1 182.998 144.4 Tm (3) Tj
+/F1 3.6 Tf 1 0 0 -1 11 151.6 Tm (Square tube 40 x 40 x 1.5, the same as the box. Three inner cross tubes, in the plane of the) Tj
+/F1 3.6 Tf 1 0 0 -1 11 156.6 Tm (bottom rectangle, between the side tubes: one 20 inside each end tube, one across the middle.) Tj
+/F1 3.6 Tf 1 0 0 -1 11 162.4 Tm (Spacers: 4 pieces, 20 long, in the gap at both ends, welded to the end tube and to the cross) Tj
+/F1 3.6 Tf 1 0 0 -1 11 167.4 Tm (tube. The gap is open between them.) Tj
+/F1 3.6 Tf 1 0 0 -1 11 173.2 Tm (Their underside is flush with the box, 140 above the ground. The dashed tubes are the bottom) Tj
+/F1 3.6 Tf 1 0 0 -1 11 178.2 Tm (rectangle of the box.) Tj
+/F2 3.6 Tf 1 0 0 -1 11 184 Tm (Not set yet) Tj
+/F1 3.6 Tf 1 0 0 -1 11 190 Tm (\225) Tj
+/F1 3.6 Tf 1 0 0 -1 14.5 190 Tm (The section of the spacers: read from photos.) Tj
+/F1 3.6 Tf 1 0 0 -1 11 195.8 Tm (\225) Tj
+/F1 3.6 Tf 1 0 0 -1 14.5 195.8 Tm (The place of the middle tube: read from a photo.) Tj
+/F1 3.6 Tf 1 0 0 -1 11 201.6 Tm (\225) Tj
+/F1 3.6 Tf 1 0 0 -1 14.5 201.6 Tm (The thickness of the welds.) Tj
+/F2 6 Tf 1 0 0 -1 11 213.4 Tm (Inner cross tubes) Tj
+/F1 3.6 Tf 1 0 0 -1 153.795 213 Tm (All dimensions in millimetres) Tj
+/F1 3 Tf 1 0 0 -1 8.5 221 Tm (Material) Tj
+/F2 3.6 Tf 1 0 0 -1 8.5 225.8 Tm (S235 steel) Tj
+/F1 3 Tf 1 0 0 -1 41.826 221 Tm (Quantity) Tj
+/F2 3.6 Tf 1 0 0 -1 41.826 225.8 Tm (1) Tj
+/F1 3 Tf 1 0 0 -1 68.431 221 Tm (Robot) Tj
+/F2 3.6 Tf 1 0 0 -1 68.431 225.8 Tm (Onirik V0) Tj
+/F1 3 Tf 1 0 0 -1 99.741 221 Tm (Revision) Tj
+/F2 3.6 Tf 1 0 0 -1 99.741 225.8 Tm (K6.1) Tj
+/F1 3 Tf 1 0 0 -1 126.347 221 Tm (Status) Tj
+/F2 3.6 Tf 1 0 0 -1 126.347 225.8 Tm (draft) Tj
+/F1 3 Tf 1 0 0 -1 149.593 221 Tm (Projection) Tj
+/F2 3.6 Tf 1 0 0 -1 149.593 225.8 Tm (third angle) Tj
+/F1 3 Tf 1 0 0 -1 184.934 221 Tm (Scale) Tj
+/F2 3.6 Tf 1 0 0 -1 184.934 225.8 Tm (1:5) Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000077 00000 n 
+0000000204 00000 n 
+0000000261 00000 n 
+0000000358 00000 n 
+0000000460 00000 n 
+0000000563 00000 n 
+0000000706 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 5 0 R >>
+startxref
+6234
+%%EOF

@@ -1,0 +1,13 @@
+---
+// The warning of a plate that nobody may cut yet. small: only the words, for a list.
+import T from './T.astro';
+const { small = false } = Astro.props as { small?: boolean };
+---
+{small
+  ? <strong class="wait small"><T en="Do not cut yet" /></strong>
+  : <p class="wait"><strong><T en="Do not cut yet" /></strong> <T en="Wait until the real wheels and casters are measured." /></p>}
+<style>
+  .wait { max-width: none; margin: 0; padding: 0.6rem 1rem; border: 1px solid var(--oni-soon); border-left-width: 4px; border-radius: var(--oni-radius-small); color: var(--oni-ink); }
+  .wait strong { margin-right: 0.35rem; color: var(--oni-soon); }
+  .small { display: inline-block; padding: 0; border: 0; color: var(--oni-soon); font-size: 0.8125rem; font-weight: 500; line-height: 1.5; }
+</style>

@@ -1,0 +1,18 @@
+---
+// A workshop drawing with its files: <Drawing id="frame" />
+import { drawing, part } from '../../scripts/build.ts';
+import { at } from '../../scripts/paths.ts';
+import parts from '../../data/parts.json';
+import Sheet from './Sheet.astro';
+const { id } = Astro.props as { id: string };
+const { title, files, parts: shown, wait } = drawing(id);
+const solid = shown.length < 3 ? parts.parts.filter((p) => shown.includes(p.id)) : [];
+const models = solid.flatMap((p) => Object.entries(p.files).map(([kind, file]) => ({ href: at(file), name: `${kind.toUpperCase()} of ${part(p.id).name.toLowerCase()}` })));
+---
+<Sheet id={id} title={title}>
+  {wait && <strong class="wait">Do not cut yet. Wait until the real wheels and casters are measured. </strong>}
+  <a href={`${at('drawings/')}?sheet=${id}`}>{title}, larger</a>, <a href={at(files.pdf)} download>PDF to print</a>, <a href={at(files.pdf_es)} download>PDF in Spanish</a>{'dxf' in files && <>, <a href={at(files.dxf!)} download>DXF</a></>}{models.map((m) => <>, <a href={m.href} download>{m.name}</a></>)}
+</Sheet>
+<style>
+  .wait { color: var(--oni-soon); }
+</style>

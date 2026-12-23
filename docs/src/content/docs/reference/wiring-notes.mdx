@@ -1,0 +1,93 @@
+---
+title: Wiring notes
+description: The wiring of Onirik V0 as built, the stop, the settings of the motor drivers, and the questions we still have.
+---
+
+import wiring from '../../../data/wiring.json';
+import Notice from '../../../components/Notice.astro';
+import Checks from '../../../components/build/Checks.astro';
+import Diagram from '../../../components/build/Diagram.astro';
+import Rows from '../../../components/build/Rows.astro';
+import Us from '../../../components/build/Us.astro';
+import { setting } from '../../../scripts/format.ts';
+
+The wiring of the first robot, as built. Revision {wiring.revision}.
+
+Wire sizes are in mm², with the next AWG size that is not thinner.
+
+Every cable, one at a time and with both ends, is in [3.3 Wire Onirik V0](../../start-here/wire-v0/). This page has the whole plan. The motor drivers and the wheels have their own [test on a table](../../start-here/motor-test/). When all cables are in and checked, [fit the battery](../../start-here/fit-battery/) and go on with the [first power test](../../start-here/first-power/).
+
+## Safety first
+
+The safety rules stand in full at the top of [3.3 Wire Onirik V0](../../start-here/wire-v0/) and [3.5 First power](../../start-here/first-power/#safety-first). Read them before you touch a wire.
+
+## The whole wiring
+
+<Diagram id="wiring-power" />
+<Diagram id="wiring-signals" />
+
+The battery is off and unplugged all the time. Cut a cable only after you have laid it in the robot: the lengths are estimates.
+
+### 1. Earth
+
+The frame is connected to the earth of the supply, and to -V, at one point: the earth stud on the rear right post.
+
+### 2. Mains
+
+The electrician does AC3. The other two only need to be plugged in.
+
+<Notice>**Work for a qualified electrician.** The terminal cover of the supply goes on before anybody plugs anything in. It stays on.</Notice>
+
+<table>
+  <thead><tr><th></th><th>EU</th><th>US</th></tr></thead>
+  <tbody>{wiring.regions.map((r) => <tr><td>{r.what}</td><td>{r.eu}</td><td>{r.us}</td></tr>)}</tbody>
+</table>
+
+Cords are not all the same. Check the cord itself before you trust the colour of a wire.
+
+<Us>At full load the 24 V supply would take more current than the battery gives. The motor drivers switch off before that, when their limits are set. So set them before the first drive.</Us>
+
+### 3. Motor power
+
+The 24 V supply feeds two studs, + and -, over one fuse of 30 A. Each motor driver hangs on the studs over its own fuse of 30 A. There is no relay.
+
+Two wires can be black: -V here, and the live wire of a mains cord in the US. Put a label on both ends of every cable.
+
+### 4. The stop
+
+The AC button of the Anker is the stop. Keep a hand at it whenever the robot has power.
+
+What happens when somebody presses it:
+
+<ol>{wiring.stop_chain.map((text) => <li>{text}</li>)}</ol>
+
+### 5. Data
+
+The CAN cable needs a resistor of 120 ohm at both ends, and none in the middle. Both the adapter and the motor drivers have a switch for it. On the motor driver its mark is `CAN 120R`.
+
+<table>
+  <thead><tr><th>Device</th><th>120 ohm</th></tr></thead>
+  <tbody>{wiring.termination.map((t) => <tr><td>{t.at}</td><td>{t.resistor ? 'On' : 'Off'}</td></tr>)}</tbody>
+</table>
+
+## Settings of the motor drivers
+
+The first robot keeps the values saved at its first test in both drivers. These are the values of [step 5b of part 2](../../start-here/motor-test/#step-5b), for one wheel that turns slowly in the air on the table. The robot software reads them before it arms, and refuses to arm when one differs. While armed, it sets the speed gain, the watchdog and the limits of the current back to the supply itself. At the disarm it puts the saved values back.
+
+:::caution[A driver set as in step 5b is refused today]
+Step 5b switches the brake resistor on. The robot software of today arms only when `config.brake_resistor0.enable` is False, so it refuses a driver that is set as in step 5b. This is a fault between the guide and the software, and it is not solved yet. Do not switch the resistor off to get past it: ask Onirik first.
+:::
+
+The table below is a later design. The first robot does not use it. Nobody has tried these values. {wiring.later} Today the robot software sets the watchdog to 0.3 s while it is armed.
+
+How to connect a driver and how to calibrate it is in the [BotWheel guide of ODrive](https://docs.odriverobotics.com/v/latest/guides/botwheel-explorer.html). On the robot: the calibration turns the wheel, so the robot is on stands, with the wheels free, and a hand at the AC button.
+
+The names are from the API reference of ODrive, firmware 0.6.12. The values are from the design of this robot. Read the reference for each one before you set it.
+
+<Rows code head={['Setting', 'Later design', 'Why']} rows={wiring.settings.map((s) => ({ cells: [s.name, setting(s.later, s.unit, 'Not decided yet'), s.why] }))} />
+
+## Questions we still have
+
+We want to ask ODrive these. None of them stops the build.
+
+<Checks id="questions" items={wiring.questions} />

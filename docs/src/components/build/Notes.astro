@@ -1,0 +1,67 @@
+---
+// The build notes as an index, not a second copy of the steps: <Notes of="steps" />, <Notes of="places" /> or <Notes of="drawings" />.
+// What each step uses, where each part sits on the floor plate, and each drawing once, with the steps that use it.
+// A module that has a step in hardware/assembly/build.yaml shows here without a change to the page. The fasteners and what differs in the US
+// stand on the step itself (tools/oniri_gen/tutorial.py), so they are not here.
+import build from '../../data/build.json';
+import tutorial from '../../data/build-tutorial.json';
+import bom from '../../data/bom.json';
+import { type StepId, drawing, part, place } from '../../scripts/build.ts';
+import { at } from '../../scripts/paths.ts';
+import { stepPath } from '../tutorial/types.ts';
+import Drawing from './Drawing.astro';
+const { of } = Astro.props as { of: 'steps' | 'places' | 'drawings' };
+const ids = Object.keys(build.steps) as StepId[];
+const pageOf = (id: StepId) => tutorial.steps.find((s) => s.id === id)!.page;
+const row = (id: string) => bom.rows.find((r) => r.id === id)!;
+const usedIn = (d: string) => ids.filter((id) => (build.steps[id].drawings as string[]).includes(d));
+const places = ids.flatMap((id) => (build.steps[id].places as string[]).map((p) => ({ step: id, ...place(p) })));
+type Link = { href: string; text: string };
+const toStep = (id: StepId): Link => ({ href: `#notes-${id}`, text: build.steps[id].at });
+const cells = (step: (typeof build.steps)[StepId]): [string, Link[], string][] => [
+  ['On the robot page', (step.parts as string[]).map(part).map((p) => ({ href: p.href, text: p.name })), ', '],
+  ['To buy or make', (step.bom as string[]).map(row).map((r) => ({ href: `${at('reference/bom/')}#${r.id}`, text: r.part })), '; '],
+  ['Drawings', (step.drawings as string[]).map((d) => ({ href: `#drawing-${d}`, text: drawing(d).title })), ', '],
+];
+---
+{of === 'steps' && (
+  <table class="index uses">
+    <thead><tr><th>Step</th><th>On the robot page</th><th>To buy or make</th><th>Drawings</th></tr></thead>
+    <tbody>
+      {ids.map((id) => {
+        const step = build.steps[id];
+        return (
+          <tr id={`notes-${id}`}>
+            <td><a href={at(stepPath(step, pageOf(id)))}>{step.at}. {step.title}</a></td>
+            {cells(step).map(([label, links, between]) => <td data-label={label}>{links.map((l, i) => <>{i > 0 && between}<a href={l.href}>{l.text}</a></>)}</td>)}
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+)}
+{of === 'places' && (
+  <table class="index">
+    <thead><tr><th>No.</th><th>Where it goes</th><th>From rear</th><th>From right</th><th>Step</th></tr></thead>
+    <tbody>{places.map((p) => <tr><td>{p.number}</td><td>{p.name}</td><td data-label="From rear">{p.from_rear_mm} mm</td><td data-label="From right">{p.from_right_mm} mm</td><td data-label="Step"><a href={toStep(p.step).href}>{toStep(p.step).text}</a></td></tr>)}</tbody>
+  </table>
+)}
+{of === 'drawings' && build.drawings.map((d) => (
+  <section class="sheet-of">
+    <p><strong>{d.title}</strong>{usedIn(d.id).map(toStep).map((l, i) => <>{i ? ', ' : ', step '}<a href={l.href}>{l.text}</a></>)}</p>
+    <Drawing id={d.id} />
+  </section>
+))}
+<style>
+  .index { font-size: 0.875rem; }
+  .sheet-of { margin-top: 2rem; }
+  @media (max-width: 60rem) {
+    .index, .index tbody { display: block; }
+    .index thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .index tr { display: block; padding: 0.75rem 0; border-bottom: 1px solid var(--oni-line); }
+    .index tr > td { display: block; margin: 0; padding: 0; border: 0; }
+    .index td[data-label]::before { content: attr(data-label) ' '; color: var(--oni-muted); font: 500 0.75rem/1.4 var(--oni-font-body); }
+    .index td[data-label]:empty { display: none; }
+  }
+  @media print { .index tr { break-inside: avoid; } }
+</style>

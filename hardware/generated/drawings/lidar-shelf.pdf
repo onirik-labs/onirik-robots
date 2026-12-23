@@ -1,0 +1,135 @@
+%PDF-1.4
+% Generated from hardware/robot.yaml by make generate. Do not edit.
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Lang (en) /ViewerPreferences << /PrintScaling /None /DisplayDocTitle true >> >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title <FEFF004C00690064006100720020007300680065006C0066> >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.276 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 4076 >>
+stream
+2.834646 0 0 -2.834646 0 738.425 cm
+1 j 0 G
+0.93 g
+28.5 102 m 33.5 102 l 33.5 27 l 28.5 27 l h f
+33.5 102 m 98.5 102 l 98.5 27 l 33.5 27 l h f
+28.5 164 m 33.5 164 l 33.5 129 l 28.5 129 l h f
+28.5 129 m 98.5 129 l 98.5 124 l 28.5 124 l h f
+0.5 w [] 0 d
+28.5 102 m 98.5 102 l 98.5 27 l 28.5 27 l h S
+33.5 102 m 33.5 27 l S
+28.5 164 m 33.5 164 l 33.5 129 l 98.5 129 l 98.5 124 l 28.5 124 l h S
+6 195.6 m 204 195.6 l S
+6 6 m 204 6 l 204 217.6 l 6 217.6 l h S
+0.18 w [] 0 d
+99.5 102 m 106.5 102 l S
+99.5 27 m 106.5 27 l S
+105.5 102 m 105.5 27 l S
+28.5 165 m 28.5 172 l S
+98.5 165 m 98.5 172 l S
+28.5 171 m 98.5 171 l S
+27.5 164 m 20.5 164 l S
+27.5 124 m 20.5 124 l S
+21.5 164 m 21.5 124 l S
+28.5 123 m 28.5 116 l S
+33.5 123 m 33.5 116 l S
+23.7 117 m 38.3 117 l S
+99.5 129 m 106.5 129 l S
+99.5 124 m 106.5 124 l S
+105.5 133.8 m 105.5 119.2 l S
+6 206.6 m 204 206.6 l S
+35.79 206.6 m 35.79 217.6 l S
+60.54 206.6 m 60.54 217.6 l S
+83.61 206.6 m 83.61 217.6 l S
+111.384 206.6 m 111.384 217.6 l S
+134.454 206.6 m 134.454 217.6 l S
+154.164 206.6 m 154.164 217.6 l S
+185.97 206.6 m 185.97 217.6 l S
+0 g
+105.5 102 m 105.9 99.6 l 105.1 99.6 l h f
+105.5 27 m 105.1 29.4 l 105.9 29.4 l h f
+28.5 171 m 30.9 171.4 l 30.9 170.6 l h f
+98.5 171 m 96.1 170.6 l 96.1 171.4 l h f
+21.5 164 m 21.9 161.6 l 21.1 161.6 l h f
+21.5 124 m 21.1 126.4 l 21.9 126.4 l h f
+28.5 117 m 26.1 116.6 l 26.1 117.4 l h f
+33.5 117 m 35.9 117.4 l 35.9 116.6 l h f
+105.5 129 m 105.1 131.4 l 105.9 131.4 l h f
+105.5 124 m 105.9 121.6 l 105.1 121.6 l h f
+0 g
+BT
+/F2 3.6 Tf 1 0 0 -1 11 14.6 Tm (Seen from above, the front is on the right) Tj
+/F1 3.6 Tf 0 -1 -1 0 104.5 66.502 Tm (75) Tj
+/F1 3.6 Tf 1 0 0 -1 119.5 35.6 Tm (Steel plate 5, 75 wide, bent: 70 forward) Tj
+/F1 3.6 Tf 1 0 0 -1 119.5 40.6 Tm (from the front of the frame, then 40) Tj
+/F1 3.6 Tf 1 0 0 -1 119.5 45.6 Tm (down.) Tj
+/F1 3.6 Tf 1 0 0 -1 119.5 51.4 Tm (The upright is welded flat on the front) Tj
+/F1 3.6 Tf 1 0 0 -1 119.5 56.4 Tm (face of the front bottom tube, in the) Tj
+/F1 3.6 Tf 1 0 0 -1 119.5 61.4 Tm (middle of the robot.) Tj
+/F1 3.6 Tf 1 0 0 -1 119.5 67.2 Tm (The top of the shelf is level with the) Tj
+/F1 3.6 Tf 1 0 0 -1 119.5 72.2 Tm (top of the floor plate, 181 above the) Tj
+/F1 3.6 Tf 1 0 0 -1 119.5 77.2 Tm (ground.) Tj
+/F1 3.6 Tf 1 0 0 -1 119.5 83 Tm (Two holes for M4 on the middle line, 32) Tj
+/F1 3.6 Tf 1 0 0 -1 119.5 88 Tm (apart: drill them through the printed) Tj
+/F1 3.6 Tf 1 0 0 -1 119.5 93 Tm (lidar plate, the template.) Tj
+/F1 3.6 Tf 1 0 0 -1 119.5 98.8 Tm (The lidar stands on its printed plate,) Tj
+/F1 3.6 Tf 1 0 0 -1 119.5 103.8 Tm (in the middle of the shelf.) Tj
+/F2 3.6 Tf 1 0 0 -1 11 111.6 Tm (Seen from the right side, the front is on the right) Tj
+/F1 3.6 Tf 1 0 0 -1 61.498 170 Tm (70) Tj
+/F1 3.6 Tf 0 -1 -1 0 20.5 146.002 Tm (40) Tj
+/F1 3.6 Tf 1 0 0 -1 29.999 116 Tm (5) Tj
+/F1 3.6 Tf 0 -1 -1 0 104.5 127.501 Tm (5) Tj
+/F2 3.6 Tf 1 0 0 -1 11 179.6 Tm (Not set yet) Tj
+/F1 3.6 Tf 1 0 0 -1 11 185.6 Tm (\225) Tj
+/F1 3.6 Tf 1 0 0 -1 14.5 185.6 Tm (Its place across, in the middle: read from a photo.) Tj
+/F1 3.6 Tf 1 0 0 -1 11 191.4 Tm (\225) Tj
+/F1 3.6 Tf 1 0 0 -1 14.5 191.4 Tm (Which side of the bend is on the tube: read from a photo.) Tj
+/F2 6 Tf 1 0 0 -1 11 203.2 Tm (Lidar shelf) Tj
+/F1 3.6 Tf 1 0 0 -1 153.795 202.8 Tm (All dimensions in millimetres) Tj
+/F1 3 Tf 1 0 0 -1 8.5 210.8 Tm (Material) Tj
+/F2 3.6 Tf 1 0 0 -1 8.5 215.6 Tm (S235 steel) Tj
+/F1 3 Tf 1 0 0 -1 38.29 210.8 Tm (Thickness) Tj
+/F2 3.6 Tf 1 0 0 -1 38.29 215.6 Tm (5) Tj
+/F1 3 Tf 1 0 0 -1 63.04 210.8 Tm (Quantity) Tj
+/F2 3.6 Tf 1 0 0 -1 63.04 215.6 Tm (1) Tj
+/F1 3 Tf 1 0 0 -1 86.11 210.8 Tm (Robot) Tj
+/F2 3.6 Tf 1 0 0 -1 86.11 215.6 Tm (Onirik V0) Tj
+/F1 3 Tf 1 0 0 -1 113.884 210.8 Tm (Revision) Tj
+/F2 3.6 Tf 1 0 0 -1 113.884 215.6 Tm (K6.1) Tj
+/F1 3 Tf 1 0 0 -1 136.954 210.8 Tm (Status) Tj
+/F2 3.6 Tf 1 0 0 -1 136.954 215.6 Tm (draft) Tj
+/F1 3 Tf 1 0 0 -1 156.664 210.8 Tm (Projection) Tj
+/F2 3.6 Tf 1 0 0 -1 156.664 215.6 Tm (third angle) Tj
+/F1 3 Tf 1 0 0 -1 188.47 210.8 Tm (Scale) Tj
+/F2 3.6 Tf 1 0 0 -1 188.47 215.6 Tm (1:1) Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000077 00000 n 
+0000000204 00000 n 
+0000000261 00000 n 
+0000000358 00000 n 
+0000000460 00000 n 
+0000000539 00000 n 
+0000000682 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 5 0 R >>
+startxref
+4810
+%%EOF

@@ -1,0 +1,95 @@
+---
+title: 4. Drive the robot
+description: How to drive Onirik V0 by hand, with a game controller or from Foxglove, and the rules for every drive on the floor.
+---
+
+import Safety from '../../../components/build/Safety.astro';
+
+{/* Photo or short clip of the robot driving goes here. Keep it out of git: the owner adds it on the website. */}
+
+The robot drives when a person holds a button. Let go, and it slows down and stops. It never starts to move by itself. One case is different: a controller that dies while you hold LB. See [If the controller dies](#if-the-controller-dies).
+
+This page needs the robot software on the computer of the robot. That software is not public yet: see [What is open](../../explanation/open-and-closed/).
+
+## Know the limits
+
+- **The robot does not stop for people or obstacles.** The camera and the lidar only show what they see.
+- **It has no brake.** When the motors are off, the wheels roll on.
+- **It has no wireless stop.** The AC button of the Anker is the only stop that cuts the power of the motors.
+- It is a prototype for developers and labs, with no safety certification.
+
+## The rules for every drive
+
+<Safety of="driving" />
+
+The checks for a new robot are in [3.5 First power](../first-power/).
+
+## Switch on
+
+1. Check that 3 m around the robot are clear. Only the driver and the second person stay.
+2. The second person stands beside the robot with a hand at the AC button of the Anker. It is the stop: it cuts the power of the motor drivers, and of the computer too.
+3. Switch the Anker on, then its AC output. The computer starts.
+4. Wait until the status in Foxglove shows the robot **disarmed**. It always starts disarmed: the wheels stay still.
+
+:::caution[To be confirmed]
+Onirik has not confirmed this switch-on order yet.
+:::
+
+## Arm
+
+Only a person arms the robot. Arm it only when the area is clear and the second person has a hand at the AC button.
+
+- **With the controller:** hold Menu and LB for 1 s, with both sticks in the middle.
+- **In Foxglove:** press ENABLE motors.
+
+The checks before the arm take about 11 s. The robot then stays armed until 60 s after the last command.
+
+## Drive
+
+**With the controller:**
+
+| Control | What it does |
+|---|---|
+| Menu and LB, held for 1 s, sticks in the middle | Arm |
+| LB, held | Drive. The sticks count only while you hold it |
+| Left stick, up and down | Forwards and backwards |
+| Right stick, left and right | Turn |
+| RB, held | Half speed |
+| D-pad up, down | Next, previous speed limit. Stop at 0.3 m/s |
+| D-pad left, right | Gentle, full acceleration |
+| View, held for 1 s | Clear errors, only while disarmed |
+| B | Switch the motors off, and disarm. The wheels roll on: there is no brake. Let go of LB first |
+
+In the drive screen, space switches the motors off and disarms, like B. `q` closes the screen.
+
+**In Foxglove:** hold an arrow of the Teleop panel.
+
+**Let go**, and the robot slows down and stops, in about one second.
+
+The controller connects to a laptop, and the drive program runs in a terminal there. [First run](../../operate/first-run/) sets this up.
+
+## Speed
+
+At each start the speed limit is low: 0.028 m/s. A person raises it while the robot stands still: with D-pad up, or with `oniri.max_speed_m_s` in the Parameters panel of Foxglove. Raise it one step at a time, and drive each step before the next.
+
+**Stop at 0.3 m/s.** The software accepts up to 0.5 m/s, but that is not allowed on the floor today. Read the limit on the drive screen before you drive.
+
+## Stop
+
+- **Let go of LB**, or of the arrow: the robot slows down and stops.
+- **B on the controller, or space in the drive screen:** the motors switch off, and the robot stays disarmed until somebody arms it again from the controller or the drive screen. At speed the wheels roll on. To stop in a short distance, let go of LB first, then press B.
+- **The AC button of the Anker:** all the power on the AC side goes off: the motor drivers, the computer and the network switch. The drive screen and Foxglove stop. The wheels roll on until they stand: there is no brake. Use it when anything is not as you expect, not as the daily way to switch off.
+
+After the AC button, the robot starts again disarmed.
+
+## If the controller dies
+
+The robot stops when the laptop loses the controller: when the dongle is unplugged, the drive program stops, or the link from the laptop stalls for 0.2 s. The drive screen then says `controller lost: release LB`. The robot slows down and stops, and it stays armed for 60 s. Let go of LB, and press it again to drive.
+
+**A controller that dies while you hold LB does not stop the robot.** Empty batteries, batteries out, or a controller out of range: the laptop does not notice. It looks like a hand that holds still. The robot drives on at the last speed, and it stays armed.
+
+- After 1 s without any change from the controller, the drive screen warns: `controller silent N s: batteries? SPACE stops`. A hand that holds very still gives the same warning.
+- Then press space in the drive screen, or the AC button. While you drive, keep the drive screen in your reach, and the second person at the AC button.
+- Change the batteries before they are empty.
+
+For tests, `scripts/pad.py --silence-stop oniri` ends the drive after 1 s without any change from the controller. A stick held still against its stop for 1 s then also stops the robot.

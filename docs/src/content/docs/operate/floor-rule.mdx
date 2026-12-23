@@ -1,0 +1,35 @@
+---
+title: The floor rule
+description: When the robot may drive on the floor, and why a new build keeps its wheels up first.
+---
+
+import Safety from '../../../components/build/Safety.astro';
+
+The robot may drive on the floor. Every drive follows these rules.
+
+<Safety of="driving" />
+
+## What the rule adds
+
+- **Never set the limit above 0.3 m/s.** At each start it is 0.028 m/s. A person raises it step by step, in the Parameters panel of Foxglove or with the D-pad. The software accepts up to 0.5 m/s: the person has to stop at 0.3. Check the limit before you drive.
+- **The AC button is the only stop.** No other program stops the robot for you. The second person keeps a hand at the button while the robot is armed. The button is on the robot, so this person walks with it, clear of the wheels.
+- **Only a person arms the robot.** It always starts disarmed, also after the AC button.
+- **Only a person drives on the floor.** The driver watches the robot all the time.
+
+## A new build keeps its wheels up
+
+A new build is the first start after you install a new version of the robot app. It keeps both wheels in the air until a person has checked it:
+
+1. Put the robot on a stand, so that both drive wheels turn free.
+2. Arm it.
+3. Drive forwards and backwards.
+4. Let go, and check that the wheels stop.
+5. Disarm it with B.
+
+Nobody touches the wheels during this check. When every step works, the robot may go on the floor.
+
+:::caution[To be confirmed]
+Which stand to use for the wheels. Onirik has not given a stand yet. Use supports that hold the frame safely, with both drive wheels free.
+:::
+
+A new robot also needs every check of [3.5 First power](../../start-here/first-power/) first.

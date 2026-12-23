@@ -1,0 +1,93 @@
+<mujoco model="v0">
+  <!-- Made from hardware/robot.yaml, revision K5. Do not edit; run make generate. -->
+  <compiler angle="degree" eulerseq="XYZ" />
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="5" />
+  <default>
+    <default class="robot">
+      <geom contype="1" conaffinity="0" />
+      <default class="seen">
+        <geom contype="0" />
+      </default>
+      <default class="tread">
+        <geom type="ellipsoid" mass="0" group="3" />
+      </default>
+      <default class="mass">
+        <geom contype="0" group="3" rgba="0 0 0 0" />
+      </default>
+    </default>
+  </default>
+  <worldbody>
+    <body name="base" pos="0 0 0" childclass="robot">
+      <freejoint />
+      <geom name="rail_bottom_left" type="box" size="0.3 0.02 0.02" pos="0 0.205 0.156" mass="1.37804878" />
+      <geom name="rail_bottom_right" type="box" size="0.3 0.02 0.02" pos="0 -0.205 0.156" mass="1.37804878" />
+      <geom name="cross_bottom_front" type="box" size="0.02 0.185 0.02" pos="0.28 0 0.156" mass="0.849796748" />
+      <geom name="cross_bottom_rear" type="box" size="0.02 0.185 0.02" pos="-0.28 0 0.156" mass="0.849796748" />
+      <geom name="rail_top_left" type="box" size="0.3 0.02 0.02" pos="0 0.205 0.456" mass="1.37804878" />
+      <geom name="rail_top_right" type="box" size="0.3 0.02 0.02" pos="0 -0.205 0.456" mass="1.37804878" />
+      <geom name="cross_top_front" type="box" size="0.02 0.185 0.02" pos="0.28 0 0.456" mass="0.849796748" />
+      <geom name="cross_top_rear" type="box" size="0.02 0.185 0.02" pos="-0.28 0 0.456" mass="0.849796748" />
+      <geom name="post_front_left" type="box" size="0.02 0.02 0.13" pos="0.28 0.205 0.306" mass="0.597154472" />
+      <geom name="post_front_right" type="box" size="0.02 0.02 0.13" pos="0.28 -0.205 0.306" mass="0.597154472" />
+      <geom name="post_rear_left" type="box" size="0.02 0.02 0.13" pos="-0.28 0.205 0.306" mass="0.597154472" />
+      <geom name="post_rear_right" type="box" size="0.02 0.02 0.13" pos="-0.28 -0.205 0.306" mass="0.597154472" />
+      <geom name="floor_plate" type="box" size="0.298 0.223 0.00075" pos="0 0 0.17675" mass="3.2" />
+      <geom name="motor_flat_left" type="box" size="0.04 0.003 0.0655" pos="0.15 0.228 0.1105" mass="0.5" />
+      <geom name="motor_flat_right" type="box" size="0.04 0.003 0.0655" pos="0.15 -0.228 0.1105" mass="0.5" />
+      <geom name="caster_plate_left" type="box" size="0.075 0.0675 0.003" pos="-0.225 0.1575 0.133" mass="0.375" />
+      <geom name="caster_plate_right" type="box" size="0.075 0.0675 0.003" pos="-0.225 -0.1575 0.133" mass="0.375" />
+      <geom name="lidar_shelf" type="box" size="0.0325 0.035 0.003" pos="0.3325 0 0.139" mass="0.214305" />
+      <geom name="camera_bracket_leg" type="box" size="0.0025 0.06 0.03" pos="0.3025 0 0.446" mass="0.2808" />
+      <geom name="camera_bracket_shelf" type="box" size="0.03 0.06 0.0025" pos="0.33 0 0.4185" mass="0.2592" />
+      <geom name="camera_adapter" type="box" size="0.015 0.01865 0.015" pos="0.347 0 0.436" mass="0.064" />
+      <geom name="camera_cradle" type="box" size="0.028 0.052 0.042" pos="0.336 0 0.466" mass="0.076" />
+      <geom name="battery" type="box" size="0.082 0.0805 0.12" pos="0.15 0 0.3005" mass="4.13" />
+      <geom name="power_supply" type="box" size="0.1075 0.0575 0.015" pos="-0.15 -0.07 0.1925" mass="0.9" />
+      <geom name="ac_adapters" type="box" size="0.08 0.05 0.02" pos="-0.12 0.16 0.1975" mass="0.8" />
+      <geom name="controls" type="box" size="0.075 0.025 0.04" pos="-0.175 -0.165 0.2175" mass="0.8" />
+      <geom name="computer" type="box" size="0.052 0.045 0.028" pos="-0.085 0.06 0.2075" mass="0.66" />
+      <geom name="network_switch" type="box" size="0.05 0.049 0.013" pos="-0.195 0.06 0.1905" mass="0.66" />
+      <geom name="motor_driver_left" type="box" size="0.035 0.028 0.019" pos="0.015 0.15 0.1965" mass="0.44" />
+      <geom name="motor_driver_right" type="box" size="0.035 0.028 0.019" pos="0.015 -0.15 0.1965" mass="0.44" />
+      <geom class="mass" name="wiring" type="box" size="0.01 0.01 0.004" pos="0 0 0.1815" mass="1.3" />
+      <geom class="mass" name="welds_and_bolts" type="box" size="0.01 0.01 0.002" pos="0 0 0.176" mass="0.75" />
+      <geom name="lidar_base" type="box" size="0.028 0.028 0.01155" pos="0.3325 0 0.15355" mass="0.08" />
+      <geom name="lidar_head" type="cylinder" size="0.028 0.0091" pos="0.3325 0 0.1742" mass="0.11" />
+      <geom name="camera" type="box" size="0.03365 0.0724 0.02125" pos="0.34765 0 0.49025" mass="0.674" />
+      <site name="lidar" pos="0.3325 0 0.1718" />
+      <site name="camera" pos="0.3813 0 0.49025" />
+      <body name="wheel_left" pos="0.15 0.2645 0.0855">
+        <joint name="wheel_left_joint" type="hinge" axis="0 1 0" damping="0.01" frictionloss="0.15" />
+        <geom class="seen" name="wheel_left" type="cylinder" size="0.0855 0.0275" pos="0 0 0" euler="90 0 0" mass="2.2" />
+        <geom class="tread" name="wheel_left_tread" size="0.0855 0.0855 0.0275" pos="0 0 0" euler="90 0 0" friction="0.9 0.005 0.0001" />
+      </body>
+      <body name="caster_swivel_left" pos="-0.205 0.14 0.13">
+        <joint name="caster_swivel_left_joint" type="hinge" axis="0 0 1" damping="0.05" frictionloss="0" />
+        <geom name="caster_fork_left" type="box" size="0.025 0.022 0.035" pos="-0.014 0 -0.035" mass="0.24" />
+        <body name="caster_wheel_left" pos="-0.028 0 -0.08">
+          <joint name="caster_wheel_left_joint" type="hinge" axis="0 1 0" damping="0.002" frictionloss="0" />
+          <geom class="seen" name="caster_wheel_left" type="cylinder" size="0.05 0.016" pos="0 0 0" euler="90 0 0" mass="0.36" />
+          <geom class="tread" name="caster_wheel_left_tread" size="0.05 0.05 0.016" pos="0 0 0" euler="90 0 0" friction="0.6 0.005 0.0001" />
+        </body>
+      </body>
+      <body name="wheel_right" pos="0.15 -0.2645 0.0855">
+        <joint name="wheel_right_joint" type="hinge" axis="0 1 0" damping="0.01" frictionloss="0.15" />
+        <geom class="seen" name="wheel_right" type="cylinder" size="0.0855 0.0275" pos="0 0 0" euler="90 0 0" mass="2.2" />
+        <geom class="tread" name="wheel_right_tread" size="0.0855 0.0855 0.0275" pos="0 0 0" euler="90 0 0" friction="0.9 0.005 0.0001" />
+      </body>
+      <body name="caster_swivel_right" pos="-0.205 -0.14 0.13">
+        <joint name="caster_swivel_right_joint" type="hinge" axis="0 0 1" damping="0.05" frictionloss="0" />
+        <geom name="caster_fork_right" type="box" size="0.025 0.022 0.035" pos="-0.014 0 -0.035" mass="0.24" />
+        <body name="caster_wheel_right" pos="-0.028 0 -0.08">
+          <joint name="caster_wheel_right_joint" type="hinge" axis="0 1 0" damping="0.002" frictionloss="0" />
+          <geom class="seen" name="caster_wheel_right" type="cylinder" size="0.05 0.016" pos="0 0 0" euler="90 0 0" mass="0.36" />
+          <geom class="tread" name="caster_wheel_right_tread" size="0.05 0.05 0.016" pos="0 0 0" euler="90 0 0" friction="0.6 0.005 0.0001" />
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="wheel_left_motor" joint="wheel_left_joint" kv="20" forcerange="-8 8" />
+    <velocity name="wheel_right_motor" joint="wheel_right_joint" kv="20" forcerange="-8 8" />
+  </actuator>
+</mujoco>

@@ -1,0 +1,50 @@
+---
+title: 2. Wheels on the table
+description: Part 2 of the build. The first test of the two motor drivers and wheels of Onirik V0, one at a time, on a table.
+tableOfContents: false
+---
+
+import MotorTest from '../../../components/motor-test/MotorTest.astro';
+import Rows from '../../../components/build/Rows.astro';
+
+<MotorTest page="motor_test">
+  **Each driver has its own +V screw, its own fuse and its own -V screw.**
+
+  [Part 2](../build-robot/): one wheel, then the other. There is 230 V on the table, and a wheel that turns. Keep a hand at the AC button of the Anker: it cuts the power. To tick the wires, [print the checklist](../first-wheel/).
+
+  <Fragment slot="end">
+    **Part 2 ends here**, when both wheels have turned, one at a time. Leave them on the table for [3.1 Last tests on the table](../table-tests/).
+  </Fragment>
+</MotorTest>
+
+{/* The numbers of our first run, below the guide and not in its last step: a step stays short, and the printout has one sheet for each step (tests/motor-test.spec.ts) */}
+<div class="print:hidden">
+
+## What our wheels gave
+
+Both wheels of the first robot turned in this test on 2026-12-16, each on its own ODrive S1, with firmware 0.6.12-1. The brake resistors were switched off, and not every check was done. The supply gave 24.1 to 24.2 V. Use the numbers to compare. Your wheels can differ a little.
+
+The calibration, step 6:
+
+<Rows head={['Part', 'Left', 'Right']} rows={[
+  { cells: ['Motor', '0.776 ohm, 1.62 mH', '0.784 ohm, 1.61 mH'] },
+  { cells: ['Hall polarity', 'Passed', 'Passed'] },
+  { cells: ['Hall phase', 'Passed', 'Passed'] },
+  { cells: ['Encoder offset', 'Passed', 'Passed'] },
+]} />
+
+The encoder offset stopped at first with `DC_BUS_OVER_REGEN_CURRENT`, with `config.dc_max_negative_current` at -0.01 A and the brake resistor switched off. At -0.25 A it passed. We did not save that value.
+
+The slow turn, step 7: 0.2 turns/s for 10 s, which is about 2 turns. The speeds count from 2 s after the start.
+
+<Rows head={['Wheel, vel_gain / vel_integrator_gain', 'Turns', 'Lowest and highest speed']} rows={[
+  { cells: ['Left, 0.167 / 0.333, as a new driver comes', '1.55', '0 to 0.44 turns/s'] },
+  { cells: ["Left, 3 / 25, the values of ODrive's GUI", '1.96', '0.17 to 0.23 turns/s'] },
+  { cells: ['Right, 3 / 25', '1.96', '0.16 to 0.23 turns/s'] },
+]} />
+
+With the gains of a new driver the wheel stood still and then jumped. With 3 and 25 it turned evenly. Each motor took under 0.6 A in the air.
+
+A positive speed turns each wheel clockwise, seen from its own outer side. On the robot the left wheel gets the opposite sign, so that both drive it forwards.
+
+</div>

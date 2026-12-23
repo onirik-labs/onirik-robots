@@ -1,0 +1,29 @@
+/* The bar with the menu (components/SiteBar.astro), and how one page of the site gives way to the next. The landing page has its own copy
+   of both, in the repository of the main site; make journey-test compares the two bars. Change both. */
+@import './tokens.css';
+
+:root { --bar-h: 3.5rem; --side: clamp(20px, 3.2vw, 48px); }
+@media (min-width: 50rem) { :root { --bar-h: 4rem; } }
+
+.site-bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; height: var(--bar-h); padding: 0 var(--side); border-bottom: 1px solid var(--oni-line); }
+.site-home { display: inline-flex; align-items: center; height: 100%; color: var(--oni-logo-ink); font: 400 1rem/1 var(--oni-font-body); }
+.site-home svg { display: block; height: 30px; width: auto; }
+.site-nav ul { display: flex; height: var(--bar-h); margin: 0 -0.9rem 0 0; padding: 0; list-style: none; }
+.site-nav a { position: relative; display: flex; align-items: center; height: 100%; padding: 0 0.9rem; color: var(--oni-ink-2); font: 600 1rem/1 var(--oni-font-body); text-decoration: none; transition: color 0.2s; }
+.site-nav a:hover { color: var(--oni-brand); }
+.site-nav [aria-current] { color: var(--oni-ink); }
+.site-nav [aria-current]::after { content: ''; position: absolute; inset: auto 0.9rem -1px; height: 3px; background: var(--oni-logo); }
+.site-bar a:focus-visible { outline: 2px solid var(--oni-accent); outline-offset: -4px; border-radius: 4px; }
+@media (max-width: 49.99rem) {
+  .site-home svg { height: 26px; }
+  .site-nav ul { margin-right: -0.4rem; }
+  .site-nav a { padding: 0 0.4rem; font-size: 0.875rem; }
+  .site-nav [aria-current]::after { inset-inline: 0.4rem; }
+}
+@media (max-width: 22rem) {
+  .site-bar { gap: 0.25rem; }
+  .site-home svg { height: 21px; }
+  .site-nav ul { margin-right: -0.25rem; }
+  .site-nav a { padding: 0 0.25rem; font-size: 0.8125rem; }
+  .site-nav [aria-current]::after { inset-inline: 0.25rem; }
+}

@@ -1,0 +1,38 @@
+---
+title: Try the robot in your browser
+description: Drive Onirik V0 in a simulated warehouse, or let it map the place on its own, without installing anything.
+tableOfContents: false
+---
+
+import BrowserSimulation from '../../../components/BrowserSimulation.astro';
+
+{/* The simulation of the page Simulate (simulate.astro), here in the docs with what runs and what not. */}
+
+<BrowserSimulation scene="warehouse" />
+
+1. Click the simulation, then drive with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys. On a phone, use the arrows on the screen.
+2. Press **Explore**. The robot maps the warehouse with its lidar and nav-rs, and the map fills in at the bottom left.
+3. Click the floor to send the robot there. Press **Camera view** to see what its camera sees.
+
+The same simulation fills the window on [Simulate](../../simulate/).
+
+## What runs here
+
+- The robot is the generated model of Onirik V0, as `robot.yaml` describes it: its frame, wheels, casters and masses, its lidar where the shelf holds it, its camera on its bracket. Modules are not in it yet.
+- MuJoCo moves it, in your browser. Navigation is nav-rs, the same code that will drive the real robot: it maps from the lidar, plans and drives, and its guard checks every command.
+- The lidar is one plane of rays at the height of the real one, with its range. Where the robot's own frame blocks a ray, the point is orange.
+- The scanned office is a Gaussian splat of a real room. The robot, the lidar and the map see boxes made from the same scan.
+
+## What it does not do yet
+
+- Run a round, move a pallet, and report what changed.
+- Find its own position. nav-rs is given the true position of the robot: there is no odometry or scan matching here yet.
+- Back out of a dead end. Explore can stop with its nose at a wall; drive it out with the keys.
+- Explore the scanned office. It is too tight for the robot to turn there, so Explore finds nothing. Drive it by hand.
+- The camera view is a plain picture from the place and the field of view of the camera, with no depth and no image of its own.
+- The model stands level. The robot as built leans 4.2° nose up until its axle moves up the slot.
+
+## What you can use now on your computer
+
+- **Try a change.** The repository simulates how the robot stands, drives and stops, and compares it with a change that you make. [Try a change](../../simulation/try-a-change/) shows how.
+- **Use the model files.** Two files describe the robot for MuJoCo and for ROS: [Simulation vs real](../../reference/sim-vs-real/#model-files) says where they are.

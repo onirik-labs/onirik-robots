@@ -1,0 +1,106 @@
+---
+// The drawings page: a window on every sheet, and below it the files to print, to cut and to open in a CAD program. The page has both languages, and
+// the switch shows one of them (?lang=es). Everything is a plain link in the HTML, so it also works without JavaScript.
+import Experience from '../layouts/Experience.astro';
+import StatusPill from '../components/StatusPill.astro';
+import Files from '../components/drawings/Files.astro';
+import T from '../components/drawings/T.astro';
+import Viewer from '../components/drawings/Viewer.astro';
+import Wait from '../components/drawings/Wait.astro';
+import configs from '../data/configs.json';
+import parts from '../data/parts.json';
+import robot from '../data/robot.json';
+import { both, card, sheets, welder } from '../scripts/drawing-data.ts';
+import { at } from '../scripts/paths.ts';
+const title = `${robot.name} ${robot.version.toUpperCase()}`;
+const pack = both('All sheets for the welder');
+---
+<Experience title={`${title}: drawings`} description={`Workshop drawings of ${title}, revision ${robot.revision}, in English and Spanish: to read here, to print as PDF, and as DXF and STEP files.`} current="drawings" wide>
+  <script is:inline slot="head">document.documentElement.dataset.lang = new URLSearchParams(location.search).get('lang') === 'es' ? 'es' : 'en';</script>
+  <p class="eyebrow">{title}, <T en="revision" /> {robot.revision}</p>
+  <div class="top">
+    <div>
+      <h1><T en="Drawings" /></h1>
+      <p class="lead"><T en="All sizes are in millimetres. The sheets are a draft, so ask us before you cut." /></p>
+    </div>
+    <div class="actions">
+      <p class="languages"><a href="?lang=en" data-lang-choice="en" aria-current="true">English</a><a href="?lang=es" data-lang-choice="es" lang="es">Español</a></p>
+      <a class="button primary en" href={at(welder.en)} download>{pack.en}, PDF</a>
+      <a class="button primary es" href={at(welder.es)} lang="es" download>{pack.es}, PDF</a>
+    </div>
+  </div>
+  <p class="unchecked es" lang="es"><T en="Nobody has checked the Spanish text yet. If something sounds odd, the English sheet counts." /></p>
+
+  <Viewer />
+
+  <h2 id="downloads"><T en="Downloads" /></h2>
+  <section class="packs card" aria-labelledby="pack">
+    <div>
+      <h3 id="pack"><T en="All sheets for the welder" /></h3>
+      <p><T en="One PDF. First what can be made now, then the plates that have to wait." /></p>
+    </div>
+    <p class="buttons">
+      <a class="button" href={at(welder.en)} download>PDF English<span class="visually-hidden">: <T en="All sheets for the welder" /></span></a>
+      <a class="button" href={at(welder.es)} download><span lang="es">PDF español</span><span class="visually-hidden">: <T en="All sheets for the welder" /></span></a>
+    </p>
+  </section>
+
+  <h3><T en="One by one" /></h3>
+  <p><T en="Print at 100 % on A4, and the sheet has the scale that it names. DXF files are for cutting." /></p>
+  <ul class="rows" id="sheets-list">
+    {sheets.map((s) => <li data-files={s.id}><span class="name"><T en={s.title} />{s.wait && <Wait small />}</span><Files id={s.id} /></li>)}
+  </ul>
+
+  <h3><T en="Whole robot in 3D" /></h3>
+  <ul class="cards">
+    {configs.configs.map((c) => <li class="card" data-config={c.id}><strong>{c.name}</strong><br /><a href={at(c.files.step)} download>{`${c.id}.step`}</a></li>)}
+  </ul>
+
+  <h3><T en="Each part" /></h3>
+  <table id="parts-table">
+    <thead><tr><th><T en="Part" /></th><th><T en="Files" /></th></tr></thead>
+    <tbody>
+      {parts.parts.map((p) => {
+        const { files, sheet } = card(p.id);
+        return (
+          <tr id={p.id} data-part={p.id}>
+            <td><T en={p.name} />{p.module && <> <StatusPill tone="soon"><T en="planned module" /></StatusPill></>}</td>
+            <td>
+              {files.map(([kind, file]) => <a class="file" href={at(file)} download>{kind}<span class="visually-hidden">: <T en={p.name} /></span></a>)}
+              {sheet && <a class="file needs-js" href={`?part=${p.id}#viewer`} data-see={p.id}><T en="Drawing" /><span class="visually-hidden">: <T en={p.name} /></span></a>}
+              {!files.length && (p.external ? <T en="Someone else designed this part, so there is no file." /> : p.solid ? <T en="There is no file yet." /> : <T en="It is not in the 3D model, so there is no file." />)}
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+  <p><T en="The design files are open hardware, without any warranty. Licence:" /> <a href="https://ohwr.org/cern_ohl_w_v2.txt">CERN-OHL-W-2.0</a>. <a href={at('third-party-notices.txt')}><T en="Licences of the software on this site" /></a></p>
+</Experience>
+<script>
+  import '../scripts/drawings.ts';
+</script>
+<style is:global>
+  :root:not([data-lang='es']) .es, :root[data-lang='es'] .en { display: none; }
+  h3 { margin-top: 2rem; }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 1rem; }
+  .top .lead { margin-bottom: 0.5rem; font-size: 1rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }
+  .languages { display: flex; margin: 0; padding: 3px; border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-small); background: var(--oni-surface); }
+  :root:not([data-lang]) :is(.languages, .needs-js) { display: none; }
+  main .languages a { display: inline-flex; align-items: center; min-height: 2.625rem; padding: 0 1rem; border-radius: 6px; color: var(--oni-ink-2); font-size: 0.9375rem; text-decoration: none; }
+  .languages a:hover { color: var(--oni-accent); }
+  .languages a[aria-current] { background: var(--oni-ink); color: var(--oni-surface); }
+  .unchecked { max-width: none; color: var(--oni-muted); font-size: 0.875rem; }
+  .packs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+  .packs :is(h3, p) { margin: 0; }
+  .packs .buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .rows { margin: 0; padding: 0; list-style: none; }
+  .rows li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding: 0.75rem 0; border-bottom: 1px solid var(--oni-line); }
+  .rows .name { color: var(--oni-ink); }
+  .rows .wait { margin-left: 0.75rem; }
+  .card[data-current] { border-color: var(--oni-accent); }
+  #parts-table tr { scroll-margin: 6rem; }
+  #parts-table tr[data-current] { background: var(--oni-accent-wash); }
+  #parts-table .file { margin-right: 1rem; }
+</style>

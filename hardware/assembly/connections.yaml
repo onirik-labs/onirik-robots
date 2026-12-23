@@ -1,0 +1,205 @@
+# Every connection, wire by wire, with both of its ends: the test on the table (table) and the robot (robot). make generate draws a picture of each one,
+# for the steps of the two tutorials and for the checklist (docs/src/content/docs/start-here/connections.mdx), which has one row for each wire end.
+#
+# tools/oniri_gen/connections.py stops when something is missing: a cable of wiring.yaml or a step without its connections, a connection without a
+# step, or a terminal of a part that nothing is connected to. A terminal that stays free is in free, with the reason.
+#
+# cable: the colour and the size of the wire come from that cable of wiring.yaml, and are never typed here again. core: one core of a mains cord, from
+# regions of wiring.yaml. colour and size are only for a wire that is not in wiring.yaml, or where the part on the bench tells more.
+# with: what is on the end of the wire, a name of ends. fit: the same in more words, for the checklist.
+# length_cm: where to cut a wire of the table. Our choice, not measured: the parts are laid out first.
+# each: the same connection more than one time, with another value for each {name}. unit: which one of two equal parts.
+# check: what nobody knows yet. The picture then says "Not known", and never a guess. later: what is not designed yet. note: anything else.
+# The sizes of rings and ferrules are in motor-test.yaml.
+# A step of the table can name a connection of an earlier step again; the robot needs no step, because a cable has one. The first step in steps is
+# where the wire is ticked in the checklist: for a wire whose ends go on in two steps, the one where its last end goes in.
+
+schema: 1
+
+ends:
+  ring: ring
+  ferrule: ferrule
+  plug: plug
+  solder: soldered
+  clip: clip
+  splice: butt splice
+  jumper: jumper wire
+  open: insulated
+  supplied: as supplied
+  unknown: Not known
+
+# terminals: in the order in which they are on the part. "+V*3": three screws beside each other that are one terminal. The terminals of the motor driver are those of wiring.yaml.
+parts:
+  anker: { thing: battery, name: Anker, terminals: [AC socket] }
+  battery: { thing: battery, name: Battery, terminals: [outlet 1, outlet 2] }
+  supply: { thing: supply, name: 24 V supply, terminals: ["+V*3", "-V*3", earth, "N", L] }
+  earth_stud: { thing: earth_stud, name: Earth stud, terminals: [on the frame] }
+  fuse: { thing: fuse, name: "Fuse {fuse}", terminals: [one screw, other screw] }
+  driver_fuse: { thing: fuse, name: Fuse of driver, terminals: [one screw, other screw] }
+  stud_plus: { thing: stud_plus, name: + stud, terminals: [on the stud] }
+  stud_minus: { thing: stud_minus, name: "- stud", terminals: [on the stud] }
+  driver: { thing: driver, name: Driver, terminals: driver }
+  driver_sensor: { thing: driver, name: Driver, terminals: [wide socket] }
+  driver_usb: { thing: driver, name: Driver, terminals: [USB-C] }
+  driver_can: { thing: driver, name: Driver, terminals: [CAN pin 1, CAN pin 2, CAN pin 3, CAN pin 4] }
+  can_out: { thing: driver, name: Driver, terminals: [other CAN plug] }
+  can_in: { thing: driver, name: Driver, terminals: [CAN plug] }
+  resistor: { thing: resistor, name: Resistor, terminals: [one end, other end] }
+  wheel: { thing: wheel, name: Wheel, terminals: [large plug, small plug] }
+  harness: { thing: harness, name: Harness, terminals: [large plug, 3 black wires, small plug, flat plug] }
+  laptop: { thing: laptop, name: Laptop, terminals: [USB] }
+  isolator: { thing: isolator, name: USB isolator, terminals: [laptop side, driver side] }
+  meter: { thing: meter, name: Meter, terminals: [red lead, black lead] }
+  adapter: { thing: can_adapter, name: CAN adapter, terminals: [USB, CANH, CANL, GND] }
+  computer: { thing: computer, name: Computer, terminals: [power in, USB 1, USB 2, Ethernet] }
+  switch: { thing: network_switch, name: Network switch, terminals: [power in, any port, PoE+ port] }
+  camera: { thing: camera, name: Camera, terminals: [RJ45] }
+  lidar: { thing: lidar, name: Lidar, terminals: [its plug] }
+  lidar_board: { thing: adapter, name: Lidar board, terminals: [lidar plug, USB] }
+  double_adapter: { thing: adapter, name: Double adapter, terminals: [plug, socket A, socket B] }
+  computer_adapter: { thing: adapter, name: PC adapter, terminals: [mains plug, output] }
+  switch_adapter: { thing: adapter, name: Switch adapter, terminals: [mains plug, output] }
+
+# The terminals that stay free on purpose, and why
+free:
+  table:
+    - { part: driver_can, unit: "0", terminals: [CAN pin 1], why: "Its wire stays free and taped: it is a 12 V input of the driver" }
+  robot:
+    - { part: driver_can, unit: left, terminals: [CAN pin 1], why: "Its wire stays free and insulated: it is a 12 V input of the driver" }
+
+# The test on the table, "Try the motor drivers". steps: ids of motor-test.yaml
+table:
+  # The mains side: the electrician only
+  - { id: T1, cable: AC3, core: "Live, L", steps: [mains_side], who: electrician, from: { part: anker, at: AC socket, with: plug }, to: { part: supply, at: L, with: ring, fit: "insulated ring, red, {mains_ring_mm2} mm²: the electrician decides" } }
+  - { id: T2, cable: AC3, core: "Neutral, N", steps: [mains_side], who: electrician, from: { part: anker, at: AC socket, with: plug }, to: { part: supply, at: "N", with: ring, fit: "insulated ring, red, {mains_ring_mm2} mm²: the electrician decides" } }
+  - { id: T3, cable: AC3, core: "Earth, PE", colour: "green, or green and yellow", steps: [mains_side], who: electrician, from: { part: anker, at: AC socket, with: plug }, to: { part: supply, at: earth, with: ring, fit: "insulated ring, red, {mains_ring_mm2} mm²: the electrician decides" } }
+
+  # 24 V for one driver: its own +V screw, its own fuse, its own -V screw. The ferrule ends stay free until step 3c
+  - { id: "T4-{unit}", cable: P1, length_cm: 20, steps: ["{step}"], each: [{ unit: "0", step: power_path }, { unit: "1", step: second_driver }],
+      from: { part: supply, at: +V, with: ring, fit: "yellow ring, {ring_hole}: try it first" }, to: { part: driver_fuse, unit: "{unit}", at: one screw, with: ring, fit: "yellow ring, probably {fuse_hole}: try it first" }, check: "size of the fuse screws", note: "At the supply: the electrician only" }
+  - { id: T5-0, cable: P1, length_cm: 70, steps: [terminals, power_path, both_power], from: { part: driver_fuse, unit: "0", at: other screw, with: ring, fit: "yellow ring, probably {fuse_hole}: try it first" }, to: { part: driver, unit: "0", at: DC+, with: ferrule, fit: "ferrule, {ferrule_mm2} mm²: try it first" }, check: "size of the fuse screws" }
+  - { id: T6-0, cable: P2, length_cm: 90, steps: [terminals, power_path, both_power], from: { part: supply, at: -V, with: ring, fit: "yellow ring, {ring_hole}: try it first" }, to: { part: driver, unit: "0", at: DC-, with: ferrule, fit: "ferrule, {ferrule_mm2} mm²: try it first" }, note: "At the supply: the electrician only" }
+  - { id: T5-1, cable: P1, length_cm: 70, steps: [second_driver, both_power], from: { part: driver_fuse, unit: "1", at: other screw, with: ring, fit: "yellow ring, probably {fuse_hole}: try it first" }, to: { part: driver, unit: "1", at: DC+, with: ferrule, fit: "ferrule, {ferrule_mm2} mm²: try it first" }, check: "size of the fuse screws", note: "Measured first, as in step 3a" }
+  - { id: T6-1, cable: P2, length_cm: 90, steps: [second_driver, both_power], from: { part: supply, at: -V, with: ring, fit: "yellow ring, {ring_hole}: try it first" }, to: { part: driver, unit: "1", at: DC-, with: ferrule, fit: "ferrule, {ferrule_mm2} mm²: try it first" }, note: "Measured first, as in step 3a" }
+
+  # The meter: on the free ends before they go into the driver. Once they are in, the meter point is not known
+  - { id: T9, cable: P1, length_cm: 70, steps: [supply_alone, check_wires], from: { part: driver_fuse, unit: "0", at: other screw, with: ring }, to: { part: meter, at: red lead, with: clip }, note: "The clip holds the ferrule of the red wire" }
+  - { id: T10, cable: P2, length_cm: 90, steps: [supply_alone, check_wires], from: { part: supply, at: -V, with: ring }, to: { part: meter, at: black lead, with: clip }, note: "The clip holds the ferrule of the black wire" }
+
+  # One driver and its wheel, then the other
+  - { id: "T13-{unit}", cable: P4, steps: ["{step}"], each: [{ unit: "0", step: connect_motor }, { unit: "1", step: second_driver }],
+      from: { part: resistor, unit: "{unit}", at: one end, with: solder, fit: "soldered, under heat-shrink" }, to: { part: driver, unit: "{unit}", at: R-, with: ferrule }, check: "the ends, under the foam" }
+  - { id: "T14-{unit}", cable: P4, steps: ["{step}"], each: [{ unit: "0", step: connect_motor }, { unit: "1", step: second_driver }],
+      from: { part: resistor, unit: "{unit}", at: other end, with: solder, fit: "soldered, under heat-shrink" }, to: { part: driver, unit: "{unit}", at: R+, with: ferrule }, check: "the ends, under the foam" }
+  - { id: "T15-{unit}", cable: M1, steps: ["{step}"], each: [{ unit: "0", step: connect_motor }, { unit: "1", step: second_driver }], colour: "blue, green, yellow",
+      from: { part: wheel, unit: "{unit}", at: large plug, with: plug }, to: { part: harness, unit: "{unit}", at: large plug, with: plug }, check: "whether the plugs fit" }
+  - { id: "T16-{unit}", cable: M1, steps: ["{step}"], each: [{ unit: "0", step: connect_motor }, { unit: "1", step: second_driver }], colour: "black, all three",
+      from: { part: harness, unit: "{unit}", at: 3 black wires, with: supplied }, to: { part: driver, unit: "{unit}", at: [A, B, C], with: unknown, fit: "Not known: a ferrule, if the wire end is bare" }, note: "Any order. Black is not minus here" }
+  - { id: "T17-{unit}", cable: M2, steps: ["{step}"], each: [{ unit: "0", step: connect_motor }, { unit: "1", step: second_driver }], colour: many thin wires,
+      from: { part: wheel, unit: "{unit}", at: small plug, with: plug }, to: { part: harness, unit: "{unit}", at: small plug, with: plug }, check: "whether the plugs fit" }
+  - { id: "T18-{unit}", cable: M2, steps: ["{step}"], each: [{ unit: "0", step: connect_motor }, { unit: "1", step: second_driver }], colour: "black, all",
+      from: { part: harness, unit: "{unit}", at: flat plug, with: plug }, to: { part: driver_sensor, unit: "{unit}", at: wide socket, with: plug }, check: "whether the plug fits" }
+  - { id: T19, steps: [laptop_on], colour: as supplied, size: USB,
+      from: { part: laptop, at: USB, with: plug }, to: { part: isolator, at: laptop side, with: plug }, note: "Test the isolator alone first" }
+  - { id: "T20-{unit}", steps: ["{step}"], each: [{ unit: "0", step: laptop_on }, { unit: "1", step: second_driver }], colour: as supplied, size: USB data cable,
+      from: { part: isolator, at: driver side, with: plug }, to: { part: driver_usb, unit: "{unit}", at: USB-C, with: plug } }
+
+  # The data cable. The 120 ohm: on at the two ends, which are the ones of termination in wiring.yaml
+  - { id: T23, cable: C1, steps: [can_cable], from: { part: adapter, at: CANH, with: ferrule }, to: { part: driver_can, unit: "0", at: CAN pin 2, with: plug }, colour: Not known, check: "colour of pin 2, before the cut" }
+  - { id: T24, cable: C1, steps: [can_cable], from: { part: adapter, at: CANL, with: ferrule }, to: { part: driver_can, unit: "0", at: CAN pin 3, with: plug }, colour: Not known, check: "colour of pin 3, before the cut" }
+  - { id: T25, cable: C1, steps: [can_cable], from: { part: adapter, at: GND, with: ferrule }, to: { part: driver_can, unit: "0", at: CAN pin 4, with: plug }, colour: Not known, check: "colour of pin 4, before the cut" }
+  - { id: T26, cable: C1, steps: [can_cable], from: { part: can_out, unit: "0", at: other CAN plug, with: plug }, to: { part: can_in, unit: "1", at: CAN plug, with: plug }, colour: as supplied, note: "120 ohm: driver 0 {term_left}, driver 1 {term_right}, adapter {term_adapter}" }
+  - { id: T42, colour: red, size: meter lead, steps: [can_cable], from: { part: meter, at: red lead, with: plug }, to: { part: adapter, at: CANH, with: clip }, note: "All off: only to measure ohm" }
+  - { id: T43, colour: black, size: meter lead, steps: [can_cable], from: { part: meter, at: black lead, with: plug }, to: { part: adapter, at: CANL, with: clip }, note: "All off: only to measure ohm" }
+  - { id: T27, cable: C2, steps: [can_cable], from: { part: adapter, at: GND, with: ferrule }, to: { part: supply, at: -V, with: ring }, note: "Only this one wire, to a free -V screw" }
+  - { id: T28, steps: [heartbeats], colour: as supplied, size: USB cable, from: { part: adapter, at: USB, with: plug }, to: { part: laptop, at: USB, with: plug } }
+
+# The picture of the wire ends for one step: how long, and what goes on each end. It comes from the connections, with these words below it
+cuts:
+  step: power_path
+  one_driver: [power_path, terminals]
+  all: "all {ring_mm2} mm²"
+  say: ["M is the hole for the screw. Try each ring on its", "screw before you crimp it. No screw is measured yet."]
+
+# The checklists to print, one for each guide of the table (docs/src/content/docs/start-here/first-wheel.mdx and table-checklist.mdx): what a person ticks
+# and writes down, which the guide itself does not have. Each list has the steps from first to last. The wires come from table, and the warning, the
+# limit (done) and the fields (measure) of a step from motor-test.yaml. Here are only the checks that stand between them:
+#   before: with the wires still out.   after: in front of the limit of the step.   checks: in place of the limit, where it is more than one.
+checklists:
+  wheels: { first: before, last: second_driver }
+  table_tests: { first: both_power, last: stop_here }
+checks:
+  before:
+    mains_side:
+      - "Cord, plug out: green beeps to the metal strip of the plug, blue and brown each to its own round pin, no beep between the three."
+      - "The electrician checked the cord: the size of its cores, {cord_mm2} mm², and the yellow stripe of the green core."
+    check_wires: ["AC off. Meter under {off_v} V. Plug out."]
+    connect_motor:
+      - "AC off. Meter under {off_v} V. Plug out."
+      - "The resistor alone, before it is connected: about {brake_ohm} ohm, and no connection from each of its wires to its black body."
+    terminals: ["AC off. Meter under {off_v} V. Plug out."]
+    laptop_on: ["AC off. Meter under {off_v} V. Plug out."]
+    second_driver:
+      - "AC off. Meter under {off_v} V. Plug out. Red and black are off the first driver."
+      - "The second resistor alone: about {brake_ohm} ohm, and no connection from each of its wires to its black body."
+      - "Its red and black wire, measured as in step 3a before they go into the driver: +{supply_v} V, no minus sign. After AC off: under {off_v} V."
+    both_power: ["AC off. Meter under {off_v} V. Plug out. No USB cable is left.", "Each driver: its own fuse.", "Each pair of red and black, measured as in step 3a before it goes into a driver: +{supply_v} V, no minus sign. After AC off: under {off_v} V."]
+    can_cable: ["AC off. Meter under {off_v} V. Plug out."]
+  after:
+    supply_alone: "Plug in, AC on, read, AC off."
+    check_wires: "Plug in, AC on, read, AC off."
+    laptop_on: "Every box above is ticked: plug in, AC on."
+  checks:
+    wire_ends:
+      - "The ring {ring_hole} fits the screw of the supply."
+      - "The ring for the fuse goes over the screw of its holder, probably {fuse_hole}."
+      - "The ferrule of {ferrule_mm2} mm² fits the terminal of the S1."
+      - "Two test crimps of each kind, pulled hard: no crimp moves."
+    connect_motor: ["No wire pulls out."]
+    isolator_test:
+      - "Metal shell to metal shell: no connection."
+      - "Ground pin to ground pin: no connection."
+    second_driver:
+      - "Two people read it on the board: black DC-, red DC+."
+      - "Every value read back matches, with the CAN number 1. Resistor on."
+      - "Steps 2 to 8 are done again."
+
+# The robot, "Wire Onirik V0": the same order as the cables of wiring.yaml
+# How many wires each cable of wiring.yaml has. A wire that is taken out below, or forgotten, stops make generate.
+wires: { PE1: 1, PE2: 1, AC3: 3, P1: 2, P3: 4, P2: 3, P4: 4, M1: 4, M2: 4, C1: 5, C2: 1, E2: 1, E1: 1, L1: 2, AC1: 2, AC2: 3 }
+
+robot:
+  - { id: PE1, cable: PE1, from: { part: supply, at: earth, with: ring }, to: { part: earth_stud, at: on the frame, with: ring, fit: "M6 ring, serrated washer" } }
+  - { id: PE2, cable: PE2, colour: Not known, from: { part: supply, at: -V, with: ring }, to: { part: earth_stud, at: on the frame, with: ring, fit: "M6 ring, same stud" } }
+  - { id: AC3-L, cable: AC3, core: "Live, L", from: { part: double_adapter, at: socket B, with: plug }, to: { part: supply, at: L, with: ring, fit: "insulated ring, red, {mains_ring_mm2} mm²: the electrician decides" }, note: "The plug stays out", check: "rating, earth of the adapter" }
+  - { id: AC3-N, cable: AC3, core: "Neutral, N", from: { part: double_adapter, at: socket B, with: plug }, to: { part: supply, at: "N", with: ring, fit: "insulated ring, red, {mains_ring_mm2} mm²: the electrician decides" }, note: "The plug stays out", check: "rating, earth of the adapter" }
+  - { id: AC3-PE, cable: AC3, core: "Earth, PE", colour: "green, or green and yellow", from: { part: double_adapter, at: socket B, with: plug }, to: { part: supply, at: earth, with: ring, fit: "insulated ring, red, {mains_ring_mm2} mm²: the electrician decides" }, note: "The plug stays out", check: "rating, earth of the adapter" }
+  - { id: P1-1, cable: P1, from: { part: supply, at: +V, with: ring }, to: { part: fuse, at: one screw, with: ring }, check: "size of the fuse screws" }
+  - { id: P1-2, cable: P1, from: { part: fuse, at: other screw, with: ring }, to: { part: stud_plus, at: on the stud, with: ring }, note: "No relay" }
+  # Each driver its own fuse after the + stud (owner, 2026-12-17)
+  - { id: "P3-{unit}-1", cable: P3, each: [{ unit: left }, { unit: right }], from: { part: stud_plus, at: on the stud, with: ring }, to: { part: fuse, unit: "{unit}", at: one screw, with: ring }, check: "size of the fuse screws" }
+  - { id: "P3-{unit}-2", cable: P3, each: [{ unit: left }, { unit: right }], from: { part: fuse, unit: "{unit}", at: other screw, with: ring }, to: { part: driver, unit: "{unit}", at: DC+, with: ferrule }, note: "Measured first, as in step 3a" }
+  - { id: P2-1, cable: P2, from: { part: supply, at: -V, with: ring }, to: { part: stud_minus, at: on the stud, with: ring } }
+  - { id: "P2-{unit}", cable: P2, each: [{ unit: left }, { unit: right }], from: { part: stud_minus, at: on the stud, with: ring }, to: { part: driver, unit: "{unit}", at: DC-, with: ferrule }, note: "Measured first, as in step 3a" }
+  - { id: "P4-{unit}-1", cable: P4, each: [{ unit: left }, { unit: right }], from: { part: driver, unit: "{unit}", at: R-, with: ferrule }, to: { part: resistor, unit: "{unit}", at: one end, with: solder, fit: "soldered, under heat-shrink" }, check: "the ends, under the foam" }
+  - { id: "P4-{unit}-2", cable: P4, each: [{ unit: left }, { unit: right }], from: { part: driver, unit: "{unit}", at: R+, with: ferrule }, to: { part: resistor, unit: "{unit}", at: other end, with: solder, fit: "soldered, under heat-shrink" }, check: "the ends, under the foam" }
+  - { id: "M1-{unit}-1", cable: M1, each: [{ unit: left }, { unit: right }], colour: "blue, green, yellow", from: { part: wheel, unit: "{unit}", at: large plug, with: plug }, to: { part: harness, unit: "{unit}", at: large plug, with: plug }, check: "whether the plugs fit" }
+  - { id: "M1-{unit}-2", cable: M1, each: [{ unit: left }, { unit: right }], colour: "black, all three", from: { part: harness, unit: "{unit}", at: 3 black wires, with: supplied }, to: { part: driver, unit: "{unit}", at: [A, B, C], with: unknown, fit: "Not known: a ferrule, if the wire end is bare" }, note: "Any order. Black is not minus here" }
+  - { id: "M2-{unit}-1", cable: M2, each: [{ unit: left }, { unit: right }], colour: many thin wires, from: { part: wheel, unit: "{unit}", at: small plug, with: plug }, to: { part: harness, unit: "{unit}", at: small plug, with: plug }, check: "whether the plugs fit" }
+  - { id: "M2-{unit}-2", cable: M2, each: [{ unit: left }, { unit: right }], colour: "black, all", from: { part: harness, unit: "{unit}", at: flat plug, with: plug }, to: { part: driver_sensor, unit: "{unit}", at: wide socket, with: plug }, check: "whether the plug fits" }
+  - { id: C1-1, cable: C1, size: USB cable, colour: as supplied, from: { part: computer, at: USB 1, with: plug }, to: { part: adapter, at: USB, with: plug } }
+  - { id: C1-2, cable: C1, from: { part: adapter, at: CANH, with: ferrule }, to: { part: driver_can, unit: left, at: CAN pin 2, with: plug }, colour: Not known, check: "colour of pin 2, before the cut" }
+  - { id: C1-3, cable: C1, from: { part: adapter, at: CANL, with: ferrule }, to: { part: driver_can, unit: left, at: CAN pin 3, with: plug }, colour: Not known, check: "colour of pin 3, before the cut" }
+  - { id: C1-4, cable: C1, from: { part: adapter, at: GND, with: ferrule }, to: { part: driver_can, unit: left, at: CAN pin 4, with: plug }, colour: Not known, check: "colour of pin 4, before the cut" }
+  - { id: C1-5, cable: C1, from: { part: can_out, unit: left, at: other CAN plug, with: plug }, to: { part: can_in, unit: right, at: CAN plug, with: plug }, colour: as supplied, note: "120 ohm: left {term_left}, right {term_right}, adapter {term_adapter}" }
+  - { id: C2, cable: C2, from: { part: adapter, at: GND, with: ferrule }, to: { part: stud_minus, at: on the stud, with: ring }, note: "Only this one wire" }
+  - { id: E2, cable: E2, from: { part: computer, at: Ethernet, with: plug }, to: { part: switch, at: any port, with: plug } }
+  - { id: E1, cable: E1, from: { part: switch, at: PoE+ port, with: plug }, to: { part: camera, at: RJ45, with: plug } }
+  - { id: L1-1, cable: L1, from: { part: lidar, at: its plug, with: plug }, to: { part: lidar_board, at: lidar plug, with: plug } }
+  - { id: L1-2, cable: L1, size: USB cable, from: { part: lidar_board, at: USB, with: plug }, to: { part: computer, at: USB 2, with: plug } }
+  - { id: AC1-1, cable: AC1, from: { part: battery, at: outlet 1, with: plug }, to: { part: computer_adapter, at: mains plug, with: supplied }, note: "The mains plug stays out" }
+  - { id: AC1-2, cable: AC1, from: { part: computer_adapter, at: output, with: supplied }, to: { part: computer, at: power in, with: plug } }
+  # The double adapter is on hand. Its rating and its earth contacts are not checked
+  - { id: AC2-1, cable: AC2, from: { part: battery, at: outlet 2, with: plug }, to: { part: double_adapter, at: plug, with: supplied }, note: "The mains plug stays out", check: "rating, earth of the adapter" }
+  - { id: AC2-2, cable: AC2, from: { part: double_adapter, at: socket A, with: plug }, to: { part: switch_adapter, at: mains plug, with: supplied }, note: "The mains plug stays out", check: "rating, earth of the adapter" }
+  - { id: AC2-3, cable: AC2, from: { part: switch_adapter, at: output, with: supplied }, to: { part: switch, at: power in, with: plug } }

@@ -1,0 +1,128 @@
+%PDF-1.4
+% Generated from hardware/robot.yaml by make generate. Do not edit.
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Lang (en) /ViewerPreferences << /PrintScaling /None /DisplayDocTitle true >> >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title <FEFF00430061006D0065007200610020007300680065006C0066> >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.276 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 3613 >>
+stream
+2.834646 0 0 -2.834646 0 800.787 cm
+1 j 0 G
+0.93 g
+28.5 147 m 33.5 147 l 33.5 27 l 28.5 27 l h f
+33.5 147 m 78.5 147 l 78.5 27 l 33.5 27 l h f
+28.5 203 m 33.5 203 l 33.5 168 l 28.5 168 l h f
+28.5 208 m 78.5 208 l 78.5 203 l 28.5 203 l h f
+0.5 w [] 0 d
+28.5 147 m 78.5 147 l 78.5 27 l 28.5 27 l h S
+33.5 147 m 33.5 27 l S
+28.5 208 m 78.5 208 l 78.5 203 l 33.5 203 l 33.5 168 l 28.5 168 l h S
+6 239.6 m 204 239.6 l S
+6 6 m 204 6 l 204 261.6 l 6 261.6 l h S
+0.18 w [] 0 d
+79.5 147 m 86.5 147 l S
+79.5 27 m 86.5 27 l S
+85.5 147 m 85.5 27 l S
+28.5 209 m 28.5 216 l S
+78.5 209 m 78.5 216 l S
+28.5 215 m 78.5 215 l S
+27.5 208 m 20.5 208 l S
+27.5 168 m 20.5 168 l S
+21.5 208 m 21.5 168 l S
+28.5 167 m 28.5 160 l S
+33.5 167 m 33.5 160 l S
+23.7 161 m 38.3 161 l S
+79.5 208 m 86.5 208 l S
+79.5 203 m 86.5 203 l S
+85.5 212.8 m 85.5 198.2 l S
+6 250.6 m 204 250.6 l S
+29.91 250.6 m 29.91 261.6 l S
+55.5 250.6 m 55.5 261.6 l S
+79.41 250.6 m 79.41 261.6 l S
+108.024 250.6 m 108.024 261.6 l S
+131.934 250.6 m 131.934 261.6 l S
+152.484 250.6 m 152.484 261.6 l S
+185.13 250.6 m 185.13 261.6 l S
+0 g
+85.5 147 m 85.9 144.6 l 85.1 144.6 l h f
+85.5 27 m 85.1 29.4 l 85.9 29.4 l h f
+28.5 215 m 30.9 215.4 l 30.9 214.6 l h f
+78.5 215 m 76.1 214.6 l 76.1 215.4 l h f
+21.5 208 m 21.9 205.6 l 21.1 205.6 l h f
+21.5 168 m 21.1 170.4 l 21.9 170.4 l h f
+28.5 161 m 26.1 160.6 l 26.1 161.4 l h f
+33.5 161 m 35.9 161.4 l 35.9 160.6 l h f
+85.5 208 m 85.1 210.4 l 85.9 210.4 l h f
+85.5 203 m 85.9 200.6 l 85.1 200.6 l h f
+0 g
+BT
+/F2 3.6 Tf 1 0 0 -1 11 14.6 Tm (Seen from above, the front is on the right) Tj
+/F1 3.6 Tf 0 -1 -1 0 84.5 90.002 Tm (120) Tj
+/F1 3.6 Tf 1 0 0 -1 99.5 35.6 Tm (Steel plate 5, 120 wide, bent: 40 down from the) Tj
+/F1 3.6 Tf 1 0 0 -1 99.5 40.6 Tm (top of the frame, then 50 forward.) Tj
+/F1 3.6 Tf 1 0 0 -1 99.5 46.4 Tm (The upright stands in a notch of the top front) Tj
+/F1 3.6 Tf 1 0 0 -1 99.5 51.4 Tm (tube, in the middle of the robot, flush with its) Tj
+/F1 3.6 Tf 1 0 0 -1 99.5 56.4 Tm (top.) Tj
+/F1 3.6 Tf 1 0 0 -1 99.5 62.2 Tm (Then the top of the shelf is 445 above the ground.) Tj
+/F1 3.6 Tf 1 0 0 -1 99.5 68 Tm (No holes.) Tj
+/F2 3.6 Tf 1 0 0 -1 11 155.6 Tm (Seen from the right side, the front is on the right) Tj
+/F1 3.6 Tf 1 0 0 -1 51.498 214 Tm (50) Tj
+/F1 3.6 Tf 0 -1 -1 0 20.5 190.002 Tm (40) Tj
+/F1 3.6 Tf 1 0 0 -1 29.999 160 Tm (5) Tj
+/F1 3.6 Tf 0 -1 -1 0 84.5 206.501 Tm (5) Tj
+/F2 3.6 Tf 1 0 0 -1 11 223.6 Tm (Not set yet) Tj
+/F1 3.6 Tf 1 0 0 -1 11 229.6 Tm (\225) Tj
+/F1 3.6 Tf 1 0 0 -1 14.5 229.6 Tm (How deep the notch in the top front tube is, and the flange of the shelf in it.) Tj
+/F1 3.6 Tf 1 0 0 -1 11 235.4 Tm (\225) Tj
+/F1 3.6 Tf 1 0 0 -1 14.5 235.4 Tm (Camera screw holes: not decided yet, from the printed camera bracket.) Tj
+/F2 6 Tf 1 0 0 -1 11 247.2 Tm (Camera shelf) Tj
+/F1 3.6 Tf 1 0 0 -1 153.795 246.8 Tm (All dimensions in millimetres) Tj
+/F1 3 Tf 1 0 0 -1 8.5 254.8 Tm (Material) Tj
+/F2 3.6 Tf 1 0 0 -1 8.5 259.6 Tm (Steel) Tj
+/F1 3 Tf 1 0 0 -1 32.41 254.8 Tm (Thickness) Tj
+/F2 3.6 Tf 1 0 0 -1 32.41 259.6 Tm (5) Tj
+/F1 3 Tf 1 0 0 -1 58 254.8 Tm (Quantity) Tj
+/F2 3.6 Tf 1 0 0 -1 58 259.6 Tm (1) Tj
+/F1 3 Tf 1 0 0 -1 81.91 254.8 Tm (Robot) Tj
+/F2 3.6 Tf 1 0 0 -1 81.91 259.6 Tm (Onirik V0) Tj
+/F1 3 Tf 1 0 0 -1 110.524 254.8 Tm (Revision) Tj
+/F2 3.6 Tf 1 0 0 -1 110.524 259.6 Tm (K6.1) Tj
+/F1 3 Tf 1 0 0 -1 134.434 254.8 Tm (Status) Tj
+/F2 3.6 Tf 1 0 0 -1 134.434 259.6 Tm (draft) Tj
+/F1 3 Tf 1 0 0 -1 154.984 254.8 Tm (Projection) Tj
+/F2 3.6 Tf 1 0 0 -1 154.984 259.6 Tm (third angle) Tj
+/F1 3 Tf 1 0 0 -1 187.63 254.8 Tm (Scale) Tj
+/F2 3.6 Tf 1 0 0 -1 187.63 259.6 Tm (1:1) Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000077 00000 n 
+0000000204 00000 n 
+0000000261 00000 n 
+0000000358 00000 n 
+0000000460 00000 n 
+0000000543 00000 n 
+0000000686 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 5 0 R >>
+startxref
+4351
+%%EOF

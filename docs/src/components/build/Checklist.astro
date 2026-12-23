@@ -1,0 +1,88 @@
+---
+// The checklist of every connection of the robot: <Checklist of="robot" />. One row for each wire end, with two boxes: pulled, and checked by a second person.
+// The wires of the table are in the lists of its two guides (TableList.astro), so they are not printed twice.
+// The rows and the pictures come from hardware/assembly/connections.yaml through tools/oniri_gen/connections.py, which stops when one is missing.
+// Rows.astro has no boxes and Checks.astro neither, so this is a table of its own. scripts/checklist.ts keeps the ticks in the browser.
+import tutorial from '../../data/wiring-tutorial.json';
+import { FREE, ROBOT, type Wire } from '../../scripts/connections.ts';
+import { at } from '../../scripts/paths.ts';
+import { stepPath } from '../tutorial/types.ts';
+import Picture from '../tutorial/Picture.astro';
+const { of } = Astro.props as { of: 'robot' };
+type Group = { name: string; href: string; wires: Wire[] };
+const groups: Group[] = tutorial.steps
+  .map((s) => ({ name: `Step ${s.at}: ${s.title}`, href: at(stepPath(s, 'wiring')), wires: ROBOT.filter((w) => 'cable' in s && w.cable === (s.cable as { id: string }).id) }))
+  .filter((group) => group.wires.length);
+const COLUMNS = ['Wire end', 'Colour and size', 'On the end', 'Pulled', 'Second person'];
+---
+<div class="checklist" data-checklist={of} data-name={`on the ${of}`}>
+  {groups.map((group) => (
+    <section>
+      <h3><a href={group.href}>{group.name}</a></h3>
+      {group.wires.map((wire) => (
+        <div class="connection" id={`connection-${wire.id}`}>
+          <figure class="picture"><Picture set="connections" id={wire.picture} /></figure>
+          <table role="table" aria-label={`Connection ${wire.id}`}>
+            <caption><strong>{wire.id}</strong>{wire.who && ' · Electrician only'}</caption>
+            <thead role="rowgroup"><tr role="row">{COLUMNS.map((name) => <th role="columnheader">{name}</th>)}</tr></thead>
+            <tbody role="rowgroup">
+              {wire.rows.map((row) => (
+                <tr role="row" data-end={row.id}>
+                  <td role="cell"><span class="side">{row.side}</span> <strong>{row.part}</strong>, {row.terminal}</td>
+                  <td role="cell">{[wire.colour, wire.length, wire.size].filter(Boolean).join(', ')}</td>
+                  <td role="cell">{row.fit}</td>
+                  {[['pulled', 'Pulled'], ['second', 'Second person']].map(([key, name]) => (
+                    <td role="cell" class="tick"><label><input type="checkbox" data-tick={`${row.id}-${key}`} aria-label={`${name}: ${wire.id}, ${row.side.toLowerCase()} ${row.part}, ${row.terminal}`} /><span aria-hidden="true">{name}</span></label></td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+    </section>
+  ))}
+  <section>
+    <h3>Stays free</h3>
+    <ul>{FREE[of].map((entry) => <li><strong>{entry.part}, {entry.terminals.join(', ')}:</strong> {entry.why}.</li>)}</ul>
+  </section>
+</div>
+<style>
+  .checklist :is(section, figure, table, caption, p, ul, h3, label, input, span) { margin: 0; }
+  .checklist, section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  section { margin-top: 1rem; }
+  .connection { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--oni-line); scroll-margin-top: 6rem; }
+  figure { max-width: 26rem; border: 1px solid var(--oni-edge); border-radius: var(--oni-radius-card); background: var(--oni-surface); overflow: hidden; }
+  table { display: table; table-layout: fixed; width: 100%; font-size: 0.8125rem; line-height: 1.35; }
+  table :is(th, td) { padding: 0.25rem 0.5rem 0.25rem 0; vertical-align: middle; }
+  th:nth-child(1) { width: 31%; }
+  th:nth-child(2) { width: 25%; }
+  th:nth-child(3) { width: 20%; }
+  caption { text-align: left; color: var(--oni-ink-2); }
+  .side { color: var(--oni-muted); }
+  .tick label { display: flex; gap: 0.5rem; align-items: center; min-height: 2.5rem; cursor: pointer; }
+  .tick span { display: none; }
+  input { width: 1.5rem; height: 1.5rem; accent-color: var(--oni-accent); }
+  @media screen and (min-width: 50rem) { .connection { grid-template-columns: 17.5rem minmax(0, 1fr); align-items: start; gap: 1rem; } }
+  @media screen and (max-width: 60rem) {
+    table, tbody { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    caption { display: block; }
+    tr { display: grid; grid-template-columns: 1fr 1fr; padding: 0.5rem 0; border: 0; }
+    td { display: block; border: 0; }
+    table td { padding: 0; }
+    td:nth-child(-n + 3) { grid-column: 1 / -1; }
+    .tick span { display: inline; }
+  }
+  @media print {
+    .checklist, section { display: block; } /* a grid would tear a heading from its first picture */
+    :global(.sl-heading-wrapper.level-h2), :global(.sl-heading-wrapper.level-h2 + p) { break-after: avoid; }
+    .connection { margin-top: 0.3rem; grid-template-columns: 5.6cm minmax(0, 1fr); gap: 0.4rem; padding-bottom: 0.3rem; break-inside: avoid; }
+    h3 { break-after: avoid; margin-top: 0.5rem; font-size: 11pt; }
+    table { font-size: 8pt; }
+    table :is(th, td) { padding: 0.05rem 0.3rem; }
+    .tick label { min-height: 0; justify-content: center; }
+    input { appearance: none; width: 5mm; height: 5mm; border: 0.3mm solid CanvasText; background: Canvas; color-scheme: light; } /* empty boxes for a pen, whatever the theme of the page */
+    input:checked { background: CanvasText; }
+  }
+</style>

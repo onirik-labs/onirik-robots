@@ -1,0 +1,47 @@
+---
+// The bill of materials, from docs/src/data/bom.json; the totals are in configs.json.
+// On a narrow page each row is a block. The roles are written out, because a browser may forget them when a row is no longer laid out as one.
+import bom from '../data/bom.json';
+import configs from '../data/configs.json';
+import StatusPill from './StatusPill.astro';
+import { price } from '../scripts/format.ts';
+const groups = [{ name: 'Base robot', id: null as string | null }, ...configs.modules.map((m) => ({ name: m.name, id: m.id }))]
+  .map((g) => ({ ...g, rows: bom.rows.filter((r) => r.module === g.id) })).filter((g) => g.rows.length);
+const apart = bom.rows.filter((r) => bom.not_on_model.includes(r.id));
+---
+{groups.map((group) => (
+  <h2>{group.name}</h2>
+  <table class="bom" role="table">
+    <thead role="rowgroup"><tr role="row">{['Part', 'Qty', 'Unit price', 'Price source', 'Supplier'].map((name) => <th role="columnheader">{name}</th>)}</tr></thead>
+    <tbody role="rowgroup">
+      {group.rows.map((r) => (
+        <tr role="row" id={r.id}>
+          <td role="cell">{r.part}{r.notes && <><br /><small>{r.notes}</small></>}{r.datasheets.map((d) => <><br /><small><a href={d.url}>{d.label}</a></small></>)}</td>
+          <td role="cell" data-label="Qty">{r.qty}</td>
+          <td role="cell" data-label="Unit price">{price(r.unit_price_eur, bom.currency)}</td>
+          <td role="cell" class:list={{ same: r.unit_price_eur === null }}><StatusPill status={r.price_status} /></td>
+          <td role="cell" data-label="Supplier">{r.link ? <a href={r.link}>{r.supplier ?? 'Shop'}</a> : r.supplier ?? 'Not known yet'}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+))}
+<h2>Totals</h2>
+<table>
+  <thead><tr><th>Build</th><th>Parts with a price</th><th>Parts without a price yet</th></tr></thead>
+  <tbody>{configs.configs.map((c) => <tr><td>{c.name}</td><td><strong>{price(c.cost.eur, configs.currency)}</strong></td><td>{c.cost.unpriced}</td></tr>)}</tbody>
+</table>
+<h2>Not on the 3D model</h2>
+<p>You need these parts too, but the 3D model does not show them.</p>
+<ul>{apart.map((r) => <li>{r.part}</li>)}</ul>
+<style>
+  @media (max-width: 60rem) {
+    .bom, .bom tbody { display: block; }
+    .bom thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .bom tr { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--oni-line); background: none; }
+    .bom tr > td { margin: 0; padding: 0; border: 0; }
+    .bom td:first-child { flex-basis: 100%; }
+    .bom td[data-label]::before { content: attr(data-label) ' '; color: var(--oni-muted); font: 500 0.75rem/1.4 var(--oni-font-body); }
+    .bom .same { display: none; } /* the price says "not known yet" already */
+  }
+</style>

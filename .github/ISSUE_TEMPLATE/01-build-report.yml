@@ -1,0 +1,39 @@
+name: I am building one, or I built one
+description: Tell us how far you are, what went well and what you changed.
+title: "Build report: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Each report makes the guides better for the next builder.
+        Photos help. Please show no faces, no addresses and no screens with private data.
+        For a safety problem that should not be public, write to hello@oniriklabs.ai.
+  - type: dropdown
+    id: progress
+    attributes:
+      label: How far are you?
+      options:
+        - I am buying the parts
+        - "1. The chassis is built"
+        - "2. The wheels turn on the table"
+        - "3. The electrics are in the robot"
+        - "4. The robot drives"
+    validations:
+      required: true
+  - type: textarea
+    id: went
+    attributes:
+      label: How did it go?
+      description: What was easy, what was hard, and how long it took.
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: What did you change?
+      description: Other parts, other sizes, another shop. Say why, if you can.
+  - type: textarea
+    id: wrong
+    attributes:
+      label: Where were the guides or the parts list wrong?
+      description: Give the page and the step. A size that did not fit is very useful to us.

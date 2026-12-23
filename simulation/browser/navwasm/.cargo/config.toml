@@ -1,0 +1,4 @@
+# Fetch nav-rs with the git CLI, which uses the machine's GitHub login. Needed while the repo
+# was private; harmless now that it is public.
+[net]
+git-fetch-with-cli = true

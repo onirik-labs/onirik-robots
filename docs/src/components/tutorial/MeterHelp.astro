@@ -1,0 +1,20 @@
+---
+// How to use the meter: closed, for a person who has never had one in the hand. Every step with a meter has it, and the pages that only name one.
+import motorTest from '../../data/motor-test.json';
+import Picture from './Picture.astro';
+---
+<details class="meter">
+  <summary>How to use the meter</summary>
+  <div>
+    <figure class="picture"><Picture set="motor-test" id="meter_help" /></figure>
+    <ul>{motorTest.meter.map((text) => { const [name, ...rest] = text.split(': '); return <li>{rest.length ? <><strong>{name}:</strong> {rest.join(': ')}</> : text}</li>; })}</ul>
+  </div>
+</details>
+<style>
+  .meter { margin: 0; padding: 0.75rem 1rem; border: 1px solid var(--oni-line); border-radius: var(--oni-radius-card); }
+  .meter :is(div, figure, ul, li, summary) { margin: 0; }
+  summary { color: var(--oni-ink); font-weight: 500; cursor: pointer; }
+  .meter div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1rem; margin-top: 0.75rem; }
+  ul { display: grid; gap: 0.5rem; align-content: start; padding-left: 1.125rem; }
+  @media print { .meter { display: none; } }
+</style>

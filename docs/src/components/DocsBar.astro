@@ -1,0 +1,18 @@
+---
+// The bar of the site on the documentation pages, with what Starlight has in its own header: the search, the theme and the link to GitHub.
+import Search from 'virtual:starlight/components/Search';
+import SocialIcons from 'virtual:starlight/components/SocialIcons';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+import SiteBar from './SiteBar.astro';
+const { entry } = Astro.locals.starlightRoute;
+---
+<SiteBar current={entry.id === '404' ? undefined : 'docs'}>
+  <div class="docs-tools print:hidden">
+    <Search />
+    <div class="aside"><ThemeSelect /><SocialIcons /></div>
+  </div>
+</SiteBar>
+<style>
+  .aside { display: none; align-items: center; gap: 0.75rem; }
+  @media (min-width: 50rem) { .aside { display: flex; } }
+</style>

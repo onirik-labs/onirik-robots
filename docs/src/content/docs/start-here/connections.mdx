@@ -1,0 +1,32 @@
+---
+title: Check every connection
+description: Every wire of Onirik V0, with a picture of both of its ends and two boxes to tick for each end, and where the lists of the table test are.
+---
+
+import Checklist from '../../../components/build/Checklist.astro';
+import ChecklistTools from '../../../components/build/ChecklistTools.astro';
+import { FREE } from '../../../scripts/connections.ts';
+
+One row for each end of a wire. **Pulled:** you pulled at this end, and it did not move. **Second person:** somebody else compared it with the picture and with the name on the part. Everything is off and unplugged while you do this. Where a picture says "Not known, check", find out before you connect, and do not guess.
+
+For the screws of the supply, go by the letters printed on the supply, not by the number. Mean Well counts from the other end.
+
+The list does not say when a wire may go in. That order is in the guides: [2. Wheels on the table](../motor-test/), [3.1 Last tests on the table](../table-tests/) and [3.3 Wire Onirik V0](../wire-v0/).
+
+Before you touch a wire, read the safety rules at the top of [3.3 Wire Onirik V0](../wire-v0/) or [3.5 First power](../first-power/#safety-first).
+
+## The test on the table
+
+Each guide of the table has its own list, with the checks between the wires: [for the two wheels](../first-wheel/) and [for the last tests](../table-tests-checklist/). Each driver has its own +V screw, its own fuse and its own -V screw.
+
+These stay free on the table:
+
+<ul>{FREE.table.map((entry) => <li><strong>{entry.part}, {entry.terminals.join(', ')}:</strong> {entry.why}.</li>)}</ul>
+
+<ChecklistTools />
+
+## The robot
+
+The cables of [3.3 Wire Onirik V0](../wire-v0/). There is no relay: each motor driver hangs on the studs over its own fuse.
+
+<Checklist of="robot" />

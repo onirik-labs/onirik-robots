@@ -1,0 +1,9 @@
+---
+// A diagram of the wiring, inside the page like a workshop drawing: <Diagram id="wiring-power" />
+import wiring from '../../data/wiring.json';
+import { at } from '../../scripts/paths.ts';
+import Sheet from './Sheet.astro';
+const { id } = Astro.props as { id: string };
+const { title, files } = wiring.drawings.find((d) => d.id === id)!;
+---
+<Sheet id={id} title={title}><a href={`${at('drawings/')}?sheet=${id}`}>{title}, larger</a>, <a href={at(files.pdf)} download>PDF to print</a>, <a href={at(files.pdf_es)} download>PDF in Spanish</a></Sheet>

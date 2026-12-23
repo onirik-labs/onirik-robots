@@ -1,0 +1,17 @@
+---
+// A list of checks, without boxes to tick, like the tutorials: <Checks id="arrival" items={[...]} />
+import { inline } from '../../scripts/inline.ts';
+interface Props {
+  /** Different on every list of the site. */
+  id: string;
+  items: string[];
+}
+const { id, items } = Astro.props;
+---
+<ul class="checks" id={`checks-${id}`}>
+  {items.map((text) => <li set:html={inline(text)} />)}
+</ul>
+<style>
+  .checks { display: grid; gap: 0.5rem; }
+  .checks li { margin: 0; }
+</style>
