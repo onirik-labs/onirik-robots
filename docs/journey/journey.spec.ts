@@ -101,7 +101,7 @@ test('landing, robot, drawings, docs and back to the landing', async ({ page, jo
 
     await test.step('the robot in four scenes: a button leads to each, with its own text, picture and names', async () => {
       // The second button of the first screen leads to the simulation (owner, 2026-12-23); a visitor comes to the four scenes by scrolling
-      await expect(page.getByRole('link', { name: 'Try it in your browser' })).toHaveAttribute('href', '/robot/simulate/');
+      await expect(page.getByRole('link', { name: 'Try the simulation' })).toHaveAttribute('href', '/robot/simulate/');
       await page.getByRole('heading', { name: 'One open base. Many modules.' }).scrollIntoViewIfNeeded();
       await expect(page.getByRole('heading', { name: 'One open base. Many modules.' })).toBeInViewport();
       const scenes = page.getByRole('navigation', { name: 'The robot in four scenes' });
@@ -157,7 +157,7 @@ test('landing, robot, drawings, docs and back to the landing', async ({ page, jo
       const home = page.getByRole('link', { name: 'Onirik Labs, home' });
       await home.click();
       await expect(page).toHaveURL(`${journey.url}/`);
-      await expect(page.getByRole('link', { name: 'Try it in your browser' })).toBeVisible();
+      await expect(page.getByRole('link', { name: 'Try the simulation' })).toBeVisible();
       await page.goBack();
       await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Docs' }).click();
       await home.click();
@@ -183,7 +183,7 @@ for (const { width, height } of [{ width: 1440, height: 900 }, { width: 820, hei
     const bar = async (path: string) => {
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready.then(() => 0));
-      await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link')).toHaveCount(4);
+      await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link')).toHaveCount(width < 448 ? 4 : 5); // on a phone Contact is in the footer
       return page.evaluate(() => {
         const nav = document.querySelector('nav[aria-label=Main]')!, parts = [document.querySelector('[aria-label="Onirik Labs, home"] svg')!, ...nav.querySelectorAll('a')];
         return parts.map((e) => {
@@ -194,8 +194,8 @@ for (const { width, height } of [{ width: 1440, height: 900 }, { width: 820, hei
       });
     };
     const landing = await bar('/');
-    expect(landing.map((l) => l.label)).toEqual(['', 'Robot', 'Simulate', 'Docs', 'Contact']);
-    for (const path of ['/robot/', '/robot/drawings/', '/robot/simulate/', '/robot/reference/specs/', '/robot/start-here/today/']) {
+    expect(landing.map((l) => l.label)).toEqual(['', 'Robot', 'Simulate', 'Docs', 'Blog', 'Contact']);
+    for (const path of ['/blog/', '/robot/', '/robot/drawings/', '/robot/simulate/', '/robot/reference/specs/', '/robot/start-here/today/']) {
       const here = await bar(path);
       expect(here.map(({ label, target, font }) => ({ label, target, font })), path).toEqual(landing.map(({ label, target, font }) => ({ label, target, font })));
       for (const [i, { label, box }] of here.entries()) {
@@ -247,7 +247,7 @@ test('with /robot/ missing the landing still loads', async ({ page, faults }) =>
   const running = await serve('--site', site, '--docs', join(tmpdir(), 'journey-test-no-docs'));
   try {
     await page.goto(`${running.url}/`);
-    await expect(page.getByRole('link', { name: 'Try it in your browser' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Try the simulation' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'One open base. Many modules.' })).toBeAttached();
     expect(faults).toEqual([]);
     const response = await page.goto(`${running.url}/robot/`);

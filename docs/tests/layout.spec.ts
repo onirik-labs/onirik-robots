@@ -31,7 +31,7 @@ test('every link to our own pages and files works', async ({ page, request }) =>
     }
   }
   const outside = [...links].filter((path) => !path.startsWith('/robot/')).sort();
-  expect(outside).toEqual(['/']); // the other repository serves it
+  expect(outside).toEqual(['/', '/blog/']); // the other repository serves them
   for (const path of links) if (!outside.includes(path)) expect((await request.get(path)).status(), path).toBe(200);
 });
 
@@ -42,7 +42,7 @@ for (const path of shells) {
     await expect(page.getByRole('contentinfo')).toHaveText(/Onirik V0 is an open robot by Onirik Labs\.\s*Hardware specs/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     const nav = page.getByRole('navigation', { name: 'Main' });
-    await expect(nav.getByRole('link')).toHaveText(['Robot', 'Simulate', 'Docs', 'Contact']);
+    await expect(nav.locator('a')).toHaveText(['Robot', 'Simulate', 'Docs', 'Blog', 'Contact']);
     await expect(page.getByRole('banner').getByRole('link', { name: 'Onirik Labs, home' })).toHaveAttribute('href', '/');
     // The drawings are a page about the robot, so there the menu marks "Robot"
     const [mark, marked] = path === 'drawings/' ? ['true', ''] : ['page', path];
@@ -146,8 +146,8 @@ test('the second line takes the part and the language from the 3D view to the dr
 test('a documentation page has the same menu, beside its own list of pages', async ({ page }) => {
   await page.goto('reference/specs/');
   const nav = page.getByRole('navigation', { name: 'Main' });
-  await expect(nav.getByRole('link')).toHaveText(['Robot', 'Simulate', 'Docs', 'Contact']);
-  for (const name of ['Robot', 'Simulate', 'Docs', 'Contact']) await expect(nav.getByRole('link', { name })).toBeInViewport();
+  await expect(nav.locator('a')).toHaveText(['Robot', 'Simulate', 'Docs', 'Blog', 'Contact']);
+  for (const name of ['Robot', 'Simulate', 'Docs', 'Blog']) await expect(nav.getByRole('link', { name })).toBeInViewport();
   await expect(nav.locator('[aria-current]')).toHaveText('Docs');
   await expect(page.getByRole('link', { name: 'Onirik Labs, home' })).toHaveAttribute('href', '/');
   const menu = page.getByRole('button', { name: 'Menu' });

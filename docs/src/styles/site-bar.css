@@ -20,6 +20,7 @@
   .site-nav a { padding: 0 0.4rem; font-size: 0.875rem; }
   .site-nav [aria-current]::after { inset-inline: 0.4rem; }
 }
+@media (max-width: 27.99rem) { .site-nav li:last-child { display: none; } }
 @media (max-width: 22rem) {
   .site-bar { gap: 0.25rem; }
   .site-home svg { height: 21px; }
