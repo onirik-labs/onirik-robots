@@ -40,7 +40,8 @@ PACK_HEADERS = (
 # not the design explorations (story, particles, stealth), not scripts, not .git. _headers and _redirects are read
 # here, never sent: the host takes them as its own configuration and does not serve them either. A test compares this list with deploy.yml.
 MAIN_FILES = frozenset({"index.html", "404.html", "robots.txt", "sitemap.xml", "llms.txt", "favicon.ico", "favicon.svg", "apple-touch-icon.png"})
-MAIN_FOLDER = "media/"  # the pictures and films of the landing page
+MAIN_FOLDERS = ("media/", "blog/")  # the pictures and films of the landing page, and the blog
+NOT_SERVED = "blog/posts/"  # what the posts are made from
 
 TYPES = {
     ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
@@ -194,9 +195,9 @@ class Journey:
         rel = path[1:]
         if rel == "index.html":  # the host sends it to the folder
             return Reply(308, location="/")
-        if rel == "":
-            rel = "index.html"
-        found = inside(self.site, rel) if rel in MAIN_FILES - {"404.html"} or rel.startswith(MAIN_FOLDER) else None  # 404.html is the body of a miss, not a page
+        if rel == "" or rel.endswith("/"):  # a folder of the blog, or the landing page
+            rel += "index.html"
+        found = inside(self.site, rel) if rel in MAIN_FILES - {"404.html"} or rel.startswith(MAIN_FOLDERS) and not rel.startswith(NOT_SERVED) else None  # 404.html is the body of a miss, not a page
         return Reply(200, file=found) if found else self.not_found_main()
 
     def not_found_main(self) -> Reply:

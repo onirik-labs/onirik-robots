@@ -310,4 +310,4 @@ def test_allowlist_is_what_the_main_site_deploys():
         if match:
             deployed |= {match.group(2) + Path(name).name for name in match.group(1).split()}
     deployed -= {"_headers", "_redirects"}  # the host reads them as configuration and does not serve them
-    assert deployed == serve.MAIN_FILES | {serve.MAIN_FOLDER.rstrip("/")}
+    assert deployed == serve.MAIN_FILES | {folder.rstrip("/") for folder in serve.MAIN_FOLDERS}

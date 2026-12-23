@@ -12,7 +12,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from serve import MAIN_FILES, MAIN_FOLDER, headers_for, parse_headers
+from serve import MAIN_FILES, MAIN_FOLDERS, NOT_SERVED, headers_for, parse_headers
 
 ROOT = Path(__file__).resolve().parents[1]
 LARGEST, MOST = 25 * 1024 * 1024, 20_000  # bytes for a file, and files: the limits of Cloudflare Pages
@@ -86,7 +86,12 @@ def assemble(site: Path, docs: Path, out: Path, unused: list[str] = ()):
     out.mkdir(parents=True)
     for name in sorted(MAIN_FILES | {"_redirects"}):
         shutil.copy2(site / name, out / name)
-    shutil.copytree(site / MAIN_FOLDER, out / MAIN_FOLDER)
+    for folder in MAIN_FOLDERS:
+        if (site / folder).is_dir():
+            shutil.copytree(site / folder, out / folder)
+    shutil.rmtree(out / NOT_SERVED, ignore_errors=True)
+    if drafts := [str(page.relative_to(out)) for page in (out / "blog").rglob("*.html") if '<p class="draft">' in page.read_text(encoding="utf-8")]:
+        raise SystemExit(f"a draft of the blog is in the site: {', '.join(drafts)}. Run scripts/build-blog.py of the main site without --drafts")
     stems = {Path(name).stem for name in unused}  # Astro names a copy <stem>.<hash>.jpg
     skip = lambda folder, names: {n for n in names if (n == "_headers" and Path(folder) == docs) or (Path(folder).name == "_astro" and n.split(".")[0] in stems)}
     shutil.copytree(docs, out / "robot", ignore=skip)
