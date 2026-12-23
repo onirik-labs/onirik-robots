@@ -17,6 +17,12 @@ from serve import MAIN_FILES, MAIN_FOLDER, headers_for, parse_headers
 ROOT = Path(__file__).resolve().parents[1]
 LARGEST, MOST = 25 * 1024 * 1024, 20_000  # bytes for a file, and files: the limits of Cloudflare Pages
 MAX_LINE, MAX_RULES = 2000, 100  # of _headers: Cloudflare leaves out what is longer, without an error
+ANALYTICS = "media/analytics.js"  # of the landing page: it asks the visitor, and counts visits only after a yes. Without the file, no page changes
+GOOGLE = {  # https://developers.google.com/tag-platform/security/guides/csp, without the hosts for advertising; no https://, to stay below MAX_LINE
+    "script-src": "www.googletagmanager.com",
+    "img-src": "www.googletagmanager.com *.google-analytics.com",
+    "connect-src": "www.googletagmanager.com *.google-analytics.com *.google.com",
+}
 
 
 def photos(data) -> set[str]:
@@ -59,6 +65,20 @@ def joined_headers(main: str, robot: str) -> str:
     return text
 
 
+def allow_analytics(headers: str) -> str:
+    """The security policies of the robot pages, with the hosts of Google Analytics."""
+    for name, hosts in GOOGLE.items():
+        headers = re.sub(rf"(Content-Security-Policy:.*?; {name} 'self')", rf"\1 {hosts}", headers)
+    return headers
+
+
+def add_analytics(robot: Path):
+    """Load the file of the landing page on each page under /robot/ too. The source of the robot pages has no analytics: a copy of it counts nothing."""
+    for page in robot.rglob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        page.write_text(text.replace("</head>", f'<script src="/{ANALYTICS}" defer></script></head>', 1), encoding="utf-8")
+
+
 def assemble(site: Path, docs: Path, out: Path, unused: list[str] = ()):
     """unused: photos that no page shows. Astro copies every photo of the folder into the build, and these stay off the site."""
     if out.exists():
@@ -70,7 +90,11 @@ def assemble(site: Path, docs: Path, out: Path, unused: list[str] = ()):
     stems = {Path(name).stem for name in unused}  # Astro names a copy <stem>.<hash>.jpg
     skip = lambda folder, names: {n for n in names if (n == "_headers" and Path(folder) == docs) or (Path(folder).name == "_astro" and n.split(".")[0] in stems)}
     shutil.copytree(docs, out / "robot", ignore=skip)
-    headers = joined_headers((site / "_headers").read_text(encoding="utf-8"), (docs / "_headers").read_text(encoding="utf-8"))
+    robot = (docs / "_headers").read_text(encoding="utf-8")
+    if (out / ANALYTICS).is_file():
+        add_analytics(out / "robot")
+        robot = allow_analytics(robot)
+    headers = joined_headers((site / "_headers").read_text(encoding="utf-8"), robot)
     (out / "_headers").write_text(headers, encoding="utf-8")
     files = [file for file in out.rglob("*") if file.is_file()]
     if heavy := [str(file.relative_to(out)) for file in files if file.stat().st_size > LARGEST]:

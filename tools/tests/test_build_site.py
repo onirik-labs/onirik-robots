@@ -17,7 +17,7 @@ def write(root, files):
 
 @pytest.fixture
 def folders(tmp_path):
-    main = {"index.html": "landing", "404.html": "", "robots.txt": "", "sitemap.xml": "", "llms.txt": "", "_redirects": "", "_headers": MAIN, "media/a.jpg": "a", "story.html": "SECRET", "scripts/x.py": "SECRET"}
+    main = {"index.html": "landing", "404.html": "", "robots.txt": "", "sitemap.xml": "", "llms.txt": "", "favicon.ico": "", "favicon.svg": "", "apple-touch-icon.png": "", "_redirects": "", "_headers": MAIN, "media/a.jpg": "a", "story.html": "SECRET", "scripts/x.py": "SECRET"}
     write(tmp_path / "main", main)
     write(tmp_path / "docs", {"index.html": "robot", "start-here/index.html": "guide", "_astro/a.js": "", "_headers": ROBOT})
     return tmp_path
@@ -28,7 +28,7 @@ def test_the_folder_has_both_sites_and_nothing_else(folders):
     write(out, {"old.html": "from the last time"})
     build_site.assemble(folders / "main", folders / "docs", out)
     found = {str(file.relative_to(out)) for file in out.rglob("*") if file.is_file()}
-    assert found == {"index.html", "404.html", "robots.txt", "sitemap.xml", "llms.txt", "_redirects", "_headers", "media/a.jpg", "robot/index.html", "robot/start-here/index.html", "robot/_astro/a.js"}
+    assert found == {"index.html", "404.html", "robots.txt", "sitemap.xml", "llms.txt", "favicon.ico", "favicon.svg", "apple-touch-icon.png", "_redirects", "_headers", "media/a.jpg", "robot/index.html", "robot/start-here/index.html", "robot/_astro/a.js"}
     assert "SECRET" not in "".join(file.read_text() for file in out.rglob("*") if file.is_file())
 
 
@@ -38,6 +38,20 @@ def test_each_page_gets_one_security_policy():
     assert policy("/") == "default-src 'none'; script-src 'sha256-landing'"
     assert policy("/robot/") == policy("/robot/start-here/today/") == "default-src 'none'; script-src 'self'"
     assert dict(headers_for(rules, "/robot/_astro/a.js"))["Cache-Control"] == "immutable"
+
+
+def test_the_robot_pages_ask_about_analytics_only_when_the_landing_page_does(folders):
+    policy = "/robot/*\n  X-Frame-Options: DENY\n  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-a'; img-src 'self' data:; connect-src 'self'\n"
+    write(folders / "docs", {"index.html": "<head></head>robot", "_headers": policy})
+    out = folders / "out"
+    build_site.assemble(folders / "main", folders / "docs", out)
+    assert "script src" not in (out / "robot/index.html").read_text() and "google" not in (out / "_headers").read_text()
+    write(folders / "main", {"media/analytics.js": ""})
+    build_site.assemble(folders / "main", folders / "docs", out)
+    assert (out / "robot/index.html").read_text() == '<head><script src="/media/analytics.js" defer></script></head>robot'
+    got = dict(headers_for(parse_headers((out / "_headers").read_text()), "/robot/"))["Content-Security-Policy"]
+    assert got == ("default-src 'none'; script-src 'self' www.googletagmanager.com 'sha256-a'; img-src 'self' www.googletagmanager.com *.google-analytics.com data:; "
+                   "connect-src 'self' www.googletagmanager.com *.google-analytics.com *.google.com")
 
 
 def test_a_header_line_that_the_host_would_ignore_stops_it():

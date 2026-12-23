@@ -39,7 +39,7 @@ PACK_HEADERS = (
 # The files that deploy.yml of the main site copies to dist/site. Nothing else of that folder is served: not the demo,
 # not the design explorations (story, particles, stealth), not scripts, not .git. _headers and _redirects are read
 # here, never sent: the host takes them as its own configuration and does not serve them either. A test compares this list with deploy.yml.
-MAIN_FILES = frozenset({"index.html", "404.html", "robots.txt", "sitemap.xml", "llms.txt"})
+MAIN_FILES = frozenset({"index.html", "404.html", "robots.txt", "sitemap.xml", "llms.txt", "favicon.ico", "favicon.svg", "apple-touch-icon.png"})
 MAIN_FOLDER = "media/"  # the pictures and films of the landing page
 
 TYPES = {
