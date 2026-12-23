@@ -17,10 +17,20 @@ jobs:
         with:
           version: "0.13.10"
       - run: make validate
-      - run: make test-py
       - run: make check
       - run: make check-model
-      - run: make test-accept
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        what: [test-py, test-accept]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.10"
+      - run: make ${{ matrix.what }}
   simulation:
     runs-on: ubuntu-latest
     steps:
@@ -36,8 +46,12 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: make test-rust
-  docs:
+  docs: # the browser tests take eight minutes on one machine, so ten machines take a part each
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -49,6 +63,7 @@ jobs:
         with:
           version: "0.13.10"
       - run: make test-docs
+        if: matrix.part == 1
       # The photos of the build guide are in a private repository. With its read-only key the site is built with them, and a missing one
       # stops the job. A fork has no key: then the site is built without photos, and the test of the gallery says that it left them out
       - name: Get the build photos
@@ -63,7 +78,8 @@ jobs:
           rm -f "$key"
           uv run --frozen python tools/build_site.py --photos
       - run: make docs
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps --only-shell chromium
         working-directory: docs
-      - run: make docs-test
-      - run: make journey-test # there is no main site checkout here: only its steps are skipped
+      - run: make docs-test SHARD=${{ matrix.part }}/10
+      - if: matrix.part == 1
+        run: make journey-test # there is no main site checkout here: only its steps are skipped
