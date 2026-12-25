@@ -46,7 +46,7 @@ def files(robot, cfg):
     subject = subject_mod.build(robot, cfg)
     (x0, x1), (y0, y1) = WALLS
     scenes = {"warehouse": {"file": "warehouse.xml", "title": "Warehouse", "start": list(WAREHOUSE_START),
-                            "nav_grid": _grid(x0 - 0.5, y0 - 0.5, x1 + 0.5, y1 + 0.5)}}  # fmt: skip
+                            "nav_grid": _grid(x0 - 0.5, y0 - 0.5, x1 + 0.5, y1 + 0.5), "view_solid": _view_solid()}}  # fmt: skip
     out = {"warehouse.xml": warehouse_xml(subject)}
     if OFFICE.is_file():
         world = json.loads(OFFICE.read_text(encoding="utf-8"))
@@ -58,6 +58,15 @@ def files(robot, cfg):
                "camera": {"hfov_deg": subject.camera.hfov, "vfov_deg": subject.camera.vfov}}  # fmt: skip
     out["scenes.json"] = json.dumps({"schema": 1, "config": cfg.id, "sensors": sensors, "scenes": scenes}, indent=2) + "\n"
     return out
+
+
+def _view_solid():
+    """What the page's camera stays out of, so that it sees the robot: past the walls, up to their height, and the racks as whole blocks.
+    Each is x0, y0, x1, y1, height."""
+    (x0, x1), (y0, y1) = WALLS
+    end = warehouse.START_X + warehouse.PITCH * warehouse.BAYS + warehouse.UPRIGHT[0]
+    racks = [[warehouse.START_X, front, round(end, 3), back, warehouse.HEIGHT] for front, back in warehouse.ROWS]
+    return {"room": [x0, y0, x1, y1, WALL[1]], "racks": racks}
 
 
 def _grid(x0, y0, x1, y1, res=0.05):

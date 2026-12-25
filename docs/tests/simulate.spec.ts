@@ -51,6 +51,21 @@ test('Explore sets off, and the map grows', async ({ page }, info) => {
   await expect.poll(async () => (await state()).seen).toBeGreaterThan(from.seen);
 });
 
+test('in the warehouse the view stays out of the walls and racks, and may look down from above them', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'once is enough');
+  type Sim = { __sim: { look(from: number[], at: number[]): void; camAt(): number[] } };
+  await page.goto(`${sim}?debug`);
+  await ready(page);
+  const from = async (eye: number[], at: number[]) => {
+    await page.evaluate(([e, a]) => (window as unknown as Sim).__sim.look(e, a), [eye, at]);
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+    return page.evaluate(() => (window as unknown as Sim).__sim.camAt());
+  };
+  expect((await from([-8.5, -1.3, 1.25], [-5.6, 0, 0.3]))[0]).toBeGreaterThan(-7); // from behind the west wall
+  expect((await from([4, -2.2, 1.25], [4, 0.5, 0.3]))[1]).toBeGreaterThan(-1.5); // from inside a rack
+  expect((await from([4, -3, 9], [4, 0, 0.3]))[2]).toBeCloseTo(9, 1); // from above the racks: left where it is
+});
+
 test('a phone gets a joystick to drive with, and its controls are below the picture', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'a touch screen');
   await page.goto(sim);

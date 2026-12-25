@@ -191,6 +191,22 @@ def test_every_place_on_the_floor_of_the_racks_has_a_load_in_the_lidars_plane(wa
                 assert len(on) == 1, f"the place at {x:.2f}, {y:.2f}"
 
 
+def test_the_views_camera_stays_out_of_the_racks_and_walls_that_are_there(made, warehouse):
+    """scenes.json gives the page the walls and the racks as blocks. Only racks are higher than 2 m, so whatever is up there is in one."""
+    solid = json.loads(made["scenes.json"])["scenes"]["warehouse"]["view_solid"]
+    d = _start(warehouse)
+    x0, y0, x1, y1, high = solid["room"]
+    for name, axis, face in (("wall_west", 0, x0), ("wall_east", 0, x1), ("wall_south", 1, y0), ("wall_north", 1, y1)):
+        g = warehouse.geom(name)
+        assert abs(g.pos[axis] - face) == pytest.approx(g.size[axis]) and g.pos[2] + g.size[2] == pytest.approx(high)
+    seen = [0] * len(solid["racks"])
+    for x, y, z in d.geom_xpos[d.geom_xpos[:, 2] > 2]:
+        at = [k for k, (a, b, c, e, _) in enumerate(solid["racks"]) if a <= x <= c and b <= y <= e]
+        assert len(at) == 1, f"a shape at {x:.2f}, {y:.2f}, {z:.2f} is in {len(at)} racks"
+        seen[at[0]] += 1
+    assert min(seen) > 20
+
+
 def test_lidar_height_is_the_one_of_robot_yaml(warehouse):
     d = _start(warehouse)
     assert d.site_xpos[warehouse.site("lidar").id][2] - d.qpos[2] == pytest.approx(subject_mod.load().lidar.z, abs=1e-9)
