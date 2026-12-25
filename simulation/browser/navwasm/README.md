@@ -25,8 +25,7 @@ lidar; this crate owns the map and the navigation.
   the robot stands there.
 - **A refused goal says why:** `nav_goal` returns minus nav-rs's `PlanError` code (the goal too near
   an obstacle, no way there, no room to turn, off the map), and the page shows it. A goal too near
-  something moves up to 0.5 m to where the base fits. The page tries other headings for a click
-  whose own has no room.
+  something moves up to 0.5 m to where the base fits.
 - **Exploring ends "blocked", not "map complete",** when there is more to see and no plan leads there from
   where the base stands (`nav_explore` returns -1): no room for even a part of a turn, and the controller cannot back out.
 

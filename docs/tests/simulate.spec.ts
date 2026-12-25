@@ -34,6 +34,7 @@ test('the robot drives forward while W is held, and stays put on its own', async
 
 test('Explore sets off, and the map grows', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'once is enough');
+  test.setTimeout(180_000);
   type Sim = { __sim: { data: { qpos: Float64Array }; nav: { map(): Int8Array } } };
   await page.goto(`${sim}?debug`);
   await ready(page);
@@ -46,7 +47,7 @@ test('Explore sets off, and the map grows', async ({ page }, info) => {
   await page.getByRole('button', { name: 'Explore' }).click();
   await expect(page.locator('[data-sim="s-nav"]')).toHaveText('exploring');
   // 0.1 m: without a graphics card the simulation runs much slower than real time, and the robot may turn first
-  await expect.poll(async () => { const now = await state(); return Math.hypot(now.x - from.x, now.y - from.y); }, { timeout: 40_000 }).toBeGreaterThan(0.1);
+  await expect.poll(async () => { const now = await state(); return Math.hypot(now.x - from.x, now.y - from.y); }, { timeout: 120_000 }).toBeGreaterThan(0.1);
   await expect.poll(async () => (await state()).seen).toBeGreaterThan(from.seen);
 });
 
