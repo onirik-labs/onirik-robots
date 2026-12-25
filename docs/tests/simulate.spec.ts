@@ -45,8 +45,9 @@ test('Explore sets off, and the map grows', async ({ page }, info) => {
   const from = await state();
   await page.getByRole('button', { name: 'Explore' }).click();
   await expect(page.locator('[data-sim="s-nav"]')).toHaveText('exploring');
-  await expect.poll(async () => { const now = await state(); return Math.hypot(now.x - from.x, now.y - from.y); }, { timeout: 40_000 }).toBeGreaterThan(0.5);
-  expect((await state()).seen).toBeGreaterThan(from.seen);
+  // 0.1 m: without a graphics card the simulation runs much slower than real time, and the robot may turn first
+  await expect.poll(async () => { const now = await state(); return Math.hypot(now.x - from.x, now.y - from.y); }, { timeout: 40_000 }).toBeGreaterThan(0.1);
+  await expect.poll(async () => (await state()).seen).toBeGreaterThan(from.seen);
 });
 
 test('in the warehouse the view stays out of the walls and racks, and may look down from above them', async ({ page }, info) => {
