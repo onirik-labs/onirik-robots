@@ -27,7 +27,8 @@ The same simulation fills the window on [Simulate](../../simulate/).
 
 - Run a round, move a pallet, and report what changed.
 - Find its own position. nav-rs is given the true position of the robot: there is no odometry or scan matching here yet.
-- Back out of a dead end. Explore can stop with its nose at a wall; drive it out with the keys.
+- Drive backwards on its own. Where it has no room to turn it stops and says so; drive it out with the keys.
+- See what is lower than its lidar. It would drive into a bare pallet, so here every pallet on the floor has a load on it.
 - Explore the scanned office. It is too tight for the robot to turn there, so Explore finds nothing. Drive it by hand.
 - The camera view is a plain picture from the place and the field of view of the camera, with no depth and no image of its own.
 - The model stands level. The robot as built leans 4.2° nose up until its axle moves up the slot.

@@ -32,6 +32,23 @@ test('the robot drives forward while W is held, and stays put on its own', async
   await page.keyboard.up('KeyW');
 });
 
+test('Explore sets off, and the map grows', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'once is enough');
+  type Sim = { __sim: { data: { qpos: Float64Array }; nav: { map(): Int8Array } } };
+  await page.goto(`${sim}?debug`);
+  await ready(page);
+  const state = () => page.evaluate(() => {
+    const { data, nav } = (window as unknown as Sim).__sim;
+    return { x: data.qpos[0], y: data.qpos[1], seen: nav.map().reduce((n, c) => n + Number(c !== -128), 0) };
+  });
+  await expect.poll(async () => (await state()).seen).toBeGreaterThan(0); // the first scan is in
+  const from = await state();
+  await page.getByRole('button', { name: 'Explore' }).click();
+  await expect(page.locator('[data-sim="s-nav"]')).toHaveText('exploring');
+  await expect.poll(async () => { const now = await state(); return Math.hypot(now.x - from.x, now.y - from.y); }, { timeout: 40_000 }).toBeGreaterThan(0.5);
+  expect((await state()).seen).toBeGreaterThan(from.seen);
+});
+
 test('a phone gets a joystick to drive with, and its controls are below the picture', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'a touch screen');
   await page.goto(sim);

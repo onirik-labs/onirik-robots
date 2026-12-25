@@ -10,7 +10,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import loadMujoco from '@mujoco/mujoco';
 import mujocoWasm from '@mujoco/mujoco/mujoco.wasm?url';
 import navWasm from '../../../../simulation/browser/onirik_nav.wasm?url';
-import { loadNav } from './nav.js';
+import { loadNav, rangesFrom } from './nav.js';
 import { index, scenes, splatUrl } from './scenes.js';
 
 const XML = import.meta.glob('../../../../simulation/browser/generated/*.xml', { query: '?raw', import: 'default' });
@@ -21,7 +21,7 @@ const CFG = {
   acc: 0.8, dec: 1.5, wAcc: 3.0,            // ramps, m/s² and rad/s²
   perRev: lidar.rays, rate: 10, range: lidar.range_m,   // robot.yaml: the lidar's rays a turn, 10 turns a second
   chunk: 120, maxPoints: 3000,
-  scanBins: 360, scanPeriod: 0.1, scanRange: 8.0, bandZ: [0.05, 0.75],   // the 2D scan for nav-rs
+  scanBins: lidar.rays, scanPeriod: 0.1, scanRange: 8.0, bandZ: [0.05, 0.75],   // the 2D scan for nav-rs
   navDt: 0.05, navV: 0.6, navW: 1.0,
 };
 
@@ -252,17 +252,18 @@ async function run(root, $, say) {
   // ---- lidar ---------------------------------------------------------------------------------
   // One plane, perRev rays a turn; each turn starts a little further round (a Halton step), as the motor of a real one wanders.
   const NTAB = 1 << 16;
-  const dirs = new Float32Array(3 * NTAB), dirBin = new Uint16Array(NTAB);
+  const dirs = new Float32Array(3 * NTAB);
   {
     const halton = (k, b) => { let f = 1, r = 0; while (k > 0) { f /= b; r += f * (k % b); k = Math.floor(k / b); } return r; };
     for (let k = 0; k < NTAB; k++) {
       const az = 2 * Math.PI * (((k % CFG.perRev) + halton(Math.floor(k / CFG.perRev) + 1, 2)) / CFG.perRev);
       dirs[3 * k] = Math.cos(az); dirs[3 * k + 1] = Math.sin(az); dirs[3 * k + 2] = 0;
-      const azs = az > Math.PI ? az - 2 * Math.PI : az;
-      dirBin[k] = Math.min(CFG.scanBins - 1, Math.floor((azs + Math.PI) / (2 * Math.PI) * CFG.scanBins));
     }
   }
-  const acc = { min: new Float64Array(CFG.scanBins).fill(Infinity), clear: new Uint8Array(CFG.scanBins), t: 0 };
+  // One scan for nav-rs: where its rays met something and where they met nothing, x and y in the world. A turn of the
+  // lidar takes 0.1 s, and the robot moves meanwhile: rangesFrom (nav.js) puts them together as seen from where it is at the end.
+  const acc = { hits: [], clear: [], t: 0 };
+  const newScan = () => { acc.hits.length = acc.clear.length = 0; acc.t = 0; };
   let dirAt = 0, rayDebt = 0;
   const CHUNK = CFG.chunk;                      // mj_multiRay wants output buffers exactly as long as the ray count
   const gidBuf = new mj.IntBuffer(CHUNK), distBuf = new mj.DoubleBuffer(CHUNK), normBuf = new mj.DoubleBuffer(3 * CHUNK);
@@ -293,7 +294,6 @@ async function run(root, $, say) {
     const R = Array.from(sm.subarray(k9, k9 + 9));
     const showSelf = $('t-self').checked;
     for (let c = 0; c < chunks; c++) {
-      const first = dirAt;
       for (let j = 0; j < CHUNK; j++) {
         const d = 3 * ((dirAt + j) % NTAB);
         const x = dirs[d], y = dirs[d + 1];
@@ -303,12 +303,12 @@ async function run(root, $, say) {
       mj.mj_multiRay(model, data, p, vec, groups, true, lidarBody, gidBuf, distBuf, normBuf, CHUNK, CFG.range);
       const gid = gidBuf.GetView(), dist = distBuf.GetView();
       for (let j = 0; j < CHUNK; j++) {
-        const g = gid[j], k = (first + j) % NTAB;
-        if (g < 0) { acc.clear[dirBin[k]] = 1; continue; }
+        const g = gid[j];
+        if (g < 0) { acc.clear.push(p[0] + vec[3 * j] * CFG.scanRange, p[1] + vec[3 * j + 1] * CFG.scanRange); continue; }
         win.hits++;
         const dd = dist[j];
         const x = p[0] + vec[3 * j] * dd, y = p[1] + vec[3 * j + 1] * dd, z = p[2] + vec[3 * j + 2] * dd;
-        if (!isRobot[g] && z > CFG.bandZ[0] && z < CFG.bandZ[1]) { if (dd < acc.min[dirBin[k]]) acc.min[dirBin[k]] = dd; }
+        if (!isRobot[g] && z > CFG.bandZ[0] && z < CFG.bandZ[1]) acc.hits.push(x, y);
         if (isRobot[g]) { win.self++; if (!showSelf) continue; }
         if (!points.visible) continue;
         const o = 3 * ptsHead, c3 = isRobot[g] ? selfColour : hitColour;
@@ -412,22 +412,20 @@ async function run(root, $, say) {
   let navMsg = '', navT = 0, pathAge = 1;
   if (window.__sim) Object.defineProperty(window.__sim, 'navOut', { get: () => navOut });
   const G = meta.nav_grid;
-  // nav-rs's controller only drives forward: in a corner with no room to turn, a hand backs the robot out
+  // nav-rs's controller turns and drives forward, never back: where there is no room for even a part of a turn, a hand backs the robot out
   const BLOCKED = 'blocked: back it out by hand (S, or the joystick down), then try again';
   if (window.__sim) Object.assign(window.__sim, { nav, axlePose, grid: G });
   const navInit = () => {
     if (!nav) return;
     nav.init(G, axlePose(), CFG.navV, CFG.navW);
     navOut = { status: 'idle', v: 0, w: 0, goal: null, exploring: false };
-    navMsg = ''; acc.min.fill(Infinity); acc.clear.fill(0); acc.t = 0;
+    navMsg = ''; newScan();
   };
   const stopNav = (msg) => { if (!nav) return; nav.cancel(); navOut = { ...navOut, goal: null, v: 0, w: 0, exploring: false }; navMsg = msg || ''; pathAge = 1; };
   function emitScan() {
-    const n = CFG.scanBins, r = new Float64Array(n);
-    for (let b = 0; b < n; b++) r[b] = acc.min[b] < CFG.scanRange ? acc.min[b] : (acc.clear[b] || acc.min[b] < Infinity ? Infinity : NaN);
-    const sp = data.site_xpos;
-    nav.scan(r, [sp[3 * lidarSite], sp[3 * lidarSite + 1], yawOf()], -Math.PI, 2 * Math.PI / n, CFG.scanRange);
-    acc.min.fill(Infinity); acc.clear.fill(0); acc.t = 0;
+    const sp = data.site_xpos, pose = [sp[3 * lidarSite], sp[3 * lidarSite + 1], yawOf()];
+    nav.scan(rangesFrom(acc.hits, acc.clear, pose, CFG.scanBins, CFG.scanRange), pose, -Math.PI, 2 * Math.PI / CFG.scanBins, CFG.scanRange);
+    newScan();
   }
 
   const pathGeo = new THREE.BufferGeometry();
@@ -505,14 +503,7 @@ async function run(root, $, say) {
       v.camera.aspect = a; v.camera.updateProjectionMatrix();
       const hit = ray.ray.intersectPlane(floor, new THREE.Vector3());
       if (!hit) { navMsg = 'click on the floor'; return; }
-      // A click gives a place, not a heading: the robot faces the way it goes, unless that heading has no room (no room to turn
-      // onto it, or the robot does not fit there that way round) and another one, 45 degrees apart, has.
-      const from = axlePose(), yaw = Math.atan2(hit.y - from[1], hit.x - from[0]);
-      let said = nav.goal(from, [hit.x, hit.y, yaw]);
-      for (let k = 1; k < 8 && (said === -6 || said === -4); k++) {
-        const got = nav.goal(from, [hit.x, hit.y, yaw + Math.PI / 4 * Math.ceil(k / 2) * (k % 2 ? 1 : -1)]);
-        if (got === 1) said = got;
-      }
+      const said = nav.goal(axlePose(), [hit.x, hit.y, NaN]);   // a click gives a place, not a heading: any will do
       navMsg = said === 1 ? '' : nav.REFUSED[-said] ?? 'no way there';
       refusedMark.visible = said !== 1;
       refusedMark.position.set(hit.x, hit.y, 0.015);

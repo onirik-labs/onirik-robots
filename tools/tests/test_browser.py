@@ -177,6 +177,20 @@ def test_every_pallet_on_the_floor_has_a_load_in_the_lidars_plane(warehouse):
         assert math.hypot(x - sx, y - sy) > 2.0
 
 
+def test_every_place_on_the_floor_of_the_racks_has_a_load_in_the_lidars_plane(warehouse):
+    """A bare pallet in a rack is as low as one in the aisle, and an empty place is a way into the rack: the robot drove in and pushed."""
+    d = _start(warehouse)
+    z = d.site_xpos[warehouse.site("lidar").id][2]
+    w = browser.warehouse
+    boxes = [g for g in range(warehouse.ngeom) if warehouse.geom_type[g] == w.BOX and abs(d.geom_xpos[g][2] - z) < warehouse.geom_size[g][2]]
+    for front, back in w.ROWS:
+        for bay in range(w.BAYS):
+            for k in range(3):
+                x, y = w.START_X + w.UPRIGHT[0] / 2 + w.PITCH * bay + 0.52 + 0.875 * k, (front + back) / 2
+                on = [g for g in boxes if np.allclose(d.geom_xpos[g][:2], (x, y), atol=1e-3) and warehouse.geom_size[g][0] > 0.3]
+                assert len(on) == 1, f"the place at {x:.2f}, {y:.2f}"
+
+
 def test_lidar_height_is_the_one_of_robot_yaml(warehouse):
     d = _start(warehouse)
     assert d.site_xpos[warehouse.site("lidar").id][2] - d.qpos[2] == pytest.approx(subject_mod.load().lidar.z, abs=1e-9)

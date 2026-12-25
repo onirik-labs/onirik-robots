@@ -7,7 +7,8 @@ What the web app needs and the generated model does not have:
 - the colours of the systems from tokens.css, as the dark pictures of scene.py have them;
 - a world that the robot bumps into. The warehouse of warehouse.py is only to see, so here its shapes are made solid, and a wall goes round
   it so that the lidar ends somewhere. The browser loads no files, so the four scanned models of the warehouse are left out.
-- pallets on its floor that the lidar sees, each with a load on it (FLOOR_PALLETS), so that nav-rs plans round them.
+- pallets on its floor that the lidar sees, each with a load on it (FLOOR_PALLETS), so that nav-rs plans round them. The floor of the
+  racks is full of them too: over a bare one the lidar sees free floor, and the robot drove in and pushed (2026-12-25).
 
 The office is a scan (Neverwhere hurdle_226, MIT): its walls and obstacles are the boxes in simulation/assets/office/world.json, which
 simulation/browser/office.py made once from the scan. The splat that the page draws is not in git: make sim-assets fetches it."""
@@ -122,7 +123,7 @@ def warehouse_xml(subject):
     spec = robot_spec(subject, WAREHOUSE_START)
     spec.worldbody.add_light(pos=(1, -2, 8), dir=(-0.3, 0.5, -0.8), type=mujoco.mjtLightType.mjLIGHT_DIRECTIONAL)
     spec.worldbody.add_geom(name="floor", type=mujoco.mjtGeom.mjGEOM_PLANE, size=(30, 30, 0.1), rgba=(0.62, 0.62, 0.60, 1))
-    warehouse.racks(spec)
+    warehouse.racks(spec, floor_full=True)  # a bare pallet is lower than the lidar looks, and an empty place is a way into the rack
     for k, (x, y, turn, high) in enumerate(FLOOR_PALLETS, 1):
         warehouse.pallet(spec, x, y, turn)
         warehouse.geom(spec, warehouse.BOX, (x, y, warehouse.PALLET_H + high / 2), (0.58, 0.38, high / 2), warehouse.CARTON,

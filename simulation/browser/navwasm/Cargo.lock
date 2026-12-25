@@ -10,8 +10,8 @@ checksum = "627003914c6057c9c8f0832ee4f870b5a4f599d0cfa83f4072675114860cd0ff"
 
 [[package]]
 name = "nav-rs"
-version = "0.2.0"
-source = "git+https://github.com/onirik-labs/nav-rs?rev=11f471820aaaf9a08a539ceac8c5a541adf33227#11f471820aaaf9a08a539ceac8c5a541adf33227"
+version = "0.3.0"
+source = "git+https://github.com/onirik-labs/nav-rs?rev=81663a3d450dba2d7d0833e3cd79145d8301806a#81663a3d450dba2d7d0833e3cd79145d8301806a"
 dependencies = [
  "glam",
 ]

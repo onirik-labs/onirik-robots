@@ -28,6 +28,7 @@ UPRIGHT = (0.090, 0.070)
 BAYS, SPAN, PITCH, START_X = 6, 2.70, 2.79, -2.0
 LEVELS, HEIGHT = (1.6, 3.2, 4.8, 6.4), 6.6
 OVERHANG = 0.05  # a pallet is deeper than its rack
+FILL_H = 0.9  # the load that racks(floor_full=True) puts where a place on the floor is empty or its pallet is bare
 FOOT = 0.30  # the part of an upright that the low lidar can meet is a box of its own
 
 
@@ -57,8 +58,9 @@ def pallet(spec, x, y, turn=0.0):
             board(dx, dy, 0.061, 0.0725, 0.0725, 0.039)
 
 
-def racks(spec):
-    """Four rows with pallets on the floor and on three levels. The loads have random sizes, the same ones every time."""
+def racks(spec, floor_full=False):
+    """Four rows with pallets on the floor and on three levels. The loads have random sizes, the same ones every time. floor_full: every place
+    on the floor has a pallet with a load on it; everything else stays as it is without."""
     chance = random.Random(7)
     posts = loads = 0
     columns = [START_X + UPRIGHT[0] / 2 + PITCH * k for k in range(BAYS + 1)]
@@ -84,7 +86,11 @@ def racks(spec):
             for k in range(3):
                 x, y = left + 0.52 + 0.875 * k, (front + back) / 2
                 for base in (0.0, *LEVELS[:3]):
+                    fill = floor_full and not base
                     if chance.random() < 0.15:
+                        if fill:
+                            pallet(spec, x, y, 90)
+                            geom(spec, BOX, (x, y, PALLET_H + FILL_H / 2), (0.38, 0.58, FILL_H / 2), CARTON)
                         continue
                     if base:
                         geom(spec, BOX, (x, y, base + PALLET_H / 2), (0.4, 0.6, PALLET_H / 2), WOOD)
@@ -95,6 +101,8 @@ def racks(spec):
                         colour = WRAPPED if chance.random() < 0.3 else CARTON
                         loads += base == 0
                         geom(spec, BOX, (x, y, base + PALLET_H + high / 2), (0.38, 0.58, high / 2), colour, name="" if base else f"load_{loads}")
+                    elif fill:
+                        geom(spec, BOX, (x, y, PALLET_H + FILL_H / 2), (0.38, 0.58, FILL_H / 2), CARTON)
 
 
 def model(spec, name, x, y, turn=0.0):
