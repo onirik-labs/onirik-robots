@@ -525,28 +525,38 @@ async function run(root, $, say) {
 
   const basePos = () => { const x = data.xpos; return new THREE.Vector3(x[3 * base], x[3 * base + 1], x[3 * base + 2]); };
 
-  // In a scan, the view's camera stays over open floor. From inside a wall or a desk the scan is a smear of the splats round the
-  // camera: that was most of the noise "from some points of view" (2026-12-19). view_free (office.py) has the cells of the map
-  // where the camera may be; each frame the camera is pulled in along its line to what it looks at, to before the first cell that
-  // is not, and lifted over the robot when that is close. OrbitControls keeps the place the user chose (wanted), which is put back
-  // before its next update.
+  // The view's camera stays over open floor. From inside a wall or a desk the scan is a smear of the splats round the camera: that was
+  // most of the noise "from some points of view" (2026-12-19). In the warehouse a rack or a wall hid the robot for more than half of an
+  // Explore (2026-12-25). view_free (office.py) has the cells of the map where the camera may be, view_solid (browser.py) the blocks where
+  // it may not, up to their height; each frame the camera is pulled in along its line to what it looks at, to before the first such
+  // place, and lifted over the robot when that is close. OrbitControls keeps the place the user chose (wanted), which is put back before
+  // its next update.
+  const viewFree = (() => {
+    if (meta.view_free) {
+      const g = meta.nav_grid, bytes = Uint8Array.from(atob(meta.view_free), (ch) => ch.charCodeAt(0));
+      return (x, y) => {
+        const ix = Math.floor((x - g.ox) / g.res), iy = Math.floor((y - g.oy) / g.res), k = iy * g.w + ix;
+        return ix >= 0 && iy >= 0 && ix < g.w && iy < g.h && ((bytes[k >> 3] >> (7 - (k & 7))) & 1) === 1;
+      };
+    }
+    if (!meta.view_solid) return null;
+    const within = ([x0, y0, x1, y1], x, y) => x > x0 && x < x1 && y > y0 && y < y1, { room, racks } = meta.view_solid;
+    return (x, y, z) => (z > room[4] || within(room, x, y)) && !racks.some((r) => z < r[4] && within(r, x, y));
+  })();
+  const viewOver = Math.max(...(meta.view_solid?.racks.map((r) => r[4]) ?? [Infinity]));   // from higher than the racks the whole warehouse is the view
   let wanted = null, wantedLen = 0, shownLen = 0, inFrame = false;   // the lengths: from what the camera looks at to wanted, and to where it is shown
   const pullIn = (() => {
-    if (!meta.view_free) return () => {};
-    const g = meta.nav_grid, bytes = Uint8Array.from(atob(meta.view_free), (ch) => ch.charCodeAt(0));
-    const free = (x, y) => {
-      const ix = Math.floor((x - g.ox) / g.res), iy = Math.floor((y - g.oy) / g.res), k = iy * g.w + ix;
-      return ix >= 0 && iy >= 0 && ix < g.w && iy < g.h && ((bytes[k >> 3] >> (7 - (k & 7))) & 1) === 1;
-    };
+    if (!viewFree) return () => {};
     const NEAR = 0.9, STEP = 0.02, BACK = 0.08, CLOSE = 1.4, OVER = 1.2, d = new THREE.Vector3(), p = new THREE.Vector3();
     return () => {
       wanted = cam.position.clone();
       const t = controls.target, len = d.subVectors(wanted, t).length();
       wantedLen = shownLen = len;
+      if (wanted.z > viewOver) return;
       let seen = false;
       for (let r = 0; r <= len; r += STEP) {
         p.copy(t).addScaledVector(d, r / len);
-        if (free(p.x, p.y)) seen = true;
+        if (viewFree(p.x, p.y, p.z)) seen = true;
         else if (seen) {
           const at = Math.max(NEAR, r - BACK);
           cam.position.copy(t).addScaledVector(d, at / len);
@@ -558,9 +568,9 @@ async function run(root, $, say) {
     };
   })();
   // OrbitControls also moves the camera inside its own wheel and pointer handlers, between two frames, from the place where it is
-  // shown. The next frame put the old choice back, so a turn of the wheel in the office did nothing. What the user did there now goes
+  // shown. The next frame put the old choice back, so a turn of the wheel did nothing. What the user did there now goes
   // into the choice: the new direction, and the same change of distance. Nearer starts from what the user sees, the pulled-in place
-  if (meta.view_free) {
+  if (viewFree) {
     const d = new THREE.Vector3();
     controls.addEventListener('change', () => {
       if (inFrame || !wanted || !shownLen) return;
