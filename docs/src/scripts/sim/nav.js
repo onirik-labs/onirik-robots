@@ -5,6 +5,24 @@ const STATUS = ['idle', 'driving', 'arrived', 'no path', 'map complete', 'blocke
 // Why nav-rs refuses a goal: its PlanError codes, which nav_goal returns negated
 const REFUSED = { 2: 'outside the map', 4: 'too near something there: click a little further from it', 5: 'no way there', 6: 'no room to turn there' };
 
+/**
+ * One turn of the lidar as `n` ranges, ccw from behind the sensor at `pose` [x, y, yaw]. `hits` and `clear` are where its rays met
+ * something and where they had met nothing, x0, y0, x1, y1, ... in the world, so it does not matter that the robot turned while they
+ * were cast: a wall stays one line on the map. The nearest hit counts; Infinity is nothing up to `maxRange`, NaN is no ray.
+ */
+export function rangesFrom(hits, clear, [x, y, yaw], n, maxRange) {
+  const r = new Float64Array(n).fill(NaN);
+  const each = (xy, put) => {
+    for (let i = 0; i < xy.length; i += 2) {
+      const dx = xy[i] - x, dy = xy[i + 1] - y, turn = (Math.atan2(dy, dx) - yaw) / (2 * Math.PI) + 0.5;
+      put(Math.min(n - 1, Math.floor((turn - Math.floor(turn)) * n)), Math.hypot(dx, dy));
+    }
+  };
+  each(clear, (b) => { r[b] = Infinity; });
+  each(hits, (b, d) => { if (!(r[b] <= d)) r[b] = d < maxRange ? d : Infinity; });
+  return r;
+}
+
 export async function loadNav(url) {
   let instance;
   try {
@@ -32,7 +50,7 @@ export async function loadNav(url) {
       f64(p, ranges.length).set(ranges);
       return ex.nav_integrate(pose[0], pose[1], pose[2], angleMin, angleStep, maxRange);
     },
-    /** Drive to pose `to`: 1 when a path was found, else minus the reason's code (REFUSED). */
+    /** Drive to pose `to`, with a NaN yaw to a place: 1 when a path was found, else minus the reason's code (REFUSED). */
     goal(from, to) { return ex.nav_goal(from[0], from[1], from[2], to[0], to[1], to[2]); },
     /** Explore: 1 when a frontier goal was set, 0 when none is left, -1 when some are left but none is reachable from here. */
     explore(from) { return ex.nav_explore(from[0], from[1], from[2]); },

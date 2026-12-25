@@ -2,9 +2,10 @@
 //! crate owns the map and the navigation, the `bring_your_own_loop` way:
 //!
 //! - every scan: [`Mapper::integrate`] builds the log-odds map from 2D range scans;
-//! - every 50 ms tick: a costmap crop round the base, the controller (regulated pure pursuit), the
+//! - every 50 ms tick: a costmap crop round the base, the controller ([`LegFollower`](nav_rs::follow_legs::LegFollower)), the
 //!   guard on every twist, and a replan when the kept path is blocked;
-//! - goals come from a click (a pose) or from frontier exploration ([`next_goals`]).
+//! - paths come from [`SpinAStar`]: straight legs with a turn on the spot between them, a part turn where a whole one has no room;
+//! - goals come from a click (a place, and a heading or none) or from nav-rs's [`Explorer`], goal after goal until nothing is left to see.
 //!
 //! The ABI is plain `extern "C"` on numbers and pointers into this module's memory, so the build
 //! needs only `cargo build --target wasm32-unknown-unknown`: no wasm-bindgen, no JS glue generator.
@@ -15,12 +16,12 @@ use std::cell::RefCell;
 use nav_rs::cells::GRID_UNKNOWN;
 use nav_rs::controller::{ControlInput, Controller, ControllerSpec, LocalController};
 use nav_rs::costmap::{CostParams, UnknownPolicy, costmap, crop_costmap};
-use nav_rs::explore::next_goals;
+use nav_rs::explore::{End, Explorer, ExplorerParams, FRONTIER_REACH_M, FloorCell, Frontiers, Known, OCCUPIED_CELL, Sight, Step, is_free};
 use nav_rs::follow::{DiffDriveBase, DiffTwist, FollowParams, Limits};
 use nav_rs::footprint::Footprint;
 use nav_rs::guard::{Aimed, GuardParams, Verdict, guard_aimed};
 use nav_rs::mapping::{Mapper, MapperParams, RangeScan};
-use nav_rs::planner::{PlanError, PlanOpts, Turns, first_blocked, plan_turning};
+use nav_rs::planner::{PlanError, PlanOpts, Planner, SpinAStar, first_blocked};
 use nav_rs::{Grid, Pose2};
 
 /// Onirik v0 as built (rev K6.1, oniri's generated model) round its drive axle, which sits 140 mm
@@ -46,13 +47,17 @@ const CHECK_EVERY: u64 = 10;
 /// The base is known to stand on free floor: this disc round the start is free before any scan.
 const START_FREE_M: f64 = 0.8;
 const FREE_SEED: i8 = -40;
-/// Frontier search: clearance round a goal, the fewest cells a frontier counts with, and how
-/// near is "already there".
-const CLEARANCE_M: f64 = 0.6;
-const MIN_CELLS: usize = 8;
-const REACHED_M: f64 = 0.35;
-/// A goal still running after this many ticks is given up (60 s at 20 Hz).
-const GOAL_TICKS: u64 = 1200;
+/// A gap this wide between cells of seen floor is one no ray has met, m.
+const SPECK_M: f64 = 0.10;
+/// While it drives to a goal the explorer looks this often, ticks, whether the edge it goes to see has been seen from afar.
+const LOOK_EVERY: u64 = 20;
+/// One exploration ends after this long, s, and this far, m: no more than a stop for a run gone wrong.
+const EXPLORE_MAX_S: f64 = 3600.0;
+const EXPLORE_MAX_M: f64 = 2000.0;
+/// A goal is given up when it takes this long, s, on top of twice the time that its longest path takes at full speed.
+const GOAL_SPARE_S: f64 = 60.0;
+/// A tick, for the explorer's clock.
+const TICK_NS: u64 = 50_000_000;
 /// Guard stops in a row before the path is planned again.
 const STOPS_REPLAN: u32 = 20;
 
@@ -72,19 +77,17 @@ pub struct Nav {
     mapper: Mapper,
     fp: Footprint,
     base: DiffDriveBase,
-    follow: FollowParams,
     cost_params: CostParams,
     guard_params: GuardParams,
-    opts: PlanOpts,
+    planner: SpinAStar,
     controller: LocalController,
     crop: Option<Grid<u8>>,
     crop_age_ms: u64,
     path: Vec<(f64, f64)>,
     goal: Option<Pose2>,
-    exploring: bool,
-    skip: Vec<(f64, f64)>,
-    revealed: usize,
+    explorer: Option<Explorer<Frontiers>>,
     goal_ticks: u64,
+    goal_ticks_max: u64,
     stops: u32,
     ticks: u64,
     pub status: Status,
@@ -152,25 +155,24 @@ impl Nav {
         let opts = PlanOpts {
             footprint: fp,
             goal_tolerance_m: 0.5,
+            max_expansions: 16 * size.0 * size.1, // every cell at every heading
             ..PlanOpts::default()
         };
         Ok(Self {
             mapper,
             fp,
             base: DiffDriveBase { limits },
-            follow,
             cost_params,
             guard_params,
-            opts,
-            controller: LocalController::new(ControllerSpec::Rpp(follow)),
+            planner: SpinAStar::new(opts, limits).guarded_by(&guard_params, &follow),
+            controller: LocalController::new(ControllerSpec::Legs(follow)),
             crop: None,
             crop_age_ms: 0,
             path: Vec::new(),
             goal: None,
-            exploring: false,
-            skip: Vec::new(),
-            revealed: 0,
+            explorer: None,
             goal_ticks: 0,
+            goal_ticks_max: 0,
             stops: 0,
             ticks: 0,
             status: Status::Idle,
@@ -192,71 +194,107 @@ impl Nav {
     }
 
     pub fn exploring(&self) -> bool {
-        self.exploring
+        self.explorer.is_some()
     }
 
     /// One 2D scan from `sensor` (its pose in the map frame). Cells newly seen.
     pub fn integrate(&mut self, sensor: Pose2, scan: &RangeScan) -> usize {
-        let n = self.mapper.integrate(sensor, scan);
-        self.revealed += n;
-        n
+        self.mapper.integrate(sensor, scan)
     }
 
-    fn plan_to(&mut self, from: Pose2, goal: Pose2) -> Result<(), PlanError> {
+    /// A way to `goal`, kept as the path. A replan (`again`) goes on with the goal's time.
+    fn plan_to(&mut self, from: Pose2, goal: Pose2, again: bool) -> Result<(), PlanError> {
         let cost = costmap(self.mapper.map(), &self.cost_params);
-        let turns = Turns::rpp(&self.follow, self.base.limits.v_max, from.theta_rad, goal.theta_rad);
-        match plan_turning(&cost, (from.x_m, from.y_m), (goal.x_m, goal.y_m), &self.opts, &turns) {
-            Ok(path) => {
-                self.path = path;
-                self.goal = Some(goal);
-                self.controller.new_path();
-                self.goal_ticks = 0;
-                self.stops = 0;
-                self.revealed = 0;
-                self.status = Status::Driving;
-                Ok(())
-            }
-            Err(e) => Err(e),
+        let path = self.planner.plan(&cost, from, goal)?;
+        self.set_out(goal, path, again);
+        Ok(())
+    }
+
+    fn set_out(&mut self, goal: Pose2, path: Vec<(f64, f64)>, again: bool) {
+        let metres: f64 = path.windows(2).map(|w| (w[1].0 - w[0].0).hypot(w[1].1 - w[0].1)).sum();
+        let ticks = ((GOAL_SPARE_S + 2.0 * metres / self.base.limits.v_max) * 1e9) as u64 / TICK_NS;
+        self.path = path;
+        self.goal = Some(goal);
+        self.controller.new_path();
+        self.stops = 0;
+        if again {
+            self.goal_ticks_max = self.goal_ticks_max.max(ticks);
+        } else {
+            (self.goal_ticks, self.goal_ticks_max) = (0, ticks);
         }
+        self.status = Status::Driving;
     }
 
     /// Drive to `goal` from `from`. When no plan reaches it, the planner's reason (and status
     /// `NoPath`): the goal too near an obstacle, no way there, no room to turn, off the map.
+    /// A NaN heading: any will do, and the base ends facing the way it came.
     pub fn set_goal(&mut self, from: Pose2, goal: Pose2) -> Result<(), PlanError> {
-        self.exploring = false;
-        let planned = self.plan_to(from, goal);
+        self.explorer = None;
+        let planned = self.plan_to(from, goal, false);
         if planned.is_err() {
             self.stop(Status::NoPath);
         }
         planned
     }
 
-    /// Explore: frontier goals one after another until none is left.
+    /// Explore: goal after goal until nothing is left to see. False when there is none from here.
     pub fn explore(&mut self, from: Pose2) -> bool {
-        self.exploring = true;
-        self.skip.clear();
-        self.next_frontier(from)
+        let params = ExplorerParams {
+            clearance_m: self.fp.circumscribed_m(),
+            v_mps: self.base.limits.v_max,
+            w_radps: self.base.limits.w_max,
+            max_s: EXPLORE_MAX_S,
+            max_m: EXPLORE_MAX_M,
+            ..ExplorerParams::default()
+        };
+        self.stop(Status::Idle);
+        self.explorer = Explorer::new(params, Frontiers::default()).ok();
+        self.next_view(from);
+        self.explorer.is_some()
     }
 
-    fn next_frontier(&mut self, from: Pose2) -> bool {
-        let offered = next_goals(self.mapper.map(), from, CLEARANCE_M, MIN_CELLS, REACHED_M, &self.skip);
-        let left = !offered.is_empty();
-        for g in offered {
-            if self.plan_to(from, g).is_ok() {
-                return true;
-            }
-            self.skip.push((g.x_m, g.y_m));
+    fn floor(&self) -> Grid<i8> {
+        wide_floor(self.mapper.map(), V0_BOX_M[3] + PAD_M)
+    }
+
+    /// Ask the explorer where to go now.
+    fn next_view(&mut self, q: Pose2) {
+        let known = Known::of_floor(self.floor());
+        let Some(explorer) = self.explorer.as_mut() else { return };
+        let cost = std::cell::OnceCell::new();
+        let (planner, map, params) = (&mut self.planner, self.mapper.map(), &self.cost_params);
+        let now_ns = self.ticks * TICK_NS;
+        let mut routes = Vec::new();
+        let step = explorer.step(now_ns, q, false, &known, |a, b| {
+            let path = planner.plan(cost.get_or_init(|| costmap(map, params)), a, b).ok()?;
+            routes.push((b, path.clone()));
+            Some(path)
+        });
+        match step {
+            Step::Go(goal) => match routes.into_iter().find(|(to, _)| *to == goal) {
+                Some((_, path)) => self.set_out(goal, path, false),
+                // A turn on the spot, or another heading of a spot it has a way to. Refused, the goal is judged at
+                // the next step by what it has shown: nothing.
+                None => {
+                    if self.plan_to(q, goal, false).is_err() {
+                        self.stop(Status::Driving);
+                    }
+                }
+            },
+            Step::Keep => {}
+            Step::Done(End::NothingLeft | End::MaxTime | End::MaxDistance) => self.end(Status::ExploreDone),
+            // More to see and no way to it from here, or not even a first goal.
+            _ => self.end(Status::Blocked),
         }
-        self.exploring = false;
-        // Frontiers that no plan reaches from here are not a finished map: the base is blocked,
-        // most often where it has no room to turn, and says so rather than "map complete".
-        self.stop(if left { Status::Blocked } else { Status::ExploreDone });
-        false
+    }
+
+    fn end(&mut self, status: Status) {
+        self.explorer = None;
+        self.stop(status);
     }
 
     pub fn cancel(&mut self) {
-        self.exploring = false;
-        self.stop(Status::Idle);
+        self.end(Status::Idle);
     }
 
     fn stop(&mut self, status: Status) {
@@ -275,38 +313,40 @@ impl Nav {
         } else {
             self.crop_age_ms += (dt * 1000.0) as u64;
         }
+        if self.explorer.is_some() {
+            if let Some(goal) = self.goal
+                && self.ticks.is_multiple_of(LOOK_EVERY)
+                && !edge_near(&self.floor(), goal, FRONTIER_REACH_M + 0.5)
+            {
+                self.goal = None;
+            }
+            if self.goal.is_none() {
+                self.next_view(q);
+            }
+        }
         let Some(goal) = self.goal else {
             self.cmd = DiffTwist::ZERO;
             return self.status;
         };
         self.goal_ticks += 1;
-        let ended = |nav: &mut Self, done: Status, q: Pose2| {
-            if nav.exploring {
-                // a goal that showed nothing new would be offered again forever
-                if nav.revealed == 0 {
-                    nav.skip.push((goal.x_m, goal.y_m));
-                }
-                nav.next_frontier(q);
-            } else {
-                nav.stop(done);
-            }
+        // A goal that is over: the explorer has the next one, at the next tick.
+        let over = |nav: &mut Self, status: Status| {
+            nav.stop(if nav.explorer.is_some() { Status::Driving } else { status });
+            nav.status
         };
-        if self.goal_ticks > GOAL_TICKS {
-            self.skip.push((goal.x_m, goal.y_m));
-            ended(self, Status::Blocked, q);
-            return self.status;
+        if self.goal_ticks > self.goal_ticks_max {
+            return over(self, Status::Blocked);
         }
         let crop = self.crop.as_ref().expect("crop set above");
         let replan = (self.ticks.is_multiple_of(CHECK_EVERY) && first_blocked(&self.path, crop, &self.fp).is_some())
             || self.stops >= STOPS_REPLAN;
-        if replan && self.plan_to(q, goal).is_err() {
-            ended(self, Status::Blocked, q);
-            return self.status;
+        if replan && self.plan_to(q, goal, true).is_err() {
+            return over(self, Status::Blocked);
         }
         let input = ControlInput {
             pose: q,
             path: &self.path,
-            goal_yaw: goal.theta_rad,
+            goal_yaw: if goal.theta_rad.is_nan() { way_in(&self.path).unwrap_or(q.theta_rad) } else { goal.theta_rad },
             crop: self.crop.as_ref(),
             movers: &[],
             dt,
@@ -334,13 +374,66 @@ impl Nav {
         }
         self.cmd = cmd;
         if self.controller.done() {
-            ended(self, Status::Arrived, q);
-            if self.goal.is_none() {
-                self.cmd = DiffTwist::ZERO;
-            }
+            return over(self, Status::Arrived);
         }
         self.status
     }
+}
+
+/// The heading of a path's last leg.
+fn way_in(path: &[(f64, f64)]) -> Option<f64> {
+    let last = path.windows(2).rfind(|w| w[0] != w[1])?;
+    Some((last[1].1 - last[0].1).atan2(last[1].0 - last[0].0))
+}
+
+/// The seen floor a base this wide could stand on. Floor in gaps narrower than `2 * r_m` counts as occupied, so that nobody explores what
+/// the lidar sees through them: the slits between the pallets of a rack. Specks that no ray has met count as seen.
+pub fn wide_floor(map: &Grid<i8>, r_m: f64) -> Grid<i8> {
+    let cell = |&c: &i8| FloorCell {
+        range: c,
+        sight: if is_free(c) { Sight::Floor } else { Sight::Never },
+        driven: false,
+    };
+    let cells = Grid {
+        origin_x: map.origin_x,
+        origin_y: map.origin_y,
+        res: map.res,
+        width: map.width,
+        height: map.height,
+        data: map.data.iter().map(cell).collect(),
+    };
+    let mut floor = Known::new(&cells, SPECK_M).floor().clone();
+    // An opening with a disc: where its middle fits, then what it covers from there.
+    let (w, h, n) = (map.width as i64, map.height as i64, (r_m / map.res) as i64);
+    let disc: Vec<(i64, i64)> =
+        (-n..=n).flat_map(|dy| (-n..=n).map(move |dx| (dx, dy))).filter(|(dx, dy)| dx * dx + dy * dy <= n * n).collect();
+    let near = |i: usize| {
+        let (x, y) = (i as i64 % w, i as i64 / w);
+        let on = move |(x, y): &(i64, i64)| (0..w).contains(x) && (0..h).contains(y);
+        disc.iter().map(move |(dx, dy)| (x + dx, y + dy)).filter(on).map(move |(x, y)| (y * w + x) as usize)
+    };
+    let free: Vec<bool> = floor.data.iter().map(|&c| is_free(c)).collect();
+    let fits: Vec<bool> = (0..free.len()).map(|i| free[i] && near(i).all(|j| free[j])).collect();
+    for i in (0..free.len()).filter(|&i| free[i] && !fits[i]) {
+        if !near(i).any(|j| fits[j]) {
+            floor.data[i] = OCCUPIED_CELL;
+        }
+    }
+    floor
+}
+
+/// Whether an edge of the seen floor is left within `reach_m` of `at`.
+fn edge_near(floor: &Grid<i8>, at: Pose2, reach_m: f64) -> bool {
+    let Some((cx, cy)) = floor.cell_of(at.x_m, at.y_m) else { return false };
+    let n = (reach_m / floor.res) as usize;
+    let (x0, x1) = (cx.saturating_sub(n).max(1), (cx + n).min(floor.width - 2));
+    let (y0, y1) = (cy.saturating_sub(n).max(1), (cy + n).min(floor.height - 2));
+    (y0..=y1).any(|y| {
+        (x0..=x1).any(|x| {
+            let unknown = |x: usize, y: usize| floor.at(x, y) == GRID_UNKNOWN;
+            is_free(floor.at(x, y)) && (unknown(x - 1, y) || unknown(x + 1, y) || unknown(x, y - 1) || unknown(x, y + 1))
+        })
+    })
 }
 
 // ---- C ABI for the page ------------------------------------------------------------------------
@@ -425,7 +518,7 @@ pub extern "C" fn nav_integrate(x: f64, y: f64, yaw: f64, angle_min: f64, angle_
     })
 }
 
-/// Drive to a pose. 1 when a path was found; when not, minus nav-rs's `PlanError` code (its wire
+/// Drive to a pose, with a NaN heading to a place. 1 when a path was found; when not, minus nav-rs's `PlanError` code (its wire
 /// codes: -2 off the map, -4 the goal in or too near an obstacle, -5 no way there, -6 no room to
 /// turn), and 0 before `nav_init`.
 #[unsafe(no_mangle)]
