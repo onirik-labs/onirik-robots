@@ -149,7 +149,15 @@ test.describe('with fingers', () => {
     expect(await zoomed(page)).toBeGreaterThan(2.5);
     await expect(page).not.toHaveURL(/part=/);
     await page.getByRole('button', { name: 'Whole sheet' }).click();
-    const twice = async () => { await page.touchscreen.tap(x, y); await page.touchscreen.tap(x, y); };
+    // The taps say when they were, 100 ms apart: a slow machine takes longer than a double tap may (DOUBLE in drawing-view.ts) to send them
+    const client = await page.context().newCDPSession(page);
+    const twice = async () => {
+      const start = Date.now() / 1000;
+      for (const at of [0, 0.1]) {
+        await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }], timestamp: start + at });
+        await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [], timestamp: start + at + 0.03 });
+      }
+    };
     await twice();
     await expect.poll(() => zoomed(page)).toBeCloseTo(3);
     await page.waitForTimeout(400);
