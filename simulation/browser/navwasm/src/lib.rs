@@ -26,9 +26,9 @@ use nav_rs::{Grid, Pose2};
 
 /// Onirik v0 as built (rev K6.1, oniri's generated model) round its drive axle, which sits 140 mm
 /// behind the frame's front: rear end caps 466 mm behind, the camera 212 mm ahead, the tyres' outer
-/// faces 292 mm out. Padded like nav-rs's reference box (half a 5 cm cell's diagonal).
+/// faces 278 mm out. Padded like nav-rs's reference box (half a 5 cm cell's diagonal).
 pub const PAD_M: f64 = 0.035;
-pub const V0_BOX_M: [f64; 4] = [-0.466, 0.212, -0.292, 0.292];
+pub const V0_BOX_M: [f64; 4] = [-0.466, 0.212, -0.278, 0.278];
 
 pub fn v0_footprint() -> Footprint {
     Footprint::Rect {

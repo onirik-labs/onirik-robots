@@ -51,7 +51,7 @@
       "id": "width",
       "group": "Size",
       "label": "Overall width",
-      "value": 584,
+      "value": 555,
       "unit": "mm",
       "status": "listing",
       "datasheets": []
@@ -136,7 +136,7 @@
       "id": "track_width",
       "group": "Drive",
       "label": "Track width",
-      "value": 529,
+      "value": 509,
       "unit": "mm",
       "status": "listing",
       "datasheets": []
@@ -316,29 +316,29 @@
       "status": "estimate",
       "from_mm": [
         -333,
-        -292,
+        -277.5,
         0
       ],
       "to_mm": [
         371.84,
-        -292,
+        -277.5,
         0
       ]
     },
     {
       "id": "width",
       "label": "Overall width",
-      "value": 584,
+      "value": 555,
       "unit": "mm",
       "status": "listing",
       "from_mm": [
         -333,
-        -292,
+        -277.5,
         0
       ],
       "to_mm": [
         -333,
-        292,
+        277.5,
         0
       ]
     },
@@ -350,12 +350,12 @@
       "status": "estimate",
       "from_mm": [
         -333,
-        292,
+        277.5,
         0
       ],
       "to_mm": [
         -333,
-        292,
+        277.5,
         534.5
       ]
     },
@@ -367,12 +367,12 @@
       "status": "listing",
       "from_mm": [
         -333,
-        -292,
+        -277.5,
         0
       ],
       "to_mm": [
         -333,
-        -292,
+        -277.5,
         480
       ]
     },
@@ -384,29 +384,29 @@
       "status": "listing",
       "from_mm": [
         160,
-        292,
+        277.5,
         0
       ],
       "to_mm": [
         160,
-        292,
+        277.5,
         180
       ]
     },
     {
       "id": "track_width",
       "label": "Track width",
-      "value": 529,
+      "value": 509,
       "unit": "mm",
       "status": "listing",
       "from_mm": [
         160,
-        -264.5,
+        -254.5,
         90
       ],
       "to_mm": [
         160,
-        264.5,
+        254.5,
         90
       ]
     },

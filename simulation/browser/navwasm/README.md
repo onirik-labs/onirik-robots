@@ -17,7 +17,7 @@ lidar; this crate owns the map and the navigation.
 - **Floor to explore** is as wide as the base (`wide_floor`, with nav-rs's `Known::without_gaps`). The lidar sees through the slits between the pallets of a rack, and
   without this rule Explore drives to and fro before them.
 - **Footprint:** v0 as built (rev K6.1) round its drive axle: 466 mm behind, 212 mm ahead (the
-  camera), ±292 mm (the tyres), plus nav-rs's 35 mm padding. Typed in `src/lib.rs`: change it with the robot.
+  camera), ±278 mm (the tyres), plus nav-rs's 35 mm padding. Typed in `src/lib.rs`: change it with the robot.
 - **Unknown space:** the planner goes through floor no scan has seen too, at a cost, so seen floor
   is preferred: a click on unseen floor sends the robot that way, and the path is planned again when
   the scans show something on it. The guard lets unknown cells by, because the robot's own frame

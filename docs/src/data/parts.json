@@ -2180,12 +2180,12 @@
       "shape": {
         "kind": "cylinder",
         "diameter_mm": 180,
-        "length_mm": 55,
+        "length_mm": 46,
         "axis": "y"
       },
       "position_mm": [
         160,
-        264.5,
+        254.5,
         90
       ],
       "rotation_deg": [
@@ -2207,7 +2207,7 @@
         },
         {
           "label": "Width",
-          "value": 55,
+          "value": 46,
           "unit": "mm",
           "status": "listing"
         },
@@ -2440,12 +2440,12 @@
       "shape": {
         "kind": "cylinder",
         "diameter_mm": 180,
-        "length_mm": 55,
+        "length_mm": 46,
         "axis": "y"
       },
       "position_mm": [
         160,
-        -264.5,
+        -254.5,
         90
       ],
       "rotation_deg": [
@@ -2467,7 +2467,7 @@
         },
         {
           "label": "Width",
-          "value": 55,
+          "value": 46,
           "unit": "mm",
           "status": "listing"
         },

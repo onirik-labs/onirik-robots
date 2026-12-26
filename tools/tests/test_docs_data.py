@@ -65,7 +65,7 @@ def test_what_the_model_does_not_show_is_listed(data):
 def test_a_result_is_as_certain_as_its_weakest_number(data):
     specs = {s["id"]: s for s in data["robot.json"]["specs"]}
     assert (specs["mass"]["value"], specs["mass"]["status"]) == (35.2, "estimate")
-    assert (specs["width"]["value"], specs["width"]["status"]) == (584, "listing")
+    assert (specs["width"]["value"], specs["width"]["status"]) == (555, "listing")
     assert (specs["lidar"]["label"], specs["lidar"]["value"]) == ("2D lidar", "Slamtec RPLIDAR C1")
 
 
@@ -90,7 +90,7 @@ def test_the_readme_table_shows_both_totals_with_their_unpriced_count(modular, r
 def test_the_readme_numbers_are_those_of_the_specs_page(robot, rows, data):
     readme, cost = f"before\n{specs_table.START}\nold\n{specs_table.END}\nafter\n", bom.cost(rows, [])
     text = specs_table.update(readme, data["robot.json"]["specs"], cost)
-    for row in ("| Size | 705 × 584 × 535 mm, length × width × height (estimate) |", "| Mass | 35.2 kg (estimate) |", "| Battery | Anker SOLIX C300, 288 Wh |",
+    for row in ("| Size | 705 × 555 × 535 mm, length × width × height (estimate) |", "| Mass | 35.2 kg (estimate) |", "| Battery | Anker SOLIX C300, 288 Wh |",
                 "| Drive | Differential drive, two hub motors, 180 mm wheels |", "| 2D lidar | Slamtec RPLIDAR C1 |", "| Cost of the parts | 3,026.47 EUR, and 6 parts have no price yet |"):
         assert row in text  # a number from a maker has no mark; a name has none either
     assert text.startswith("before\n") and text.endswith("\nafter\n") and "old" not in text
