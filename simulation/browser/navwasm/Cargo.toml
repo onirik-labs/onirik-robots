@@ -10,9 +10,9 @@ description = "nav-rs in the browser simulator: a plain C-ABI wrapper (no wasm-b
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-# main of 2026-12-25 (0.3.0, not released yet), for SpinAStar, LegFollower and Explorer. By commit, so that nothing changes on its own.
+# This exact release, so that nothing changes on its own: a new one comes with a new .wasm and a look at the drives.
 # Default features off: no helper threads in the browser.
-nav-rs = { git = "https://github.com/onirik-labs/nav-rs", rev = "81663a3d450dba2d7d0833e3cd79145d8301806a", default-features = false }
+nav-rs = { version = "=0.3.0", default-features = false }
 
 [profile.release]
 opt-level = 3 # a plan holds up the page: "s" makes the file a tenth smaller and the plans slower

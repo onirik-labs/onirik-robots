@@ -16,7 +16,7 @@ use std::cell::RefCell;
 use nav_rs::cells::GRID_UNKNOWN;
 use nav_rs::controller::{ControlInput, Controller, ControllerSpec, LocalController};
 use nav_rs::costmap::{CostParams, UnknownPolicy, costmap, crop_costmap};
-use nav_rs::explore::{End, Explorer, ExplorerParams, FRONTIER_REACH_M, FloorCell, Frontiers, Known, OCCUPIED_CELL, Sight, Step, is_free};
+use nav_rs::explore::{End, Explorer, ExplorerParams, FloorCell, Frontiers, Known, Sight, Step, is_free};
 use nav_rs::follow::{DiffDriveBase, DiffTwist, FollowParams, Limits};
 use nav_rs::footprint::Footprint;
 use nav_rs::guard::{Aimed, GuardParams, Verdict, guard_aimed};
@@ -245,11 +245,12 @@ impl Nav {
             w_radps: self.base.limits.w_max,
             max_s: EXPLORE_MAX_S,
             max_m: EXPLORE_MAX_M,
+            goal_max_s: EXPLORE_MAX_S,
             ..ExplorerParams::default()
         };
         self.stop(Status::Idle);
-        self.explorer = Explorer::new(params, Frontiers::default()).ok();
-        self.next_view(from);
+        self.explorer = Explorer::new(params, Frontiers { drop_seen: true, ..Frontiers::default() }).ok();
+        self.next_view(from, false);
         self.explorer.is_some()
     }
 
@@ -258,14 +259,14 @@ impl Nav {
     }
 
     /// Ask the explorer where to go now.
-    fn next_view(&mut self, q: Pose2) {
+    fn next_view(&mut self, q: Pose2, active: bool) {
         let known = Known::of_floor(self.floor());
         let Some(explorer) = self.explorer.as_mut() else { return };
         let cost = std::cell::OnceCell::new();
         let (planner, map, params) = (&mut self.planner, self.mapper.map(), &self.cost_params);
         let now_ns = self.ticks * TICK_NS;
         let mut routes = Vec::new();
-        let step = explorer.step(now_ns, q, false, &known, |a, b| {
+        let step = explorer.step(now_ns, q, active, &known, |a, b| {
             let path = planner.plan(cost.get_or_init(|| costmap(map, params)), a, b).ok()?;
             routes.push((b, path.clone()));
             Some(path)
@@ -314,14 +315,9 @@ impl Nav {
             self.crop_age_ms += (dt * 1000.0) as u64;
         }
         if self.explorer.is_some() {
-            if let Some(goal) = self.goal
-                && self.ticks.is_multiple_of(LOOK_EVERY)
-                && !edge_near(&self.floor(), goal, FRONTIER_REACH_M + 0.5)
-            {
-                self.goal = None;
-            }
-            if self.goal.is_none() {
-                self.next_view(q);
+            let active = self.goal.is_some();
+            if !active || self.ticks.is_multiple_of(LOOK_EVERY) {
+                self.next_view(q, active);
             }
         }
         let Some(goal) = self.goal else {
@@ -402,38 +398,8 @@ pub fn wide_floor(map: &Grid<i8>, r_m: f64) -> Grid<i8> {
         height: map.height,
         data: map.data.iter().map(cell).collect(),
     };
-    let mut floor = Known::new(&cells, SPECK_M).floor().clone();
-    // An opening with a disc: where its middle fits, then what it covers from there.
-    let (w, h, n) = (map.width as i64, map.height as i64, (r_m / map.res) as i64);
-    let disc: Vec<(i64, i64)> =
-        (-n..=n).flat_map(|dy| (-n..=n).map(move |dx| (dx, dy))).filter(|(dx, dy)| dx * dx + dy * dy <= n * n).collect();
-    let near = |i: usize| {
-        let (x, y) = (i as i64 % w, i as i64 / w);
-        let on = move |(x, y): &(i64, i64)| (0..w).contains(x) && (0..h).contains(y);
-        disc.iter().map(move |(dx, dy)| (x + dx, y + dy)).filter(on).map(move |(x, y)| (y * w + x) as usize)
-    };
-    let free: Vec<bool> = floor.data.iter().map(|&c| is_free(c)).collect();
-    let fits: Vec<bool> = (0..free.len()).map(|i| free[i] && near(i).all(|j| free[j])).collect();
-    for i in (0..free.len()).filter(|&i| free[i] && !fits[i]) {
-        if !near(i).any(|j| fits[j]) {
-            floor.data[i] = OCCUPIED_CELL;
-        }
-    }
-    floor
-}
-
-/// Whether an edge of the seen floor is left within `reach_m` of `at`.
-fn edge_near(floor: &Grid<i8>, at: Pose2, reach_m: f64) -> bool {
-    let Some((cx, cy)) = floor.cell_of(at.x_m, at.y_m) else { return false };
-    let n = (reach_m / floor.res) as usize;
-    let (x0, x1) = (cx.saturating_sub(n).max(1), (cx + n).min(floor.width - 2));
-    let (y0, y1) = (cy.saturating_sub(n).max(1), (cy + n).min(floor.height - 2));
-    (y0..=y1).any(|y| {
-        (x0..=x1).any(|x| {
-            let unknown = |x: usize, y: usize| floor.at(x, y) == GRID_UNKNOWN;
-            is_free(floor.at(x, y)) && (unknown(x - 1, y) || unknown(x + 1, y) || unknown(x, y - 1) || unknown(x, y + 1))
-        })
-    })
+    let floor = Known::new(&cells, SPECK_M).floor().clone();
+    Known::of_floor(floor).without_gaps(r_m).floor().clone()
 }
 
 // ---- C ABI for the page ------------------------------------------------------------------------

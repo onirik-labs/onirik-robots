@@ -11,7 +11,8 @@ checksum = "627003914c6057c9c8f0832ee4f870b5a4f599d0cfa83f4072675114860cd0ff"
 [[package]]
 name = "nav-rs"
 version = "0.3.0"
-source = "git+https://github.com/onirik-labs/nav-rs?rev=81663a3d450dba2d7d0833e3cd79145d8301806a#81663a3d450dba2d7d0833e3cd79145d8301806a"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a81881803e15808b709fb3bba54f0ce59fdf6382c537b64e9f334371c37918de"
 dependencies = [
  "glam",
 ]

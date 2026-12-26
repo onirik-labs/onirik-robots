@@ -49,7 +49,7 @@ Python tools run through `uv` (versions pinned in `pyproject.toml` and `uv.lock`
 - `make gen-models` — rebuild only `simulation/generated/`.
 - `make gen-browser` — rebuild only the browser scenes in `simulation/browser/generated/` (needs MuJoCo; `gen-models` does not).
 - `make sim-assets` — download the scan of the office for the browser simulation and write its splat (not in git).
-- `make sim-nav` — build nav-rs to WebAssembly for the browser simulation (cargo fetches nav-rs, which is public).
+- `make sim-nav` — build nav-rs to WebAssembly for the browser simulation (cargo fetches nav-rs from crates.io).
 - `make check-model` — load those models in MuJoCo and compare mass, balance and URDF against MJCF with the v0 simulation.
 - `make gen-cad` / `make check-cad` — write the CAD files, or read them back and compare them with the sources.
 - `make gen-drawings` — write the workshop drawings in English and Spanish, and the PDF packs for the welder. The site serves them from `hardware/generated/drawings`, so there is no copy.
