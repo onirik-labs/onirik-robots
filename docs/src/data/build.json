@@ -423,7 +423,7 @@
     },
     {
       "label": "Drive wheel: from the face that is bolted on to the side of the tyre",
-      "expect": "12 mm",
+      "expect": "6.5 mm",
       "affects": "The space between the tyre and the wheel bracket"
     },
     {

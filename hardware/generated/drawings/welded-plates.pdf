@@ -19,7 +19,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.276 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
 endobj
 7 0 obj
-<< /Length 6040 >>
+<< /Length 6102 >>
 stream
 2.834646 0 0 -2.834646 0 690.236 cm
 1 j 0 G
@@ -28,14 +28,14 @@ stream
 28.5 24 m 88.5 24 l 88.5 20 l 28.5 20 l h f
 84.5 50 m 88.5 50 l 88.5 24 l 84.5 24 l h f
 28.5 50 m 32.5 50 l 32.5 24 l 28.5 24 l h f
-62.7 134 m 66.7 134 l 66.7 130 l 62.7 130 l h f
-21.7 134 m 25.7 134 l 25.7 130 l 21.7 130 l h f
-62.7 104 m 66.7 104 l 66.7 100 l 62.7 100 l h f
-21.7 104 m 25.7 104 l 25.7 100 l 21.7 100 l h f
-25.7 134 m 62.7 134 l 62.7 130 l 25.7 130 l h f
-25.7 104 m 62.7 104 l 62.7 100 l 25.7 100 l h f
-62.7 130 m 66.7 130 l 66.7 104 l 62.7 104 l h f
-21.7 130 m 25.7 130 l 25.7 104 l 21.7 104 l h f
+61.25 134 m 65.25 134 l 65.25 130 l 61.25 130 l h f
+20.25 134 m 24.25 134 l 24.25 130 l 20.25 130 l h f
+61.25 104 m 65.25 104 l 65.25 100 l 61.25 100 l h f
+20.25 104 m 24.25 104 l 24.25 100 l 20.25 100 l h f
+24.25 134 m 61.25 134 l 61.25 130 l 24.25 130 l h f
+24.25 104 m 61.25 104 l 61.25 100 l 24.25 100 l h f
+61.25 130 m 65.25 130 l 65.25 104 l 61.25 104 l h f
+20.25 130 m 24.25 130 l 24.25 104 l 20.25 104 l h f
 0.5 w [] 0 d
 70 64 m 79 64 l 79 54 l 70 54 l h S
 29 55.5 m 39 55.5 l 39 54 l 29 54 l h S
@@ -43,12 +43,12 @@ stream
 88.5 50.4 m 95.5 50.4 l 95.5 49.9 l 88.5 49.9 l h S
 88.5 23.5 m 89 23.5 l 89 20 l 88.5 20 l h S
 88.5 24 m 93.5 24 l 93.5 23.5 l 88.5 23.5 l h S
-62.7 144 m 66.7 144 l 66.7 134 l 62.7 134 l h S
-21.7 144 m 25.7 144 l 25.7 134 l 21.7 134 l h S
-40.45 133.9 m 47.95 133.9 l 47.95 130.4 l 40.45 130.4 l h S
-40.45 130.4 m 47.95 130.4 l 47.95 129.9 l 40.45 129.9 l h S
-38.2 103.5 m 50.2 103.5 l 50.2 100 l 38.2 100 l h S
-38.2 104 m 50.2 104 l 50.2 103.5 l 38.2 103.5 l h S
+61.25 144 m 65.25 144 l 65.25 134 l 61.25 134 l h S
+20.25 144 m 24.25 144 l 24.25 134 l 20.25 134 l h S
+39 133.9 m 46.5 133.9 l 46.5 130.4 l 39 130.4 l h S
+39 130.4 m 46.5 130.4 l 46.5 129.9 l 39 129.9 l h S
+36.75 103.5 m 48.75 103.5 l 48.75 100 l 36.75 100 l h S
+36.75 104 m 48.75 104 l 48.75 103.5 l 36.75 103.5 l h S
 6 162 m 204 162 l S
 6 6 m 204 6 l 204 184 l 6 184 l h S
 0.18 w [] 0 d
@@ -76,35 +76,35 @@ stream
 96.5 20 m 117.5 20 l S
 116.5 68 m 116.5 20 l S
 34 54.3 m 43 63 l 44 63 l S
-62.7 134 m 66.7 134 l 66.7 130 l 62.7 130 l h S
-21.7 134 m 25.7 134 l 25.7 130 l 21.7 130 l h S
-62.7 104 m 66.7 104 l 66.7 100 l 62.7 100 l h S
-21.7 104 m 25.7 104 l 25.7 100 l 21.7 100 l h S
-25.7 134 m 62.7 134 l 62.7 130 l 25.7 130 l h S
-25.7 104 m 62.7 104 l 62.7 100 l 25.7 100 l h S
-62.7 130 m 66.7 130 l 66.7 104 l 62.7 104 l h S
-21.7 130 m 25.7 130 l 25.7 104 l 21.7 104 l h S
-17.7 148 m 70.7 148 l S
-21.7 99 m 21.7 92 l S
-38.2 99 m 38.2 92 l S
-21.7 93 m 38.2 93 l S
-38.2 99 m 38.2 92 l S
-50.2 99 m 50.2 92 l S
-38.2 93 m 50.2 93 l S
-21.7 149 m 21.7 156 l S
-40.45 149 m 40.45 156 l S
-21.7 155 m 40.45 155 l S
-40.45 149 m 40.45 156 l S
-47.95 149 m 47.95 156 l S
-40.45 155 m 47.95 155 l S
+61.25 134 m 65.25 134 l 65.25 130 l 61.25 130 l h S
+20.25 134 m 24.25 134 l 24.25 130 l 20.25 130 l h S
+61.25 104 m 65.25 104 l 65.25 100 l 61.25 100 l h S
+20.25 104 m 24.25 104 l 24.25 100 l 20.25 100 l h S
+24.25 134 m 61.25 134 l 61.25 130 l 24.25 130 l h S
+24.25 104 m 61.25 104 l 61.25 100 l 24.25 100 l h S
+61.25 130 m 65.25 130 l 65.25 104 l 61.25 104 l h S
+20.25 130 m 24.25 130 l 24.25 104 l 20.25 104 l h S
+16.25 148 m 69.25 148 l S
+20.25 99 m 20.25 92 l S
+36.75 99 m 36.75 92 l S
+20.25 93 m 36.75 93 l S
+36.75 99 m 36.75 92 l S
+48.75 99 m 48.75 92 l S
+36.75 93 m 48.75 93 l S
+20.25 149 m 20.25 156 l S
+39 149 m 39 156 l S
+20.25 155 m 39 155 l S
+39 149 m 39 156 l S
+46.5 149 m 46.5 156 l S
+39 155 m 46.5 155 l S
 6 173 m 204 173 l S
 49.296 173 m 49.296 184 l S
 87.888 173 m 87.888 184 l S
 123.12 173 m 123.12 184 l S
 170.448 173 m 170.448 184 l S
 0.27 w [2 1.2] 0 d
-67.9 148 m 73.4 148 l 73.4 130 l 67.9 130 l h S
-15 148 m 20.5 148 l 20.5 130 l 15 130 l h S
+65.9 148 m 70.5 148 l 70.5 130 l 65.9 130 l h S
+15 148 m 19.6 148 l 19.6 130 l 15 130 l h S
 83.5 59 m 83.5 63.971 79.471 68 74.5 68 c 69.529 68 65.5 63.971 65.5 59 c 65.5 54.029 69.529 50 74.5 50 c 79.471 50 83.5 54.029 83.5 59 c h S
 0.18 w [4 0.8 0.8 0.8] 0 d
 69.5 59 m 79.5 59 l S
@@ -124,14 +124,14 @@ stream
 116.5 68 m 116.9 65.6 l 116.1 65.6 l h f
 116.5 20 m 116.1 22.4 l 116.9 22.4 l h f
 34 54.3 m 35.548 56.177 l 36.073 55.573 l h f
-21.7 93 m 24.1 93.4 l 24.1 92.6 l h f
-38.2 93 m 35.8 92.6 l 35.8 93.4 l h f
-38.2 93 m 40.6 93.4 l 40.6 92.6 l h f
-50.2 93 m 47.8 92.6 l 47.8 93.4 l h f
-21.7 155 m 24.1 155.4 l 24.1 154.6 l h f
-40.45 155 m 38.05 154.6 l 38.05 155.4 l h f
-40.45 155 m 42.85 155.4 l 42.85 154.6 l h f
-47.95 155 m 45.55 154.6 l 45.55 155.4 l h f
+20.25 93 m 22.65 93.4 l 22.65 92.6 l h f
+36.75 93 m 34.35 92.6 l 34.35 93.4 l h f
+36.75 93 m 39.15 93.4 l 39.15 92.6 l h f
+48.75 93 m 46.35 92.6 l 46.35 93.4 l h f
+20.25 155 m 22.65 155.4 l 22.65 154.6 l h f
+39 155 m 36.6 154.6 l 36.6 155.4 l h f
+39 155 m 41.4 155.4 l 41.4 154.6 l h f
+46.5 155 m 44.1 154.6 l 44.1 155.4 l h f
 0 g
 BT
 /F2 3.6 Tf 1 0 0 -1 11 14.6 Tm (Seen from the right side, the front is on the right) Tj
@@ -143,20 +143,20 @@ BT
 /F1 3.6 Tf 0 -1 -1 0 115.5 47.002 Tm (480) Tj
 /F1 3.6 Tf 1 0 0 -1 45 64.26 Tm (Swivel axis) Tj
 /F2 3.6 Tf 1 0 0 -1 11 87.6 Tm (Seen from the front. This view belongs on the right of the one above) Tj
-/F1 3.6 Tf 1 0 0 -1 26.948 92 Tm (165) Tj
-/F1 3.6 Tf 1 0 0 -1 41.198 92 Tm (120) Tj
-/F1 3.6 Tf 1 0 0 -1 26.571 154 Tm (187.5) Tj
-/F1 3.6 Tf 1 0 0 -1 42.198 154 Tm (75) Tj
-/F1 3.6 Tf 1 0 0 -1 81.4 94.6 Tm (Lidar shelf: bent, its upright flat on the front bottom) Tj
-/F1 3.6 Tf 1 0 0 -1 81.4 99.6 Tm (tube, its top level with the floor plate; 70 out in front.) Tj
-/F1 3.6 Tf 1 0 0 -1 81.4 105.4 Tm (Camera shelf: in a notch of the top front tube.) Tj
-/F1 3.6 Tf 1 0 0 -1 81.4 111.2 Tm (Earth stud, M6: inside the rear right post, 60 above the) Tj
-/F1 3.6 Tf 1 0 0 -1 81.4 116.2 Tm (floor plate. No paint.) Tj
-/F1 3.6 Tf 1 0 0 -1 81.4 122 Tm (Wheel brackets: 90 wide, under the bottom side tubes, web) Tj
-/F1 3.6 Tf 1 0 0 -1 81.4 127 Tm (flush outside.) Tj
-/F1 3.6 Tf 1 0 0 -1 81.4 132.8 Tm (Caster pads, rubber, not welded: centre 55 from the rear,) Tj
-/F1 3.6 Tf 1 0 0 -1 81.4 137.8 Tm (70 from the side.) Tj
-/F1 3.6 Tf 1 0 0 -1 81.4 143.6 Tm (Not set yet: welds, caster bolts.) Tj
+/F1 3.6 Tf 1 0 0 -1 25.498 92 Tm (165) Tj
+/F1 3.6 Tf 1 0 0 -1 39.748 92 Tm (120) Tj
+/F1 3.6 Tf 1 0 0 -1 25.121 154 Tm (187.5) Tj
+/F1 3.6 Tf 1 0 0 -1 40.748 154 Tm (75) Tj
+/F1 3.6 Tf 1 0 0 -1 78.5 94.6 Tm (Lidar shelf: bent, its upright flat on the front bottom) Tj
+/F1 3.6 Tf 1 0 0 -1 78.5 99.6 Tm (tube, its top level with the floor plate; 70 out in front.) Tj
+/F1 3.6 Tf 1 0 0 -1 78.5 105.4 Tm (Camera shelf: in a notch of the top front tube.) Tj
+/F1 3.6 Tf 1 0 0 -1 78.5 111.2 Tm (Earth stud, M6: inside the rear right post, 60 above the) Tj
+/F1 3.6 Tf 1 0 0 -1 78.5 116.2 Tm (floor plate. No paint.) Tj
+/F1 3.6 Tf 1 0 0 -1 78.5 122 Tm (Wheel brackets: 90 wide, under the bottom side tubes, web) Tj
+/F1 3.6 Tf 1 0 0 -1 78.5 127 Tm (flush outside.) Tj
+/F1 3.6 Tf 1 0 0 -1 78.5 132.8 Tm (Caster pads, rubber, not welded: centre 55 from the rear, 70) Tj
+/F1 3.6 Tf 1 0 0 -1 78.5 137.8 Tm (from the side.) Tj
+/F1 3.6 Tf 1 0 0 -1 78.5 143.6 Tm (Not set yet: welds, caster bolts.) Tj
 /F2 6 Tf 1 0 0 -1 11 169.6 Tm (Frame: where the plates are welded) Tj
 /F1 3.6 Tf 1 0 0 -1 153.795 169.2 Tm (All dimensions in millimetres) Tj
 /F1 3 Tf 1 0 0 -1 8.5 177.2 Tm (Robot) Tj
@@ -185,5 +185,5 @@ xref
 trailer
 << /Size 8 /Root 1 0 R /Info 5 0 R >>
 startxref
-6866
+6928
 %%EOF

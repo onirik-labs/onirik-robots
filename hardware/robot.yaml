@@ -61,13 +61,13 @@ drive:
   status: estimate
   type: differential
   axle_x_m: 0.160             # owner: 140 from the front end of the frame (half length 300), the same as the cable hole
-  wheel_gap_m: 0.012          # side of the frame to the inner face of the wheel; the K6 design, the brackets may leave about 6
+  wheel_gap_m: 0.0065         # side of the frame to the inner face of the wheel (K6 had 12); worked out, see wheel/width_m
   torque_limit_nm: 8.0        # per wheel, set in the motor driver
   wheel:
     status: listing
     model: ODrive BotWheel
     diameter_m: 0.180         # owner, measured 2026-12-14 (the listing said 0.171); the axle is still below the slot, see /drive/wheel_bracket
-    width_m: 0.055
+    width_m: 0.046            # worked out: owner, 2026-12-26, 555 over the outsides of the two wheels; the robot's turns put their middles 510 apart (K6 had 55)
     mass: { status: listing, kg: 2.2 }        # each: https://shop.odriverobotics.com/products/botwheels; owner: very likely 2.2, not weighed
     bolt_circle_m: 0.036      # four M6 threads in the mounting face, at 45 degrees
     bom: [drive]

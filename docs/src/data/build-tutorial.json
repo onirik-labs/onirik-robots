@@ -1224,7 +1224,7 @@
           ]
         },
         {
-          "text": "The tyre turns free of the bracket. The design has 12 mm between them; the bracket may leave less.",
+          "text": "The tyre turns free of the bracket. The design has 6.5 mm between them; the bracket may leave less.",
           "from": [
             "design"
           ]
@@ -1393,7 +1393,7 @@
         },
         {
           "name": "Frame side to the tyre",
-          "value": "Not measured. The design takes 12 mm, an estimate"
+          "value": "Not measured. The design takes 6.5 mm, an estimate"
         },
         {
           "name": "Swivel axis, from the middle",

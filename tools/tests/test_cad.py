@@ -338,7 +338,7 @@ def test_the_glb_is_in_metres_with_y_up(made, robot):
     low, high = parts["/robot/sensors/camera"].min(0), parts["/robot/sensors/camera"].max(0)
     assert high[0] == pytest.approx(0.37184, abs=1e-6)  # robot x, forward
     assert high[1] == pytest.approx(0.5345, abs=1e-6)  # robot z, up
-    assert parts["/robot/drive/wheel_left"][:, 2].max() == pytest.approx(-0.237, abs=1e-6)  # left is -z
+    assert parts["/robot/drive/wheel_left"][:, 2].max() == pytest.approx(-0.2315, abs=1e-6)  # left is -z
     assert low[2] == pytest.approx(-high[2])
 
 

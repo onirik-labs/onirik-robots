@@ -22,7 +22,7 @@ The first open-source line of robots from Onirik Labs, made for AI agents to see
 [Roadmap](https://oniriklabs.ai/robot/roadmap/) ·
 [Contribute](CONTRIBUTING.md)
 
-<img src="docs/readme/drawing.webp" alt="Line drawing of Onirik V0 with its parts named: AI camera, lidar, power station and two driven wheels. It is 705 x 584 x 535 mm." width="620">
+<img src="docs/readme/drawing.webp" alt="Line drawing of Onirik V0 with its parts named: AI camera, lidar, power station and two driven wheels. It is 705 x 555 x 535 mm." width="620">
 
 </div>
 
@@ -46,7 +46,7 @@ Onirik V0 is a robot base for indoor floors: a welded frame, two driven wheels, 
 <!-- SPECS_TABLE_START -->
 | | |
 |---|---|
-| Size | 705 × 584 × 535 mm, length × width × height (estimate) |
+| Size | 705 × 555 × 535 mm, length × width × height (estimate) |
 | Mass | 35.2 kg (estimate) |
 | Drive | Differential drive, two hub motors, 180 mm wheels |
 | Battery | Anker SOLIX C300, 288 Wh |

@@ -76,10 +76,10 @@
       <geom name="camera" type="box" size="0.03367 0.07239 0.02125" pos="0.33817 0 0.51325" mass="0.674" />
       <site name="lidar" pos="0.335 0 0.2158" />
       <site name="camera" pos="0.37184 0 0.51325" />
-      <body name="wheel_left" pos="0.16 0.2645 0.09">
+      <body name="wheel_left" pos="0.16 0.2545 0.09">
         <joint name="wheel_left_joint" type="hinge" axis="0 1 0" damping="0.01" frictionloss="0.15" />
-        <geom class="seen" name="wheel_left" type="cylinder" size="0.09 0.0275" pos="0 0 0" euler="90 0 0" mass="2.2" />
-        <geom class="tread" name="wheel_left_tread" size="0.09 0.09 0.0275" pos="0 0 0" euler="90 0 0" friction="0.9 0.005 0.0001" />
+        <geom class="seen" name="wheel_left" type="cylinder" size="0.09 0.023" pos="0 0 0" euler="90 0 0" mass="2.2" />
+        <geom class="tread" name="wheel_left_tread" size="0.09 0.09 0.023" pos="0 0 0" euler="90 0 0" friction="0.9 0.005 0.0001" />
       </body>
       <body name="caster_swivel_left" pos="-0.245 0.155 0.125">
         <joint name="caster_swivel_left_joint" type="hinge" axis="0 0 1" damping="0.05" frictionloss="0" />
@@ -90,10 +90,10 @@
           <geom class="tread" name="caster_wheel_left_tread" size="0.05 0.05 0.016" pos="0 0 0" euler="90 0 0" friction="0.6 0.005 0.0001" />
         </body>
       </body>
-      <body name="wheel_right" pos="0.16 -0.2645 0.09">
+      <body name="wheel_right" pos="0.16 -0.2545 0.09">
         <joint name="wheel_right_joint" type="hinge" axis="0 1 0" damping="0.01" frictionloss="0.15" />
-        <geom class="seen" name="wheel_right" type="cylinder" size="0.09 0.0275" pos="0 0 0" euler="90 0 0" mass="2.2" />
-        <geom class="tread" name="wheel_right_tread" size="0.09 0.09 0.0275" pos="0 0 0" euler="90 0 0" friction="0.9 0.005 0.0001" />
+        <geom class="seen" name="wheel_right" type="cylinder" size="0.09 0.023" pos="0 0 0" euler="90 0 0" mass="2.2" />
+        <geom class="tread" name="wheel_right_tread" size="0.09 0.09 0.023" pos="0 0 0" euler="90 0 0" friction="0.9 0.005 0.0001" />
       </body>
       <body name="caster_swivel_right" pos="-0.245 -0.155 0.125">
         <joint name="caster_swivel_right_joint" type="hinge" axis="0 0 1" damping="0.05" frictionloss="0" />
