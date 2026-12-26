@@ -13,8 +13,8 @@ lidar; this crate owns the map and the navigation.
 - **Paths:** nav-rs's `SpinAStar`, which searches headings too. The base is long, and a whole turn needs 1.2 m; this finds a way
   with part turns where that does not fit. It never drives backwards.
 - **Goals:** a clicked place, with any heading (NaN), or nav-rs's `Explorer`: the edge of the seen floor that shows the most for the
-  time it takes, one after the other. A goal is dropped as soon as its edge has been seen from afar.
-- **Floor to explore** is as wide as the base (`wide_floor`). The lidar sees through the slits between the pallets of a rack, and
+  time it takes, one after the other. A goal is dropped as soon as its edge has been seen from afar (`Frontiers::drop_seen`).
+- **Floor to explore** is as wide as the base (`wide_floor`, with nav-rs's `Known::without_gaps`). The lidar sees through the slits between the pallets of a rack, and
   without this rule Explore drives to and fro before them.
 - **Footprint:** v0 as built (rev K6.1) round its drive axle: 466 mm behind, 212 mm ahead (the
   camera), ±292 mm (the tyres), plus nav-rs's 35 mm padding. Typed in `src/lib.rs`: change it with the robot.
@@ -39,9 +39,7 @@ rustup target add wasm32-unknown-unknown     # once
 make sim-nav                                  # builds and copies to simulation/browser/onirik_nav.wasm (~270 kB)
 ```
 
-nav-rs is pinned in `Cargo.toml` by commit: its main of 2026-12-25 (81663a3), as `SpinAStar`, `LegFollower` and `Explorer` are in no
-release yet. Pin the release once there is one. cargo fetches it through the git CLI
-(`.cargo/config.toml`); that was needed while the repo was private and is harmless now that it is public.
+nav-rs comes from [crates.io](https://crates.io/crates/nav-rs), pinned in `Cargo.toml` to one release (0.3.0).
 
 ## Test
 
