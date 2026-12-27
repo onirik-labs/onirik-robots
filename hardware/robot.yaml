@@ -180,7 +180,7 @@ components:
     system: power
     status: listing
     size_m: [0.164, 0.161, 0.240]
-    mount: { parent: floor_plate, xyz_m: [0.150, 0, 0.003], rpy_deg: [0, 0, 0] }    # over the drive axle, on a 3 mm pad
+    mount: { parent: floor_plate, xyz_m: [-0.210, 0.072, 0.003], rpy_deg: [0, 0, 0] }    # at the back, on a 3 mm pad (owner, 2026-12-27); the place is read from a picture, to about 20 mm
     mass: { status: estimate, kg: 4.13 }
     bom: [battery, strap]
   power_supply:
@@ -196,7 +196,7 @@ components:
     system: power
     status: estimate
     size_m: [0.160, 0.100, 0.040]
-    mount: { parent: floor_plate, xyz_m: [-0.120, 0.160, 0], rpy_deg: [0, 0, 0] }
+    mount: { parent: floor_plate, xyz_m: [0.105, 0.055, 0], rpy_deg: [0, 0, 0] }    # not measured: in the room in front, since the battery is at the back
     mass: { status: estimate, kg: 0.8 }
     bom: [ac_adapters, mains]
   controls:
@@ -212,7 +212,7 @@ components:
     system: compute
     status: datasheet
     size_m: [0.103, 0.0905, 0.03477]          # NVIDIA datasheet of the developer kit, 103 x 90.5 x 34.77
-    mount: { parent: floor_plate, xyz_m: [-0.085, 0.060, 0.002], rpy_deg: [0, 0, 0] }
+    mount: { parent: floor_plate, xyz_m: [-0.035, 0.060, 0.002], rpy_deg: [0, 0, 0] }    # not measured; the battery needs 32 mm in front of it to come out from under the rear top tube
     mass: { status: estimate, kg: 0.66 }      # not published
     bom: [jetson]
   network_switch:
@@ -220,7 +220,7 @@ components:
     system: compute
     status: datasheet
     size_m: [0.0998, 0.098, 0.025]            # https://static.tp-link.com/upload/product-overview/2026/202606/20260612/TL-SG1005P(UN)6.0_datasheet.pdf
-    mount: { parent: floor_plate, xyz_m: [-0.195, 0.060, 0], rpy_deg: [0, 0, 0] }
+    mount: { parent: floor_plate, xyz_m: [0.205, -0.055, 0], rpy_deg: [0, 0, 0] }    # not measured: in the room in front, since the battery is at the back
     mass: { status: estimate, kg: 0.66 }      # not published
     bom: [network_switch, patch]
   motor_driver_left:

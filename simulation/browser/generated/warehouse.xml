@@ -2643,12 +2643,12 @@
       <geom name="camera_shelf" size="0.025 0.06 0.0025" pos="0.325 0 0.4425" type="box" rgba="0.521569 0.498039 0.458824 1" mass="0.2355"/>
       <geom name="camera_bracket_printed" size="0.0265 0.055 0.0435" pos="0.325 0 0.4885" type="box" rgba="0.741176 0.482353 0.219608 0.35" mass="0.1293"/>
       <geom name="lidar_plate_printed" size="0.03225 0.035 0.0025" pos="0.335 0 0.1835" type="box" rgba="0.741176 0.482353 0.219608 1" mass="0.0286703"/>
-      <geom name="battery" size="0.082 0.0805 0.12" pos="0.15 0 0.304" type="box" rgba="0.203922 0.47451 0.352941 1" mass="4.13"/>
+      <geom name="battery" size="0.082 0.0805 0.12" pos="-0.21 0.072 0.304" type="box" rgba="0.203922 0.47451 0.352941 1" mass="4.13"/>
       <geom name="power_supply" size="0.1075 0.0575 0.015" pos="-0.15 -0.07 0.196" type="box" rgba="0.203922 0.47451 0.352941 1" mass="0.9"/>
-      <geom name="ac_adapters" size="0.08 0.05 0.02" pos="-0.12 0.16 0.201" type="box" rgba="0.203922 0.47451 0.352941 1" mass="0.8"/>
+      <geom name="ac_adapters" size="0.08 0.05 0.02" pos="0.105 0.055 0.201" type="box" rgba="0.203922 0.47451 0.352941 1" mass="0.8"/>
       <geom name="controls" size="0.075 0.025 0.04" pos="-0.175 -0.165 0.221" type="box" rgba="0.203922 0.47451 0.352941 1" mass="0.8"/>
-      <geom name="computer" size="0.0515 0.04525 0.017385" pos="-0.085 0.06 0.200385" type="box" rgba="0.419608 0.356863 0.690196 1" mass="0.66"/>
-      <geom name="network_switch" size="0.0499 0.049 0.0125" pos="-0.195 0.06 0.1935" type="box" rgba="0.419608 0.356863 0.690196 1" mass="0.66"/>
+      <geom name="computer" size="0.0515 0.04525 0.017385" pos="-0.035 0.06 0.200385" type="box" rgba="0.419608 0.356863 0.690196 1" mass="0.66"/>
+      <geom name="network_switch" size="0.0499 0.049 0.0125" pos="0.205 -0.055 0.1935" type="box" rgba="0.419608 0.356863 0.690196 1" mass="0.66"/>
       <geom name="motor_driver_left" size="0.035 0.028 0.019" pos="0.015 0.15 0.2" type="box" rgba="0.352941 0.423529 0.54902 1" mass="0.44"/>
       <geom name="motor_driver_right" size="0.035 0.028 0.019" pos="0.015 -0.15 0.2" type="box" rgba="0.352941 0.423529 0.54902 1" mass="0.44"/>
       <geom name="wiring" class="mass" size="0.01 0.01 0.004" pos="0 0 0.185" type="box" mass="1.3"/>

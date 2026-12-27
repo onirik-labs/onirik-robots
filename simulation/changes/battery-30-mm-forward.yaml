@@ -1,0 +1,6 @@
+# An example for make pack. Try it with: make pack CHANGE=simulation/changes/battery-30-mm-forward.yaml
+title: Move the battery 30 mm forward
+reason: The battery stands at the back. Farther forward, more weight is on the drive wheels, and the robot tips forward earlier when it brakes.
+robot:
+  set:
+    /components/battery/mount/xyz_m/0: -0.180

@@ -40,8 +40,8 @@ def test_set_changes_one_value_and_keeps_every_comment(tmp_path):
     changed(tmp_path, robot={"set": {BATTERY: 0.1}})
     old, new = ((root / "hardware/robot.yaml").read_text().splitlines() for root in (ROOT, tmp_path / "copy"))
     (before, after), = [(a, b) for a, b in zip(old, new, strict=True) if a != b]
-    assert (before.replace("[0.150, 0, 0.003]", "[0.1, 0, 0.003]"), "# over the drive axle" in after) == (after, True)
-    assert change.differences(ROOT, tmp_path / "copy") == [("/components/battery/mount/xyz_m", [0.15, 0, 0.003], [0.1, 0, 0.003])]
+    assert (before.replace("[-0.210, 0.072, 0.003]", "[0.1, 0.072, 0.003]"), "# at the back" in after) == (after, True)
+    assert change.differences(ROOT, tmp_path / "copy") == [("/components/battery/mount/xyz_m", [-0.21, 0.072, 0.003], [0.1, 0.072, 0.003])]
 
 
 def test_add_a_battery_with_its_row(tmp_path):

@@ -15,7 +15,9 @@ START_M = 0.002  # it starts this far above the floor
 
 BASE_KG = 35.235  # K5 34.488; K6 34.497; K6.1 35.2062; with the printed lidar plate (64.5 x 70 x 5 mm of PETG at 1270 kg/m3, 0.0287 kg) predicted 35.2349
 MODULE_KG = {}  # module to the mass that it adds, worked out by hand
-DRIVE_SHARE = 0.6487  # K6 0.662; K6.1 0.6481; the lidar plate, 618 mm ahead of the caster contact on a 443 mm wheelbase, predicted 0.6487
+# K6 0.662; K6.1 0.6481; the lidar plate, 618 mm ahead of the caster contact on a 443 mm wheelbase, predicted 0.6487. The battery at the back:
+# 4.13 kg by -360 mm, computer 0.66 by 50, switch 0.66 by 400, adapters 0.8 by 225, over 35.235 kg and 405 mm: predicted 0.6487 - 0.0708
+DRIVE_SHARE = 0.5779
 CENTRE_HEIGHT_MM = 215.29  # K6 229.5; K6.1 215.30; the lidar plate low at 183.5 mm and the lidar 5 mm higher on it: predicted 215.29
 
 

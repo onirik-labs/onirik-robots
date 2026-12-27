@@ -2061,7 +2061,7 @@
       "done": "You reach the connectors; air reaches the fan.",
       "details": [
         {
-          "text": "Fix the computer with Dual Lock tape, and with a strap through two cable-tie bases, on the left side of the battery.",
+          "text": "Fix the computer with Dual Lock tape, and with a strap through two cable-tie bases, in front of the place of the battery. Leave -268 mm free between them: the battery needs it to come out.",
           "from": [
             "design"
           ]
@@ -2094,12 +2094,12 @@
         }
       ],
       "do": [
-        "Switch behind the computer, at the rear."
+        "Switch at the front, on the right."
       ],
       "done": "It sits where the floor plan shows it.",
       "details": [
         {
-          "text": "Put the switch behind the computer, at the rear.",
+          "text": "Put the switch at the front, on the right.",
           "from": [
             "design"
           ]
@@ -2117,7 +2117,7 @@
       "es": {
         "title": "Switch de red",
         "do": [
-          "Switch detrás del ordenador, en la parte trasera."
+          "Switch delante, a la derecha."
         ],
         "done": "Está donde lo muestra el plano del suelo."
       }
@@ -2143,12 +2143,12 @@
         }
       ],
       "do": [
-        "Three adapters along the left side. Nothing plugged in."
+        "Three adapters in front of the computer. Nothing plugged in."
       ],
       "done": "The double adapter fits the battery outlet beside the first plug.",
       "details": [
         {
-          "text": "Put the three adapters along the left side. Do not plug them in yet.",
+          "text": "Put the three adapters in front of the computer. Do not plug them in yet.",
           "from": [
             "design"
           ]
@@ -2172,7 +2172,7 @@
       "es": {
         "title": "Adaptadores de corriente",
         "do": [
-          "Tres adaptadores a lo largo del lado izquierdo. Nada enchufado."
+          "Tres adaptadores delante del ordenador. Nada enchufado."
         ],
         "done": "El adaptador doble cabe en la toma de la batería junto al primer enchufe."
       }
@@ -2265,7 +2265,7 @@
         }
       ],
       "do": [
-        "Pad on the floor, battery upright over the axle.",
+        "Pad on the floor, battery upright at the back.",
         "Strap it to the two loops."
       ],
       "done": "A push does not move it.",
@@ -2280,7 +2280,7 @@
       ],
       "details": [
         {
-          "text": "Lay the rubber pad on the floor plate. It is about 3 mm thick. Put the battery on it, upright, over the drive axle. It goes in from above, through the open top.",
+          "text": "Lay the rubber pad on the floor plate. It is about 3 mm thick. Put the battery on it, upright, at the back on the left, its outlets to the front. It goes in from above, through the open top, and then back under the rear top tube.",
           "from": [
             "design"
           ]
@@ -2317,7 +2317,7 @@
       "es": {
         "title": "La batería",
         "do": [
-          "Almohadilla en el suelo, batería de pie sobre el eje.",
+          "Almohadilla en el suelo, batería de pie en la parte trasera.",
           "Átala con la correa a las dos anillas."
         ],
         "done": "Un empujón no la mueve.",
