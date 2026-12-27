@@ -173,7 +173,7 @@ def test_check_predicts_the_mass_of_every_configuration(modular, monkeypatch):
 
 
 def test_check_sees_a_battery_at_the_wrong_place(robot):
-    robot.data["components"]["battery"]["mount"]["xyz_m"][0] = 0.165
+    robot.data["components"]["battery"]["mount"]["xyz_m"][0] = -0.195
     assert misses(gen_mjcf.files(robot)) == {"drive share"}
 
 

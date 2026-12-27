@@ -31,7 +31,7 @@ def test_reads_without_build123d():
 def test_totals_match_the_v0_simulation(robot):
     parts = registry.parts(robot)
     assert derived.mass_kg(parts) == pytest.approx(35.235, abs=0.001)  # K6.1 35.206, and the printed lidar plate
-    assert derived.drive_share(parts, registry.bodies(robot)) == pytest.approx(0.6481, abs=0.002)
+    assert derived.drive_share(parts, registry.bodies(robot)) == pytest.approx(0.5779, abs=0.002)
     assert derived.centre_of_mass(parts)[2] == pytest.approx(215.30, abs=0.5)
     assert derived.track_width(parts) == pytest.approx(509)  # K6.1 529, before its wheels were measured
 

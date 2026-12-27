@@ -59,9 +59,9 @@ small_parts:
   stud_minus: { name: Stud -V, bom: wire, at: [340, 165], size: [20, 20, 30] }
   brake_left: { name: "Brake resistor, left", bom: brake, at: [315, 430], size: [50, 20, 16] }
   brake_right: { name: "Brake resistor, right", bom: brake, at: [315, 20], size: [50, 20, 16] }
-  double_adapter: { name: Double socket adapter, bom: mains, at: [100, 375], size: [120, 55, 40] }
-  computer_adapter: { name: AC adapter of the computer, bom: ac_adapters, at: [220, 365], size: [110, 50, 32] }
-  switch_adapter: { name: AC adapter of the switch, bom: ac_adapters, at: [220, 420], size: [110, 50, 32] }
+  double_adapter: { name: Double socket adapter, bom: mains, at: [437, 255], size: [120, 55, 40] }
+  computer_adapter: { name: AC adapter of the computer, bom: ac_adapters, at: [347, 275], size: [50, 110, 32] }
+  switch_adapter: { name: AC adapter of the switch, bom: ac_adapters, at: [432, 309], size: [110, 50, 32] }
   cable_hole_left: { name: "Motor cable hole, left", bom: wire, at: [460, 365], size: [20, 20, 0], round: true }    # owner: 140 from the front, 85 from the side
   cable_hole_right: { name: "Motor cable hole, right", bom: wire, at: [460, 85], size: [20, 20, 0], round: true }
   earth_stud: { name: "Earth stud, on the rear right post", bom: wire, at: [20, 50], size: [6, 20, 6], above: 60 }
@@ -76,7 +76,7 @@ measure:
   - { label: "Drive wheel: depth of the threads, where the cable comes out, length of the cable", expect: "4 threads M6 on a circle of {bolt_circle} mm; the cable needs {motor_lead_spare} mm to spare on a route that is not measured yet", affects: "Length of the clamp screws, and whether the cable needs an extension" }
   - { label: "Printed camera bracket: its size and holes, from the designer's STEP file", expect: "Estimated from pictures: {bracket_size} mm", affects: "The screw holes in the camera shelf, the height of the camera" }
   - { label: "Battery: the mains sockets of your version", expect: "Two sockets: one for the computer, one for the double adapter. The US version can have another number", affects: How the adapters and the 24 V supply get their power }
-  - { label: "Battery: length, width and height", expect: "{battery_size} mm", affects: Its place over the drive axle }
+  - { label: "Battery: length, width and height", expect: "{battery_size} mm", affects: Its place at the back }
   - { label: "24 V supply: the holes in its underside", expect: "4 holes, M4, {supply_screw_max} mm deep", affects: The holes in the floor plate }
   - { label: "USB-CAN adapter, lidar board, network switch and AC adapters: their sizes", expect: The sizes in the floor plan, affects: Their places on the floor plate }
 
@@ -713,7 +713,7 @@ steps:
       - "Computer: Dual Lock tape and a strap."
     done: "You reach the connectors; air reaches the fan."
     details:
-      - { text: "Fix the computer with Dual Lock tape, and with a strap through two cable-tie bases, on the left side of the battery.", from: [design] }
+      - { text: "Fix the computer with Dual Lock tape, and with a strap through two cable-tie bases, in front of the place of the battery. Leave {battery_room} mm free between them: the battery needs it to come out.", from: [design] }
 
   network:
     at: "24"
@@ -728,10 +728,10 @@ steps:
     frames:
       - { view: floor, lit: [network_switch] }
     do:
-      - "Switch behind the computer, at the rear."
+      - "Switch at the front, on the right."
     done: "It sits where the floor plan shows it."
     details:
-      - { text: "Put the switch behind the computer, at the rear.", from: [design] }
+      - { text: "Put the switch at the front, on the right.", from: [design] }
       - { text: "How the network switch is fixed to the floor plate is not decided yet.", from: [design] }
 
   adapters:
@@ -750,10 +750,10 @@ steps:
     frames:
       - { view: floor, lit: [double_adapter, computer_adapter, switch_adapter] }
     do:
-      - "Three adapters along the left side. Nothing plugged in."
+      - "Three adapters in front of the computer. Nothing plugged in."
     done: "The double adapter fits the battery outlet beside the first plug."
     details:
-      - { text: "Put the three adapters along the left side. Do not plug them in yet.", from: [design] }
+      - { text: "Put the three adapters in front of the computer. Do not plug them in yet.", from: [design] }
       - { text: "The double adapter fits in the outlet of the battery beside the walls of the box and the first plug.", from: [design] }
 
   cables:
@@ -796,7 +796,7 @@ steps:
     frames:
       - { view: robot, lit: [battery] }
     do:
-      - "Pad on the floor, battery upright over the axle."
+      - "Pad on the floor, battery upright at the back."
       - "Strap it to the two loops."
     done: "A push does not move it."
     warn:
@@ -804,7 +804,7 @@ steps:
     open:
       - { name: "Battery: confirm the C300 AC datasheet mass and size" }
     details:
-      - { text: "Lay the rubber pad on the floor plate. It is about {battery_raised} mm thick. Put the battery on it, upright, over the drive axle. It goes in from above, through the open top.", from: [design] }
+      - { text: "Lay the rubber pad on the floor plate. It is about {battery_raised} mm thick. Put the battery on it, upright, at the back on the left, its outlets to the front. It goes in from above, through the open top, and then back under the rear top tube.", from: [design] }
       - { text: "Put the strap over it and fix it to the two loops, one on each side. Where the two loops go is not decided yet.", from: [design] }
       - { text: "It does not move when you push it or when you brake the robot by hand. You can reach its button and its outlets.", from: [design] }
       - { text: "Keep the battery switched off and unplugged until the first power test. Go on with the first power test, and do not skip a check.", from: [ours], link: first_power }

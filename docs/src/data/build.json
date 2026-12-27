@@ -285,12 +285,12 @@
       "id": "floor-layout",
       "title": "Floor plate: where things go",
       "parts": [
-        "battery",
+        "network_switch",
         "motor_driver_left",
         "motor_driver_right",
         "computer",
         "power_supply",
-        "network_switch",
+        "battery",
         "controls",
         "ac_adapters"
       ],
@@ -305,9 +305,12 @@
         "post_front_right",
         "post_rear_left",
         "post_rear_right",
-        "battery",
+        "network_switch",
+        "double_adapter",
+        "switch_adapter",
         "fuse_left",
         "fuse_right",
+        "computer_adapter",
         "stud_minus",
         "stud_plus",
         "brake_left",
@@ -315,14 +318,11 @@
         "motor_driver_right",
         "brake_right",
         "fuse",
-        "switch_adapter",
-        "computer_adapter",
         "computer",
         "usb_can",
         "power_supply",
-        "network_switch",
         "terminals",
-        "double_adapter",
+        "battery",
         "earth_stud",
         "cable_hole_left",
         "cable_hole_right"
@@ -459,7 +459,7 @@
     {
       "label": "Battery: length, width and height",
       "expect": "164 x 161 x 240 mm",
-      "affects": "Its place over the drive axle"
+      "affects": "Its place at the back"
     },
     {
       "label": "24 V supply: the holes in its underside",
@@ -495,6 +495,19 @@
   "places": [
     {
       "number": 1,
+      "id": "network_switch",
+      "name": "Network switch",
+      "part": "network_switch",
+      "from_rear_mm": 505,
+      "from_right_mm": 170,
+      "size_mm": [
+        99.8,
+        98,
+        25
+      ]
+    },
+    {
+      "number": 2,
       "id": "cable_hole_left",
       "name": "Motor cable hole, left",
       "part": null,
@@ -507,7 +520,7 @@
       ]
     },
     {
-      "number": 2,
+      "number": 3,
       "id": "cable_hole_right",
       "name": "Motor cable hole, right",
       "part": null,
@@ -520,20 +533,33 @@
       ]
     },
     {
-      "number": 3,
-      "id": "battery",
-      "name": "Battery power station",
-      "part": "battery",
-      "from_rear_mm": 450,
-      "from_right_mm": 225,
+      "number": 4,
+      "id": "double_adapter",
+      "name": "Double socket adapter",
+      "part": null,
+      "from_rear_mm": 437,
+      "from_right_mm": 255,
       "size_mm": [
-        164,
-        161,
-        240
+        120,
+        55,
+        40
       ]
     },
     {
-      "number": 4,
+      "number": 5,
+      "id": "switch_adapter",
+      "name": "AC adapter of the switch",
+      "part": null,
+      "from_rear_mm": 432,
+      "from_right_mm": 309,
+      "size_mm": [
+        110,
+        50,
+        32
+      ]
+    },
+    {
+      "number": 6,
       "id": "fuse_left",
       "name": "Fuse 30 A, left driver",
       "part": null,
@@ -546,7 +572,7 @@
       ]
     },
     {
-      "number": 5,
+      "number": 7,
       "id": "fuse_right",
       "name": "Fuse 30 A, right driver",
       "part": null,
@@ -559,7 +585,20 @@
       ]
     },
     {
-      "number": 6,
+      "number": 8,
+      "id": "computer_adapter",
+      "name": "AC adapter of the computer",
+      "part": null,
+      "from_rear_mm": 347,
+      "from_right_mm": 275,
+      "size_mm": [
+        50,
+        110,
+        32
+      ]
+    },
+    {
+      "number": 9,
       "id": "stud_minus",
       "name": "Stud -V",
       "part": null,
@@ -572,7 +611,7 @@
       ]
     },
     {
-      "number": 7,
+      "number": 10,
       "id": "stud_plus",
       "name": "Stud +24 V",
       "part": null,
@@ -585,7 +624,7 @@
       ]
     },
     {
-      "number": 8,
+      "number": 11,
       "id": "brake_left",
       "name": "Brake resistor, left",
       "part": null,
@@ -598,7 +637,7 @@
       ]
     },
     {
-      "number": 9,
+      "number": 12,
       "id": "motor_driver_left",
       "name": "Motor driver, left",
       "part": "motor_driver_left",
@@ -611,7 +650,7 @@
       ]
     },
     {
-      "number": 10,
+      "number": 13,
       "id": "motor_driver_right",
       "name": "Motor driver, right",
       "part": "motor_driver_right",
@@ -624,7 +663,7 @@
       ]
     },
     {
-      "number": 11,
+      "number": 14,
       "id": "brake_right",
       "name": "Brake resistor, right",
       "part": null,
@@ -637,7 +676,7 @@
       ]
     },
     {
-      "number": 12,
+      "number": 15,
       "id": "fuse",
       "name": "30 A fuse",
       "part": null,
@@ -650,37 +689,11 @@
       ]
     },
     {
-      "number": 13,
-      "id": "switch_adapter",
-      "name": "AC adapter of the switch",
-      "part": null,
-      "from_rear_mm": 220,
-      "from_right_mm": 420,
-      "size_mm": [
-        110,
-        50,
-        32
-      ]
-    },
-    {
-      "number": 14,
-      "id": "computer_adapter",
-      "name": "AC adapter of the computer",
-      "part": null,
-      "from_rear_mm": 220,
-      "from_right_mm": 365,
-      "size_mm": [
-        110,
-        50,
-        32
-      ]
-    },
-    {
-      "number": 15,
+      "number": 16,
       "id": "computer",
       "name": "Computer",
       "part": "computer",
-      "from_rear_mm": 215,
+      "from_rear_mm": 265,
       "from_right_mm": 285,
       "size_mm": [
         103,
@@ -689,7 +702,7 @@
       ]
     },
     {
-      "number": 16,
+      "number": 17,
       "id": "usb_can",
       "name": "USB-CAN adapter",
       "part": null,
@@ -702,7 +715,7 @@
       ]
     },
     {
-      "number": 17,
+      "number": 18,
       "id": "power_supply",
       "name": "24 V power supply",
       "part": "power_supply",
@@ -712,19 +725,6 @@
         215,
         115,
         30
-      ]
-    },
-    {
-      "number": 18,
-      "id": "network_switch",
-      "name": "Network switch",
-      "part": "network_switch",
-      "from_rear_mm": 105,
-      "from_right_mm": 285,
-      "size_mm": [
-        99.8,
-        98,
-        25
       ]
     },
     {
@@ -742,15 +742,15 @@
     },
     {
       "number": 20,
-      "id": "double_adapter",
-      "name": "Double socket adapter",
-      "part": null,
-      "from_rear_mm": 100,
-      "from_right_mm": 375,
+      "id": "battery",
+      "name": "Battery power station",
+      "part": "battery",
+      "from_rear_mm": 90,
+      "from_right_mm": 297,
       "size_mm": [
-        120,
-        55,
-        40
+        164,
+        161,
+        240
       ]
     },
     {
@@ -1473,18 +1473,18 @@
     "RGB-D camera": "Cámara RGB-D",
     "Motor cable hole, left": "Agujero del cable del motor, izquierdo",
     "Motor cable hole, right": "Agujero del cable del motor, derecho",
+    "Double socket adapter": "Ladrón de dos tomas",
+    "AC adapter of the switch": "Adaptador de corriente del switch",
     "Fuse 30 A, left driver": "Fusible de 30 A, controlador izquierdo",
     "Fuse 30 A, right driver": "Fusible de 30 A, controlador derecho",
+    "AC adapter of the computer": "Adaptador de corriente del ordenador",
     "Stud -V": "Borne de tornillo -V",
     "Stud +24 V": "Borne de tornillo +24 V",
     "Brake resistor, left": "Resistencia de frenado, izquierda",
     "Brake resistor, right": "Resistencia de frenado, derecha",
     "30 A fuse": "Fusible de 30 A",
-    "AC adapter of the switch": "Adaptador de corriente del switch",
-    "AC adapter of the computer": "Adaptador de corriente del ordenador",
     "USB-CAN adapter": "Adaptador USB-CAN",
     "Terminal blocks": "Bornas de conexión",
-    "Double socket adapter": "Ladrón de dos tomas",
     "Earth stud, on the rear right post": "Espárrago de tierra (montante trasero)",
     "3D view": "Vista 3D",
     "All sheets for the welder": "Todos los planos para el soldador",

@@ -17,13 +17,14 @@ import sys
 import tempfile
 from pathlib import Path
 
+import numpy as np
 from build123d import Location, export_step, export_stl
 
 from oniri_gen import cad, config, glb
 from oniri_gen import robot as robot_yaml
 
 NUMBER = re.compile(r"-?\d+\.\d*(?:E[+-]?\d+)?")
-NOISE = 1e-6  # how far the numbers in a STEP file may be apart because another machine wrote it
+NOISE = 1e-6  # how far the numbers in a file may be apart because another machine wrote it: millimetres in STEP, metres in glTF
 OCCURRENCE = re.compile(r"(NEXT_ASSEMBLY_USAGE_OCCURRENCE\()'\d+'([^;]*;)")
 
 
@@ -54,7 +55,7 @@ def generate(robot, out=cad.OUT):
             if not known or tree.items() - known.items() or (reshaped if name.startswith("parts/") else moved) & set(chosen):
                 fresh = Path(scratch) / Path(name).name
                 write[name](fresh)
-                if not known or _content(fresh) != _content(out / name):
+                if not known or not _same_model(fresh, out / name):
                     (out / name).parent.mkdir(parents=True, exist_ok=True)
                     (out / name).write_bytes(fresh.read_bytes())
                     changed.append(name)
@@ -106,20 +107,45 @@ def _same_step(a, b):
     )
 
 
+def _same_model(a, b):
+    """Do two files show the same model? Another processor writes other noise in the numbers, and cuts a flat face into other triangles
+    with the same corners."""
+    if a.suffix == ".step":
+        return _content(a) == _content(b)
+    if a.suffix == ".stl":
+        return _same_corners(_corners(a), _corners(b))
+    a, b = glb.read(a), glb.read(b)
+    return a.keys() == b.keys() and all(a[k][1:] == b[k][1:] and _same_corners(a[k].points, b[k].points) for k in a)
+
+
+def _corners(stl):
+    triangles = np.frombuffer(stl.read_bytes()[84:], [("normal", "<f4", 3), ("corners", "<f4", (3, 3)), ("attributes", "<u2")])
+    return triangles["corners"].reshape(-1, 3) / 1000
+
+
+def _same_corners(a, b):
+    """Has every corner of each a corner of the other, within NOISE? In metres."""
+    a, b = np.unique(a, axis=0), np.unique(b, axis=0)
+    near = np.array([(abs(b - corner) <= NOISE).all(1) for corner in a])
+    return bool(near.any(1).all() and near.any(0).all())
+
+
 def _content(file):
-    """The bytes of a file; for STEP a hash that ignores the order of its entities, which changes from run to run when the
-    parts have colours."""
-    if file.suffix != ".step":
-        return file.read_bytes()
+    """Of a STEP file: a hash that ignores the order of its entities, which changes from run to run when the
+    parts have colours, and rounds the numbers."""
     text = OCCURRENCE.sub(r"\1''\2", file.read_text())
     head, data = text.split("DATA;", 1)
-    entities = {m[1]: re.sub(r"\s+", "", m[2]) for m in re.finditer(r"#(\d+)\s*=\s*(.*?);\s*\n", data, re.S)}
+    entities = {m[1]: NUMBER.sub(_rounded, re.sub(r"\s+", "", m[2])) for m in re.finditer(r"#(\d+)\s*=\s*(.*?);\s*\n", data, re.S)}
 
     @functools.cache
     def expand(number):
         return hashlib.sha256(re.sub(r"#(\d+)", lambda m: expand(m[1]), entities[number]).encode()).hexdigest()
 
     return head, sorted(map(expand, entities))
+
+
+def _rounded(number):
+    return f"{round(float(number[0]), 6) + 0.0:.6f}"  # + 0.0: no minus zero
 
 
 def main():

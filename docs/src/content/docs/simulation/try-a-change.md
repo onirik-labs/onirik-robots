@@ -17,11 +17,11 @@ The page is a **build pack**. It stays on your computer and is not part of this 
 Make a file in `simulation/changes/`. This one moves the battery:
 
 ```yaml
-title: Move the battery 50 mm to the back
-reason: Farther back, more weight is on the casters, and the robot tips forward later when it brakes.
+title: Move the battery 30 mm forward
+reason: Farther forward, more weight is on the drive wheels, and the robot tips forward earlier when it brakes.
 robot:
   set:
-    /components/battery/mount/xyz_m/0: 0.100
+    /components/battery/mount/xyz_m/0: -0.180
 ```
 
 `robot` changes values of `hardware/robot.yaml`. A value has an address, with a `/` for each level. The last part can be a place in a list: here `0` is the first number of `xyz_m`, the distance forward. Lengths are in metres.
@@ -38,7 +38,7 @@ robot:
       system: power
       status: estimate
       size_m: [0.08, 0.10, 0.10]
-      mount: { parent: floor_plate, xyz_m: [0.015, 0, 0], rpy_deg: [0, 0, 0] }
+      mount: { parent: floor_plate, xyz_m: [0.240, 0.055, 0], rpy_deg: [0, 0, 0] }
       mass: { status: estimate, kg: 3.0 }
       bom: [battery_2]
 bom:
@@ -53,7 +53,7 @@ To take something out, name it: `remove: [/components/wiring/note]` for the robo
 ## 2. Look at the result
 
 ```sh
-make pack CHANGE=simulation/changes/battery-50-mm-back.yaml
+make pack CHANGE=simulation/changes/battery-30-mm-forward.yaml
 ```
 
 The quick checks come first. They say in a second if a value has a wrong address, if two parts are in the same place, what the robot weighs, and if it falls over. Then the simulation runs for both robots.
@@ -61,7 +61,7 @@ The quick checks come first. They say in a second if a value has a wrong address
 `FAST=1` leaves out the pictures and the films:
 
 ```sh
-make pack FAST=1 CHANGE=simulation/changes/battery-50-mm-back.yaml
+make pack FAST=1 CHANGE=simulation/changes/battery-30-mm-forward.yaml
 ```
 
 At the end you get the place of the page, in `packs/`. Open the file, or run `make serve` and go to `/robot/packs/`. On the page:
@@ -84,7 +84,7 @@ The results come from a simulation, and no real robot has been compared with it 
 To keep the change:
 
 ```sh
-make pack-accept CHANGE=simulation/changes/battery-50-mm-back.yaml
+make pack-accept CHANGE=simulation/changes/battery-30-mm-forward.yaml
 make generate
 git diff
 ```

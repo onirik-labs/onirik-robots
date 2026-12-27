@@ -1,7 +1,7 @@
 """make pack: a page with everything about the robot as it is described, and about a change next to it.
 
     make pack                              the robot as it is       packs/today/
-    make pack CHANGE=simulation/changes/battery-50-mm-back.yaml  packs/battery-50-mm-back/
+    make pack CHANGE=simulation/changes/battery-30-mm-forward.yaml  packs/battery-30-mm-forward/
     make pack-accept CHANGE=<file>         write the change into hardware/
 
 A change is made in a temporary copy, so the sources stay as they are until somebody accepts it. simulation/changes/ has examples."""

@@ -61,12 +61,12 @@
       <geom name="camera_shelf" type="box" size="0.025 0.06 0.0025" pos="0.325 0 0.4425" mass="0.2355" />
       <geom name="camera_bracket_printed" type="box" size="0.0265 0.055 0.0435" pos="0.325 0 0.4885" mass="0.1293" />
       <geom name="lidar_plate_printed" type="box" size="0.03225 0.035 0.0025" pos="0.335 0 0.1835" mass="0.02867025" />
-      <geom name="battery" type="box" size="0.082 0.0805 0.12" pos="0.15 0 0.304" mass="4.13" />
+      <geom name="battery" type="box" size="0.082 0.0805 0.12" pos="-0.21 0.072 0.304" mass="4.13" />
       <geom name="power_supply" type="box" size="0.1075 0.0575 0.015" pos="-0.15 -0.07 0.196" mass="0.9" />
-      <geom name="ac_adapters" type="box" size="0.08 0.05 0.02" pos="-0.12 0.16 0.201" mass="0.8" />
+      <geom name="ac_adapters" type="box" size="0.08 0.05 0.02" pos="0.105 0.055 0.201" mass="0.8" />
       <geom name="controls" type="box" size="0.075 0.025 0.04" pos="-0.175 -0.165 0.221" mass="0.8" />
-      <geom name="computer" type="box" size="0.0515 0.04525 0.017385" pos="-0.085 0.06 0.200385" mass="0.66" />
-      <geom name="network_switch" type="box" size="0.0499 0.049 0.0125" pos="-0.195 0.06 0.1935" mass="0.66" />
+      <geom name="computer" type="box" size="0.0515 0.04525 0.017385" pos="-0.035 0.06 0.200385" mass="0.66" />
+      <geom name="network_switch" type="box" size="0.0499 0.049 0.0125" pos="0.205 -0.055 0.1935" mass="0.66" />
       <geom name="motor_driver_left" type="box" size="0.035 0.028 0.019" pos="0.015 0.15 0.2" mass="0.44" />
       <geom name="motor_driver_right" type="box" size="0.035 0.028 0.019" pos="0.015 -0.15 0.2" mass="0.44" />
       <geom class="mass" name="wiring" type="box" size="0.01 0.01 0.004" pos="0 0 0.185" mass="1.3" />

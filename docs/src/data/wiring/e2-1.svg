@@ -4,96 +4,101 @@
 <text class="s m" x="154" y="326">rear</text>
 <clipPath id="floor-2ef88fe8c7"><rect x="8" y="26" width="292" height="280"/></clipPath><g clip-path="url(#floor-2ef88fe8c7)">
 <g class="old">
-<rect class="area" x="-4.5" y="-256" width="432.4" height="576.5" rx="4"/>
+<rect class="area" x="4.9" y="22.6" width="299" height="398.7" rx="4"/>
 </g>
 <g class="old">
-<rect class="dim" x="67.5" y="-131.1" width="19.2" height="19.2" rx="2"/>
+<rect class="dim" x="54.7" y="109" width="13.3" height="13.3" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="336.6" y="-131.1" width="19.2" height="19.2" rx="2"/>
+<rect class="dim" x="240.8" y="109" width="13.3" height="13.3" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="134.3" y="-190.7" width="154.7" height="157.6" rx="2"/>
+<rect class="dim" x="116.2" y="91" width="36.5" height="79.7" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="79.5" y="-68.6" width="24" height="48" rx="2"/>
+<rect class="dim" x="82" y="97.7" width="33.2" height="73.1" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="319.8" y="-68.6" width="24" height="48" rx="2"/>
+<rect class="dim" x="63.1" y="152.2" width="16.6" height="33.2" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="259.7" y="-15.8" width="19.2" height="19.2" rx="2"/>
+<rect class="dim" x="229.2" y="152.2" width="16.6" height="33.2" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="298.1" y="-15.8" width="19.2" height="19.2" rx="2"/>
+<rect class="dim" x="84.6" y="174.1" width="73.1" height="33.2" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="5.1" y="-6.2" width="19.2" height="48" rx="2"/>
+<rect class="dim" x="187.6" y="188.7" width="13.3" height="13.3" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="40.6" y="-15.8" width="53.8" height="67.3" rx="2"/>
+<rect class="dim" x="214.2" y="188.7" width="13.3" height="13.3" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="328.9" y="-15.8" width="53.8" height="67.3" rx="2"/>
+<rect class="dim" x="11.6" y="195.4" width="13.3" height="33.2" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="399" y="-6.2" width="19.2" height="48" rx="2"/>
+<rect class="dim" x="36.1" y="188.7" width="37.2" height="46.5" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="257.3" y="8.2" width="24" height="48" rx="2"/>
+<rect class="dim" x="235.5" y="188.7" width="37.2" height="46.5" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="0.3" y="56.3" width="48" height="105.7" rx="2"/>
+<rect class="dim" x="284" y="195.4" width="13.3" height="33.2" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="53.1" y="56.3" width="48" height="105.7" rx="2"/>
+<rect class="dim" x="186" y="205.3" width="16.6" height="33.2" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="358.2" y="128.3" width="24" height="57.7" rx="2"/>
+<rect class="dim" x="255.7" y="288.4" width="16.6" height="39.9" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="223.7" y="73.1" width="110.5" height="206.6" rx="2"/>
+<rect class="dim" x="162.7" y="250.2" width="76.4" height="142.9" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="346.2" y="204.2" width="48" height="30.7" rx="2"/>
+<rect class="dim" x="247.4" y="340.9" width="33.2" height="21.3" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="41.1" y="166.8" width="52.8" height="115.3" rx="2"/>
+<rect class="dim" x="53.1" y="307" width="107" height="109" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="370.2" y="298.3" width="19.2" height="6" rx="2"/>
+<rect class="dim" x="264" y="405" width="13.3" height="6" rx="2"/>
 </g>
 <g class="new">
-<rect x="110.5" y="64.4" width="87" height="99" rx="2"/>
+<rect x="84.5" y="211" width="60.1" height="68.4" rx="2"/>
 </g>
 <g class="new">
-<rect x="106.9" y="171.7" width="94.2" height="95.9" rx="2"/>
+<rect x="158.4" y="52.6" width="65.1" height="66.3" rx="2"/>
 </g>
-<path class="wire data faint" d="M278.9 176.4L278.9 301.3L379.8 301.3"/>
-<path class="wire data faint" d="M67.5 224.4L67.5 176.4L278.9 176.4"/>
-<path class="wire data faint" d="M278.9 176.4L278.9 32.2L269.3 32.2"/>
-<path class="wire data faint" d="M269.3 32.2L269.3 -6.2L307.7 -6.2"/>
-<path class="wire data faint" d="M307.7 -6.2L307.7 -44.6L91.5 -44.6"/>
-<path class="wire data faint" d="M91.5 -44.6L91.5 17.8L67.5 17.8"/>
-<path class="wire data faint" d="M307.7 -6.2L307.7 -44.6L331.8 -44.6"/>
-<path class="wire data faint" d="M331.8 -44.6L331.8 17.8L355.8 17.8"/>
-<path class="wire data faint" d="M278.9 176.4L278.9 -6.2L269.3 -6.2"/>
-<path class="wire data faint" d="M269.3 -6.2L269.3 17.8L67.5 17.8"/>
-<path class="wire data faint" d="M269.3 -6.2L269.3 17.8L355.8 17.8"/>
-<path class="wire data faint" d="M67.5 17.8L67.5 17.8L14.7 17.8"/>
-<path class="wire data faint" d="M355.8 17.8L355.8 17.8L408.6 17.8"/>
-<path class="wire data faint" d="M77.1 -121.5L77.1 17.8L67.5 17.8"/>
-<path class="wire data faint" d="M346.2 -121.5L346.2 17.8L355.8 17.8"/>
-<path class="wire data faint" d="M154 113.9L154 157.2L370.2 157.2"/>
-<path class="wire data faint" d="M370.2 157.2L370.2 17.8L67.5 17.8"/>
-<path class="wire data faint" d="M67.5 17.8L67.5 17.8L355.8 17.8"/>
-<path class="wire data faint" d="M370.2 157.2L370.2 -6.2L269.3 -6.2"/>
-<path class="wire data" d="M154 113.9L154 219.6L154 219.6"/>
+<path class="wire data faint" d="M200.9 321.6L200.9 408L270.7 408"/>
+<path class="wire data faint" d="M134.5 130.9L134.5 321.6L200.9 321.6"/>
+<path class="wire data faint" d="M200.9 321.6L200.9 221.9L194.3 221.9"/>
+<path class="wire data faint" d="M194.3 221.9L194.3 195.4L220.9 195.4"/>
+<path class="wire data faint" d="M220.9 195.4L220.9 168.8L71.4 168.8"/>
+<path class="wire data faint" d="M71.4 168.8L71.4 212L54.7 212"/>
+<path class="wire data faint" d="M220.9 195.4L220.9 168.8L237.5 168.8"/>
+<path class="wire data faint" d="M237.5 168.8L237.5 212L254.1 212"/>
+<path class="wire data faint" d="M200.9 321.6L200.9 195.4L194.3 195.4"/>
+<path class="wire data faint" d="M194.3 195.4L194.3 212L54.7 212"/>
+<path class="wire data faint" d="M194.3 195.4L194.3 212L254.1 212"/>
+<path class="wire data faint" d="M54.7 212L54.7 212L18.2 212"/>
+<path class="wire data faint" d="M254.1 212L254.1 212L290.6 212"/>
+<path class="wire data faint" d="M61.4 115.6L61.4 212L54.7 212"/>
+<path class="wire data faint" d="M247.4 115.6L247.4 212L254.1 212"/>
+<path class="wire data faint" d="M114.5 245.2L114.5 308.3L264 308.3"/>
+<path class="wire data faint" d="M264 308.3L264 212L54.7 212"/>
+<path class="wire data faint" d="M54.7 212L54.7 212L254.1 212"/>
+<path class="wire data faint" d="M264 308.3L264 195.4L194.3 195.4"/>
+<path class="wire data" d="M114.5 245.2L114.5 85.7L191 85.7"/>
 </g>
 <g class="old">
 <rect class="area" x="306" y="30" width="48" height="64" rx="2"/>
 </g>
-<rect class="box" x="307.4" y="61.3" width="32.4" height="31.1" rx="1"/>
-<text class="s b" x="154" y="117.9">Computer</text>
-<text class="s b" x="154" y="280.6">Network switch</text>
+<rect class="box" x="306.5" y="30.5" width="46.9" height="44.9" rx="1"/>
+<text class="s b" x="114.5" y="292.4">Computer</text>
+<text class="s b" x="191" y="48.6">Network switch</text>
+<text class="s start" x="157.8" y="134.9">Double socket</text>
+<text class="s start" x="157.8" y="149.9">adapter</text>
+<text class="s" x="194.3" y="184.7">Stud -V</text>
+<text class="s end" x="115.2" y="78.7">AC adapter of</text>
+<text class="s end" x="115.2" y="93.7">the switch</text>
 </svg>

@@ -214,7 +214,7 @@
       "id": "drive_share",
       "group": "Drive",
       "label": "Weight on the drive wheels",
-      "value": 64.8,
+      "value": 57.8,
       "unit": "%",
       "status": "estimate",
       "datasheets": []

@@ -6,6 +6,7 @@ import struct
 import check_cad
 import example_modules
 import gen_cad
+import numpy as np
 import pytest
 from build123d import Axis, Box, Cylinder, Location
 from oniri_gen import cad, config, derived, glb
@@ -153,6 +154,29 @@ def test_new_generator_code_alone_does_not_rewrite_a_file(robot, out, monkeypatc
     """The coloured STEP files come out in another order each time; their content is compared."""
     monkeypatch.setattr(cad, "writers", lambda: "other")
     assert gen_cad.generate(robot, out) == []
+
+
+def test_the_noise_of_another_processor_is_no_change(out, tmp_path):
+    """x86 and ARM write numbers such as 1.05E-16 and 1.22E-16 for the same zero. A part that moved by 0.01 mm is a change."""
+    step, model = (out / name for name in ("v0.step", "robot.glb"))
+    data = model.read_bytes()
+    length = struct.unpack_from("<I", data, 12)[0]
+
+    def written(by_mm):
+        text = json.loads(data[20 : 20 + length])
+        next(n for n in text["nodes"] if n["name"] == "battery")["translation"][0] += by_mm / 1000
+        text = json.dumps(text).encode()
+        text += b" " * (-len(text) % 4)
+        (tmp_path / "other.glb").write_bytes(data[:12] + struct.pack("<I", len(text)) + data[16:20] + text + data[20 + length :])
+        head, points = step.read_text().split("DATA;", 1)
+        (tmp_path / "other.step").write_text(head + "DATA;" + gen_cad.NUMBER.sub(lambda m: f"{float(m[0]) + by_mm:.12E}", points))
+        return [gen_cad._same_model(tmp_path / f"other{old.suffix}", old) for old in (step, model)]
+
+    assert written(1e-10) == [True, True]
+    assert written(0.01) == [False, False]
+    corners = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], float)
+    one, other = corners[[0, 1, 2, 0, 2, 3]], corners[[0, 1, 3, 1, 2, 3]]  # a flat face, cut along either diagonal
+    assert gen_cad._same_corners(one, other) and not gen_cad._same_corners(one, other[:3])
 
 
 def test_only_the_files_that_show_a_changed_part_are_rewritten(robot, out):

@@ -7,19 +7,28 @@
 <rect class="area" x="-134.5" y="-176.8" width="434.5" height="579.3" rx="4"/>
 </g>
 <g class="old">
+<rect class="dim" x="88.6" y="-133.2" width="94.6" height="96.4" rx="2"/>
+</g>
+<g class="old">
 <rect class="dim" x="-62.1" y="-51.2" width="19.3" height="19.3" rx="2"/>
 </g>
 <g class="old">
 <rect class="dim" x="208.3" y="-51.2" width="19.3" height="19.3" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="5" y="-111.1" width="155.4" height="158.3" rx="2"/>
+<rect class="dim" x="27.2" y="-77.3" width="53.1" height="115.9" rx="2"/>
+</g>
+<g class="old">
+<rect class="dim" x="-22.5" y="-67.7" width="48.3" height="106.2" rx="2"/>
 </g>
 <g class="old">
 <rect class="dim" x="-50" y="11.5" width="24.1" height="48.3" rx="2"/>
 </g>
 <g class="old">
 <rect class="dim" x="191.4" y="11.5" width="24.1" height="48.3" rx="2"/>
+</g>
+<g class="old">
+<rect class="dim" x="-18.6" y="43.4" width="106.2" height="48.3" rx="2"/>
 </g>
 <g class="old">
 <rect class="dim" x="169.7" y="64.6" width="19.3" height="19.3" rx="2"/>
@@ -40,25 +49,16 @@
 <rect class="dim" x="128.6" y="88.8" width="24.1" height="48.3" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="-129.7" y="137" width="48.3" height="106.2" rx="2"/>
-</g>
-<g class="old">
-<rect class="dim" x="-76.6" y="137" width="48.3" height="106.2" rx="2"/>
-</g>
-<g class="old">
-<rect class="dim" x="-18.9" y="145.2" width="87.4" height="99.4" rx="2"/>
+<rect class="dim" x="-18.9" y="97" width="87.4" height="99.4" rx="2"/>
 </g>
 <g class="old">
 <rect class="dim" x="94.8" y="153.9" width="111" height="207.6" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="-22.5" y="253" width="94.6" height="96.4" rx="2"/>
-</g>
-<g class="old">
 <rect class="dim" x="217.9" y="285.7" width="48.3" height="30.9" rx="2"/>
 </g>
 <g class="old">
-<rect class="dim" x="-88.6" y="248.1" width="53.1" height="115.9" rx="2"/>
+<rect class="dim" x="-64.5" y="236.5" width="155.4" height="158.3" rx="2"/>
 </g>
 <g class="old">
 <rect class="dim" x="242.1" y="380.2" width="19.3" height="6" rx="2"/>
@@ -70,7 +70,7 @@
 <rect x="131" y="64.6" width="19.3" height="19.3" rx="2"/>
 </g>
 <path class="wire data faint" d="M150.3 257.7L150.3 383.2L251.7 383.2"/>
-<path class="wire data faint" d="M-62.1 306L-62.1 257.7L150.3 257.7"/>
+<path class="wire data faint" d="M53.8 -19.4L53.8 257.7L150.3 257.7"/>
 <path class="wire data faint" d="M150.3 257.7L150.3 112.9L140.7 112.9"/>
 <path class="wire data faint" d="M140.7 112.9L140.7 74.3L179.3 74.3"/>
 <path class="wire data faint" d="M179.3 74.3L179.3 35.7L-37.9 35.7"/>
@@ -84,7 +84,7 @@
 <path class="wire data faint" d="M227.6 98.4L227.6 98.4L280.7 98.4"/>
 <path class="wire data faint" d="M-52.4 -41.6L-52.4 98.4L-62.1 98.4"/>
 <path class="wire data faint" d="M217.9 -41.6L217.9 98.4L227.6 98.4"/>
-<path class="wire data faint" d="M24.8 195L24.8 238.4L242.1 238.4"/>
+<path class="wire data faint" d="M24.8 146.7L24.8 238.4L242.1 238.4"/>
 <path class="wire data faint" d="M242.1 238.4L242.1 98.4L-62.1 98.4"/>
 <path class="wire data faint" d="M-62.1 98.4L-62.1 98.4L227.6 98.4"/>
 <path class="wire data" d="M242.1 238.4L242.1 74.3L140.7 74.3"/>
@@ -95,11 +95,10 @@
 <rect class="box" x="321.7" y="52.4" width="32.3" height="30.9" rx="1"/>
 <text class="s b" x="140.7" y="60.6">Stud -V</text>
 <text class="s b" x="242.1" y="242.4">1</text>
-<text class="s end" x="123.6" y="116.9">30 A fuse</text>
 <text class="s" x="227.6" y="145.2">Motor driver</text>
 <text class="s" x="227.6" y="160.2">right</text>
 <text class="s" x="150.3" y="254.2">24 V power</text>
 <text class="s" x="150.3" y="269.2">supply</text>
-<text class="s end" x="68.5" y="141.2">Computer</text>
+<text class="s end" x="68.5" y="209.4">Computer</text>
 <text class="s b" x="180" y="346">1: USB-CAN adapter</text>
 </svg>
