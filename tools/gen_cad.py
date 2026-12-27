@@ -17,6 +17,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import numpy as np
 from build123d import Location, export_step, export_stl
 
 from oniri_gen import cad, config, glb
@@ -107,15 +108,26 @@ def _same_step(a, b):
 
 
 def _same_model(a, b):
-    """Do two files show the same model? Only their numbers may differ, by the noise of another processor."""
+    """Do two files show the same model? Another processor writes other noise in the numbers, and cuts a flat face into other triangles
+    with the same corners."""
     if a.suffix == ".step":
         return _content(a) == _content(b)
     if a.suffix == ".stl":
-        return a.read_bytes() == b.read_bytes()
+        return _same_corners(_corners(a), _corners(b))
     a, b = glb.read(a), glb.read(b)
-    return a.keys() == b.keys() and all(
-        a[k][1:] == b[k][1:] and a[k].points.shape == b[k].points.shape and abs(a[k].points - b[k].points).max() <= NOISE for k in a
-    )
+    return a.keys() == b.keys() and all(a[k][1:] == b[k][1:] and _same_corners(a[k].points, b[k].points) for k in a)
+
+
+def _corners(stl):
+    triangles = np.frombuffer(stl.read_bytes()[84:], [("normal", "<f4", 3), ("corners", "<f4", (3, 3)), ("attributes", "<u2")])
+    return triangles["corners"].reshape(-1, 3) / 1000
+
+
+def _same_corners(a, b):
+    """Has every corner of each a corner of the other, within NOISE? In metres."""
+    a, b = np.unique(a, axis=0), np.unique(b, axis=0)
+    near = np.array([(abs(b - corner) <= NOISE).all(1) for corner in a])
+    return bool(near.any(1).all() and near.any(0).all())
 
 
 def _content(file):

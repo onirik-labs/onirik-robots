@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "inputs": "0a831ad8d60df47ff9c6af4935052573bbb3c59281b26433a0cbc03d30a612ea",
-  "writers": "b9a07c09b5f423cdca25f623b6b300e1dbe504df852d6e2170262403bc9c3378",
+  "inputs": "212db93dba4b4c70ac6121de63910ddb5ddf0df9fa28fb40de6ee7efcb5b7533",
+  "writers": "f7a4430ccd01c9a78e488228d7a21251492dbda7aa02fd5dcafc9d34acc09ba8",
   "open": {},
   "files": {
     "v0.step": {"sha256": "63dd7cdf0437b99ffb8d40fc8bd630a35334bc2b3d534cdf75a677c909cb6748", "tree": "3c7d71532a9bd6e2908de673be304f147101c85aa6f8980e30b4ca08f24539af"},
@@ -52,7 +52,7 @@
     "parts/camera_shelf_upright.step": {"sha256": "04ffd46f9eb3f2ed0bbf33a1e156963e4b3c93923d1130c4b069d87da43b910e"},
     "parts/camera_shelf.step": {"sha256": "be4131ab8b85cff55fd54a619da310cc5ba8d44fffe8a0a47067bf85a7cecc77"},
     "parts/lidar_plate_printed.step": {"sha256": "3fe76f219f45b6c72f92bc039279faabc84311ba0841eabfa353597397368e13"},
-    "parts/lidar_plate_printed.stl": {"sha256": "874d24f85192345f880189119262874a76c18daf0b1705fd21cf3781f8841958"},
+    "parts/lidar_plate_printed.stl": {"sha256": "f6811c223eaaa2497588fea2216d0d122e03e3157dbcf500d094fbf72ab983eb"},
     "parts/battery.step": {"sha256": "1aec0c821914a0ad0ff32be4d528cdd292f257ba0de698090ca3dc3db5bac4c9"},
     "parts/power_supply.step": {"sha256": "4639c91bd18b5383b8283821e5674a323d2963450703462d298fdd556c8e2d99"},
     "parts/ac_adapters.step": {"sha256": "7654d48461b3addc0b1a42dd435c55cdb00a294e409aa9373eb54f00775200da"},

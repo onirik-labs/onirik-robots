@@ -6,6 +6,7 @@ import struct
 import check_cad
 import example_modules
 import gen_cad
+import numpy as np
 import pytest
 from build123d import Axis, Box, Cylinder, Location
 from oniri_gen import cad, config, derived, glb
@@ -173,6 +174,9 @@ def test_the_noise_of_another_processor_is_no_change(out, tmp_path):
 
     assert written(1e-10) == [True, True]
     assert written(0.01) == [False, False]
+    corners = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], float)
+    one, other = corners[[0, 1, 2, 0, 2, 3]], corners[[0, 1, 3, 1, 2, 3]]  # a flat face, cut along either diagonal
+    assert gen_cad._same_corners(one, other) and not gen_cad._same_corners(one, other[:3])
 
 
 def test_only_the_files_that_show_a_changed_part_are_rewritten(robot, out):
