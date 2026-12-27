@@ -38,7 +38,7 @@ robot:
       system: power
       status: estimate
       size_m: [0.08, 0.10, 0.10]
-      mount: { parent: floor_plate, xyz_m: [0.015, 0, 0], rpy_deg: [0, 0, 0] }
+      mount: { parent: floor_plate, xyz_m: [0.240, 0.055, 0], rpy_deg: [0, 0, 0] }
       mass: { status: estimate, kg: 3.0 }
       bom: [battery_2]
 bom:

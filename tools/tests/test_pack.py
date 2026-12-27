@@ -117,7 +117,7 @@ def test_the_examples_of_the_guide_work(tmp_path):
 def test_parts_in_the_same_place_are_listed(tmp_path):
     assert not [c for c in checks.contacts(checks.load(ROOT)) if c.gap_mm < 0]
     found = checks.contacts(changed(tmp_path, robot={"set": {BATTERY: -0.1}}))
-    assert ("battery", "power_supply") in {c.ids for c in found if c.gap_mm < 0}
+    assert ("battery", "computer") in {c.ids for c in found if c.gap_mm < 0}
 
 
 def test_a_robot_that_falls_over_is_not_simulated(tmp_path, monkeypatch):
