@@ -116,7 +116,7 @@ const picks = Object.entries(scenes).map(([id, s]) => ({ id, title: s.splat ? `$
   @media (max-width: 640px) {
     /* The picture first and free, with the joystick, the small map and the camera on it; the controls below, the ones that drive before the ones that show */
     .sim { height: auto; min-height: 0; }
-    .scene { position: relative; height: clamp(18rem, calc(100svh - 14.75rem), 40rem); } /* what is left of the screen under the title, with the first row of buttons */
+    .scene { position: relative; height: clamp(18rem, calc(100svh - var(--above, 14.75rem)), 40rem); } /* what is left of the screen under the title, with the first row of buttons */
     :global(main.wide) .sim { width: auto; margin-inline: calc(var(--side) * -1); border-inline: 0; border-radius: 0; }
     .info { position: static; display: flex; flex-direction: column; width: auto; max-height: none; border-width: 1px 0 0; border-radius: 0; backdrop-filter: none; }
     .nav { order: 1; display: flex; flex-direction: column; margin: 0; padding: 0; border: 0; }
