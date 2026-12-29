@@ -261,3 +261,9 @@ def test_the_nuts_of_the_lidar_plate_go_in_before_the_lidar(made):
     """The two nut pockets of the printed plate are under the lidar: once the lidar is screwed on, no nut goes in."""
     lines = step(made, "lidar")["do"]
     assert "nut in each pocket" in lines[0] and "lidar" in lines[1].lower()
+
+
+def test_the_computer_leaves_the_room_that_the_battery_needs_to_come_out(robot):
+    box = assembly.boxes(robot, assembly.parts(robot))
+    room = assembly.sizes(robot, box)["battery_room"]
+    assert 0 < room <= box["computer"][0][0] - box["battery"][1][0]
