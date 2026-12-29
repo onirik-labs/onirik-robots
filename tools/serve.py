@@ -40,7 +40,7 @@ PACK_HEADERS = (
 # not the design explorations (story, particles, stealth), not scripts, not .git. _headers and _redirects are read
 # here, never sent: the host takes them as its own configuration and does not serve them either. A test compares this list with deploy.yml.
 MAIN_FILES = frozenset({"index.html", "404.html", "robots.txt", "sitemap.xml", "llms.txt", "favicon.ico", "favicon.svg", "apple-touch-icon.png"})
-MAIN_FOLDERS = ("media/", "blog/")  # the pictures and films of the landing page, and the blog
+MAIN_FOLDERS = ("media/", "blog/", "ovidian/")  # the pictures and films of the landing page, the blog, and the page of the simulator Ovidian
 NOT_SERVED = "blog/posts/"  # what the posts are made from
 
 TYPES = {

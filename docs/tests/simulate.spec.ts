@@ -80,6 +80,7 @@ test('a phone gets a joystick to drive with, and its controls are below the pict
 
 test('the joystick drives while a finger is on it, and whatever ends the touch lets go', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'a touch screen');
+  test.setTimeout(300_000);
   type Sim = { __sim: { data: { qpos: Float64Array; ctrl: Float64Array }; hand: { id: number | null; x: number; y: number } } };
   await page.goto(`${sim}?debug`);
   await ready(page);
@@ -89,6 +90,8 @@ test('the joystick drives while a finger is on it, and whatever ends the touch l
   const hand = () => page.evaluate(() => ({ ...(window as unknown as Sim).__sim.hand }));
   const wheels = () => page.evaluate(() => Math.max(...[...(window as unknown as Sim).__sim.data.ctrl].map(Math.abs)));
   const x = () => page.evaluate(() => (window as unknown as Sim).__sim.data.qpos[0]);
+  // The wheels stop over 7 frames, and without a graphics card one frame may take several seconds
+  const stopped = () => expect.poll(wheels, { timeout: 120_000 }).toBeLessThan(0.01);
   const free = { id: null, x: 0, y: 0 }, up = { x: middle.x, y: middle.y - 200, id: 1 }; // far outside the joystick: it still holds
   const press = async () => { await touch('touchStart', { ...middle, id: 1 }); await touch('touchMove', up); await expect.poll(async () => (await hand()).y).toBe(1); };
 
@@ -107,7 +110,7 @@ test('the joystick drives while a finger is on it, and whatever ends the touch l
   expect((await hand()).y).toBe(1);
   await touch('touchEnd');
   expect(await hand()).toEqual(free);
-  await expect.poll(wheels).toBeLessThan(0.01);
+  await stopped();
 
   await press();
   await touch('touchCancel'); // the system takes the touch: a call, a gesture of the phone
@@ -118,7 +121,7 @@ test('the joystick drives while a finger is on it, and whatever ends the touch l
     expect(await hand(), name).toEqual(free);
     await touch('touchEnd');
   }
-  await expect.poll(wheels).toBeLessThan(0.01);
+  await stopped();
 });
 
 test('on a phone a swipe up or down on the view scrolls the page, and the buttons are large enough for a finger', async ({ page }, info) => {
