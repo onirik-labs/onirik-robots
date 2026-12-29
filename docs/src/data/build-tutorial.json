@@ -2061,7 +2061,7 @@
       "done": "You reach the connectors; air reaches the fan.",
       "details": [
         {
-          "text": "Fix the computer with Dual Lock tape, and with a strap through two cable-tie bases, in front of the place of the battery. Leave -268 mm free between them: the battery needs it to come out.",
+          "text": "Fix the computer with Dual Lock tape, and with a strap through two cable-tie bases, in front of the place of the battery. Leave 32 mm free between them: the battery needs it to come out.",
           "from": [
             "design"
           ]

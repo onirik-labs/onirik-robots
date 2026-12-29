@@ -66,7 +66,7 @@ def sizes(robot, box):
         "camera_shelf_top": lip[1][2],
         "camera_height": ground("/sensors/camera"),
         "battery_raised": box["battery"][0][2] - box["floor_plate"][1][2],
-        "battery_room": mm("/frame/tube_m") - mm("/frame/length_m") / 2 - box["battery"][0][0],  # it reaches this far under the rear top tube
+        "battery_room": mm("/frame/tube_m") - box["battery"][0][0],  # it reaches this far under the rear top tube
         "caster_pivot_from_rear": pivot_from_rear,
         "caster_pivot_from_side": mm("/frame/width_m") / 2 - abs(mm("/casters/pivot/y_m")),
         "caster_overhang": mm("/casters/fork/trail_m") + mm("/casters/wheel/diameter_m") / 2 - pivot_from_rear,  # how far the wheel swings past the rear edge
