@@ -12,6 +12,7 @@ const base = configs.configs.find((c) => c.id === configs.default)!;
   <p class="eyebrow">{title}</p>
   <h1>Simulate</h1>
   <p class="lead">Press Explore, and {base.name} maps the place on its own. Or drive it yourself.</p>
+  <p class="engine"><strong>This runs on MuJoCo, not on Ovidian yet.</strong> <a href="/ovidian/">Ovidian</a>, our own simulator, comes here soon.</p>
   <p data-config-note hidden>You chose <strong data-config-name>{base.name}</strong>. The simulation has the base robot: modules are not in it yet.</p>
 
   <BrowserSimulation />
@@ -58,7 +59,9 @@ const base = configs.configs.find((c) => c.id === configs.default)!;
   @media (max-width: 640px) {
     .eyebrow { display: none; }
     h1 { margin-bottom: 0.25rem; font-size: 2rem; }
-    .lead { margin-bottom: 0.75rem; font-size: 1rem; }
+    .lead { margin-bottom: 0.5rem; font-size: 1rem; }
+    .engine { margin-bottom: 0.75rem; font-size: 0.9375rem; }
+    .engine ~ :global(.sim) { --above: 18.25rem; } /* the picture gives the note its room: Explore stays on the first screen */
   }
   details { border-top: 1px solid var(--oni-line); }
   details:first-of-type { margin-top: 2rem; }
