@@ -7,6 +7,8 @@ import robot from '../data/robot.json';
 import { at } from '../scripts/paths.ts';
 const title = `${robot.name} ${robot.version.toUpperCase()}`;
 const base = configs.configs.find((c) => c.id === configs.default)!;
+// The form of the landing page, with its first question answered. analytics.js of the landing page counts a click on a link with data-waitlist.
+const waitlist = 'https://docs.google.com/forms/d/e/1FAIpQLSf73kWOueGxEO-Tjqr3t2XpBgK5GZFx2UfjwqUpXN_sINMJdQ/viewform?usp=pp_url&entry.1403696033=News%20about%20Onirik%20V0';
 ---
 <Experience title={`Simulate ${title}`} description={`${title} in your browser: drive it, let it map a warehouse, and see what its lidar and camera see.`} current="simulate" wide>
   <p class="eyebrow">{title}</p>
@@ -16,6 +18,15 @@ const base = configs.configs.find((c) => c.id === configs.default)!;
   <p data-config-note hidden>You chose <strong data-config-name>{base.name}</strong>. The simulation has the base robot: modules are not in it yet.</p>
 
   <BrowserSimulation />
+
+  <section class="next" aria-labelledby="next-title">
+    <h2 id="next-title">Do you want a robot like this?</h2>
+    <p>Join the waitlist, and we write to you when there is news about {title}. On Discord you can ask the people who build it.</p>
+    <p class="links">
+      <a class="button primary" data-waitlist="waitlist" href={waitlist} target="_blank" rel="noopener">Join the waitlist</a>
+      <a class="button" href="https://discord.gg/eVB4mxs6eJ" target="_blank" rel="noopener">Join our Discord</a>
+    </p>
+  </section>
 
   <details>
   <summary><h2>What runs here</h2></summary>
@@ -63,6 +74,11 @@ const base = configs.configs.find((c) => c.id === configs.default)!;
     .engine { margin-bottom: 0.75rem; font-size: 0.9375rem; }
     .engine ~ :global(.sim) { --above: 18.25rem; } /* the picture gives the note its room: Explore stays on the first screen */
   }
+  .next { margin-top: 2rem; padding: 1.5rem; border: 1px solid var(--oni-line); border-radius: var(--oni-radius-small); background: var(--oni-surface); }
+  .next h2 { margin: 0 0 0.5rem; font-size: 1.5rem; }
+  .next p { margin: 0; }
+  .next .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+  @media (max-width: 640px) { .next { padding: 1.25rem; } .next .button { flex: 1 1 100%; } }
   details { border-top: 1px solid var(--oni-line); }
   details:first-of-type { margin-top: 2rem; }
   details:last-of-type { border-bottom: 1px solid var(--oni-line); }
